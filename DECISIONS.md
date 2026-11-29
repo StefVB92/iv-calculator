@@ -69,3 +69,6 @@ Confirmed 2026-11-29: Show successful IV and XP database check/update messages f
 
 ## D18 — XP beta fallback and community evidence
 2026-11-29: User agrees it may be sensible to release XP as beta if reliable external sources cannot be established, after functional tests and explicit release approval. Keep estimated rewards visibly Unconfirmed. User reports 15,000 XP from Mega Clefable without paid event ticket; Fandom Raid Battle indexed result supports 15,000 (full page inaccessible). Official event announcement supports +5,000 ticket bonus, not base reward. Keep ordinary 5-star raids 10,000 XP. Build 15 tests BETA markers, XP data correction category and evidence guidance in existing issue form; reports are inputs for human review, never automatic confirmation. Verify report delivery and offline/cache behavior before release. XP upstream automatic publication remains unresolved.
+
+## D19 — Consistent BETA labels
+Confirmed 2026-11-29: Reuse Reports' existing BETA style rather than introducing a new badge design. Menu uses the existing reportMenuBeta inline small text and theme colors; dialog shares the original reportBeta badge CSS. Preserve the existing Reports appearance and use this pattern for future beta features.
