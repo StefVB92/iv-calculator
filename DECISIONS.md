@@ -137,3 +137,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D38 — Sequential live update verification
 2026-11-29: User requested two successive nonforced releases without functionality changes: 1.8.4 for Prompted updates, then 1.8.5 for Do not prompt. Keep code identical except required release metadata and maintenance release notes; publish 1.8.5 only after user confirms first test and enables Do not prompt on 1.8.4. No inference of automatic success merely from version being installed.
+
+
+## D39 — Explicit readiness gate for update tests
+2026-11-29: User narrowly disabled Do not prompt in time for v1.8.4, confirms Update and Skip appeared and requests double-check before publishing future update tests. Revised sequence: 1.8.5 skipped manually from 1.8.4 in prompted mode; 1.8.6 tested in silent mode from 1.8.4 with 1.8.5 skipped. Before 1.8.6 and future update-test releases, explicitly verify required installed version, relevant setting and user readiness prior to publication. Do not publish 1.8.6 until user confirms Skip test and Do not prompt enabled. No functional changes to these test releases.
