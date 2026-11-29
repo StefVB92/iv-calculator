@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 9 (TEST), 2026-11-29
+- Commit: 7a606a42ee51e5a52422219ca4015b891087f7f5.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/7a606a42ee51e5a52422219ca4015b891087f7f5/level-test.html
+- Merged Updates and App updates headings; removed internal divider and added matching divider above Database updates. No functional changes.
+- Syntax passed; scripts identical to Build 8 apart from build metadata; pinned file verified. Device test pending.
+
 ## v1.8.0 — Build 8 (TEST), 2026-11-29
 - Commit: 98fd2b2163892202a89ae1d432296ec7438ecc33.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/98fd2b2163892202a89ae1d432296ec7438ecc33/level-test.html
