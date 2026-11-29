@@ -2,6 +2,13 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 15 (TEST), 2026-11-29
+- Commit: 133bb22eca29ffae192b71469932fbb8ecd326c4.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/133bb22eca29ffae192b71469932fbb8ecd326c4/level-test.html
+- XP revision 2: provisional Super Mega raid reward 15,000 XP instead of 25,000. Embedded revision 2; retain Unconfirmed. Older cache cannot override embedded revision.
+- Level Up Calculator BETA tag in menu/dialog, short feedback guidance, XP data correction report category.
+- Syntax and validator tests passed; pinned file verified. Device, cache/offline, and actual report delivery tests pending.
+
 ## v1.8.0 — Build 14 (TEST), 2026-11-29
 - Commit: f150d7282a80d20cf747656599333823e18c2044.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/f150d7282a80d20cf747656599333823e18c2044/level-test.html
