@@ -125,3 +125,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D35 — Skip label and functional update modes
 2026-11-29: User approved short label Skip, 5/6 blue and 1/6 neutral, after both device previews wrapped Skip update. Implement three initial modes; existing preferences migrate unchanged and no repeat prompt. Persist exact skipped regular version; manual update bypasses, newer version offered. In automatic mode, no Skip button; respect previously skipped exact version even after changing mode (implementation choice), still check for newer version. Initial mode choice counts as conscious Do not prompt selection. Forced hotfixes unaffected. Test before release; no live publication authorized.
+
+
+## D36 — Commit information in update overviews
+2026-11-29: User requires every update overview to include the exact commit SHA and GitHub commit link, with version/build and branch; distinguish approved test, release candidate and published production commits. Include the production commit subject when publishing. Never present an unpublished commit as live.
