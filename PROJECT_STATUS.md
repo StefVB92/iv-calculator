@@ -51,3 +51,6 @@ Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight in
 1. User tests Build 14: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
 2. Establish reliable upstream monitoring and reviewed publication process; assess partial automated source ingestion where unambiguous. Record evidence and increment revision for any changed data. No production change without approval.
 3. Full regression and production storage/service-worker/backup migration tests before release. Preserve approval and essential-hotfix policy.
+
+## Build 14 user review
+2026-11-29: User said the current design looks good and asked about readiness for launch. Treat Settings visual design as accepted, not full functional/regression approval or permission to publish. Remaining: upstream XP source monitoring/reviewed publication, functional and offline checks, isolated production-style upgrade and backup migration tests, release preparation and final explicit approval.
