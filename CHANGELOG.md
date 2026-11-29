@@ -142,3 +142,7 @@ For each subsequent test/release log date, version/build, exact branch and commi
 - Optional Do not prompt switch, automatic normal release installation on background-to-foreground return with interaction/dialog/offline guards; backup/feature discovery support.
 - Dynamic header version and Settings version/build labels; aligned app and worker metadata; updated Help/privacy and draft release notes.
 - 17 isolated behavior/backup checks, two label checks, three script syntax checks passed. Githack preview has worker installation and report submission disabled; actual device and real PWA upgrade pending. Main unchanged.
+
+
+## v1.8.1 — Build 2 (TEST), 2026-11-29
+- f45fdcc32f75d5881111cc02e4a25f084b633aef: Clear Do not prompt when master disabled, require fresh opt-in, normalize local/backup settings. 9 isolated checks and syntax passed. Main unchanged; device retest pending.
