@@ -109,3 +109,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D31 — Canonical visible metadata
 2026-11-29: Extend D29 to main screen brand version as well as Settings buildInfo. Both derived from VERSION/BUILD; check rendered labels, HTML build marker and sw.js together for release preflight. Test candidate is not a public release.
+
+
+## D32 — Reset automatic installation opt-in
+2026-11-29: Supersedes retention choice in D30. Turning Automatic updates off always clears Do not prompt; on re-enabling, user must explicitly enable Do not prompt again. Normalize inconsistent stored/imported settings; do not re-prompt a previously chosen feature solely due to reset. No other update behavior changes.
