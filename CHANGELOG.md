@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 14 (TEST), 2026-11-29
+- Commit: f150d7282a80d20cf747656599333823e18c2044.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/f150d7282a80d20cf747656599333823e18c2044/level-test.html
+- Successful IV and XP database status messages disappear after five seconds, independently. Errors remain until replaced by a subsequent status. Revision dates and numbers remain visible; displayed dates are not device retrieval timestamps.
+- JavaScript syntax and isolated status timer test passed; pinned file verified. Device test pending.
+
 ## v1.8.0 — Build 13 (TEST), 2026-11-29
 - Commit: 63923ca28e81087bd1b4874426ae99fe91e60f37.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/63923ca28e81087bd1b4874426ae99fe91e60f37/level-test.html
