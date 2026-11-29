@@ -99,3 +99,6 @@ Confirmed 2026-11-29: Use the existing Reports warning-box style for Level Up Ca
 
 ## D28 — Portrait alignment hotfix
 2026-11-29: User approved a 20px upward shift of the whole standalone iOS portrait main screen, with equal additional bottom padding, preserving control sizes and internal spacing, with or without the update button. Explicitly requested forced Build 2 deployment. No landscape changes.
+
+## D29 — Version/build display synchronization
+Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in v1.8.0 Build 2. At the next planned app release, render Settings #buildInfo directly from the canonical JavaScript VERSION and BUILD constants rather than maintaining a separate hardcoded string. Keep existing presentation. Add a release preflight check for consistency between visible version/build (including Settings and relevant test labels), internal constants, HTML build marker, and service worker metadata. Verify the actual rendered label in the Githack test and production after publishing. Preserve existing regular/forced update approval rules; do not deploy solely for this cosmetic issue.
