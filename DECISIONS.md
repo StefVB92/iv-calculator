@@ -45,3 +45,6 @@ Confirmed 2026-11-29: The existing approved app design is the visual reference f
 
 ## D10 — Manual update controls always available
 Confirmed 2026-11-29: Supersedes earlier proposals to hide manual update buttons when Automatic updates is on. Both the manual app-update action and the shared manual IV + XP database-update action must remain visible and usable regardless of the global Automatic updates switch. Manual checks bypass normal automatic check intervals, but retain validation, existing install approval and protections against concurrent requests. The global switch controls automatic behavior only.
+
+## D11 — Migration of automatic update preferences
+Confirmed 2026-11-29: Do not prompt existing users again when merging autoUpdates and autoDatabase into one global setting. If either previously saved preference is explicitly true, migrate to true; if both are explicitly false, migrate to false. Preserve the existing first-time preference onboarding for users who have not yet made a choice; inspect missing/null legacy values and existing initialization before implementing. Do not treat a default or absent preference as an explicit opt-in. Manual update buttons remain available in either state (D10).
