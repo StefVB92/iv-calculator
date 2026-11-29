@@ -201,3 +201,8 @@ Commit: eb288a5b3071e7f4275f88b1251ca932485697bf — v1.8.5 - Skip update verifi
 ## v1.8.6 — Build 1 (production), 29 Nov 2026
 Commit: 4c4561afe89816656d9853046be878b68721a025 — v1.8.6 - Skip persistence verification
 - Metadata-only, nonforced release to test Skip from v1.8.5. User confirmed prompted mode before publication. No functional or interface changes. v1.8.7 reserved for testing newer-version offer after skip, pending user confirmation.
+
+
+## v1.8.7 — Build 1 (production), 29 Nov 2026
+Commit: 5aa443eb1304855408b0aa48c9abf293edcb49bb — v1.8.7 - Newer update verification
+- Metadata-only, nonforced release to verify newer-version offer after skipping v1.8.6. Prior Skip persistence checklist completed by user. No functional or interface changes. Await final device result.
