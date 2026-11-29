@@ -135,3 +135,10 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ### Build 2 follow-up
 - User confirms portrait alignment corrected. Known cosmetic issue: Settings shows Build 1 although internal build and service worker are Build 2. Deferred to next planned release by user agreement; no separate deployment.
+
+
+## v1.8.1 — Build 1 (TEST), 2026-11-29
+- Base: v1.8.0 Build 2 production 21de8d356c13e2b91a4d8c6e2236d1d2c318292c; test commit d0d7e6cd262f9b600f766a80583a6bc40c2861e2.
+- Optional Do not prompt switch, automatic normal release installation on background-to-foreground return with interaction/dialog/offline guards; backup/feature discovery support.
+- Dynamic header version and Settings version/build labels; aligned app and worker metadata; updated Help/privacy and draft release notes.
+- 17 isolated behavior/backup checks, two label checks, three script syntax checks passed. Githack preview has worker installation and report submission disabled; actual device and real PWA upgrade pending. Main unchanged.
