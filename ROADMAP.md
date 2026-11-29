@@ -52,3 +52,7 @@ RC4 supersedes RC3 for targeted testing, actual feedback delivery, final ZIP bac
 
 ## v1.8.1 RC1 release gate
 - Approved TEST Build 3 prepared as RC1 f7d07364100a44c84080d40e13920ed4956500d4. Download commit-pinned previous/current archives, obtain explicit publication approval, then publish exact RC tree and verify Pages and live device upgrade. Actual unattended normal update still requires subsequent normal release or isolated real PWA test.
+
+
+## v1.8.1 production verification
+- Published main 0dbf93402de435c9326be18e5a33c37371b160c7; Pages deployment in_progress. Verify installed-device normal upgrade, feature discovery, labels, preservation and offline use; check report delivery. Validate unattended installation at a later normal release or isolated PWA test.
