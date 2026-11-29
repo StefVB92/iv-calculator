@@ -84,3 +84,9 @@ Confirmed 2026-11-29: Reuse Reports' existing BETA style rather than introducing
 
 ## D23 — Appearance description
 2026-11-29: User approves other Build 19 changes; Appearance explanatory text belongs outside the radio selection frame, left-aligned with other Settings descriptions. Build 20 implements this without behavioral changes.
+
+## D24 — Level Up beta notice and feedback shortcut
+Confirmed 2026-11-29: Use the existing Reports warning-box style for Level Up Calculator beta guidance, including light/dark colors. Link Report an issue → XP data correction directly to the existing report form with category preselected. Preserve actual-parent Back navigation and entered level values. Targeted retest only for this change; no unrelated redesign.
+
+## D25 — Release test workflow clarification
+2026-11-29: User prefers existing commit-pinned Githack tests, followed by publication only after definitive approval. No separate staging, Python/local server or TinyFish. Real PWA upgrade/offline cannot be fully verified via commit-specific Githack URLs and remain live verification items; actual feedback delivery must be tested. Preserve release backup and approval policy.
