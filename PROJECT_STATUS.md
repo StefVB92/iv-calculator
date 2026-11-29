@@ -5,12 +5,13 @@ Last verified: 2026-11-29, Europe/Brussels.
 ## Baseline
 - Public release: v1.7.0 (reported in conversation; verify live before release).
 - Main head unchanged: 42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45.
-- Active development: v1.8.0 — Build 15 (TEST).
+- Active development: v1.8.0 — Build 16 (TEST).
 - Branch: test-v1.8.0-level-up-calculator.
-- Commit: 133bb22eca29ffae192b71469932fbb8ecd326c4
+- Commit: 77c32ec331e905fd6aee98f28ca447eaa67fc039
 - File: level-test.html
-- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/133bb22eca29ffae192b71469932fbb8ecd326c4/level-test.html
-- Verified file blob: 6d3b74e819c91c7f08df4f921f08cdeae00fdb58.
+- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/77c32ec331e905fd6aee98f28ca447eaa67fc039/level-test.html
+- Verified file blob: c44bdb8c960e39615f701ce0f94a102e32ee69e2.
+- Build 15: 133bb22eca29ffae192b71469932fbb8ecd326c4.
 - Build 14: f150d7282a80d20cf747656599333823e18c2044.
 - Build 13: 63923ca28e81087bd1b4874426ae99fe91e60f37.
 - Build 12: 8caced3b1acb223eb5d820274c34823c336b04cf.
@@ -41,7 +42,10 @@ Build 14: successful IV/XP database status messages automatically disappear afte
 
 Build 15: XP data revision 2 (commit 9a4396bc3bb7d5edb09e01a6e35451aef48cab08, blob 3fea233f2748559e6de61661df09db47e4a415f2). Super Mega raid 25,000 → 15,000 XP, still Unconfirmed; user observation and Fandom Raid Battle search-index snippet support it, full Fandom page inaccessible; official Clefable announcement supports +5,000 paid ticket bonus only. All other data unchanged. Embedded revision 2 for offline starts, ignore older cached revisions. Level Up Calculator BETA tags in menu/title, brief evidence guidance and XP data correction category in existing issue form. No new backend, reporting delivery/category acceptance not end-to-end verified. Beta release is a fallback if reliable source monitoring remains unresolved.
 
+Build 16: Level Up Calculator menu uses existing Reports inline small BETA text/colors; dialog label shares Reports original badge CSS exactly. Scoped menu override preserves inline placement. No functionality changes.
+
 ## Verified / limits
+Build 16: scripts compiled and compared (only build metadata changed); pinned file verified; visual device test pending.
 Build 15: scripts compiled, data validation passed, missing-evidence future change rejected; pinned file verified. Device, offline/cache upgrade and report submission tests pending.
 Build 14: scripts compiled, isolated status timer test passed (separate timers, cancellation on newer error, successful expiry); pinned file verified. Device test pending.
 Build 13: scripts compiled, element IDs checked, pinned GitHub file verified; device layout and interactions pending.
@@ -52,7 +56,7 @@ Build 9: scripts compiled and compared to Build 8 (only internal build metadata 
 Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight invalid cases rejected, synthetic evidence metadata accepted). GitHub app and data commits verified, main unchanged. Browser rendering, actual network fetch, cache/offline, tag transitions, concurrent requests, end-to-end migration and iPhone interactions not tested by assistant. Evidence metadata validation is structural, not proof of truth. No trustworthy comprehensive machine-readable upstream XP reward feed was verified. Client automatically checks our published JSON revisions, but upstream source monitoring/automatic revision publication is NOT implemented. Source links are references; initial data is inherited, not fully independently reverified. Official level overview https://pokemongo.com/news/pgo-leveling-update-details-2025; secondary source https://www.serebii.net/pokemongo/trainer.shtml; sources may disagree or be incomplete. Never remove Unconfirmed based solely on a single ambiguous source/event bonus. Do not claim a fully autonomous XP source pipeline.
 
 ## Next
-1. User tests Build 15: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
+1. User tests Build 16: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
 2. Establish reliable upstream monitoring and reviewed publication process; assess partial automated source ingestion where unambiguous. Record evidence and increment revision for any changed data. No production change without approval.
 3. Full regression and production storage/service-worker/backup migration tests before release. Preserve approval and essential-hotfix policy.
 
