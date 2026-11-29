@@ -93,3 +93,6 @@ Confirmed 2026-11-29: Use the existing Reports warning-box style for Level Up Ca
 
 ## D26 — Concise XP beta guidance
 2026-11-29: User requested a shorter warning paragraph; retain estimates disclosure, direct XP correction link, bonus/Lucky Egg and screenshot guidance, existing warning design and navigation.
+
+## D27 — Permanent XP correction shortcut
+2026-11-29: Keep a direct XP data correction feedback link in the Level Up Calculator footer guidance, independent of the temporary BETA warning. Both links use the same existing form, category preselection and parent navigation. Removing the BETA notice in a future release must not remove the footer link or its behavior.
