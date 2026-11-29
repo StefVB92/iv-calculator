@@ -129,3 +129,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D36 — Commit information in update overviews
 2026-11-29: User clarified that every update overview must include the commit message (subject), maximum 50 characters. For planned releases, label it as proposed; for committed releases, give the actual subject. Proposed v1.8.2 production message: `v1.8.2 - Update preferences and skip`. SHA/link may be provided separately when useful but is not what the user meant.
+
+
+## D37 — Hide update offer in silent mode
+2026-11-29: User reports blue update offer on iPhone 18 with Do not prompt enabled, manually installed v1.8.2 before automatic return test. Approved preparing v1.8.3 regular (not forced) release. Automatic mode must hide the entire blue/Skip offer, not just Skip; keep normal What's New after installation, install only on genuine return under existing safety conditions, no extra prompts. Preserve prior skips/manual override and prompted behavior. Implementation additionally serializes refreshes and awaits registration/in-flight checks to reduce timing races; real cause of missed auto-install not established. No publication yet.
