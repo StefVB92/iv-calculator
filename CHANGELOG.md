@@ -146,3 +146,7 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.1 — Build 2 (TEST), 2026-11-29
 - f45fdcc32f75d5881111cc02e4a25f084b633aef: Clear Do not prompt when master disabled, require fresh opt-in, normalize local/backup settings. 9 isolated checks and syntax passed. Main unchanged; device retest pending.
+
+
+## v1.8.1 — Build 3 (TEST), 2026-11-29
+- b394167e1b79f56f163caecc58d551b69203c70a: Automatic update checks terminology in Settings, onboarding, Help/privacy and current release note; no behavior changes. Script syntax and metadata checks passed; main unchanged.
