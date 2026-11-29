@@ -16,3 +16,10 @@ IV nickname calculation, history and settings, keyboard/portrait/landscape layou
 
 ## Later
 No additional future feature is committed here; recover historical ideas when needed and confirm with user before scheduling. Record new approved tasks here rather than letting them disappear in long chats.
+
+## Release candidate status
+- [x] Build 20 user visual approval; user reports prior practical tests generally working.
+- [x] RC1 prepared on release-v1.8.0, production Build 1; 26 release/worker checks passed.
+- [ ] Download and verify commit-pinned ZIP backups (app and independent database branches). Local download failed DNS.
+- [ ] Actual isolated PWA upgrade/approval, offline restart, report delivery and XP category acceptance checks.
+- [ ] Explicit final approval and publish atomically; verify live Pages and version; update docs.
