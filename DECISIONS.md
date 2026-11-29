@@ -60,3 +60,6 @@ Confirmed 2026-11-29: Use centered text (including existing inline icons) for Se
 
 ## D15 — Settings dividers and update terminology
 Confirmed 2026-11-29: Dividers separate Settings categories, not individual settings within the same category. Use Update app and Update databases as distinct centered action labels; keep help and onboarding wording consistent. Distinguish IV database and XP database explicitly in version and status text, including errors. Separate status messages chosen so one database's success or failure is identifiable.
+
+## D16 — Compact update metadata
+Confirmed 2026-11-29: Keep update details compact and consistent. Do not display redundant last-checked dates in Settings; retain internal diagnostic timestamps. Group version/build and database date/revision details with their respective action buttons; keep separate clear IV/XP success and error messages. Preserve existing visual language and avoid clutter. Build 13 layout awaits device review.
