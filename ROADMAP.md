@@ -38,3 +38,8 @@ RC4 supersedes RC3 for targeted testing, actual feedback delivery, final ZIP bac
 - [x] Publish exact RC4 tree in one production commit (5989459aef218066fd5712f342d34f7fa4e5c24e); main verified.
 - [ ] Verify GitHub Pages deployment/live version, actual PWA update, settings/history retention, offline restart and Forminit XP correction delivery.
 - Final RC4 ZIP link supplied; local ZIP confirmation not recorded.
+
+## Next planned app release — agreed maintenance
+- [ ] Replace hardcoded Settings build label with dynamic VERSION/BUILD display; verify all visible and internal metadata before every release. No dedicated hotfix for this issue.
+- [x] Build 2 portrait alignment visually confirmed by user.
+- [ ] Remaining production checks: offline restart, settings/history retention and actual Forminit feedback delivery (not yet confirmed).
