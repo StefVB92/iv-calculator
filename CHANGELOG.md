@@ -2,6 +2,13 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 18 (TEST), 2026-11-29
+- Commit: 588029beea9c4324396323e74ba8ae2903ae3044.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/588029beea9c4324396323e74ba8ae2903ae3044/level-test.html
+- Shared filled BETA badge matching the original report dialog, as clarified by user screenshots.
+- Focus the noninteractive title on opening menu/dialog and switching Help topics, preventing unwanted initial Back focus highlight while retaining keyboard focus indicators on controls.
+- Syntax and markup checks passed; pinned file verified. Device test pending.
+
 ## v1.8.0 — Build 17 (TEST), 2026-11-29
 - Commit: ef63fef848b3c764e17de52a772d347c51202bfc.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/ef63fef848b3c764e17de52a772d347c51202bfc/level-test.html
