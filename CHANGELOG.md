@@ -2,6 +2,13 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 7 (TEST), 2026-11-29
+- Commit: f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea on test-v1.8.0-level-up-calculator.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea/level-test.html
+- Unified automatic update setting, legacy preference migration (OR), single onboarding prompt, always-available manual app and combined database actions. Preserved XP calculations and UI style; synchronized internal build number.
+- Syntax and 11 preference migration tests passed; commit verified. Actual browser/device and network tests pending. App installation disabled for test; Pokémon database read-only test cache; XP endpoint pending Build 8. Main unchanged.
+- Awaiting user test/approval.
+
 ## 2026-11-29 — Documentation checkpoint
 - Created permanent project handoff documentation on separate project-docs branch; app branches and production remain unchanged.
 - Verified v1.8.0 TEST 6 baseline, pinned commit 9d0f6c8be45ed0341f25a7ef59fba4f223ba2f4a, test-v1.8.0-level-up-calculator, level-test.html.
