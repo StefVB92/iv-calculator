@@ -5,12 +5,13 @@ Last verified: 2026-11-29, Europe/Brussels.
 ## Baseline
 - Public release: v1.7.0 (reported in conversation; verify live before release).
 - Main head unchanged: 42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45.
-- Active development: v1.8.0 — Build 13 (TEST).
+- Active development: v1.8.0 — Build 14 (TEST).
 - Branch: test-v1.8.0-level-up-calculator.
-- Commit: 63923ca28e81087bd1b4874426ae99fe91e60f37
+- Commit: f150d7282a80d20cf747656599333823e18c2044
 - File: level-test.html
-- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/63923ca28e81087bd1b4874426ae99fe91e60f37/level-test.html
-- Verified file blob: c94cfb45a3554364a9f5345ae1119169ba482a2c.
+- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/f150d7282a80d20cf747656599333823e18c2044/level-test.html
+- Verified file blob: a5264662f90993d1f536968c1512797fcbff1dab.
+- Build 13: 63923ca28e81087bd1b4874426ae99fe91e60f37.
 - Build 12: 8caced3b1acb223eb5d820274c34823c336b04cf.
 - Build 11: 4f5ae62772830b4f395766f0b142303dc12ed980.
 - Build 10: c4d6dfe668781505277f69ad4a9b85403519297d.
@@ -35,7 +36,10 @@ Build 12: bundled three user requests: removed divider between the two Calculato
 
 Build 13: compact Updates section. Centered app version/build and database metadata below respective buttons, shortened revision label, removed displayed last-checked date (retained internal timestamp), tightened status spacing, kept separate IV/XP messages and shorter offline note. Test app-install warning only shown after manual action when online. No update-fetch/install policy changes.
 
+Build 14: successful IV/XP database status messages automatically disappear after five seconds, independently. Checking, error and other non-success statuses persist until replaced; stale timers cannot erase subsequent errors. Visible database dates remain source/revision dates, not device retrieval timestamps. Existing XP check timestamp retained internally. No update policy changes.
+
 ## Verified / limits
+Build 14: scripts compiled, isolated status timer test passed (separate timers, cancellation on newer error, successful expiry); pinned file verified. Device test pending.
 Build 13: scripts compiled, element IDs checked, pinned GitHub file verified; device layout and interactions pending.
 Build 12: scripts compiled and compared to Build 11 (only build metadata and text changes); pinned file verified. Device test pending.
 Build 11: scripts compiled and compared to Build 10 (only build metadata changed); pinned GitHub file verified. Device test pending.
@@ -44,6 +48,6 @@ Build 9: scripts compiled and compared to Build 8 (only internal build metadata 
 Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight invalid cases rejected, synthetic evidence metadata accepted). GitHub app and data commits verified, main unchanged. Browser rendering, actual network fetch, cache/offline, tag transitions, concurrent requests, end-to-end migration and iPhone interactions not tested by assistant. Evidence metadata validation is structural, not proof of truth. No trustworthy comprehensive machine-readable upstream XP reward feed was verified. Client automatically checks our published JSON revisions, but upstream source monitoring/automatic revision publication is NOT implemented. Source links are references; initial data is inherited, not fully independently reverified. Official level overview https://pokemongo.com/news/pgo-leveling-update-details-2025; secondary source https://www.serebii.net/pokemongo/trainer.shtml; sources may disagree or be incomplete. Never remove Unconfirmed based solely on a single ambiguous source/event bonus. Do not claim a fully autonomous XP source pipeline.
 
 ## Next
-1. User tests Build 13: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
+1. User tests Build 14: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
 2. Establish reliable upstream monitoring and reviewed publication process; assess partial automated source ingestion where unambiguous. Record evidence and increment revision for any changed data. No production change without approval.
 3. Full regression and production storage/service-worker/backup migration tests before release. Preserve approval and essential-hotfix policy.
