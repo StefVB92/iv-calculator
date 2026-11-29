@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 11 (TEST), 2026-11-29
+- Commit: 4f5ae62772830b4f395766f0b142303dc12ed980.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/4f5ae62772830b4f395766f0b142303dc12ed980/level-test.html
+- Centered Settings action buttons (database update, export, import), matching existing app-update button. Descriptions and menu unchanged.
+- Syntax passed, no logic changes except build metadata; pinned file verified. Device test pending.
+
 ## v1.8.0 — Build 10 (TEST), 2026-11-29
 - Commit: c4d6dfe668781505277f69ad4a9b85403519297d.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/c4d6dfe668781505277f69ad4a9b85403519297d/level-test.html
