@@ -30,3 +30,5 @@ No additional future feature is committed here; recover historical ideas when ne
 - [ ] Explicit approval, publish, and verify actual live PWA upgrade/offline behavior (user chose Githack workflow over separate staging/local server).
 
 RC3 supersedes RC2 as the final candidate for targeted device/feedback tests and final backup; same release approval requirement.
+
+RC4 supersedes RC3 for targeted testing, actual feedback delivery, final ZIP backup and explicit release approval.
