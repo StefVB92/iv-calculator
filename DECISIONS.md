@@ -51,3 +51,6 @@ Confirmed 2026-11-29: Do not prompt existing users again when merging autoUpdate
 
 ## D12 — Commit messages
 Confirmed 2026-11-29: Keep commit message subjects concise, preferably no more than 50 characters, including version/build identifiers and spaces. Use a short descriptive subject; put additional detail in the commit body or changelog if needed. Do not rewrite existing commit history just to shorten a message.
+
+## D13 — Updates section layout
+Confirmed 2026-11-29: One Updates section includes the global automatic updates switch, manual app update, version/build and update log, both database details/statuses and shared manual database update. No separate App updates or Database updates section headings or internal dividers. Keep the matching divider above Backup & Restore and preserve established controls and spacing.
