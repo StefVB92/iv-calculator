@@ -96,3 +96,6 @@ Confirmed 2026-11-29: Use the existing Reports warning-box style for Level Up Ca
 
 ## D27 — Permanent XP correction shortcut
 2026-11-29: Keep a direct XP data correction feedback link in the Level Up Calculator footer guidance, independent of the temporary BETA warning. Both links use the same existing form, category preselection and parent navigation. Removing the BETA notice in a future release must not remove the footer link or its behavior.
+
+## D28 — Portrait alignment hotfix
+2026-11-29: User approved a 20px upward shift of the whole standalone iOS portrait main screen, with equal additional bottom padding, preserving control sizes and internal spacing, with or without the update button. Explicitly requested forced Build 2 deployment. No landscape changes.
