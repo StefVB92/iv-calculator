@@ -129,3 +129,6 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.0 — Build 1 (production commit)
 - 2026-11-29: published approved RC4 tree to main as 5989459aef218066fd5712f342d34f7fa4e5c24e, commit message "v1.8.0 - Level Up Calculator (BETA)". Non-forced release; previous version retained. GitHub Pages deployment and actual user-device upgrade/offline/report delivery verification pending.
+
+## v1.8.0 — Build 2 (forced hotfix)
+- 21de8d356c13e2b91a4d8c6e2236d1d2c318292c: shift standalone iOS portrait main screen up 20 CSS px, add equal bottom spacing; preserve internal layout and landscape. Same version, silent hotfix, no new What's New. Main verified; Pages and device verification pending.
