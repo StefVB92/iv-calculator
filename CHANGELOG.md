@@ -180,3 +180,9 @@ Commit: da31b55c80c76d34906534520b9b71e6800f6735 — v1.8.2 - Update preferences
 
 ## v1.8.3 — Build 1 (TEST), 2026-11-29
 - 291b9fb2167d1bfe48fe75838bee3160f4c8488e: hide blue update offer in silent mode, synchronize preference changes, serialize worker refreshes and wait for registration/check on return. 22 mocked controller checks and 3 syntax checks passed; simulated preview and no production changes. Proposed release commit: v1.8.3 - Silent automatic updates.
+
+
+## v1.8.3 — Build 1 (production), 29 Nov 2026 · 19:48 CET
+Commit: 7e2be1a75ee3935d016b73cf1e384fc589e8f9cf — v1.8.3 - Silent automatic updates
+- Hide update offer in automatic mode, improve synchronization of worker refresh and return checks, preserve manual/prompted/skip behavior.
+- Exact RC1 published, nonforced; 22 mocked functional, 24 release and 3 syntax checks passed. Real unattended iOS update remains to be verified.
