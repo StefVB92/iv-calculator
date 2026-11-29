@@ -113,3 +113,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D32 — Reset automatic installation opt-in
 2026-11-29: Supersedes retention choice in D30. Turning Automatic updates off always clears Do not prompt; on re-enabling, user must explicitly enable Do not prompt again. Normalize inconsistent stored/imported settings; do not re-prompt a previously chosen feature solely due to reset. No other update behavior changes.
+
+
+## D33 — Automatic update checks terminology
+2026-11-29: Rename the master switch and current explanatory copy from Automatic updates to Automatic update checks, distinguishing checking from opt-in app installation (Do not prompt). Use concise approved Settings description; update onboarding and Help/privacy. Historical release notes remain unchanged. Internal settings keys and behavior unchanged.
