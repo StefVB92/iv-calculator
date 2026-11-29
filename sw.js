@@ -5,7 +5,7 @@ const FORCED=true;
 const RETIRED_TEST_RELEASES=new Set(['1.8.4','1.8.5','1.8.6','1.8.7']);
 const RELEASE_GENERATION=1;
 const PREFIX='iv-calculator-release-';
-const CACHE=PREFIX+VERSION+'-build-'+BUILD;
+const CACHE=releaseCache(VERSION,BUILD,RELEASE_GENERATION);
 const META='iv-calculator-release-control';
 const ROOT=new URL('./',self.registration.scope);
 const PIN=new URL('__iv_selected_release__',ROOT).href;
@@ -19,7 +19,7 @@ function releaseCache(v,b,g){return PREFIX+v+(RETIRED_TEST_RELEASES.has(v)&&g===
 async function selected(){const c=await caches.open(META);const r=await c.match(PIN);return r?await r.text():null}
 async function selectedBuild(v){const c=await caches.open(META);const r=await c.match(buildKey(v));return r?Number(await r.text()):0}
 async function select(v,b){const c=await caches.open(META);await c.put(buildKey(v),new Response(String(b)));await c.put(generationKey(v),new Response(String(RELEASE_GENERATION)));await c.put(PIN,new Response(v))}
-async function stage(){const html=await fetch(new Request(INDEX,{cache:'reload'}));if(!html.ok)throw Error('Missing HTML');const t=await html.clone().text();if(!t.includes("const VERSION='"+VERSION+"'")||!t.includes("const BUILD="+BUILD+";")||!t.includes("Build revision: "+VERSION+"-"+BUILD))throw Error('Release files not synchronized');const c=await caches.open(CACHE);await c.addAll(FILES.map(f=>new Request(new URL(f,ROOT),{cache:'reload'})));await c.put(INDEX,html.clone());if(!FORCED){const legacy=await caches.open(PREFIX+VERSION);await legacy.addAll(FILES.map(f=>new Request(new URL(f,ROOT),{cache:'reload'})));await legacy.put(INDEX,html)}}
+async function stage(){const html=await fetch(new Request(INDEX,{cache:'reload'}));if(!html.ok)throw Error('Missing HTML');const t=await html.clone().text();if(!t.includes("const VERSION='"+VERSION+"'")||!t.includes("const BUILD="+BUILD+";")||!t.includes("Build revision: "+VERSION+"-"+BUILD))throw Error('Release files not synchronized');const c=await caches.open(CACHE);await c.addAll(FILES.map(f=>new Request(new URL(f,ROOT),{cache:'reload'})));await c.put(INDEX,html.clone());if(!FORCED&&!RETIRED_TEST_RELEASES.has(VERSION)){const legacy=await caches.open(PREFIX+VERSION);await legacy.addAll(FILES.map(f=>new Request(new URL(f,ROOT),{cache:'reload'})));await legacy.put(INDEX,html)}}
 async function staged(){return !!(await (await caches.open(CACHE)).match(INDEX))}
 // Stage completely before allowing a silent migration of the metadata-only test releases.
 async function restoreTestRelease(){const current=await selected();if(!await isRetiredTest(current)||!await staged())return false;await select(VERSION,BUILD);return true}
