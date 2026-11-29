@@ -48,3 +48,6 @@ Confirmed 2026-11-29: Supersedes earlier proposals to hide manual update buttons
 
 ## D11 — Migration of automatic update preferences
 Confirmed 2026-11-29: Do not prompt existing users again when merging autoUpdates and autoDatabase into one global setting. If either previously saved preference is explicitly true, migrate to true; if both are explicitly false, migrate to false. Preserve the existing first-time preference onboarding for users who have not yet made a choice; inspect missing/null legacy values and existing initialization before implementing. Do not treat a default or absent preference as an explicit opt-in. Manual update buttons remain available in either state (D10).
+
+## D12 — Commit messages
+Confirmed 2026-11-29: Keep commit message subjects concise, preferably no more than 50 characters, including version/build identifiers and spaces. Use a short descriptive subject; put additional detail in the commit body or changelog if needed. Do not rewrite existing commit history just to shorten a message.
