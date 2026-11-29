@@ -191,3 +191,8 @@ Commit: 7e2be1a75ee3935d016b73cf1e384fc589e8f9cf — v1.8.3 - Silent automatic u
 ## v1.8.4 — Build 1 (production), 29 Nov 2026 · 20:45 CET
 Commit: 1aa271e7c0528def6f93bd50168118167ba654ef — v1.8.4 - Prompted update verification
 - Version-only maintenance release for prompted update verification. No functional or interface changes. Nonforced. Next unchanged-code release 1.8.5 reserved for silent update verification, after user confirms first test.
+
+
+## v1.8.5 — Build 1 (production), 29 Nov 2026 · 20:50 CET
+Commit: eb288a5b3071e7f4275f88b1251ca932485697bf — v1.8.5 - Skip update verification
+- Version-only maintenance release for Skip testing. No functional or interface changes. Nonforced. Next unchanged-code release 1.8.6 reserved for silent update verification, after user confirms Skip and device preferences.
