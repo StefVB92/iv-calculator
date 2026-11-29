@@ -70,3 +70,6 @@ Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight in
 
 ## Build 14 user review
 2026-11-29: User said the current design looks good and asked about readiness for launch. Treat Settings visual design as accepted, not full functional/regression approval or permission to publish. Remaining: upstream XP source monitoring/reviewed publication, functional and offline checks, isolated production-style upgrade and backup migration tests, release preparation and final explicit approval.
+
+## Build 18 user review
+2026-11-29: User says Build 18 looks good. Treat filled BETA labels and current visual design as accepted; proceed to functional release verification. No permission to publish yet. XP calculator may ship as BETA with provisional rewards and reviewed feedback if comprehensive upstream verification is unavailable. Freeze new feature scope; prioritize regression, production-style migration, offline/update behavior and actual feedback delivery, then release preparation and explicit approval.
