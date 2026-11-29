@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 20 (TEST), 2026-11-29
+- Commit: 56e8bc04f38f634da5dcdfba12f05f96df18835c.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/56e8bc04f38f634da5dcdfba12f05f96df18835c/level-test.html
+- Appearance description moved outside selection frame, consistent with Settings descriptions; accessible description association retained.
+- Syntax and script comparison passed; pinned file verified. Visual confirmation pending.
+
 ## v1.8.0 — Build 19 (TEST), 2026-11-29
 - Commit: 1d3b99e1def75b2dd5c9a8e69265311d3d57de04.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/1d3b99e1def75b2dd5c9a8e69265311d3d57de04/level-test.html
