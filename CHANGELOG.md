@@ -2,6 +2,13 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 17 (TEST), 2026-11-29
+- Commit: ef63fef848b3c764e17de52a772d347c51202bfc.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/ef63fef848b3c764e17de52a772d347c51202bfc/level-test.html
+- All BETA labels use the inline Reports help-menu style.
+- Back arrows immediately left of X in menu subpages and nested navigation; return to actual parent, preserve close behavior and standalone prompts.
+- Syntax and header structure checks passed; pinned file verified. Device navigation/visual tests pending.
+
 ## v1.8.0 — Build 16 (TEST), 2026-11-29
 - Commit: 77c32ec331e905fd6aee98f28ca447eaa67fc039.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/77c32ec331e905fd6aee98f28ca447eaa67fc039/level-test.html
