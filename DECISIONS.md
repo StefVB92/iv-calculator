@@ -75,3 +75,6 @@ Confirmed 2026-11-29: Reuse Reports' existing BETA style rather than introducing
 
 ## D20 — One BETA style and consistent Back navigation
 2026-11-29: Supersedes D19. User wants one BETA label style, preferring the one next to Report an issue. Build 17 interprets this as the plain inline help-menu label (photos not visible in request), applies to menu and dialog headings. Every menu level except main menu gets Back immediately left of Close X; Back returns to actual parent, not always main menu. Preserve close behavior. Standalone onboarding and confirmation dialogs are not menu levels. Device review pending.
+
+## D21 — Filled BETA badge and initial dialog focus
+2026-11-29: User screenshots clarify D20: use the original Report an issue dialog BETA label with filled amber/brown background for all four occurrences, not the plain menu text. Shared betaBadge CSS uses original report colors in both themes. Back button should not be automatically highlighted on opening a topic. Focus the noninteractive heading initially; retain ordinary keyboard focus styling for interactive controls. Actual device verification pending.
