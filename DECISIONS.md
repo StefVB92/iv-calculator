@@ -72,3 +72,6 @@ Confirmed 2026-11-29: Show successful IV and XP database check/update messages f
 
 ## D19 — Consistent BETA labels
 Confirmed 2026-11-29: Reuse Reports' existing BETA style rather than introducing a new badge design. Menu uses the existing reportMenuBeta inline small text and theme colors; dialog shares the original reportBeta badge CSS. Preserve the existing Reports appearance and use this pattern for future beta features.
+
+## D20 — One BETA style and consistent Back navigation
+2026-11-29: Supersedes D19. User wants one BETA label style, preferring the one next to Report an issue. Build 17 interprets this as the plain inline help-menu label (photos not visible in request), applies to menu and dialog headings. Every menu level except main menu gets Back immediately left of Close X; Back returns to actual parent, not always main menu. Preserve close behavior. Standalone onboarding and confirmation dialogs are not menu levels. Device review pending.
