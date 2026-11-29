@@ -25,3 +25,7 @@ Both inline JavaScript scripts compiled; 11 migration cases passed; XP implement
 1. User tests Build 7 on device (Settings toggle, both manual controls, appearance/layout; note actual app install disabled and XP endpoint not connected).
 2. Build 8: identify reliable machine-readable XP/level data and confirmation criteria; implement separate versioned JSON, embedded fallback, offline cache, validation, independent refresh/failure status and successful-update metadata. Connect shared update controls. Do not remove Unconfirmed without reliable evidence.
 3. Full regression, actual production update/backup migration tests and explicit approval before public release. Preserve the existing approval/essential-hotfix policy and all existing data. Verify live version, production storage keys and service worker before release.
+
+## Build 7 user feedback
+- Settings: user noticed missing horizontal divider above Backup & Restore. Add a divider matching the existing settingRow separators (color, thickness, spacing, light/dark behavior) in the next test build; do not redesign other sections. No code change yet.
+- iPhone screenshots show Build 7 Settings rendering and Pokémon database status 'Database is up to date.'; this is partial device evidence, not full user approval.
