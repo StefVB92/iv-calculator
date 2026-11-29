@@ -132,3 +132,6 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.0 — Build 2 (forced hotfix)
 - 21de8d356c13e2b91a4d8c6e2236d1d2c318292c: shift standalone iOS portrait main screen up 20 CSS px, add equal bottom spacing; preserve internal layout and landscape. Same version, silent hotfix, no new What's New. Main verified; Pages and device verification pending.
+
+### Build 2 follow-up
+- User confirms portrait alignment corrected. Known cosmetic issue: Settings shows Build 1 although internal build and service worker are Build 2. Deferred to next planned release by user agreement; no separate deployment.
