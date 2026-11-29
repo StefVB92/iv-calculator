@@ -5,12 +5,13 @@ Last verified: 2026-11-29, Europe/Brussels.
 ## Baseline
 - Public release: v1.7.0 (reported in conversation; verify live before release).
 - Main head unchanged: 42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45.
-- Active development: v1.8.0 — Build 19 (TEST).
+- Active development: v1.8.0 — Build 20 (TEST).
 - Branch: test-v1.8.0-level-up-calculator.
-- Commit: 1d3b99e1def75b2dd5c9a8e69265311d3d57de04
+- Commit: 56e8bc04f38f634da5dcdfba12f05f96df18835c
 - File: level-test.html
-- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/1d3b99e1def75b2dd5c9a8e69265311d3d57de04/level-test.html
-- Verified file blob: 80821465a211850b841584ba19656119cad35c12.
+- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/56e8bc04f38f634da5dcdfba12f05f96df18835c/level-test.html
+- Verified file blob: a65a31bc6a255c022383f06267ec8b3b1dbf8aa3.
+- Build 19: 1d3b99e1def75b2dd5c9a8e69265311d3d57de04.
 - Build 18: 588029beea9c4324396323e74ba8ae2903ae3044.
 - Build 17: ef63fef848b3c764e17de52a772d347c51202bfc.
 - Build 16: 77c32ec331e905fd6aee98f28ca447eaa67fc039.
@@ -65,7 +66,7 @@ Build 9: scripts compiled and compared to Build 8 (only internal build metadata 
 Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight invalid cases rejected, synthetic evidence metadata accepted). GitHub app and data commits verified, main unchanged. Browser rendering, actual network fetch, cache/offline, tag transitions, concurrent requests, end-to-end migration and iPhone interactions not tested by assistant. Evidence metadata validation is structural, not proof of truth. No trustworthy comprehensive machine-readable upstream XP reward feed was verified. Client automatically checks our published JSON revisions, but upstream source monitoring/automatic revision publication is NOT implemented. Source links are references; initial data is inherited, not fully independently reverified. Official level overview https://pokemongo.com/news/pgo-leveling-update-details-2025; secondary source https://www.serebii.net/pokemongo/trainer.shtml; sources may disagree or be incomplete. Never remove Unconfirmed based solely on a single ambiguous source/event bonus. Do not claim a fully autonomous XP source pipeline.
 
 ## Next
-1. User tests Build 19: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
+1. User tests Build 20: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
 2. Establish reliable upstream monitoring and reviewed publication process; assess partial automated source ingestion where unambiguous. Record evidence and increment revision for any changed data. No production change without approval.
 3. Full regression and production storage/service-worker/backup migration tests before release. Preserve approval and essential-hotfix policy.
 
@@ -84,3 +85,6 @@ Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight in
 
 ## Build 19 — device feedback fixes
 2026-11-29: User reports Build 18 generally works, requested six refinements. Rank 1 league sections initially collapsed unless exactly one result; minimum CP in existing raid cards using standard floor 10/10/10 and Shadow 6/6/6 (event exceptions noted), Mega/Primal uses catch form; remove automatic-off IV/XP messages while preserving real errors; divider above Updates; clear PvP check IVs/results when leaving/reopening assistant, selecting new Pokémon, and on app return if Reset on return enabled; preserve intentional Rank 1 prefilling; adapt landscape PvP/Raid focused search dialog to visualViewport when keyboard reduces available height, blur search on selection. Scripts compile; CP ordering checked for 2,134 form/level combinations. GitHub commit verified. iOS keyboard behavior and device regression need retest; previous 78 checks apply to Build 18. No public release changes.
+
+## Build 20 — final Appearance alignment
+2026-11-29: User reports Build 19 looks good except Appearance description placement. Move description outside radio group border, aligned with other Settings descriptions; preserve accessible association via aria-describedby. Scripts compiled and compared (only build metadata changed); pinned source verified. Visual confirmation pending. No public release changes.
