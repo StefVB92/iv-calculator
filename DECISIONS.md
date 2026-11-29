@@ -117,3 +117,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D33 — Automatic update checks terminology
 2026-11-29: Rename the master switch and current explanatory copy from Automatic updates to Automatic update checks, distinguishing checking from opt-in app installation (Do not prompt). Use concise approved Settings description; update onboarding and Help/privacy. Historical release notes remain unchanged. Internal settings keys and behavior unchanged.
+
+
+## D34 — Proposed onboarding and skip update layout
+2026-11-29: User proposes three initial update options (automatic installation, prompted updates/checks, manual); skip a specific regular version while preserving existing nonintrusive blue offer. Visual preference confirmed: 5/6 update, 1/6 neutral button labeled Skip update, may wrap. No extra modal; ignoring offer serves as later. Manual update still available; newer release should offer again; forced same-version hotfixes unaffected. Only visual preview authorized at this stage, no production changes; final functional details to confirm.
