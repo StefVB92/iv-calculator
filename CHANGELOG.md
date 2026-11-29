@@ -206,3 +206,7 @@ Commit: 4c4561afe89816656d9853046be878b68721a025 — v1.8.6 - Skip persistence v
 ## v1.8.7 — Build 1 (production), 29 Nov 2026
 Commit: 5aa443eb1304855408b0aa48c9abf293edcb49bb — v1.8.7 - Newer update verification
 - Metadata-only, nonforced release to verify newer-version offer after skipping v1.8.6. Prior Skip persistence checklist completed by user. No functional or interface changes. Await final device result.
+
+
+## v1.8.3 Build 2 — rollback RC1 (not yet published)
+2026-11-29: 17ea6296f9fcfad3189b52ba5336b9fb2abab936. Restore original significant release and Update log, targeted silent rollback for 1.8.4–1.8.7, preserve older user preferences and data. Prior live update verification checklist completed. 28 simulated checks, 15 static checks, 3 syntax checks passed. Proposed commit message: v1.8.3 B2 - Retire test releases. Retain test release history internally; retire their version numbers permanently. Main unchanged.
