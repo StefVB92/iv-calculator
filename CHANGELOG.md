@@ -2,6 +2,13 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 19 (TEST), 2026-11-29
+- Commit: 1d3b99e1def75b2dd5c9a8e69265311d3d57de04.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/1d3b99e1def75b2dd5c9a8e69265311d3d57de04/level-test.html
+- Collapse Rank 1 league results by default except single-result categories; display minimum catch CP for both raid levels with regular/Shadow IV floors.
+- Remove redundant automatic-off status text; divider above Updates; reset Check my IVs when returning; landscape search visual viewport adjustment.
+- Syntax and 2,134 CP ordering checks passed. Device regression/keyboard retest pending.
+
 ## v1.8.0 — Build 18 (TEST), 2026-11-29
 - Commit: 588029beea9c4324396323e74ba8ae2903ae3044.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/588029beea9c4324396323e74ba8ae2903ae3044/level-test.html
