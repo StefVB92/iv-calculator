@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 12 (TEST), 2026-11-29
+- Commit: 8caced3b1acb223eb5d820274c34823c336b04cf.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/8caced3b1acb223eb5d820274c34823c336b04cf/level-test.html
+- Removed internal Calculator divider; renamed Update now to Update app including help and status references; clarified IV database name and all IV statuses, keeping separate IV/XP messages.
+- Syntax passed and script changes restricted to text/build metadata; pinned file verified. Device test pending.
+
 ## v1.8.0 — Build 11 (TEST), 2026-11-29
 - Commit: 4f5ae62772830b4f395766f0b142303dc12ed980.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/4f5ae62772830b4f395766f0b142303dc12ed980/level-test.html
