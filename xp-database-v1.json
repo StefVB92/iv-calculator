@@ -1,14 +1,16 @@
 {
   "schema": 1,
-  "version": 1,
-  "updatedAt": "2026-11-29T00:00:00Z",
+  "version": 2,
+  "updatedAt": "2026-11-29T10:56:48.913Z",
   "baseline": "v1.8.0 TEST 7",
   "sources": [
     "https://pokemongo.com/news/pgo-leveling-update-details-2025",
     "https://www.serebii.net/pokemongo/trainer.shtml",
     "https://bulbapedia.bulbagarden.net/wiki/Trainer_level",
     "https://bulbapedia.bulbagarden.net/wiki/Raid_Battle_(GO)",
-    "https://www.serebii.net/pokemongo/maxbattles.shtml"
+    "https://www.serebii.net/pokemongo/maxbattles.shtml",
+    "https://pokemongo.fandom.com/wiki/Raid_Battle",
+    "https://pokemongo.com/news/clefable-super-mega-raid-day-2026?hl=en_us"
   ],
   "levels": [
     0,
@@ -366,9 +368,13 @@
       "unconfirmed": true
     },
     "Super Mega raid": {
-      "xp": 25000,
+      "xp": 15000,
       "egg": true,
-      "unconfirmed": true
+      "unconfirmed": true,
+      "evidence": {
+        "source": "https://pokemongo.fandom.com/wiki/Raid_Battle",
+        "note": "2026-11-29 search-index excerpt lists Super Mega raid XP as 15,000; full page inaccessible. User observed 15,000 on Mega Clefable without paid event ticket. Official event announcement lists additional 5,000 XP for ticket holders; base reward not stated. Other estimates conflict; keep unconfirmed."
+      }
     },
     "1-star Max Battle": {
       "xp": 5000,
