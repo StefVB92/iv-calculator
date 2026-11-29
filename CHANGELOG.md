@@ -155,3 +155,8 @@ For each subsequent test/release log date, version/build, exact branch and commi
 ## v1.8.1 — RC1 (unpublished), 2026-11-29 · 17:35 CET
 - Candidate f7d07364100a44c84080d40e13920ed4956500d4, production Build 1, nonforced; approved TEST Build 3 behavior preserved.
 - Production SEO, worker and reporting restored; release note timestamp finalized. 21 release checks and 3 syntax checks passed. Previous live Build 2 archived; main unchanged. ZIP backup and final approval pending.
+
+
+## v1.8.1 — Build 1 (production), 2026-11-29
+- Explicitly approved and published to main at 0dbf93402de435c9326be18e5a33c37371b160c7, exact approved RC1 tree; nonforced update.
+- Pages deployment in_progress; production source verified. User confirmed backups saved; live device checks pending.
