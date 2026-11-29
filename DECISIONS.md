@@ -90,3 +90,6 @@ Confirmed 2026-11-29: Use the existing Reports warning-box style for Level Up Ca
 
 ## D25 — Release test workflow clarification
 2026-11-29: User prefers existing commit-pinned Githack tests, followed by publication only after definitive approval. No separate staging, Python/local server or TinyFish. Real PWA upgrade/offline cannot be fully verified via commit-specific Githack URLs and remain live verification items; actual feedback delivery must be tested. Preserve release backup and approval policy.
+
+## D26 — Concise XP beta guidance
+2026-11-29: User requested a shorter warning paragraph; retain estimates disclosure, direct XP correction link, bonus/Lucky Egg and screenshot guidance, existing warning design and navigation.
