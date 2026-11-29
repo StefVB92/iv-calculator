@@ -164,3 +164,7 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.2 — Skip button visual preview, 2026-11-29
 - 7a5170cc33360a73c5d24309dfedc637bdd8d939: separate full-app layout preview, 5:1 update/Skip update row, isolated storage/manifest, simulated actions only. No actual onboarding or release skipping logic changed. Main unchanged; iPhone 13 mini review pending.
+
+
+## v1.8.2 — Build 1 (TEST), 2026-11-29
+- ad155e08731708d295b4553659d89a21c178bc37: three initial update choices, Skip button and persistent per-version skip, manual override/new version reoffer, backup and Help updates. Simulated future release via preview only; 19 isolated checks and three syntax checks passed. Main unchanged.
