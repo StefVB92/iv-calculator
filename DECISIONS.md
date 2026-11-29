@@ -30,3 +30,6 @@ Documentation on project-docs branch updated with every meaningful decision/buil
 - Reliable XP data source(s), verification criteria, refresh cadence and schema; avoid replacing user-visible data on a failed or partial fetch.
 - Exact final app-update behavior under the unified switch if it conflicts with prior explicit install approval.
 - Any additional undocumented conventions from the older conversations; ask when consequential, do not invent.
+
+## D07 — What's New copy
+Confirmed 2026-11-29: Keep What's New concise, with an engaging English title and a short introductory paragraph (guideline: two to three short sentences at most). Omit the feature bullet list; detailed changes belong in the changelog. Example copy is illustrative, not approved final release copy.
