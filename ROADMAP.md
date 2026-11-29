@@ -48,3 +48,7 @@ RC4 supersedes RC3 for targeted testing, actual feedback delivery, final ZIP bac
 ## v1.8.1 next planned release — 2026-11-29
 - Test Build 1 at d0d7e6cd262f9b600f766a80583a6bc40c2861e2: Do not prompt conditional switch, persisted opt-in, auto installation on return, version/build synchronization.
 - Verify Settings visibility and labels on device, existing choice discovery and backup migration; real service worker automatic installation requires a subsequent normal release on production or equivalent real PWA test. Finalize release notes date, restore SEO, verify metadata and obtain definitive approval before live publication.
+
+
+## v1.8.1 RC1 release gate
+- Approved TEST Build 3 prepared as RC1 f7d07364100a44c84080d40e13920ed4956500d4. Download commit-pinned previous/current archives, obtain explicit publication approval, then publish exact RC tree and verify Pages and live device upgrade. Actual unattended normal update still requires subsequent normal release or isolated real PWA test.
