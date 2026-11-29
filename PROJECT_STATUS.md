@@ -5,12 +5,13 @@ Last verified: 2026-11-29, Europe/Brussels.
 ## Baseline
 - Public release: v1.7.0 (reported in conversation; verify live before release).
 - Main head unchanged: 42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45.
-- Active development: v1.8.0 — Build 8 (TEST).
+- Active development: v1.8.0 — Build 9 (TEST).
 - Branch: test-v1.8.0-level-up-calculator.
-- Commit: 98fd2b2163892202a89ae1d432296ec7438ecc33
+- Commit: 7a606a42ee51e5a52422219ca4015b891087f7f5
 - File: level-test.html
-- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/98fd2b2163892202a89ae1d432296ec7438ecc33/level-test.html
-- Verified file blob: 0ba4a88934a1efc082ad0549052cd0c1e2039e90.
+- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/7a606a42ee51e5a52422219ca4015b891087f7f5/level-test.html
+- Verified file blob: 4f42e4184c59ec45e99954769709cfce314fe501.
+- Build 8: 98fd2b2163892202a89ae1d432296ec7438ecc33.
 - Build 7: f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea.
 - Build 6: 9d0f6c8be45ed0341f25a7ef59fba4f223ba2f4a.
 
@@ -20,10 +21,13 @@ Build 7: unified automatic updates setting, always available manual actions, OR 
 Build 8: separate XP JSON on xp-data branch, revision 1, data commit 00e53ae2ee6fe15856d1f9577d27b91df33315be, blob 45cc5740758268dcdc16974bf24b39484bb2ac95. Endpoint https://raw.githubusercontent.com/StefVB92/iv-calculator/xp-data/xp-database-v1.json. Seeded from existing Build 7 data (67 actions, 80 cumulative thresholds, 10 sets of tasks), no changes to reward amounts or confirmation flags. Embedded fallback, isolated local cache, revision checks, schema validation, evidence metadata required for changed values or removal of provisional status, separate last successful check date, hourly automatic check when enabled plus initial/focus/online hooks; manual bypasses interval; independent IV/XP requests and statuses. Divider above Backup & Restore. Existing action list and views preserved.
 Unconfirmed: Elite raid, Super Mega raid, 2-star Max Battle, 4-star Max Battle, 5-star Max Battle.
 
+Build 9: user requested merging Updates and App updates under a single Updates heading. Removed the intervening divider, preserved manual app action and update log; Database updates remains separate with matching divider. No behavior changes.
+
 ## Verified / limits
+Build 9: scripts compiled and compared to Build 8 (only internal build metadata changed); pinned GitHub file verified. Device test pending.
 Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight invalid cases rejected, synthetic evidence metadata accepted). GitHub app and data commits verified, main unchanged. Browser rendering, actual network fetch, cache/offline, tag transitions, concurrent requests, end-to-end migration and iPhone interactions not tested by assistant. Evidence metadata validation is structural, not proof of truth. No trustworthy comprehensive machine-readable upstream XP reward feed was verified. Client automatically checks our published JSON revisions, but upstream source monitoring/automatic revision publication is NOT implemented. Source links are references; initial data is inherited, not fully independently reverified. Official level overview https://pokemongo.com/news/pgo-leveling-update-details-2025; secondary source https://www.serebii.net/pokemongo/trainer.shtml; sources may disagree or be incomplete. Never remove Unconfirmed based solely on a single ambiguous source/event bonus. Do not claim a fully autonomous XP source pipeline.
 
 ## Next
-1. User tests Build 8: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
+1. User tests Build 9: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
 2. Establish reliable upstream monitoring and reviewed publication process; assess partial automated source ingestion where unambiguous. Record evidence and increment revision for any changed data. No production change without approval.
 3. Full regression and production storage/service-worker/backup migration tests before release. Preserve approval and essential-hotfix policy.
