@@ -160,3 +160,7 @@ For each subsequent test/release log date, version/build, exact branch and commi
 ## v1.8.1 — Build 1 (production), 2026-11-29
 - Explicitly approved and published to main at 0dbf93402de435c9326be18e5a33c37371b160c7, exact approved RC1 tree; nonforced update.
 - Pages deployment in_progress; production source verified. User confirmed backups saved; live device checks pending.
+
+
+## v1.8.2 — Skip button visual preview, 2026-11-29
+- 7a5170cc33360a73c5d24309dfedc637bdd8d939: separate full-app layout preview, 5:1 update/Skip update row, isolated storage/manifest, simulated actions only. No actual onboarding or release skipping logic changed. Main unchanged; iPhone 13 mini review pending.
