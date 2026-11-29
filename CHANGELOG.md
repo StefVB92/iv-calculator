@@ -168,3 +168,11 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.2 — Build 1 (TEST), 2026-11-29
 - ad155e08731708d295b4553659d89a21c178bc37: three initial update choices, Skip button and persistent per-version skip, manual override/new version reoffer, backup and Help updates. Simulated future release via preview only; 19 isolated checks and three syntax checks passed. Main unchanged.
+
+
+## v1.8.2 — Build 1 (production), 29 Nov 2026 · 18:14 CET
+Commit: da31b55c80c76d34906534520b9b71e6800f6735 — v1.8.2 - Update preferences and skip
+- New three-mode initial update preferences; existing choices preserved.
+- Prompted update offer: 5:1 blue update and neutral Skip; version-specific persistent skip, manual override and newer release reoffer.
+- Backup, help, privacy and release notes aligned; nonforced, existing hotfix and database behavior preserved.
+- Exact RC1 production tree published to main, Pages status pending; 22 release checks, 3 syntax checks and prior 19 functional checks passed.
