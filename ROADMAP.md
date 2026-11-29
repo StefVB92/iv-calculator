@@ -43,3 +43,8 @@ RC4 supersedes RC3 for targeted testing, actual feedback delivery, final ZIP bac
 - [ ] Replace hardcoded Settings build label with dynamic VERSION/BUILD display; verify all visible and internal metadata before every release. No dedicated hotfix for this issue.
 - [x] Build 2 portrait alignment visually confirmed by user.
 - [ ] Remaining production checks: offline restart, settings/history retention and actual Forminit feedback delivery (not yet confirmed).
+
+
+## v1.8.1 next planned release — 2026-11-29
+- Test Build 1 at d0d7e6cd262f9b600f766a80583a6bc40c2861e2: Do not prompt conditional switch, persisted opt-in, auto installation on return, version/build synchronization.
+- Verify Settings visibility and labels on device, existing choice discovery and backup migration; real service worker automatic installation requires a subsequent normal release on production or equivalent real PWA test. Finalize release notes date, restore SEO, verify metadata and obtain definitive approval before live publication.
