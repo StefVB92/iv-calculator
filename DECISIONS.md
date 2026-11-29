@@ -128,4 +128,4 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 
 ## D36 — Commit information in update overviews
-2026-11-29: User requires every update overview to include the exact commit SHA and GitHub commit link, with version/build and branch; distinguish approved test, release candidate and published production commits. Include the production commit subject when publishing. Never present an unpublished commit as live.
+2026-11-29: User clarified that every update overview must include the commit message (subject), maximum 50 characters. For planned releases, label it as proposed; for committed releases, give the actual subject. Proposed v1.8.2 production message: `v1.8.2 - Update preferences and skip`. SHA/link may be provided separately when useful but is not what the user meant.
