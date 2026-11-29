@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updatedAt": "2026-11-29T00:00:00Z",
+  "baseline": "v1.8.0 TEST 7",
+  "sources": [
+    "https://pokemongo.com/news/pgo-leveling-update-details-2025",
+    "https://www.serebii.net/pokemongo/trainer.shtml",
+    "https://bulbapedia.bulbagarden.net/wiki/Trainer_level",
+    "https://bulbapedia.bulbagarden.net/wiki/Raid_Battle_(GO)",
+    "https://www.serebii.net/pokemongo/maxbattles.shtml"
+  ],
+  "levels": [
+    0,
+    2500,
+    5500,
+    9000,
+    13000,
+    18000,
+    24000,
+    31000,
+    39000,
+    48000,
+    58000,
+    70000,
+    84000,
+    100000,
+    118000,
+    139000,
+    163500,
+    191500,
+    223000,
+    258000,
+    300000,
+    349000,
+    405000,
+    468000,
+    538000,
+    621000,
+    717000,
+    826000,
+    948000,
+    1083000,
+    1241000,
+    1422000,
+    1626000,
+    1853000,
+    2103000,
+    2393000,
+    2723000,
+    3093000,
+    3503000,
+    3953000,
+    4473000,
+    5063000,
+    5723000,
+    6453000,
+    7253000,
+    8153000,
+    9153000,
+    10253000,
+    11453000,
+    12753000,
+    14193000,
+    15773000,
+    17493000,
+    19353000,
+    21353000,
+    23553000,
+    25953000,
+    28553000,
+    31353000,
+    34353000,
+    37703000,
+    41403000,
+    45453000,
+    49853000,
+    54603000,
+    59853000,
+    65603000,
+    71853000,
+    78603000,
+    85853000,
+    93853000,
+    102603000,
+    112103000,
+    122353000,
+    133353000,
+    145353000,
+    158353000,
+    172353000,
+    187353000,
+    203353000
+  ],
+  "tasks": {
+    "71": [
+      "15 platinum medals",
+      "20 power-ups of Legendary or Mythical Pokémon",
+      "999 Nice Throws",
+      "100 catches in one day"
+    ],
+    "72": [
+      "20 platinum medals",
+      "Complete a Route on 7 consecutive days",
+      "200 super-effective Charged Attacks",
+      "Earn 1,000,000 Stardust"
+    ],
+    "73": [
+      "25 platinum medals",
+      "Purify 100 Shadow Pokémon",
+      "Max out the CP of 3 Pokémon",
+      "30 raid victories"
+    ],
+    "74": [
+      "30 platinum medals",
+      "Upgrade Max Moves 20 times",
+      "Explore 200 km",
+      "250 Field Research completions"
+    ],
+    "75": [
+      "34 platinum medals",
+      "Hatch 75 Eggs",
+      "999 Great Throws",
+      "Send 500 Gifts"
+    ],
+    "76": [
+      "38 platinum medals",
+      "Defeat 100 Rocket Grunts",
+      "Explore 300 km",
+      "200 catches in one day"
+    ],
+    "77": [
+      "41 platinum medals",
+      "100 Max Battle victories",
+      "Max out the CP of 7 Pokémon",
+      "10 trades involving catches at least 300 km apart"
+    ],
+    "78": [
+      "44 platinum medals",
+      "400 Buddy hearts",
+      "Explore 400 km",
+      "500 Field Research completions"
+    ],
+    "79": [
+      "47 platinum medals",
+      "30 Rocket Leader victories",
+      "Hatch 100 Eggs",
+      "Obtain 50 Lucky Pokémon through trades"
+    ],
+    "80": [
+      "50 platinum medals",
+      "80 GO Battle League wins",
+      "999 Excellent Throws",
+      "80 raid victories"
+    ]
+  },
+  "actions": {
+    "Regular catch": {
+      "xp": 100,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First-throw catch / GO Plus catch": {
+      "xp": 150,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Curveball catch": {
+      "xp": 120,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First-throw curveball catch": {
+      "xp": 170,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Nice catch": {
+      "xp": 120,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Nice curveball catch": {
+      "xp": 140,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First-throw Nice curveball catch": {
+      "xp": 190,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Great catch": {
+      "xp": 200,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Great curveball catch": {
+      "xp": 220,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First-throw Great curveball catch": {
+      "xp": 270,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Excellent catch": {
+      "xp": 1100,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Excellent curveball catch": {
+      "xp": 1120,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First-throw Excellent curveball catch": {
+      "xp": 1170,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "New Pokédex entry (bonus)": {
+      "xp": 1000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Collector (bonus)": {
+      "xp": 100,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Expert Handler (bonus)": {
+      "xp": 300,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Master Ball (bonus)": {
+      "xp": 1000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Pokémon fled": {
+      "xp": 25,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Evolve a Pokémon": {
+      "xp": 1000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "New Pokédex entry through evolution (total)": {
+      "xp": 2000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Spin a PokéStop": {
+      "xp": 100,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "New PokéStop (base + bonus)": {
+      "xp": 300,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Spin with 6+ items (base + bonus)": {
+      "xp": 200,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Gym spin — no badge": {
+      "xp": 25,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Gym spin — bronze": {
+      "xp": 50,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Gym spin — silver": {
+      "xp": 75,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Gym spin — gold": {
+      "xp": 100,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Feed a Gym defender a Berry": {
+      "xp": 50,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Defeat one Gym defender": {
+      "xp": 300,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Clear a Gym (bonus)": {
+      "xp": 1000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Daily Adventure Egg (1 km)": {
+      "xp": 10000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "2 km Egg": {
+      "xp": 500,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "5 km Egg": {
+      "xp": 1000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "7 km Egg": {
+      "xp": 1000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "10 km Egg": {
+      "xp": 2000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "12 km Egg": {
+      "xp": 4000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "1-star raid": {
+      "xp": 3500,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "3-star raid": {
+      "xp": 5000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "5-star raid": {
+      "xp": 10000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Mega raid": {
+      "xp": 10000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Mega Legendary / Primal raid": {
+      "xp": 13000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Elite raid": {
+      "xp": 12000,
+      "egg": true,
+      "unconfirmed": true
+    },
+    "Super Mega raid": {
+      "xp": 25000,
+      "egg": true,
+      "unconfirmed": true
+    },
+    "1-star Max Battle": {
+      "xp": 5000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "2-star Max Battle": {
+      "xp": 7500,
+      "egg": true,
+      "unconfirmed": true
+    },
+    "3-star Max Battle": {
+      "xp": 7500,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "4-star Max Battle": {
+      "xp": 10000,
+      "egg": true,
+      "unconfirmed": true
+    },
+    "5-star Max Battle": {
+      "xp": 25000,
+      "egg": true,
+      "unconfirmed": true
+    },
+    "6-star Max Battle": {
+      "xp": 25000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Unlock a Max Move": {
+      "xp": 4000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Upgrade a Max Move to level 2": {
+      "xp": 6000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Upgrade a Max Move to level 3": {
+      "xp": 8000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Send a Gift": {
+      "xp": 200,
+      "egg": false,
+      "unconfirmed": false
+    },
+    "Good Friends": {
+      "xp": 3000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Great Friends": {
+      "xp": 10000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Ultra Friends": {
+      "xp": 50000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Best Friends": {
+      "xp": 100000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Forever Friends": {
+      "xp": 150000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First daily catch (bonus)": {
+      "xp": 1500,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "7-day catch streak (bonus)": {
+      "xp": 6000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First daily spin (bonus)": {
+      "xp": 1500,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "7-day spin streak (bonus)": {
+      "xp": 6000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "7-day Route streak (bonus)": {
+      "xp": 12000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "First Route of the day": {
+      "xp": 4000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Additional Route": {
+      "xp": 2000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Research Breakthrough": {
+      "xp": 3000,
+      "egg": true,
+      "unconfirmed": false
+    },
+    "Transfer to Nintendo Switch (GO Park)": {
+      "xp": 100,
+      "egg": true,
+      "unconfirmed": false
+    }
+  }
+}
