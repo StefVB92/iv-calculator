@@ -78,3 +78,6 @@ Confirmed 2026-11-29: Reuse Reports' existing BETA style rather than introducing
 
 ## D21 — Filled BETA badge and initial dialog focus
 2026-11-29: User screenshots clarify D20: use the original Report an issue dialog BETA label with filled amber/brown background for all four occurrences, not the plain menu text. Shared betaBadge CSS uses original report colors in both themes. Back button should not be automatically highlighted on opening a topic. Focus the noninteractive heading initially; retain ordinary keyboard focus styling for interactive controls. Actual device verification pending.
+
+## D22 — Final usability refinements
+2026-11-29: Rank 1 league sections default collapsed, single-result sections open. Raid cards show small minimum CP below perfect CP, normal floor 10 and Shadow floor 6, with event exceptions noted. Do not display redundant automatic-off database status messages; retain error states. Divider between Appearance and Updates. Reset PvP IV check on leaving/reopening and with Reset on return, but retain intended Rank 1 detail prefill. Keep search input visible above landscape keyboard using visual viewport adaptation. Build 19 device review pending.
