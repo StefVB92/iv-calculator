@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 16 (TEST), 2026-11-29
+- Commit: 77c32ec331e905fd6aee98f28ca447eaa67fc039.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/77c32ec331e905fd6aee98f28ca447eaa67fc039/level-test.html
+- Matched Level Up Calculator BETA labels to Reports: inline menu text and shared dialog badge CSS, including theme colors.
+- Syntax and script comparison passed; pinned file verified. Device visual check pending.
+
 ## v1.8.0 — Build 15 (TEST), 2026-11-29
 - Commit: 133bb22eca29ffae192b71469932fbb8ecd326c4.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/133bb22eca29ffae192b71469932fbb8ecd326c4/level-test.html
