@@ -3,33 +3,25 @@
 Last verified: 2026-11-29, Europe/Brussels.
 
 ## Baseline
-- Public release: v1.7.0 (reported in conversation; verify main metadata before next release).
-- Active development: v1.8.0 — Build 6 (TEST).
+- Public release: v1.7.0 (reported in conversation; verify live metadata before release).
+- Main head verified unchanged: 42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45.
+- Active development: v1.8.0 — Build 7 (TEST).
 - Branch: test-v1.8.0-level-up-calculator.
-- Confirmed baseline commit: 9d0f6c8be45ed0341f25a7ef59fba4f223ba2f4a
+- Commit: f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea
 - File: level-test.html
-- GitHub: https://github.com/StefVB92/iv-calculator/blob/9d0f6c8be45ed0341f25a7ef59fba4f223ba2f4a/level-test.html
-- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/9d0f6c8be45ed0341f25a7ef59fba4f223ba2f4a/level-test.html
-- Verified GitHub file blob on both branch and pinned commit: 3d37b5bf3218c926f3f621a946cea75adf0ac9c5. Header v1.8.0 TEST 6; Settings Build 6 (test). Internal comment Build revision 1.8.0-1 is stale.
-- User-supplied current test baseline. No claim of full regression approval.
+- GitHub: https://github.com/StefVB92/iv-calculator/blob/f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea/level-test.html
+- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea/level-test.html
+- Verified file blob: 12ee11d8750b10d1ad463345d3fc0ef86d168050.
+- Previous baseline Build 6: 9d0f6c8be45ed0341f25a7ef59fba4f223ba2f4a.
 
-## Implemented in Build 6
-XP/level calculator, Simple and Extended views, inline Unconfirmed tag beside estimated XP; approximate counts marked accordingly. LEVEL_ACTIONS, LEVEL_XP, LEVEL_TASKS, LEVEL_SIMPLE and LEVEL_UNCONFIRMED are embedded in level-test.html. Current unconfirmed entries: Elite raid, Super Mega raid, 2-star Max Battle, 4-star Max Battle, 5-star Max Battle. Preserve existing Simple/Extended action selections unless user requests change.
-Separate app/database automatic preferences (autoUpdates, autoDatabase) still exist in code. The test build disables certain live update controls. Existing Pokémon database is separate; XP data is not yet a remotely updating database.
+## Implemented
+Build 6: XP/level calculator, Simple and Extended views, inline Unconfirmed tag beside estimated XP; approximate counts marked accordingly. LEVEL_ACTIONS, LEVEL_XP, LEVEL_TASKS, LEVEL_SIMPLE and LEVEL_UNCONFIRMED remain embedded and unchanged in Build 7. Unconfirmed: Elite raid, Super Mega raid, 2-star Max Battle, 4-star Max Battle, 5-star Max Battle.
+Build 7: one Automatic updates switch; both manual actions always visible/usable regardless of preference; one shared database entry point; no separate database prompt; migration ORs explicit saved true values, otherwise explicit false or null if neither choice; first-time prompt retained; old backups migrate too. Internal build number synchronized. App auto-check guard respects the global preference. Existing visual style retained. Test build deliberately prevents real app installation; manual app action reports this. Pokémon database can be checked read-only with isolated test cache and existing validation. Remote XP update is explicitly not connected yet, with separate status displayed; shared handler invokes XP placeholder independently. See D10/D11 in DECISIONS.md (supersede earlier conflicting proposals).
 
-## Next work: Build 7
-User approved simplifying update management:
-- One Automatic updates switch governs app updates, Pokémon IV database updates and XP database updates.
-- When automatic updates is off: one manual app update action, and one shared manual database action for IV + XP. Manual actions hidden when auto is on (latest design proposal shown; user asked to see it in actual test build).
-- Both databases stay technically independent. Separate successful-update metadata; only changed data should be fetched/installed where possible. One database failure must not block the other.
-- Verify existing app-install approval behavior and clarify any conflict with the new global switch rather than silently forcing an app update.
-- Establish reliable machine-readable source, schema and validation for XP updates; no source is confirmed yet. Separate XP database proposal: xp-database-v1.json; cache locally for offline use and keep last known good data on failure. Confirmation status should only change based on reliable evidence.
-- Keep production unchanged and test safely. Inspect existing auto update paths, migration, backup/restore and test safeguards before changing anything.
-- A local Build 7 ZIP/HTML was previously offered in chat, but not verified as committed/deployed. Do not treat it as the authoritative online build. Restart from verified Build 6 unless a newer committed build is found and reviewed.
+## Verified checks
+Both inline JavaScript scripts compiled; 11 migration cases passed; XP implementation byte-for-byte unchanged; commit re-fetched, header/Settings build and control counts/handlers checked; main unchanged. Browser rendering, actual network fetch/validation, on-device storage, onboarding and interaction tests not executed. User testing pending.
 
-## Open verification
-- Check actual live production version when relevant.
-- Verify XP reward sources and criteria for confirming uncertain values.
-- Review existing users' conflicting autoUpdates/autoDatabase values and decide migration behavior before release.
-- Verify Githack link after creating Build 7; GitHub content verified for Build 6, browser rendering not independently tested here.
-- Documentation only was requested at this checkpoint; no application change or release authorized by this documentation commit.
+## Next
+1. User tests Build 7 on device (Settings toggle, both manual controls, appearance/layout; note actual app install disabled and XP endpoint not connected).
+2. Build 8: identify reliable machine-readable XP/level data and confirmation criteria; implement separate versioned JSON, embedded fallback, offline cache, validation, independent refresh/failure status and successful-update metadata. Connect shared update controls. Do not remove Unconfirmed without reliable evidence.
+3. Full regression, actual production update/backup migration tests and explicit approval before public release. Preserve the existing approval/essential-hotfix policy and all existing data. Verify live version, production storage keys and service worker before release.
