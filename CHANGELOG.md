@@ -150,3 +150,8 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.1 — Build 3 (TEST), 2026-11-29
 - b394167e1b79f56f163caecc58d551b69203c70a: Automatic update checks terminology in Settings, onboarding, Help/privacy and current release note; no behavior changes. Script syntax and metadata checks passed; main unchanged.
+
+
+## v1.8.1 — RC1 (unpublished), 2026-11-29 · 17:35 CET
+- Candidate f7d07364100a44c84080d40e13920ed4956500d4, production Build 1, nonforced; approved TEST Build 3 behavior preserved.
+- Production SEO, worker and reporting restored; release note timestamp finalized. 21 release checks and 3 syntax checks passed. Previous live Build 2 archived; main unchanged. ZIP backup and final approval pending.
