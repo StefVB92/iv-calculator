@@ -102,3 +102,10 @@ Confirmed 2026-11-29: Use the existing Reports warning-box style for Level Up Ca
 
 ## D29 — Version/build display synchronization
 Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in v1.8.0 Build 2. At the next planned app release, render Settings #buildInfo directly from the canonical JavaScript VERSION and BUILD constants rather than maintaining a separate hardcoded string. Keep existing presentation. Add a release preflight check for consistency between visible version/build (including Settings and relevant test labels), internal constants, HTML build marker, and service worker metadata. Verify the actual rendered label in the Githack test and production after publishing. Preserve existing regular/forced update approval rules; do not deploy solely for this cosmetic issue.
+
+
+## D30 — Optional unattended app installation
+2026-11-29: User approved development in v1.8.1 (live base v1.8.0 Build 2). Do not prompt shown only under enabled Automatic updates, defaults off; install normal app releases automatically on actual return from background, not periodic checks or ordinary keyboard focus. Defer if dialogs open or user interacts before approval, offline or busy. Keep manual controls, normal What's New, backup migration and existing forced hotfix/database policy. Preserve opt-in when master off, but never act on it while master off (implementation choice, device review pending). New optional setting uses feature discovery when Automatic updates enabled. No publication without explicit approval.
+
+## D31 — Canonical visible metadata
+2026-11-29: Extend D29 to main screen brand version as well as Settings buildInfo. Both derived from VERSION/BUILD; check rendered labels, HTML build marker and sw.js together for release preflight. Test candidate is not a public release.
