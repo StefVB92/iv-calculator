@@ -1,0 +1,32 @@
+# Project decisions and working agreements
+
+Status vocabulary: confirmed = explicitly agreed; observed = present in inspected code; proposed = not yet fully approved/implemented; recovered = earlier conversation context, verify if consequential.
+
+## D01 — Product and UI
+Preserve existing branding, English UI, compact controls and accessible layout. Avoid unrelated redesigns.
+Recovered landscape decisions: Menu placement and relative Output/Calculate sizes were iterated; verify final code and user-approved layout rather than relying on early mockups. Menu color should match number keys where applicable. Settings order: PvP Assistant above Appearance (agreed). New feature prompts should not re-prompt users who already found/configured the setting.
+
+## D02 — IV and settings
+Confirmed: nickname format is rounded IV percentage followed by the three circled IV values, e.g. 78⑭⑩⑪. Keep existing calculation/output behavior.
+Preserve existing history, reset options, settings defaults and backup/restore behavior. Inspect actual code for migrations before changing.
+Verify prior explicit approval flow for app installation; do not silently force updates. User chooses whether automatic update checks are enabled.
+
+## D03 — PvP and raids
+Preserve PvP Assistant, Rank 1 Detection, PvP IV Search, Raid Assistant and Perfect Raid CP. Verify exact mechanics and existing settings before modifying. Keep Pokémon database available offline; avoid relying on external live APIs per calculation.
+
+## D04 — XP calculator
+Confirmed: Simple + Extended views; switch styled like PvP Assistant switch and placed below explanatory text. Simple contains selected frequent actions; Extended contains full list. Exact sets currently encoded in LEVEL_SIMPLE and LEVEL_ACTIONS in Build 6; do not silently change them.
+Unconfirmed XP: display most likely estimate with a compact Unconfirmed tag directly beside XP (not on a separate line; avoid growing the row). Build 6 uses approximate result indicators. Do not label speculative values confirmed.
+Confirmed: one global automatic-update switch covers app, IV database and XP database; when off, IV and XP share one manual update button. Keep manual app update separate. Proposal shown: hide manual buttons when auto on. User asked to implement/show in test build. Not committed yet.
+Proposed technical details: separate versioned XP JSON, trusted machine-readable source, offline cache, independent successful update dates, validation and independent failure handling. Exact sources, schema, conflict resolution and migration still open. Never auto-remove Unconfirmed without reliable confirmation.
+
+## D05 — Test and release workflow
+Confirmed: separate test branch and commit-pinned rawcdn.githack.com link. User tests actual build (not a mockup unless explicitly requested). Test build numbers increment without casually changing release version. Only publish production after explicit user approval; do not change unrelated UI between approved test and release.
+Recommended release checklist (confirm historical conventions before publishing): identify approved test commit; archive previous version; keep ZIP backup; set version/build/release notes and What's New; remove test-only markers and safeguards as appropriate; sync app, service worker and relevant update metadata; preserve existing settings, history, calculations, backup/restore, offline and reporting behavior; check syntax, regressions, storage/migration, offline, portrait/landscape, update behavior. Preserve existing SEO, production canonical and noindex on test pages. Never force user update.
+Documentation on project-docs branch updated with every meaningful decision/build. Record exact test URL and verified vs unverified status. No secrets in public docs.
+
+## D06 — Outstanding decisions
+- How to migrate legacy users who chose different values for app and database automatic updates.
+- Reliable XP data source(s), verification criteria, refresh cadence and schema; avoid replacing user-visible data on a failed or partial fetch.
+- Exact final app-update behavior under the unified switch if it conflicts with prior explicit install approval.
+- Any additional undocumented conventions from the older conversations; ask when consequential, do not invent.
