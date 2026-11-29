@@ -2,6 +2,13 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 8 (TEST), 2026-11-29
+- Commit: 98fd2b2163892202a89ae1d432296ec7438ecc33.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/98fd2b2163892202a89ae1d432296ec7438ecc33/level-test.html
+- XP JSON revision 1 on xp-data, commit 00e53ae2ee6fe15856d1f9577d27b91df33315be; automatic/manual fetch, validation, isolated cache, evidence metadata, separate status. Original rewards and flags preserved.
+- Added matching divider above Backup & Restore. Syntax and 10 validation cases passed; main unchanged. Browser tests and automatic upstream data collection still pending.
+- Awaiting user test.
+
 ## v1.8.0 — Build 7 (TEST), 2026-11-29
 - Commit: f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea on test-v1.8.0-level-up-calculator.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea/level-test.html
