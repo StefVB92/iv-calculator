@@ -54,3 +54,6 @@ Confirmed 2026-11-29: Keep commit message subjects concise, preferably no more t
 
 ## D13 — Updates section layout
 Confirmed 2026-11-29: One Updates section includes the global automatic updates switch, manual app update, version/build and update log, both database details/statuses and shared manual database update. No separate App updates or Database updates section headings or internal dividers. Keep the matching divider above Backup & Restore and preserve established controls and spacing.
+
+## D14 — Settings action button alignment
+Confirmed 2026-11-29: Use centered text (including existing inline icons) for Settings action buttons, consistent with the existing Update now button and other standard app actions. Keep explanatory text left-aligned and preserve menu/navigation alignment and existing styling.
