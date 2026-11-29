@@ -1,5 +1,5 @@
 // Release protocol: VERSION and BUILD must match index.html. Forced builds never change the selected version.
-const VERSION='1.7.0';
+const VERSION='1.8.0';
 const BUILD=1;
 const FORCED=false;
 const PREFIX='iv-calculator-release-';
