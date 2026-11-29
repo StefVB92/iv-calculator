@@ -5,12 +5,13 @@ Last verified: 2026-11-29, Europe/Brussels.
 ## Baseline
 - Public release: v1.7.0 (reported in conversation; verify live before release).
 - Main head unchanged: 42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45.
-- Active development: v1.8.0 — Build 10 (TEST).
+- Active development: v1.8.0 — Build 11 (TEST).
 - Branch: test-v1.8.0-level-up-calculator.
-- Commit: c4d6dfe668781505277f69ad4a9b85403519297d
+- Commit: 4f5ae62772830b4f395766f0b142303dc12ed980
 - File: level-test.html
-- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/c4d6dfe668781505277f69ad4a9b85403519297d/level-test.html
-- Verified file blob: 000de2217b597f151a7419869bab4950a6ffd666.
+- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/4f5ae62772830b4f395766f0b142303dc12ed980/level-test.html
+- Verified file blob: ffebd7a4a624756f47320e49e142ac638e820544.
+- Build 10: c4d6dfe668781505277f69ad4a9b85403519297d.
 - Build 9: 7a606a42ee51e5a52422219ca4015b891087f7f5.
 - Build 8: 98fd2b2163892202a89ae1d432296ec7438ecc33.
 - Build 7: f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea.
@@ -26,12 +27,15 @@ Build 9: user requested merging Updates and App updates under a single Updates h
 
 Build 10: user clarified all update controls (app, IV and XP database) belong under one Updates heading with no internal section titles/dividers. Removed Database updates heading/divider, retained spacing, manual controls, status and divider above Backup & Restore. Supersedes Build 9 layout.
 
+Build 11: user requested consistent centered Settings action-button text. Changed shared backupAction alignment from left to center (Update databases, Export app data, Import app data); Update now already centered. Descriptions and menu unchanged.
+
 ## Verified / limits
+Build 11: scripts compiled and compared to Build 10 (only build metadata changed); pinned GitHub file verified. Device test pending.
 Build 10: scripts compiled and compared to Build 9 (only build metadata changed); pinned GitHub file verified. Device test pending.
 Build 9: scripts compiled and compared to Build 8 (only internal build metadata changed); pinned GitHub file verified. Device test pending.
 Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight invalid cases rejected, synthetic evidence metadata accepted). GitHub app and data commits verified, main unchanged. Browser rendering, actual network fetch, cache/offline, tag transitions, concurrent requests, end-to-end migration and iPhone interactions not tested by assistant. Evidence metadata validation is structural, not proof of truth. No trustworthy comprehensive machine-readable upstream XP reward feed was verified. Client automatically checks our published JSON revisions, but upstream source monitoring/automatic revision publication is NOT implemented. Source links are references; initial data is inherited, not fully independently reverified. Official level overview https://pokemongo.com/news/pgo-leveling-update-details-2025; secondary source https://www.serebii.net/pokemongo/trainer.shtml; sources may disagree or be incomplete. Never remove Unconfirmed based solely on a single ambiguous source/event bonus. Do not claim a fully autonomous XP source pipeline.
 
 ## Next
-1. User tests Build 10: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
+1. User tests Build 11: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
 2. Establish reliable upstream monitoring and reviewed publication process; assess partial automated source ingestion where unambiguous. Record evidence and increment revision for any changed data. No production change without approval.
 3. Full regression and production storage/service-worker/backup migration tests before release. Preserve approval and essential-hotfix policy.
