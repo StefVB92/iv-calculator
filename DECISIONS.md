@@ -81,3 +81,6 @@ Confirmed 2026-11-29: Reuse Reports' existing BETA style rather than introducing
 
 ## D22 — Final usability refinements
 2026-11-29: Rank 1 league sections default collapsed, single-result sections open. Raid cards show small minimum CP below perfect CP, normal floor 10 and Shadow floor 6, with event exceptions noted. Do not display redundant automatic-off database status messages; retain error states. Divider between Appearance and Updates. Reset PvP IV check on leaving/reopening and with Reset on return, but retain intended Rank 1 detail prefill. Keep search input visible above landscape keyboard using visual viewport adaptation. Build 19 device review pending.
+
+## D23 — Appearance description
+2026-11-29: User approves other Build 19 changes; Appearance explanatory text belongs outside the radio selection frame, left-aligned with other Settings descriptions. Build 20 implements this without behavioral changes.
