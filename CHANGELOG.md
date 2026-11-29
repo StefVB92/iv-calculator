@@ -109,3 +109,9 @@ Historical details incomplete. Existing features include PvP Assistant, Rank 1 D
 
 ## Logging convention
 For each subsequent test/release log date, version/build, exact branch and commit, changes, checks performed, open issues and approval status. Update PROJECT_STATUS.md as the single current handoff pointer. Never mark a local draft as published.
+
+## v1.8.0 — Release Candidate 1 (unpublished)
+- 29 Nov 2026 · 13:28 CET; production Build 1, non-forced.
+- Candidate: 85c6d64b9115f5a7805efc30104d46f7ac810850; branch release-v1.8.0. Main unchanged.
+- Production storage, reporting, release discovery, manifest, SEO and service worker restored from approved Build 20; release note added.
+- 18 release/migration checks + 8 simulated service-worker checks passed. Real browser/PWA migration and reporting delivery pending. Commit-pinned GitHub ZIP archives available; local ZIP download blocked by DNS.
