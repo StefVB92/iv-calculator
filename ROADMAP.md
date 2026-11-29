@@ -6,7 +6,7 @@ Working queue, not a promise of release dates. User approval required for new sc
 1. [x] Establish verified Build 6 baseline and persistent documentation.
 2. [x] Inspect update flows and confirm legacy preference migration (OR of explicit opt-ins; no repeat prompt).
 3. [x] Build 7 committed: unified Automatic updates control; shared database entry point; both manual actions always available. Live app install disabled in test; XP remote handler pending. Device test still pending (see PROJECT_STATUS.md).
-4. [ ] Establish reliable upstream XP source monitoring and reviewed publication; no comprehensive trustworthy feed verified.
+4. [ ] Establish reliable upstream XP source monitoring and reviewed publication; no comprehensive trustworthy feed verified. If unresolved, release Level Up Calculator as BETA with Unconfirmed rewards and human-reviewed feedback, after functional tests and explicit approval. Build 15 tests beta UI and XP data correction reporting; verify delivery.
 5. [x] Build 8: versioned XP JSON, embedded fallback, offline cache, validation, independent refresh/failure status and successful-check metadata. App checks published revisions automatically; upstream ingestion is still pending. Device test pending.
 6. [ ] Check Simple/Extended rows, XP math, Lucky Egg and multiplier logic, level tasks, inline Unconfirmed tag and approximate counts against agreed baseline; verify on phone and landscape.
 7. [ ] Full regression/release checklist and explicit approval before public v1.8.0.
