@@ -121,3 +121,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D34 — Proposed onboarding and skip update layout
 2026-11-29: User proposes three initial update options (automatic installation, prompted updates/checks, manual); skip a specific regular version while preserving existing nonintrusive blue offer. Visual preference confirmed: 5/6 update, 1/6 neutral button labeled Skip update, may wrap. No extra modal; ignoring offer serves as later. Manual update still available; newer release should offer again; forced same-version hotfixes unaffected. Only visual preview authorized at this stage, no production changes; final functional details to confirm.
+
+
+## D35 — Skip label and functional update modes
+2026-11-29: User approved short label Skip, 5/6 blue and 1/6 neutral, after both device previews wrapped Skip update. Implement three initial modes; existing preferences migrate unchanged and no repeat prompt. Persist exact skipped regular version; manual update bypasses, newer version offered. In automatic mode, no Skip button; respect previously skipped exact version even after changing mode (implementation choice), still check for newer version. Initial mode choice counts as conscious Do not prompt selection. Forced hotfixes unaffected. Test before release; no live publication authorized.
