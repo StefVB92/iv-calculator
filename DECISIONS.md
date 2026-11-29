@@ -63,3 +63,6 @@ Confirmed 2026-11-29: Dividers separate Settings categories, not individual sett
 
 ## D16 — Compact update metadata
 Confirmed 2026-11-29: Keep update details compact and consistent. Do not display redundant last-checked dates in Settings; retain internal diagnostic timestamps. Group version/build and database date/revision details with their respective action buttons; keep separate clear IV/XP success and error messages. Preserve existing visual language and avoid clutter. Build 13 layout awaits device review.
+
+## D17 — Temporary database success messages
+Confirmed 2026-11-29: Show successful IV and XP database check/update messages for five seconds, then clear independently. Keep error and other non-success statuses visible until replaced, and prevent old timers from clearing newer errors. Keep revision dates and numbers permanently visible; distinguish these source dates from the actual time a device last fetched data. Do not reintroduce the redundant checked date without agreement.
