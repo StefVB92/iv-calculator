@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 13 (TEST), 2026-11-29
+- Commit: 63923ca28e81087bd1b4874426ae99fe91e60f37.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/63923ca28e81087bd1b4874426ae99fe91e60f37/level-test.html
+- Compacted update metadata/status layout; matching centered version/revision details below buttons, no displayed last-checked date, retained internal XP check timestamp, separate IV/XP statuses and concise offline note. Test app-update notice shown on manual action rather than routine checks.
+- Scripts compiled and element IDs checked; pinned file verified. Device test pending.
+
 ## v1.8.0 — Build 12 (TEST), 2026-11-29
 - Commit: 8caced3b1acb223eb5d820274c34823c336b04cf.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/8caced3b1acb223eb5d820274c34823c336b04cf/level-test.html
