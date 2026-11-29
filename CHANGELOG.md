@@ -123,3 +123,6 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.0 — Release Candidate 3 (unpublished)
 - 30e32b64176911bfd2f7cc1cd0266891dfe274cd: shortened Level Up Calculator BETA guidance and link label; scripts unchanged from RC2. Build 1 retained.
+
+## v1.8.0 — Release Candidate 4 (unpublished)
+- 544e478b2c5fc615c24b7f8ff2be29a6e986ca02: added permanent Report incorrect XP link to footer guidance; both links share handler and tolerate absence of beta link. Syntax and two mocked link tests passed.
