@@ -133,3 +133,7 @@ Confirmed 2026-11-29: No separate hotfix for the stale visible Build 1 label in 
 
 ## D37 — Hide update offer in silent mode
 2026-11-29: User reports blue update offer on iPhone 18 with Do not prompt enabled, manually installed v1.8.2 before automatic return test. Approved preparing v1.8.3 regular (not forced) release. Automatic mode must hide the entire blue/Skip offer, not just Skip; keep normal What's New after installation, install only on genuine return under existing safety conditions, no extra prompts. Preserve prior skips/manual override and prompted behavior. Implementation additionally serializes refreshes and awaits registration/in-flight checks to reduce timing races; real cause of missed auto-install not established. No publication yet.
+
+
+## D38 — Sequential live update verification
+2026-11-29: User requested two successive nonforced releases without functionality changes: 1.8.4 for Prompted updates, then 1.8.5 for Do not prompt. Keep code identical except required release metadata and maintenance release notes; publish 1.8.5 only after user confirms first test and enables Do not prompt on 1.8.4. No inference of automatic success merely from version being installed.
