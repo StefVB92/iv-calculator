@@ -32,3 +32,9 @@ No additional future feature is committed here; recover historical ideas when ne
 RC3 supersedes RC2 as the final candidate for targeted device/feedback tests and final backup; same release approval requirement.
 
 RC4 supersedes RC3 for targeted testing, actual feedback delivery, final ZIP backup and explicit release approval.
+
+## v1.8.0 publication
+- [x] Definitive user approval of RC4.
+- [x] Publish exact RC4 tree in one production commit (5989459aef218066fd5712f342d34f7fa4e5c24e); main verified.
+- [ ] Verify GitHub Pages deployment/live version, actual PWA update, settings/history retention, offline restart and Forminit XP correction delivery.
+- Final RC4 ZIP link supplied; local ZIP confirmation not recorded.
