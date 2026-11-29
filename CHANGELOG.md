@@ -2,6 +2,12 @@
 
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
+## v1.8.0 — Build 10 (TEST), 2026-11-29
+- Commit: c4d6dfe668781505277f69ad4a9b85403519297d.
+- Test: https://rawcdn.githack.com/StefVB92/iv-calculator/c4d6dfe668781505277f69ad4a9b85403519297d/level-test.html
+- All app and database update controls now share one Updates section. Removed separate database heading/divider; retained spacing and divider above Backup & Restore.
+- Syntax passed, no logic changes except build metadata; pinned file verified. Device test pending.
+
 ## v1.8.0 — Build 9 (TEST), 2026-11-29
 - Commit: 7a606a42ee51e5a52422219ca4015b891087f7f5.
 - Test: https://rawcdn.githack.com/StefVB92/iv-calculator/7a606a42ee51e5a52422219ca4015b891087f7f5/level-test.html
