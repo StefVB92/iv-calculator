@@ -126,3 +126,6 @@ For each subsequent test/release log date, version/build, exact branch and commi
 
 ## v1.8.0 — Release Candidate 4 (unpublished)
 - 544e478b2c5fc615c24b7f8ff2be29a6e986ca02: added permanent Report incorrect XP link to footer guidance; both links share handler and tolerate absence of beta link. Syntax and two mocked link tests passed.
+
+## v1.8.0 — Build 1 (production commit)
+- 2026-11-29: published approved RC4 tree to main as 5989459aef218066fd5712f342d34f7fa4e5c24e, commit message "v1.8.0 - Level Up Calculator (BETA)". Non-forced release; previous version retained. GitHub Pages deployment and actual user-device upgrade/offline/report delivery verification pending.
