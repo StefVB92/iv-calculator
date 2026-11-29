@@ -57,3 +57,6 @@ Confirmed 2026-11-29: One Updates section includes the global automatic updates 
 
 ## D14 — Settings action button alignment
 Confirmed 2026-11-29: Use centered text (including existing inline icons) for Settings action buttons, consistent with the existing Update now button and other standard app actions. Keep explanatory text left-aligned and preserve menu/navigation alignment and existing styling.
+
+## D15 — Settings dividers and update terminology
+Confirmed 2026-11-29: Dividers separate Settings categories, not individual settings within the same category. Use Update app and Update databases as distinct centered action labels; keep help and onboarding wording consistent. Distinguish IV database and XP database explicitly in version and status text, including errors. Separate status messages chosen so one database's success or failure is identifiable.
