@@ -23,3 +23,8 @@ No additional future feature is committed here; recover historical ideas when ne
 - [ ] Download and verify commit-pinned ZIP backups (app and independent database branches). Local download failed DNS.
 - [ ] Actual isolated PWA upgrade/approval, offline restart, report delivery and XP category acceptance checks.
 - [ ] Explicit final approval and publish atomically; verify live Pages and version; update docs.
+
+## RC2 update
+- [x] Targeted beta warning and XP report shortcut implemented on release-v1.8.0 (bb925876f2367fcdecc6943490eb2485838919f5).
+- [ ] Targeted Githack device test and actual feedback delivery/category check; download final RC2 ZIP before publication.
+- [ ] Explicit approval, publish, and verify actual live PWA upgrade/offline behavior (user chose Githack workflow over separate staging/local server).
