@@ -5,12 +5,13 @@ Last verified: 2026-11-29, Europe/Brussels.
 ## Baseline
 - Public release: v1.7.0 (reported in conversation; verify live before release).
 - Main head unchanged: 42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45.
-- Active development: v1.8.0 — Build 17 (TEST).
+- Active development: v1.8.0 — Build 18 (TEST).
 - Branch: test-v1.8.0-level-up-calculator.
-- Commit: ef63fef848b3c764e17de52a772d347c51202bfc
+- Commit: 588029beea9c4324396323e74ba8ae2903ae3044
 - File: level-test.html
-- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/ef63fef848b3c764e17de52a772d347c51202bfc/level-test.html
-- Verified file blob: 18a59d6ce5abf5d33d96cdaf2da5fe9fd2574891.
+- Test URL: https://rawcdn.githack.com/StefVB92/iv-calculator/588029beea9c4324396323e74ba8ae2903ae3044/level-test.html
+- Verified file blob: a479a90435e5abf7e42354f51a4b23c4066abce9.
+- Build 17: ef63fef848b3c764e17de52a772d347c51202bfc.
 - Build 16: 77c32ec331e905fd6aee98f28ca447eaa67fc039.
 - Build 15: 133bb22eca29ffae192b71469932fbb8ecd326c4.
 - Build 14: f150d7282a80d20cf747656599333823e18c2044.
@@ -47,7 +48,10 @@ Build 16: Level Up Calculator menu uses existing Reports inline small BETA text/
 
 Build 17: unify all four BETA label occurrences to inline Reports help-menu style (no background, shared font and theme colors). User referred to photos but none visible in this turn; interpreted preferred style as label beside Report an issue in Help menu. Add back arrows immediately left of close X in menu children and nested Help/Reports/Settings/Update log/import paths; main menu unchanged. Settings opened via History returns to History; PvP opened via Rank 1 matches returns to matches. Standalone onboarding/confirmation prompts remain unchanged. Preserve close actions.
 
+Build 18: user screenshots clarified preferred BETA style is original report dialog filled badge. Shared betaBadge style for four labels, original report theme colors and dimensions; bold inline text. Added tabindex=-1 and autofocus on 11 menu/dialog headings plus explicit title focus on Help page changes, retaining visible focus for actual keyboard-operated buttons. No navigation logic change.
+
 ## Verified / limits
+Build 18: scripts compiled; 4 shared badges and 11 heading autofocus targets verified in pinned source. Actual iPhone/desktop focus and layout test pending.
 Build 17: scripts compiled, checked header button order and shared BETA markup; pinned file verified. Actual navigation and layout device tests pending.
 Build 16: scripts compiled and compared (only build metadata changed); pinned file verified; visual device test pending.
 Build 15: scripts compiled, data validation passed, missing-evidence future change rejected; pinned file verified. Device, offline/cache upgrade and report submission tests pending.
@@ -60,7 +64,7 @@ Build 9: scripts compiled and compared to Build 8 (only internal build metadata 
 Build 8: both scripts compiled; 10 XP validator cases passed (baseline, eight invalid cases rejected, synthetic evidence metadata accepted). GitHub app and data commits verified, main unchanged. Browser rendering, actual network fetch, cache/offline, tag transitions, concurrent requests, end-to-end migration and iPhone interactions not tested by assistant. Evidence metadata validation is structural, not proof of truth. No trustworthy comprehensive machine-readable upstream XP reward feed was verified. Client automatically checks our published JSON revisions, but upstream source monitoring/automatic revision publication is NOT implemented. Source links are references; initial data is inherited, not fully independently reverified. Official level overview https://pokemongo.com/news/pgo-leveling-update-details-2025; secondary source https://www.serebii.net/pokemongo/trainer.shtml; sources may disagree or be incomplete. Never remove Unconfirmed based solely on a single ambiguous source/event bonus. Do not claim a fully autonomous XP source pipeline.
 
 ## Next
-1. User tests Build 17: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
+1. User tests Build 18: divider, automatic toggle, manual database check, two status messages, offline use and XP calculation.
 2. Establish reliable upstream monitoring and reviewed publication process; assess partial automated source ingestion where unambiguous. Record evidence and increment revision for any changed data. No production change without approval.
 3. Full regression and production storage/service-worker/backup migration tests before release. Preserve approval and essential-hotfix policy.
 
