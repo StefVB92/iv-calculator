@@ -186,3 +186,8 @@ Commit: da31b55c80c76d34906534520b9b71e6800f6735 — v1.8.2 - Update preferences
 Commit: 7e2be1a75ee3935d016b73cf1e384fc589e8f9cf — v1.8.3 - Silent automatic updates
 - Hide update offer in automatic mode, improve synchronization of worker refresh and return checks, preserve manual/prompted/skip behavior.
 - Exact RC1 published, nonforced; 22 mocked functional, 24 release and 3 syntax checks passed. Real unattended iOS update remains to be verified.
+
+
+## v1.8.4 — Build 1 (production), 29 Nov 2026 · 20:45 CET
+Commit: 1aa271e7c0528def6f93bd50168118167ba654ef — v1.8.4 - Prompted update verification
+- Version-only maintenance release for prompted update verification. No functional or interface changes. Nonforced. Next unchanged-code release 1.8.5 reserved for silent update verification, after user confirms first test.
