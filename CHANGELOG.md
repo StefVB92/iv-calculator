@@ -120,3 +120,6 @@ For each subsequent test/release log date, version/build, exact branch and commi
 - 2026-11-29, release-v1.8.0, bb925876f2367fcdecc6943490eb2485838919f5; production Build 1, non-forced.
 - Reuse Reports BETA warning style in Level Up Calculator; link to preselected XP data correction report. Back returns to originating dialog.
 - Both scripts compile; six mocked navigation checks pass. Only index.html differs from RC1; actual device and delivery tests pending. Main unchanged.
+
+## v1.8.0 — Release Candidate 3 (unpublished)
+- 30e32b64176911bfd2f7cc1cd0266891dfe274cd: shortened Level Up Calculator BETA guidance and link label; scripts unchanged from RC2. Build 1 retained.
