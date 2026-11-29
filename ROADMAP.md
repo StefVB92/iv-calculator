@@ -28,3 +28,5 @@ No additional future feature is committed here; recover historical ideas when ne
 - [x] Targeted beta warning and XP report shortcut implemented on release-v1.8.0 (bb925876f2367fcdecc6943490eb2485838919f5).
 - [ ] Targeted Githack device test and actual feedback delivery/category check; download final RC2 ZIP before publication.
 - [ ] Explicit approval, publish, and verify actual live PWA upgrade/offline behavior (user chose Githack workflow over separate staging/local server).
+
+RC3 supersedes RC2 as the final candidate for targeted device/feedback tests and final backup; same release approval requirement.
