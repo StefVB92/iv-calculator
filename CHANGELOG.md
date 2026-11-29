@@ -115,3 +115,8 @@ For each subsequent test/release log date, version/build, exact branch and commi
 - Candidate: 85c6d64b9115f5a7805efc30104d46f7ac810850; branch release-v1.8.0. Main unchanged.
 - Production storage, reporting, release discovery, manifest, SEO and service worker restored from approved Build 20; release note added.
 - 18 release/migration checks + 8 simulated service-worker checks passed. Real browser/PWA migration and reporting delivery pending. Commit-pinned GitHub ZIP archives available; local ZIP download blocked by DNS.
+
+## v1.8.0 — Release Candidate 2 (unpublished)
+- 2026-11-29, release-v1.8.0, bb925876f2367fcdecc6943490eb2485838919f5; production Build 1, non-forced.
+- Reuse Reports BETA warning style in Level Up Calculator; link to preselected XP data correction report. Back returns to originating dialog.
+- Both scripts compile; six mocked navigation checks pass. Only index.html differs from RC1; actual device and delivery tests pending. Main unchanged.
