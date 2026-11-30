@@ -384,8 +384,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.8.6';
-const BUILD=7;
-// Build revision: 1.8.6-7
+const BUILD=8;
+// Build revision: 1.8.6-8
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -680,7 +680,8 @@ const tourSteps = [
   ['PvP Assistant', 'Open Menu → PvP Assistant. Choose a Pokémon and league to see its Rank 1 IVs and compare them with your own.'],
   ['Raid Assistant', 'Open Menu → Raid Assistant and choose a raid boss. Check the catch CP for perfect IVs, with or without a weather boost.'],
   ['Plan your next level', 'Open Menu → Level Up Calculator to see how many catches or other actions it takes to reach your target. Switch between Simple and Extended to explore more options.'],
-  ['History and settings', 'Open Menu → History to revisit saved calculations. In Settings you can change how the calculator resets, manage updates and export a backup.']
+  ['History and settings', 'Open Menu → History to revisit saved calculations. In Settings you can change how the calculator resets, manage updates and export a backup.'],
+  ['Add to Home Screen', 'Open IV Calculator from its own icon, just like an app. On iPhone or iPad, open the calculator in Safari, tap Share → Add to Home Screen, then Add. On Android, open the menu in Chrome and choose Add to Home screen or Install app.']
 ];
 let tourIndex = -1;
 let tourOrigin = 'setup';
