@@ -26,10 +26,10 @@ Status: goedgekeurd door de gebruiker. De nummering en formulering van de gereco
 - **B08** – Nooit zonder jouw toestemming een publieke update publiceren.
 - **B09** – Voor publicatie controleren of alle besproken wijzigingen daadwerkelijk aanwezig zijn.
 - **B10** – Rekening houden met het verbruik van TinyFish-credits. Waar mogelijk rechtstreeks via GitHub werken.
-- **B11** – Gericht werken om context- en gebruikslimieten te beperken. Lees eerst de actuele projectafspraken, relevante releasecontext en bestandsstructuur. Haal daarna bij voorkeur alleen de broncode, functies, stijlen en gegevens op die voor de wijziging en haar afhankelijkheden relevant zijn. Hergebruik geverifieerde informatie binnen hetzelfde gesprek; hercontroleer bij een gewijzigde commit. Lees meer broncode als dit nodig is voor een betrouwbare wijziging.
-- **B12** – Efficiëntie mag nooit ten koste gaan van de goede werking van de app. Geen hoekjes afsnijden: controleer gedeelde onderdelen en mogelijke neveneffecten, behoud de bestaande huisstijl en functionaliteit, voer de relevante tests en de verplichte releasechecklist uit, en vermeld eerlijk welke controles nog openstaan. Bij twijfel de onderzoeksscope uitbreiden.
-- **B13** – Bij iedere functionele wijziging nagaan welke bestaande Help-pagina's, uitlegteksten, instellingsbeschrijvingen, Privacy & Local Storage, Quick tour en eventuele feature-introducties geraakt worden. Pas alleen de toepasselijke teksten aan, in het Engels en in de bestaande huisstijl. Neem deze wijzigingen mee in het releaseoverzicht en de testcontrole.
-- **B14** – Een permanent ideeënbord bijhouden in de projectdocumentatie. Nieuwe ideeën registreren zonder daarmee al implementatie, volgorde of versienummer vast te leggen. Bij een volgende update eerst de gekozen scope bespreken en goedkeuren. Na een goed bevonden update een kopieerbare overdracht maken voor een nieuw regulier ChatGPT-gesprek.
+- **B11** – Gericht broncode analyseren en onnodige herhaling vermijden.
+- **B12** – Efficiëntie mag nooit ten koste gaan van kwaliteit, betrouwbaarheid of noodzakelijke controles.
+- **B13** – Help, uitlegteksten en rondleiding bij relevante wijzigingen actueel houden.
+- **B14** – Een permanent ideeënbord bijhouden en na iedere goed bevonden update een overdracht maken.
 
 ## 3. Vormgeving en gebruikservaring
 
