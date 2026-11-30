@@ -1,21 +1,4 @@
 {
   "schema": 1,
-  "announcements": [
-    {
-      "id": "test-banana-20261130-title-b5",
-      "type": "information",
-      "title": "One last banana!",
-      "message": "One banana, one service announcement. Let’s see if the title is right this time! 🍌",
-      "platforms": [
-        "ios",
-        "android",
-        "desktop"
-      ],
-      "minVersion": "1.8.7",
-      "maxVersion": "1.8.7",
-      "publishedAt": "2026-11-30T22:10:00Z",
-      "expiresAt": null,
-      "active": true
-    }
-  ]
+  "announcements": []
 }
