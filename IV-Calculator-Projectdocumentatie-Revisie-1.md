@@ -248,7 +248,16 @@ Dit is een momentopname, geen uitbreiding van de genummerde afspraken. Controlee
 - Reset app verwijdert de lokale bevestigingen en uitsteltermijnen, waardoor nog actieve en toepasselijke meldingen opnieuw kunnen verschijnen.
 - Testmeldingen blijven uitsluitend op testbranches en worden vóór publieke uitrol verwijderd. Behoud de eerdere goedgekeurde build als archief.
 
-Status: functionele afspraken vastgelegd; publicatie van v1.8.7 wacht op uitdrukkelijk akkoord. De publieke app is nog v1.8.6 Build 11.
+Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgekeurd.
+
+## Publicatie v1.8.7 Build 4
+
+- Reguliere update zonder dwang. Buildtijd 30 november 2026 om 22:24 CET. Publicatiecommit op main om 22:33 CET. GitHub Pages-deployment: nog niet bevestigd bij registratie.
+- Publieke commit: https://github.com/StefVB92/iv-calculator/commit/9022cb4681b03e8f1c813e83cd965292b66a28e6
+- Deployment: https://github.com/StefVB92/iv-calculator/actions/runs/46518071681
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/9022cb4681b03e8f1c813e83cd965292b66a28e6.zip
+- Goedgekeurde functionele testbuild: 65a7ee709cbfccbe383387d6c0fab4c77422a694. Schone releasekandidaat: 7171232a83950aa88ae92744ca9b52e256adf64a. Het gepubliceerde bestand service-announcements.json bevat geen testmeldingen.
+- JavaScript-syntax, versie/buildsynchronisatie en 25 gesimuleerde controles van de servicemeldingscode geslaagd; de statusisolatie is afzonderlijk gecontroleerd. Fysieke Android-test, landscape en Light Mode, volledige PWA-upgrade en offlinepraktijktest staan nog open.
 
 ## Onderhoud
 
