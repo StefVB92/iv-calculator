@@ -219,6 +219,14 @@ Dit is een momentopname, geen uitbreiding van de genummerde afspraken. Controlee
 - De resetbevestiging toont Cancel groen en Reset app rood. Aanraakfocus en toetsenbordfocus hebben elk hun eigen weergave.
 - Upgrade vanaf v1.8.5, behoud van instellingen en geschiedenis, berekening en offline heropenen zijn lokaal getest. De volledige controle op de fysieke toestellen blijft open. Servicemeldingen staan apart op de planning.
 
+## Publicatie v1.8.6 Build 10
+
+- Hotfix voor de knopstijlen in What’s New. Start tour is groen, Skip tour heeft een neutrale rand en de afzonderlijke Let’s go!-knop is groen. Stef bevestigde via een screenshot dat de touruitnodiging bij de publieke update naar v1.8.6 verscheen.
+- Buildtijd 30 november 2026 om 20:39 CET, deployment geslaagd om 20:40 CET. Publieke HTML en service worker zijn gecontroleerd. Zelfde versienummer, FORCED=true voor oudere builds van v1.8.6. Databases ongewijzigd.
+- Commit: https://github.com/StefVB92/iv-calculator/commit/a5e24f203451b70cb310afccd5badeadc451f2f9
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/a5e24f203451b70cb310afccd5badeadc451f2f9.zip
+- Licht en donker, de drie knoppen en de lokale PWA-upgrade vanaf Build 9 gecontroleerd, met behoud van geschiedenis, updatevoorkeur en IV-output.
+
 ## Onderhoud
 
 Revisie 1 blijft leidend. Ontbrekende afspraken worden gaandeweg toegevoegd. Nieuwe afspraken en wijzigingen worden verwerkt in de documentatie; bij tegenstrijdigheden eerst bespreken welke afspraak voorrang krijgt. De oorspronkelijke documentatie vóór de reconstructie was niet volledig beschikbaar, maar alle 86 genummerde afspraken van de goedgekeurde reconstructie zijn opgenomen.
