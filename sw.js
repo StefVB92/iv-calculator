@@ -1,7 +1,7 @@
 // Release protocol: VERSION and BUILD match index.html. Only the explicit retired-test migration can change a selected version without approval.
-const VERSION='1.8.6';
-const BUILD=11;
-const FORCED=true;
+const VERSION='1.8.7';
+const BUILD=1;
+const FORCED=false;
 const RETIRED_TEST_RELEASES=new Set(['1.8.4','1.8.5','1.8.6','1.8.7']);
 const RELEASE_GENERATION=1;
 const PREFIX='iv-calculator-release-';
@@ -37,5 +37,6 @@ self.addEventListener('message',e=>{
  }catch(err){reply({ok:false})}})())}
 });
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
+ if(u.pathname===new URL('service-announcements.json',ROOT).pathname){e.respondWith(fetch(e.request,{cache:'no-store'}));return}
  e.respondWith((async()=>{if(e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname)await restoreTestRelease();const v=await selected()||VERSION;const b=await selectedBuild(v);const g=await selectedGeneration(v);const c=await caches.open(releaseCache(v,b,g));if(e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname){return await c.match(INDEX)||new Response('The selected offline release is missing. Clear site data and reopen the app online to recover.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}return await c.match(e.request)||fetch(e.request)})());
 });
