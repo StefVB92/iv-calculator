@@ -259,6 +259,15 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 - Goedgekeurde functionele testbuild: 65a7ee709cbfccbe383387d6c0fab4c77422a694. Schone releasekandidaat: 7171232a83950aa88ae92744ca9b52e256adf64a. Het gepubliceerde bestand service-announcements.json bevat geen testmeldingen.
 - JavaScript-syntax, versie/buildsynchronisatie en 25 gesimuleerde controles van de servicemeldingscode geslaagd; de statusisolatie is afzonderlijk gecontroleerd. Fysieke Android-test, landscape en Light Mode, volledige PWA-upgrade en offlinepraktijktest staan nog open.
 
+## Publicatie v1.8.7 Build 5
+
+- Hotfix: de pop-up gebruikt Service announcement bij één zichtbaar bericht (ook bij één gebundeld updateadvies) en Service announcements bij meerdere. De titel wordt bij iedere weergave opnieuw bepaald, ook na reset, update en Ignore.
+- Buildtijd 30 november 2026 om 23:03 CET; commit op main om 23:04 CET. FORCED=true uitsluitend voor eerdere builds van dezelfde versie volgens de bestaande hotfixlogica. Geen nieuwe What's New-pop-up; Update Log aangevuld.
+- Publieke commit: https://github.com/StefVB92/iv-calculator/commit/85bbde317154e9ef3026281230bdac85a24c0659
+- Deployment: https://github.com/StefVB92/iv-calculator/actions/runs/46523367289
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/85bbde317154e9ef3026281230bdac85a24c0659.zip
+- Testcommit: a990bab377b754c23a5338c379c94ab5fc47a4ae. De vijf titelscenario's en syntax zijn gecontroleerd. De gebruiker bevestigde de drie live bananentests afzonderlijk en de gezamenlijke pop-up op een tweede telefoon na update naar Build 4. Alle fictieve testmeldingen zijn verwijderd uit het publieke bestand. Fysieke controle van Build 5 staat nog open.
+
 ## Onderhoud
 
 Revisie 1 blijft leidend. Ontbrekende afspraken worden gaandeweg toegevoegd. Nieuwe afspraken en wijzigingen worden verwerkt in de documentatie; bij tegenstrijdigheden eerst bespreken welke afspraak voorrang krijgt. De oorspronkelijke documentatie vóór de reconstructie was niet volledig beschikbaar, maar alle 86 genummerde afspraken van de goedgekeurde reconstructie zijn opgenomen.
