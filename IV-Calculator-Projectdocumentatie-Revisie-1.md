@@ -26,6 +26,10 @@ Status: goedgekeurd door de gebruiker. De nummering en formulering van de gereco
 - **B08** – Nooit zonder jouw toestemming een publieke update publiceren.
 - **B09** – Voor publicatie controleren of alle besproken wijzigingen daadwerkelijk aanwezig zijn.
 - **B10** – Rekening houden met het verbruik van TinyFish-credits. Waar mogelijk rechtstreeks via GitHub werken.
+- **B11** – Gericht werken om context- en gebruikslimieten te beperken. Lees eerst de actuele projectafspraken, relevante releasecontext en bestandsstructuur. Haal daarna bij voorkeur alleen de broncode, functies, stijlen en gegevens op die voor de wijziging en haar afhankelijkheden relevant zijn. Hergebruik geverifieerde informatie binnen hetzelfde gesprek; hercontroleer bij een gewijzigde commit. Lees meer broncode als dit nodig is voor een betrouwbare wijziging.
+- **B12** – Efficiëntie mag nooit ten koste gaan van de goede werking van de app. Geen hoekjes afsnijden: controleer gedeelde onderdelen en mogelijke neveneffecten, behoud de bestaande huisstijl en functionaliteit, voer de relevante tests en de verplichte releasechecklist uit, en vermeld eerlijk welke controles nog openstaan. Bij twijfel de onderzoeksscope uitbreiden.
+- **B13** – Bij iedere functionele wijziging nagaan welke bestaande Help-pagina's, uitlegteksten, instellingsbeschrijvingen, Privacy & Local Storage, Quick tour en eventuele feature-introducties geraakt worden. Pas alleen de toepasselijke teksten aan, in het Engels en in de bestaande huisstijl. Neem deze wijzigingen mee in het releaseoverzicht en de testcontrole.
+- **B14** – Een permanent ideeënbord bijhouden in de projectdocumentatie. Nieuwe ideeën registreren zonder daarmee al implementatie, volgorde of versienummer vast te leggen. Bij een volgende update eerst de gekozen scope bespreken en goedkeuren. Na een goed bevonden update een kopieerbare overdracht maken voor een nieuw regulier ChatGPT-gesprek.
 
 ## 3. Vormgeving en gebruikservaring
 
@@ -267,6 +271,26 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 - Deployment: https://github.com/StefVB92/iv-calculator/actions/runs/46523367289
 - ZIP: https://github.com/StefVB92/iv-calculator/archive/85bbde317154e9ef3026281230bdac85a24c0659.zip
 - Testcommit: a990bab377b754c23a5338c379c94ab5fc47a4ae. De vijf titelscenario's en syntax zijn gecontroleerd. De gebruiker bevestigde de drie live bananentests afzonderlijk en de gezamenlijke pop-up op een tweede telefoon na update naar Build 4. Alle fictieve testmeldingen zijn verwijderd uit het publieke bestand. De gebruiker bevestigde op 30 november 2026 dat de afzonderlijke testmelding op Build 5 de juiste enkelvoudige titel heeft; Build 5 is goed bevonden. GitHub Pages-deployment geslaagd om 23:05 CET. De laatste fictieve testmelding is uit de publieke lijst verwijderd (commit 654e2b7b2c2371fde521578df4445cfca27454bd). De deployment van deze opschoning is nog niet bevestigd.
+
+## Ideeënbord – toekomstige updates
+
+Bijgewerkt: 30 november 2026. Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
+
+| ID | Idee | Gewenste inhoud / eerste scope | Status |
+|---|---|---|---|
+| I01 | Type Effectiveness Tester | Type-effectiviteit eenvoudig kunnen testen. Invoer, weergave en eventuele ondersteuning voor dubbele types nog bespreken. | Idee |
+| I02 | Pokémon GO Agenda | Een eenvoudig overzicht van raidbosses van alle tiers, events, geplande Community Days en andere relevante Pokémon GO-activiteiten. Databronnen, tijdzones, actualiteit en beheer nog bespreken. | Idee |
+| I03 | Team GO Rocket boss line-up | Actuele line-ups van Arlo, Cliff, Sierra en Giovanni. Databronnen, actualisering en eventuele counters nog bespreken. | Idee |
+| I04 | Raid Assistant – Recommended counters | Eerder uitgesteld idee: aanbevolen Pokémon en movesets tegen raidbosses. Berekeningsmethode, benodigde gegevens en exacte scope nog bespreken. | Uitgesteld / idee |
+
+### Technische opvolgpunten (geen nieuwe functies)
+
+- Volledige fysieke PWA-upgrade en offlinepraktijktest.
+- Android-compatibiliteit (OnePlus Nord 5) en resterende controles in landscape en Light Mode.
+- Report an issue: feedbackverzending opnieuw controleren indien relevant.
+- Level Up Calculator (Beta): resterende onbevestigde XP-waarden verifiëren.
+
+Bij toekomstige modules met veranderlijke Pokémon GO-gegevens eerst bespreken of een afzonderlijk, valideerbaar databestand bruikbaar is, zodat inhoudelijke updates indien haalbaar zonder apprelease kunnen plaatsvinden. Dit is een ontwerpvoorstel, geen vastgelegde implementatiekeuze.
 
 ## Onderhoud
 
