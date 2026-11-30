@@ -373,8 +373,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.8.6';
-const BUILD=4;
-// Build revision: 1.8.6-4
+const BUILD=5;
+// Build revision: 1.8.6-5
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -721,7 +721,11 @@ function finishTour() {
   rememberTour();
   try { localStorage.removeItem(TOUR_PROGRESS_KEY); } catch {}
   $('tourDialog').close();
-  if (tourOrigin !== 'help') openFeatures();
+  if (tourOrigin === 'help' && $('helpDialog').open) {
+    $('helpTitle').focus({preventScroll: true});
+  } else if (tourOrigin !== 'help') {
+    openFeatures();
+  }
 }
 function saveTourRankChoice() {
   const enabled = $('tourRankToggle').checked;
