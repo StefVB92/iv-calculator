@@ -1,4 +1,21 @@
 {
   "schema": 1,
-  "announcements": []
+  "announcements": [
+    {
+      "id": "test-banana-20261130-1",
+      "type": "information",
+      "title": "Banaan!",
+      "message": "We use bananas to test this…🍌(Banaan is dutch for banana)",
+      "platforms": [
+        "ios",
+        "android",
+        "desktop"
+      ],
+      "minVersion": "1.8.7",
+      "maxVersion": "1.8.7",
+      "publishedAt": "2026-11-30T21:44:50Z",
+      "expiresAt": null,
+      "active": true
+    }
+  ]
 }
