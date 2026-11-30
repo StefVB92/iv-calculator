@@ -372,8 +372,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.8.6';
-const BUILD=2;
-// Build revision: 1.8.6-2
+const BUILD=3;
+// Build revision: 1.8.6-3
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -665,7 +665,8 @@ function finishFeatures(save){if (!$('missedTourOffer').hidden) rememberTour();c
 $('featureSave').onclick=()=>finishFeatures(true);$('featureLater').onclick=$('featureClose').onclick=()=>finishFeatures(false);$('featureDialog').addEventListener('cancel',e=>{e.preventDefault();finishFeatures(false)});
 const tourSteps = [
   ['Calculate your IVs', 'Choose Attack, Defence and Health from the appraisal bars in Pokémon GO. Tap Calculate & Copy. For example, 15 / 14 / 15 gives you 98⑮⑭⑮, ready to paste into a Pokémon’s name.'],
-  ['Check your catches', 'Open Menu → PvP Assistant to look up Rank 1 IVs for a Pokémon and league. In Raid Assistant, look up the perfect catch CP, including weather-boosted catches.'],
+  ['PvP Assistant', 'Open Menu → PvP Assistant. Choose a Pokémon and league to see its Rank 1 IVs and compare them with your own.'],
+  ['Raid Assistant', 'Open Menu → Raid Assistant and choose a raid boss. Check the catch CP for perfect IVs, with or without a weather boost.'],
   ['Plan your next level', 'Open Menu → Level Up Calculator to see how many catches or other actions it takes to reach your target. Switch between Simple and Extended to explore more options.'],
   ['History and settings', 'Open Menu → History to revisit saved calculations. In Settings you can change how the calculator resets, manage updates and export a backup.']
 ];
@@ -674,6 +675,8 @@ let tourOrigin = 'setup';
 function readTourProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(TOUR_PROGRESS_KEY));
+    // Build 2 stored positions before Raid Assistant had its own step.
+    if (saved && saved.stepCount === undefined && [2, 3].includes(saved.index)) saved.index++;
     if (saved?.version === tourVersion && Number.isInteger(saved.index) &&
         saved.index >= -1 && saved.index < tourSteps.length &&
         ['help', 'setup'].includes(saved.origin)) return saved;
@@ -682,7 +685,7 @@ function readTourProgress() {
 }
 function renderTour() {
   try {
-    localStorage.setItem(TOUR_PROGRESS_KEY, JSON.stringify({version: tourVersion, index: tourIndex, origin: tourOrigin}));
+    localStorage.setItem(TOUR_PROGRESS_KEY, JSON.stringify({version: tourVersion, stepCount: tourSteps.length, index: tourIndex, origin: tourOrigin}));
   } catch {}
   const intro = tourIndex < 0;
   const [title, body] = intro
