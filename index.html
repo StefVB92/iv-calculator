@@ -418,8 +418,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.8.7';
-const BUILD=4;
-// Build revision: 1.8.7-4
+const BUILD=5;
+// Build revision: 1.8.7-5
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -1014,6 +1014,7 @@ pages.announcements=['Service Announcement Log','<p class="releaseIntro">Read pu
 function renderAnnouncementLog(){const root=$('announcementLogEntries');if(!root)return;root.replaceChildren();if(annError||!annFresh)root.append(annNode('p','releaseIntro',annLoaded?'Showing the last downloaded announcements.':'Checking for announcements…'));const visible=annFeed.filter(x=>Date.parse(x.publishedAt)<=Date.now());if(visible.length)root.append(...visible.map(x=>annEntry(x,true)));else if(annLoaded)root.append(annNode('p','','No published service announcements.'));else if(annError)root.append(annNode('p','','Announcements could not be loaded. Try again when online.'))}
 function annRender(items){
  annShown=items;const updates=items.filter(x=>x.type==='update'),ordinary=items.filter(x=>x.type!=='update').sort((a,b)=>(a.type==='warning'?0:1)-(b.type==='warning'?0:1)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+ $('announcementTitle').textContent=ordinary.length+(updates.length?1:0)===1?'Service announcement':'Service announcements';
  const body=$('announcementBody');body.replaceChildren();
  if(updates.length){const group=annNode('article','releaseEntry');group.append(annNode('h4','announcementWarning','Update recommended'),annNode('p','releaseIntro','We recommend updating your app for the following reasons:'));for(const x of updates){const reason=annNode('div','announcementReason');reason.append(annNode('small','releaseDate',annDate(x.publishedAt)),annNode('h4','',x.title),annNode('p','',x.message));group.append(reason)}body.append(group)}
  body.append(...ordinary.map(x=>annEntry(x)));
