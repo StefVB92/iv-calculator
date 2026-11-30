@@ -291,6 +291,7 @@ Bijgewerkt: 30 november 2026. Dit is een backlog van ideeën, geen goedgekeurde 
 | I02 | Pokémon GO Agenda | Een eenvoudig overzicht van raidbosses van alle tiers, events, geplande Community Days en andere relevante Pokémon GO-activiteiten. Databronnen, tijdzones, actualiteit en beheer nog bespreken. | Idee |
 | I03 | Team GO Rocket boss line-up | Actuele line-ups van Arlo, Cliff, Sierra en Giovanni. Databronnen, actualisering en eventuele counters nog bespreken. | Idee |
 | I04 | Raid Assistant – Recommended counters | Eerder uitgesteld idee: aanbevolen Pokémon en movesets tegen raidbosses. Berekeningsmethode, benodigde gegevens en exacte scope nog bespreken. | Uitgesteld / idee |
+| I05 | Kort splash screen | Kort tonen bij heropenen na force close of na langere tijd zonder gebruik. Duur, vormgeving en inactiviteitsgrens nog bespreken. | Idee |
 
 ### Technische opvolgpunten (geen nieuwe functies)
 
