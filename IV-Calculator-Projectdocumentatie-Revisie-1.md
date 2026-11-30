@@ -208,7 +208,7 @@ Dit is een momentopname, geen uitbreiding van de genummerde afspraken. Controlee
 ## Planning na v1.8.5 (30 november 2026)
 
 - Bespreken: korte rondleiding bij de eerste opening en na Reset app, met Skip. Bespreek hoe What have you missed? daarin past.
-- Bespreken: belangrijke service messages voor alle appversies die dit toekomstige mechanisme ondersteunen, vanaf de introductieversie. Aanleiding: gebruikers van de geïnstalleerde v1.8.1 kunnen de blauwe updateknop onder de footer missen. Op Lottes OnePlus Nord 5 is de layout in v1.8.4 goed en werkte de handmatige update via Settings. Voor v1.8.5 is geen gerichte upgrade vanaf v1.8.1 gevraagd.
+- Servicemeldingen vormen een afzonderlijke functie, los van de rondleiding. Bij belangrijk nieuws kunnen we zonder apprelease een bericht publiceren dat in de app in een eigen venster verschijnt, zoals What’s New. Alle versies vanaf de introductie van deze functie moeten berichten kunnen ontvangen, ook als automatische updatecontroles uitstaan of iemand updates overslaat. Een bericht kan een update aanraden. De gebruiker behoudt de eigen updatekeuze. Aanleiding: gebruikers van de geïnstalleerde v1.8.1 kunnen de blauwe updateknop onder de footer missen. Op Lottes OnePlus Nord 5 is de layout in v1.8.4 goed en werkte de handmatige update via Settings. Voor v1.8.5 is geen gerichte upgrade vanaf v1.8.1 gevraagd.
 
 ## Onderhoud
 
