@@ -266,7 +266,7 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 - Publieke commit: https://github.com/StefVB92/iv-calculator/commit/85bbde317154e9ef3026281230bdac85a24c0659
 - Deployment: https://github.com/StefVB92/iv-calculator/actions/runs/46523367289
 - ZIP: https://github.com/StefVB92/iv-calculator/archive/85bbde317154e9ef3026281230bdac85a24c0659.zip
-- Testcommit: a990bab377b754c23a5338c379c94ab5fc47a4ae. De vijf titelscenario's en syntax zijn gecontroleerd. De gebruiker bevestigde de drie live bananentests afzonderlijk en de gezamenlijke pop-up op een tweede telefoon na update naar Build 4. Alle fictieve testmeldingen zijn verwijderd uit het publieke bestand. Fysieke controle van Build 5 staat nog open.
+- Testcommit: a990bab377b754c23a5338c379c94ab5fc47a4ae. De vijf titelscenario's en syntax zijn gecontroleerd. De gebruiker bevestigde de drie live bananentests afzonderlijk en de gezamenlijke pop-up op een tweede telefoon na update naar Build 4. Alle fictieve testmeldingen zijn verwijderd uit het publieke bestand. De gebruiker bevestigde op 30 november 2026 dat de afzonderlijke testmelding op Build 5 de juiste enkelvoudige titel heeft; Build 5 is goed bevonden. GitHub Pages-deployment geslaagd om 23:05 CET. De laatste fictieve testmelding is uit de publieke lijst verwijderd (commit 654e2b7b2c2371fde521578df4445cfca27454bd). De deployment van deze opschoning is nog niet bevestigd.
 
 ## Onderhoud
 
