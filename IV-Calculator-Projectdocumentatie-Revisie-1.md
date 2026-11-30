@@ -30,6 +30,7 @@ Status: goedgekeurd door de gebruiker. De nummering en formulering van de gereco
 - **B12** – Efficiëntie mag nooit ten koste gaan van kwaliteit, betrouwbaarheid of noodzakelijke controles.
 - **B13** – Help, uitlegteksten en rondleiding bij relevante wijzigingen actueel houden.
 - **B14** – Een permanent ideeënbord bijhouden en na iedere goed bevonden update een overdracht maken.
+- **B15** – Periodiek een grondige appcontrole in Work uitvoeren, met overdracht vanuit en terug naar een regulier ChatGPT-gesprek.
 
 ## 3. Vormgeving en gebruikservaring
 
