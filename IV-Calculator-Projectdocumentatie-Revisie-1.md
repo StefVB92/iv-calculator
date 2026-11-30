@@ -273,6 +273,14 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 - ZIP: https://github.com/StefVB92/iv-calculator/archive/85bbde317154e9ef3026281230bdac85a24c0659.zip
 - Testcommit: a990bab377b754c23a5338c379c94ab5fc47a4ae. De vijf titelscenario's en syntax zijn gecontroleerd. De gebruiker bevestigde de drie live bananentests afzonderlijk en de gezamenlijke pop-up op een tweede telefoon na update naar Build 4. Alle fictieve testmeldingen zijn verwijderd uit het publieke bestand. De gebruiker bevestigde op 30 november 2026 dat de afzonderlijke testmelding op Build 5 de juiste enkelvoudige titel heeft; Build 5 is goed bevonden. GitHub Pages-deployment geslaagd om 23:05 CET. De laatste fictieve testmelding is uit de publieke lijst verwijderd (commit 654e2b7b2c2371fde521578df4445cfca27454bd). De deployment van deze opschoning is nog niet bevestigd.
 
+## Periodieke appcontrole (B15)
+
+- Startpunt: v1.8.7 Build 5, goed bevonden op 30 november 2026.
+- Teller sinds startpunt of laatste afgeronde controle: **0/5 significante updates**.
+- Verhoog de teller eenmaal per goed bevonden significante publieke update; testbuilds en kleine hotfixes tellen niet mee.
+- Bij 5/5 een overdrachtsprompt naar Work maken. Na afronding van de controle de teller op 0/5 zetten, de gecontroleerde versie vastleggen en vanuit Work een overdrachtsprompt voor het volgende reguliere gesprek maken.
+- Laatste grondige Work-controle: nog niet geregistreerd; het startpunt is geen uitgevoerde audit.
+
 ## Ideeënbord – toekomstige updates
 
 Bijgewerkt: 30 november 2026. Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
