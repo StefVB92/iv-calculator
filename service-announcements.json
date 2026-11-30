@@ -2,54 +2,6 @@
   "schema": 1,
   "announcements": [
     {
-      "id": "test-banana-20261130-1",
-      "type": "information",
-      "title": "Banaan!",
-      "message": "We use bananas to test this…🍌(Banaan is dutch for banana)",
-      "platforms": [
-        "ios",
-        "android",
-        "desktop"
-      ],
-      "minVersion": "1.8.7",
-      "maxVersion": "1.8.7",
-      "publishedAt": "2026-11-30T21:44:50Z",
-      "expiresAt": null,
-      "active": true
-    },
-    {
-      "id": "test-banana-20261130-2",
-      "type": "warning",
-      "title": "Look out!",
-      "message": "Don’t slip on the banana peel!",
-      "platforms": [
-        "ios",
-        "android",
-        "desktop"
-      ],
-      "minVersion": "1.8.7",
-      "maxVersion": "1.8.7",
-      "publishedAt": "2026-11-30T21:48:23Z",
-      "expiresAt": null,
-      "active": true
-    },
-    {
-      "id": "test-banana-20261130-3",
-      "type": "update",
-      "title": "Time for a banana upgrade!",
-      "message": "Update to v9.9.9 for a safer, slip-free banana experience! This is a test recommendation; v9.9.9 does not exist.",
-      "platforms": [
-        "ios",
-        "android",
-        "desktop"
-      ],
-      "minVersion": "1.8.7",
-      "maxVersion": "1.8.7",
-      "publishedAt": "2026-11-30T21:49:44Z",
-      "expiresAt": null,
-      "active": true
-    },
-    {
       "id": "test-banana-20261130-4",
       "type": "information",
       "title": "Banana delivery!",
