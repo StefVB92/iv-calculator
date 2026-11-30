@@ -227,6 +227,13 @@ Dit is een momentopname, geen uitbreiding van de genummerde afspraken. Controlee
 - ZIP: https://github.com/StefVB92/iv-calculator/archive/a5e24f203451b70cb310afccd5badeadc451f2f9.zip
 - Licht en donker, de drie knoppen en de lokale PWA-upgrade vanaf Build 9 gecontroleerd, met behoud van geschiedenis, updatevoorkeur en IV-output.
 
+## Publicatie v1.8.6 Build 11
+
+- Hotfix gebouwd op 30 november 2026 om 20:46 CET. In What’s New staan de actieknoppen vast onderaan terwijl de releaseberichten scrollen. Dit geldt ook voor Let’s go! zonder touruitnodiging.
+- De sprong vanaf v1.8.3 is in Chromium gesimuleerd op het schermformaat van de iPhone 13 mini. De acties waren meteen bereikbaar in portrait en landscape, in lichte en donkere modus. Build 11 is niet fysiek getest.
+- Commit: https://github.com/StefVB92/iv-calculator/commit/08487cb62952abb5eba3b876f2d75bfb4a2a5f11
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/08487cb62952abb5eba3b876f2d75bfb4a2a5f11.zip
+
 ## Onderhoud
 
 Revisie 1 blijft leidend. Ontbrekende afspraken worden gaandeweg toegevoegd. Nieuwe afspraken en wijzigingen worden verwerkt in de documentatie; bij tegenstrijdigheden eerst bespreken welke afspraak voorrang krijgt. De oorspronkelijke documentatie vóór de reconstructie was niet volledig beschikbaar, maar alle 86 genummerde afspraken van de goedgekeurde reconstructie zijn opgenomen.
