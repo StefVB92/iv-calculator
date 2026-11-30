@@ -234,6 +234,22 @@ Dit is een momentopname, geen uitbreiding van de genummerde afspraken. Controlee
 - Commit: https://github.com/StefVB92/iv-calculator/commit/08487cb62952abb5eba3b876f2d75bfb4a2a5f11
 - ZIP: https://github.com/StefVB92/iv-calculator/archive/08487cb62952abb5eba3b876f2d75bfb4a2a5f11.zip
 
+## Servicemeldingen – goedgekeurde functionele afspraken (30 november 2026)
+
+- Servicemeldingen zijn een afzonderlijke functie vanaf v1.8.7. Publicatie, wijziging en intrekking gebeuren via `service-announcements.json`, zonder versie- of buildverhoging van de app. Eerdere appversies ondersteunen dit niet.
+- Meldingen worden onafhankelijk van automatische updatecontroles of overgeslagen appupdates gecontroleerd bij openen, terugkeren, reconnect en ongeveer elke minuut tijdens actief gebruik. Bij een netwerkfout blijft de calculator werken. Geen pushnotificaties en geen tracking.
+- Een melding krijgt een uniek ID, type (Information, Warning of Update recommendation), titel, tekst, publicatiedatum en -tijd (CET/CEST), actieve status, optionele vervaldatum en optionele versiegrenzen. Platformselectie (iOS, Android en/of desktop) en versiecontrole gebeuren lokaal.
+- De pop-up is afzonderlijk van What’s New en de rondleiding. Geen stapeling van pop-ups: relevante nieuwe meldingen worden in één scrollbaar venster gebundeld. Gebruik de bestaande maximale vensterhoogte, vaste bovenpositie, huisstijl en vaste actieknoppen. Toon geen pop-up boven een bestaand dialoogvenster.
+- Gewone informatie en waarschuwingen krijgen OK, of Dismiss all bij meerdere meldingen. Bevestigde gewone meldingen worden permanent onthouden.
+- Relevante updateadviezen worden samengevoegd tot één overzicht van de redenen met Update app en Ignore. Update app gebruikt het bestaande handmatige updatemechanisme. Status- en foutmeldingen blijven in de servicepop-up en veranderen de IV-output of de status daarvan niet.
+- Ignore stelt de getoonde updateredenen 30 dagen uit; Dismiss all doet hetzelfde voor daarin opgenomen updateadviezen. Na de termijn verschijnt een reden opnieuw uitsluitend als deze nog actief en relevant is. Een nieuwe reden met een nieuw ID kan tussentijds meteen worden aangeboden.
+- Updateadviezen zijn alleen bedoeld voor belangrijke functionele problemen, bijvoorbeeld een onbereikbare knop of foutieve berekeningen, niet voor normale nieuwe features of cosmetische updates. Een advies mag geen update afdwingen of updatevoorkeuren wijzigen.
+- Help bevat een alleen-lezen Service Announcement Log, nieuwste eerst, met alle gepubliceerde meldingen voor alle platformen en versies, ook verlopen of ingetrokken meldingen. Toon datum, tijd, status, platform en versiegrenzen. Geen Update app- of Ignore-knoppen; lezen verandert geen meldingskeuzes.
+- Reset app verwijdert de lokale bevestigingen en uitsteltermijnen, waardoor nog actieve en toepasselijke meldingen opnieuw kunnen verschijnen.
+- Testmeldingen blijven uitsluitend op testbranches en worden vóór publieke uitrol verwijderd. Behoud de eerdere goedgekeurde build als archief.
+
+Status: functionele afspraken vastgelegd; publicatie van v1.8.7 wacht op uitdrukkelijk akkoord. De publieke app is nog v1.8.6 Build 11.
+
 ## Onderhoud
 
 Revisie 1 blijft leidend. Ontbrekende afspraken worden gaandeweg toegevoegd. Nieuwe afspraken en wijzigingen worden verwerkt in de documentatie; bij tegenstrijdigheden eerst bespreken welke afspraak voorrang krijgt. De oorspronkelijke documentatie vóór de reconstructie was niet volledig beschikbaar, maar alle 86 genummerde afspraken van de goedgekeurde reconstructie zijn opgenomen.
