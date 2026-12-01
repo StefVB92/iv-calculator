@@ -48,11 +48,17 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - Executed isolated JavaScript logic checks on actual extracted app and generator functions with mocked DOM nodes: 5 syntax/JSON checks, 1613 raid options, 6452 CP formula comparisons, 1613 weather checks, 1613 boss type-group comparisons against Build 1, 1614 mock UI assertions and 23 database assertions. Six fixed expected CP/weather cases passed. Ordinary, Mega, Primal and Shadow encounter stats/types unchanged versus Build 1. The generator was exercised with a synthetic upstream fixture derived from the embedded database, not a live upstream run; mapping-only revision, no-op regeneration, unchanged PvP rank index and rejection of invalid/missing targets confirmed. Added repeatable `node scripts/test-raid-catch-forms.mjs` (optional Build 1 HTML comparison).
 - Actual browser, visual/portrait/landscape, physical device, real database installation, and cumulative N01/N03 upgrade/PWA regression tests remain open. No user acceptance of Build 2 yet. FORCED=false; no public deployment. The Build 2 commit is preserved on test-v1.9.0.
 
+## User feedback – Build 2 (1 Dec 2026)
+- User reported “Lijkt goed” after testing Build 2. Record N02 as provisionally accepted for the observed results; no individual checklist confirmations, device or orientation specified. Real database installation, final visual/mobile and cumulative regression checks remain open.
+- Two additional observations reported during testing; user requests separate N-numbers. They extend the open audit from 19 to 21 findings. No app changes yet.
+- N20: Pokémon card type colours are missing in Light Mode (“in white”). Code confirms the generic light-theme button background has greater specificity than the .pvpCard type-tinted background; affects button cards shared by PvP Assistant, Rank 1 matches and Raid Assistant. Selected non-button cards may behave differently. Proposed scoped light-mode CSS fix preserving the original type palette, dark mode and contrast; verify all card variants. No visual reproduction in this session.
+- N21: Settings > Backup & restore uses a down arrow for Export app data and an up arrow for Import app data, confirmed in HTML. User requests adjustment. Proposed outward/up arrow for export, inward/down arrow for import, from the app's perspective; agree on final icon design before changing. No change to export/import behaviour.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
 | N01 | Critical | Build 1 implementation; simulated checks passed; desktop checklists completed without reported issues; mobile/PWA checks open |
-| N02 | High | Implemented in Build 2; isolated checks passed; desktop/visual/device and actual database checks open |
+| N02 | High | Build 2; isolated checks passed; user provisionally positive; final visual/device and actual database checks open |
 | N03 | High | Build 1 implementation; simulated and desktop same-build recovery checks passed; alternate-release, upgrade and mobile/PWA checks open |
 | N04 | High | Open – landscape update button with Rank 1 match |
 | N05 | Medium | Open |
@@ -70,5 +76,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N17 | Improvement | Open – separate design discussion |
 | N18 | Improvement | Open – separate design discussion |
 | N19 | Low | Open |
+| N20 | Low | Open – Pokémon type-tinted cards in Light Mode; user reported, CSS cause identified |
+| N21 | Low | Open – export/import arrow directions; user reported, markup confirmed |
 
-Accepted for desktop scenarios: 2/19 (provisional; no final acceptance). Implemented for testing: 3/19. B15: 0/5. Final report and new baseline only after explicit approval.
+Provisionally accepted: 3/21 (N01/N03 tested desktop scenarios; N02 user feedback, device/checklist unspecified; no final acceptance). Implemented for testing: 3/21. B15: 0/5. Final report and new baseline only after explicit approval.
