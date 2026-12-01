@@ -59,6 +59,11 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - For N21, user wants to explore nicer, more expressive export/import icons instead of simply reversing the existing arrows. Discuss visual alternatives matching the existing app style (e.g. outlined file/folder or tray with outward/inward arrow), ensure consistent Light/Dark appearance and unambiguous app-relative direction; no icon choice approved yet. Defer N21 to a later UI correction phase.
 - Build 2 app-code commit d48ae4e3ba66e5484c73614c868736923a69c220 is the next development basis, provisionally accepted from user feedback. All final regressions remain open. No live release approved. The idea board and B15 remain unchanged.
 
+## Build 3 – 1 Dec 2026 · 21:52 CET (test only)
+- User approved N08/N20 and app-wide identical type-label dimensions. Both assistants share normalized group search and unique form selection, with database-derived reversed and unparenthesized form names. Exact form search shows the matched form name and types and passes its ID to selection. Plain group names and Pokédex numbers retain the group default; ambiguous form matches retain the group selector. Existing result limit, rank calculations and N02 catch logic unchanged.
+- Light-theme Pokémon card background specificity corrected centrally. All type badges share 76 × 24 CSS px, 11 px text, 5 px corner radius and centred content. Existing raid damage icons and type palette retained; chips wrap where needed. No N21 change. Help and test-only release notes updated.
+- Isolated simulated search and render checks: {"syntax":4,"groupNames":1908,"dex":1908,"formNames":2680,"aliases":608,"partial":9,"ui":2680,"contrast":18,"css":5,"unchanged":12}. All 18 white-text badge colours meet 4.5:1 contrast. Existing raid regression script rerun: {"syntax":5,"forms":1613,"cpComparisons":6452,"weather":1613,"typeGroups":1613,"ui":1614,"db":23}; separately compared 12 source lines to Build 2. These are JavaScript/mock DOM and CSS source checks, not browser layout or physical tests. Real-browser theme, wrapping, mobile, database installation and cumulative PWA checks remain open. Added scripts/test-pokemon-search.mjs. N08/N20 implemented for testing, awaiting user acceptance; B15 0/5. No main/public DB changes.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
@@ -69,7 +74,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N05 | Medium | Open |
 | N06 | Medium | Open |
 | N07 | Medium | Open |
-| N08 | Medium | Open |
+| N08 | Medium | Build 3 implementation; simulated checks passed; awaiting user testing |
 | N09 | Medium | Open |
 | N10 | Medium | Open – preserve Unconfirmed; evidence required |
 | N11 | Low | Open |
@@ -81,7 +86,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N17 | Improvement | Open – separate design discussion |
 | N18 | Improvement | Open – separate design discussion |
 | N19 | Low | Open |
-| N20 | Low | Open – Pokémon type-tinted cards in Light Mode; user reported, CSS cause identified |
+| N20 | Low | Build 3 implementation; type tints and uniform labels; simulated checks passed; visual testing open |
 | N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
-Provisionally accepted: 3/21 (N01/N03 tested desktop scenarios; N02 user feedback, device/checklist unspecified; no final acceptance). Implemented for testing: 3/21. B15: 0/5. Final report and new baseline only after explicit approval.
+Provisionally accepted: 3/21 (N01/N03 tested desktop scenarios; N02 user feedback, device/checklist unspecified; no final acceptance). Implemented for testing: 5/21. B15: 0/5. Final report and new baseline only after explicit approval.
