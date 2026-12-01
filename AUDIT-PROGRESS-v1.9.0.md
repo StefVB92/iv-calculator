@@ -24,14 +24,22 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 ## User desktop browser test – Build 1 (1 Dec 2026)
 - User completed all eight N01 checklist steps: two tabs, both results preserved, duplicate grouped x2, reset in A, B restarted, fresh calculation did not resurrect old History. User reported all worked perfectly.
 - Additional observations: choosing Automatic updates in one tab after reset closed the initial preference question in the other tab; dismissing What have you missed? was also reflected in the other tab.
-- Desktop basic browser test passed. User subsequently replied “Klaar” after the additional eight-step checklist (export, individual deletion, clear History, import, disable/reenable History and calculate in the other tab). Interpreted as completion without reported issues; no individual results supplied. N03 real Cache Storage tests and physical phone/PWA tests remain open. No overall audit acceptance.
+- Desktop basic browser test passed. User subsequently replied “Klaar” after the additional eight-step checklist (export, individual deletion, clear History, import, disable/reenable History and calculate in the other tab). Interpreted as completion without reported issues; no individual results supplied. Physical phone/PWA tests remain open. No overall audit acceptance.
+
+## User desktop browser recovery tests – Build 1 (1 Dec 2026)
+- Actual Microsoft Edge DevTools / Cache Storage, isolated test build at commit e58337434220c653673d479d964a5dbab7ddda9a.
+- N03: selected index.html removed while online; user reported it returned and confirmed History, Dark Mode and update preference were retained.
+- N03: selected index.html removed offline with intact alias; user reported everything looked good.
+- N03: both index.html copies removed offline; screenshot confirms the recovery page, v1.9.0 Build 1, dark appearance, no verified replacement, Try again and the data-preservation text.
+- N03: after reconnect and Try again, user reported 'Ziet er goed uit' in response to the app reopening and data-preservation checklist. No issues reported.
+- Desktop same-build recovery checks completed successfully. Real-browser recovery to a different staged release, original historical source verification on production-equivalent setup, actual upgrade from v1.8.7, interrupted recovery and physical device/PWA checks remain open; the commit-pinned Githack URL does not reproduce an evolving release on one scope. No public-site destructive tests.
 
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
 | N01 | Critical | Build 1 implementation; simulated checks passed; desktop checklists completed without reported issues; mobile/PWA checks open |
 | N02 | High | Open – next separate correction |
-| N03 | High | Build 1 implementation; simulated checks passed; browser and user acceptance open |
+| N03 | High | Build 1 implementation; simulated and desktop same-build recovery checks passed; alternate-release, upgrade and mobile/PWA checks open |
 | N04 | High | Open – landscape update button with Rank 1 match |
 | N05 | Medium | Open |
 | N06 | Medium | Open |
@@ -49,4 +57,4 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N18 | Improvement | Open – separate design discussion |
 | N19 | Low | Open |
 
-Accepted: 0/19. Implemented for testing: 2/19. B15: 0/5. Final report and new baseline only after explicit approval.
+Accepted for desktop scenarios: 2/19 (provisional; no final acceptance). Implemented for testing: 2/19. B15: 0/5. Final report and new baseline only after explicit approval.
