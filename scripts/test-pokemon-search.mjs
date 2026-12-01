@@ -2,7 +2,7 @@
 // Mock DOM and CSS source assertions only; no real browser layout checks.
 import fs from 'node:fs';
 function runSearchTests(html,sw,baseline){
- const counts={syntax:0,groupNames:0,dex:0,formNames:0,aliases:0,partial:0,ui:0,contrast:0,css:0,unchanged:0};
+ const counts={syntax:0,groupNames:0,dex:0,formNames:0,aliases:0,partial:0,ui:0,contrast:0,css:0,unchanged:0,regional:0,ordinaryPreference:0,explicitVariants:0};
  const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
  const line=(s,p)=>{const l=s.split('\n').find(x=>x.startsWith(p));assert(l,'Missing '+p);return l};
  for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)){if(/application\/ld\+json/.test(m[1])){JSON.parse(m[2]);counts.syntax++}else if(!/\bsrc\s*=/.test(m[1])){new Function(m[2]);counts.syntax++}}
@@ -38,6 +38,39 @@ function runSearchTests(html,sw,baseline){
   }
  }
  assert(rt.pvpPreferredForm(raid.find(g=>g.name==='Necrozma'),'necrozma d')===null,'Ambiguous fusion');counts.partial++;
+
+ // Regression from the user's Build 3 screenshots: regional search must pick
+ // the same ordinary form in both assistants, even if it has a Shadow clone.
+ const regional=['alolan','galarian','hisuian','paldean'];
+ const raidByDex=new Map(raid.map(g=>[g.dex,g]));
+ for(const q of regional){
+  const pg=rt.pvpFindGroups(data.groups,q),rg=rt.pvpFindGroups(raid,q);
+  assert(pg.map(g=>g.dex).join(',')===rg.map(g=>g.dex).join(','),'Regional group ordering '+q);
+  for(const g of pg){
+   const f=rt.pvpPreferredForm(g,q),other=raidByDex.get(g.dex),rf=rt.pvpPreferredForm(other,q);
+   assert((f?.id||null)===(rf?.id||null),'Regional form parity '+g.name+' '+q);
+   let selected;const card=rt.pvpSearchCard(other,q,(group,id)=>{selected=id});card.onclick();
+   if(f){assert(selected===f.id&&card.querySelector('strong').textContent===f.name,'Regional card '+g.name);assert(card.children[2].children.map(x=>x.textContent.toLowerCase()).join(',')===f.types.join(','),'Regional types '+g.name)}
+   counts.regional++;
+  }
+ }
+ for(const g of data.groups){
+  const other=raidByDex.get(g.dex);
+  for(const f of g.forms){
+   const m=f.name.match(/\(([^()]+)\)$/);if(!m)continue;
+   const q=m[1].toLowerCase(),want=rt.pvpPreferredForm(g,q);
+   if(want){assert(rt.pvpPreferredForm(other,q)?.id===want.id,'Ordinary form preference '+g.name+' '+q);counts.ordinaryPreference++}
+  }
+ }
+ for(const g of raid)for(const f of g.forms.filter(f=>f.kind!=='normal')){
+  assert(rt.pvpPreferredForm(g,f.name)?.id===f.id,'Explicit raid variant '+f.name);
+  let selected;const card=rt.pvpSearchCard(g,f.name,(_,id)=>selected=id);card.onclick();
+  assert(selected===f.id&&card.querySelector('strong').textContent===f.name,'Explicit variant card '+f.name);counts.explicitVariants++;
+ }
+ for(const [name,id] of [['Diglett','diglett_alolan'],['Dugtrio','dugtrio_alolan'],['Exeggutor','exeggutor_alolan']]){
+  const g=raid.find(g=>g.name===name);assert(rt.pvpPreferredForm(g,'alolan')?.id===id,'Screenshot '+name);
+  assert(rt.pvpPreferredForm(g,'Shadow '+name+' (Alolan)')?.id===id+'__raid_shadow','Explicit Shadow '+name);counts.explicitVariants++;
+ }
  const contrast=(a,b)=>{const l=h=>[1,3,5].map((p,i)=>{const x=parseInt(h.slice(p,p+2),16)/255;return (x<=.04045?x/12.92:((x+.055)/1.055)**2.4)*[.2126,.7152,.0722][i]}).reduce((a,b)=>a+b);return (Math.max(l(a),l(b))+.05)/(Math.min(l(a),l(b))+.05)};
  for(const c of Object.values(rt.pvpColors)){assert(contrast(c,'#ffffff')>=4.5,'White label contrast '+c);counts.contrast++}
  for(const s of ['html[data-theme="light"] .pvpCard{background:var(--typeBg,#eee)}','flex:0 0 76px;width:76px;height:24px','font-size:11px;line-height:1;padding:0 4px;border-radius:5px','min-width:76px']){assert(html.includes(s),'CSS '+s);counts.css++}

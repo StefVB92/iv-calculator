@@ -64,6 +64,13 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - Light-theme Pokémon card background specificity corrected centrally. All type badges share 76 × 24 CSS px, 11 px text, 5 px corner radius and centred content. Existing raid damage icons and type palette retained; chips wrap where needed. No N21 change. Help and test-only release notes updated.
 - Isolated simulated search and render checks: {"syntax":4,"groupNames":1908,"dex":1908,"formNames":2680,"aliases":608,"partial":9,"ui":2680,"contrast":18,"css":5,"unchanged":12}. All 18 white-text badge colours meet 4.5:1 contrast. Existing raid regression script rerun: {"syntax":5,"forms":1613,"cpComparisons":6452,"weather":1613,"typeGroups":1613,"ui":1614,"db":23}; separately compared 12 source lines to Build 2. These are JavaScript/mock DOM and CSS source checks, not browser layout or physical tests. Real-browser theme, wrapping, mobile, database installation and cumulative PWA checks remain open. Added scripts/test-pokemon-search.mjs. N08/N20 implemented for testing, awaiting user acceptance; B15 0/5. No main/public DB changes.
 
+## User feedback – Build 3 (1 Dec 2026)
+- Actual desktop Edge screenshots show Light Mode type backgrounds and uniform chips in both assistants. User reported that a broad "alolan" search in PvP Assistant displays Alolan Diglett, Dugtrio and Exeggutor, but Raid Assistant shows their ordinary non-regional forms. User requested consistent behaviour and approved the targeted N08 refinement. No separate confirmation of other checklist items; N20 visual evidence limited to Light Mode search cards, final acceptance remains open.
+
+## Build 4 – 1 Dec 2026 · 22:05 CET (test only)
+- N08 refinement: exact form names retain precedence. For partial matches, ordinary Pokémon forms take precedence over matching raid-only Shadow/Mega/Primal variants; if no ordinary form matches, explicit or partial special-form searches remain available. Ambiguous ordinary matches still use the group default and form selector. Shared search function retained; no CSS/layout, calculation, data or N21 changes. Build 3 archived by its immutable commit de1c60dd228c591031231c0b6b422168f6524a2a.
+- Reran search checks, including new regional parity, ordinary preference and explicit raid variant regressions: {"syntax":4,"groupNames":1908,"dex":1908,"formNames":2680,"aliases":608,"partial":9,"ui":2680,"contrast":18,"css":5,"unchanged":12,"regional":54,"ordinaryPreference":138,"explicitVariants":549}. All CSS blocks byte-identical to Build 3. Raid regression rerun: {"syntax":5,"forms":1613,"cpComparisons":6452,"weather":1613,"typeGroups":1613,"ui":1614,"db":23}. These are isolated logic/mock DOM tests; actual Build 4 desktop/mobile and cumulative PWA checks remain open. No main/public DB changes, B15 0/5. Awaiting user acceptance.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
@@ -74,7 +81,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N05 | Medium | Open |
 | N06 | Medium | Open |
 | N07 | Medium | Open |
-| N08 | Medium | Build 3 implementation; simulated checks passed; awaiting user testing |
+| N08 | Medium | Build 4 refinement after desktop feedback; simulated checks passed; retest open |
 | N09 | Medium | Open |
 | N10 | Medium | Open – preserve Unconfirmed; evidence required |
 | N11 | Low | Open |
@@ -86,7 +93,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N17 | Improvement | Open – separate design discussion |
 | N18 | Improvement | Open – separate design discussion |
 | N19 | Low | Open |
-| N20 | Low | Build 3 implementation; type tints and uniform labels; simulated checks passed; visual testing open |
+| N20 | Low | Build 3 implementation; Light Mode desktop search card screenshots supplied; full visual/device testing open |
 | N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
 Provisionally accepted: 3/21 (N01/N03 tested desktop scenarios; N02 user feedback, device/checklist unspecified; no final acceptance). Implemented for testing: 5/21. B15: 0/5. Final report and new baseline only after explicit approval.
