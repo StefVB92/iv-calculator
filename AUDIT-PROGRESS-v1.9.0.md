@@ -86,7 +86,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N01 | Critical | Build 1 implementation; simulated checks passed; desktop checklists completed without reported issues; mobile/PWA checks open |
 | N02 | High | Build 2; isolated checks passed; user provisionally positive; final visual/device and actual database checks open |
 | N03 | High | Build 1 implementation; simulated and desktop same-build recovery checks passed; alternate-release, upgrade and mobile/PWA checks open |
-| N04 | High | Open – landscape update button with Rank 1 match |
+| N04 | High | Build 5 implemented; source checks passed; visual/device acceptance open |
 | N05 | Medium | Open |
 | N06 | Medium | Open |
 | N07 | Medium | Open |
@@ -105,4 +105,10 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N20 | Low | Build 3/4 provisionally accepted; Light Mode desktop screenshots supplied; full visual/device testing open |
 | N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
-Provisionally accepted: 5/21 (N01/N03 desktop scenarios; N02 and N08/N20 general user feedback; individual checklist/device results not all specified; no final acceptance). Implemented for testing: 5/21. B15: 0/5. Final report and new baseline only after explicit approval.
+Provisionally accepted: 5/21 (N01/N03 desktop scenarios; N02 and N08/N20 general user feedback; individual checklist/device results not all specified; no final acceptance). Implemented for testing: 6/21. B15: 0/5. Final report and new baseline only after explicit approval.
+
+## Build 5 – 1 Dec 2026 · 22:28 CET (test only)
+- User explicitly approved N04–N07 and the two-build split: N04 first, N05–N07 in Build 6 after the N04 check. All application text remains English; illustrative Dutch labels are not part of N07.
+- N04: only when both the Rank 1 link and update offer are visible in landscape at 540px or wider and 430px or shorter, share a row between the Rank 1 link and footer, put Update/Skip on the next full-width row, and permit vertical overflow with bottom safe-area clearance. No reduction of number-key sizes. Normal states preserve prior layout; exceptional short viewports can scroll. No change to calculation, update preferences, update installation, user data or public databases/feed.
+- Temporary test-only `?layout-test=1` on non-production origin exposes the existing Update/Skip row and intercepts its clicks with an English test notice, without installing or skipping. Remove this harness before public release. The normal commit-pinned link has no simulated offer. This is a layout simulation, not an actual available release or worker upgrade.
+- Source checks: parsed 3 HTML script/JSON blocks plus service worker; verified VERSION/BUILD alignment, FORCED=false and exact reversal of the scoped HTML and worker edits back to Build 4. No real browser measurements or physical device tests in this commit; small-screen, safe-area, browser chrome, simultaneous status and ordinary layout visual checks remain open. No main/public DB changes; B15 0/5. Awaiting user acceptance.
