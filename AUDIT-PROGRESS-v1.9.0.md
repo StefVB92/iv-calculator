@@ -89,7 +89,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N04 | High | Build 6 provisionally accepted; five-item user checklist completed; final cumulative device/PWA checks open |
 | N05 | Medium | Build 7 implemented; isolated lifecycle/offer checks passed; actual PWA upgrade tests open |
 | N06 | Medium | Historical limitation documented; actual v1.8.1 to v1.9.0 migration regression open |
-| N07 | Medium | Build 8 revision refinement; Build 7 user tests passed; Build 8 acceptance and actual feed tests open |
+| N07 | Medium | Build 8 provisionally accepted; all four user revision-preview steps passed; actual HTTP feed and cumulative regressions open |
 | N08 | Medium | Build 4 provisionally accepted; simulated checks passed; final regressions open |
 | N09 | Medium | Open |
 | N10 | Medium | Open – preserve Unconfirmed; evidence required |
@@ -105,7 +105,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N20 | Low | Build 3/4 provisionally accepted; Light Mode desktop screenshots supplied; full visual/device testing open |
 | N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
-Provisionally accepted: 6/21 (N01/N03 desktop scenarios; N02 and N08/N20 general user feedback; individual checklist/device results not all specified; no final acceptance). Implemented for testing: 8/21; N06 documented separately, pending historical upgrade test. B15: 0/5. Final report and new baseline only after explicit approval.
+Provisionally accepted: 7/21 (N01/N02/N03/N04/N07/N08/N20; device coverage incomplete; no final audit acceptance). Implemented for testing: 8/21; N06 documented separately, pending historical upgrade test. B15: 0/5. Final report and new baseline only after explicit approval.
 
 ## Build 5 – 1 Dec 2026 · 22:28 CET (test only)
 - User explicitly approved N04–N07 and the two-build split: N04 first, N05–N07 in Build 6 after the N04 check. All application text remains English; illustrative Dutch labels are not part of N07.
@@ -132,3 +132,7 @@ Provisionally accepted: 6/21 (N01/N03 desktop scenarios; N02 and N08/N20 general
 - Test-only ?announcement-test=revision: dismiss both initial revision-1 announcements; after 15s minor edits at revision 1 stay dismissed; after 35s the same IDs with revision 2 reappear. Prior previews retained; remove all test harnesses before release.
 - Executed 4 syntax/JSON checks and 67 isolated JavaScript assertions, including prior lifecycle/offer/decision regressions and revision/default/validation/stale-write tests. Exact reversal to Build 7 outside approved changes; worker only BUILD advanced; FORCED=false. No actual browser/HTTP/PWA upgrade tested here. B15 0/5. No public release.
 - New future idea I07: small status label in Service Announcement Log. Exact status semantics (e.g. active/ended or user-specific state), placement, colours and appearance to be discussed later; no UI change in v1.9.0. I06 retains first post-audit priority. I01–I06 unchanged.
+
+## Build 8 user acceptance (1 Dec 2026)
+- User confirmed “Yes gelukt” with all four revision-test checklist items checked: initial Dismiss all, no repeat for minor edit at 15s, same IDs reappear at revision 2 at 35s, and acknowledgement of revised messages. N07 provisionally accepted for the simulated feed scenario. Build 7 preview tests were also reported successful. Actual HTTP-feed changes, physical-device coverage and final regressions remain open.
+- Build 8 app-code commit cb35f267c493edea9fe64740b38a56df562d497e is the accepted basis for the next phase. Commit-pinned ZIP archive retained; separately named local ZIP not confirmed. N05 implemented with isolated checks, N06 documented; actual PWA/historical migration tests remain outstanding, not claimed accepted. Total treated 9/21, implemented 8/21, provisionally accepted 7/21. B15 0/5. I07 recorded on project-docs at 1451d3eb8f8769d99644a4f24252cafee1a95780. I06 first after audit. Suggested next phase N09–N11 (Level Up Calculator), subject to user agreement; N10 requires sourced evidence and preservation of uncertainty labels. No public release authorized.
