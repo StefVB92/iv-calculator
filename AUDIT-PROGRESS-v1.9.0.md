@@ -24,12 +24,12 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 ## User desktop browser test – Build 1 (1 Dec 2026)
 - User completed all eight N01 checklist steps: two tabs, both results preserved, duplicate grouped x2, reset in A, B restarted, fresh calculation did not resurrect old History. User reported all worked perfectly.
 - Additional observations: choosing Automatic updates in one tab after reset closed the initial preference question in the other tab; dismissing What have you missed? was also reflected in the other tab.
-- Desktop basic browser test passed. Cross-tab import, individual deletion, clear history and disabling History still require targeted browser tests. N03 real Cache Storage tests and physical phone/PWA tests remain open. No overall audit acceptance.
+- Desktop basic browser test passed. User subsequently replied “Klaar” after the additional eight-step checklist (export, individual deletion, clear History, import, disable/reenable History and calculate in the other tab). Interpreted as completion without reported issues; no individual results supplied. N03 real Cache Storage tests and physical phone/PWA tests remain open. No overall audit acceptance.
 
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
-| N01 | Critical | Build 1 implementation; simulated and first user desktop checks passed; remaining targeted and mobile checks open |
+| N01 | Critical | Build 1 implementation; simulated checks passed; desktop checklists completed without reported issues; mobile/PWA checks open |
 | N02 | High | Open – next separate correction |
 | N03 | High | Build 1 implementation; simulated checks passed; browser and user acceptance open |
 | N04 | High | Open – landscape update button with Rank 1 match |
