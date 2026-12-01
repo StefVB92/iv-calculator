@@ -38,6 +38,38 @@ function runTests(html,worker,json){
  out.levelSetView("extended",false);check(rows.every(r=>!r.tr.hidden),"ui","extended");
  out.levelSetView("simple",false);check(rows.filter(r=>r.simple).every(r=>!r.tr.hidden)&&rows.filter(r=>!r.simple).every(r=>r.tr.hidden),"ui","simple");
  check(html.includes("const BUILD=9;")&&worker.includes("const BUILD=9;")&&worker.includes("const FORCED=false;"),"regression","build alignment");
+
+ const customRow=out.levelRows.find(r=>r.custom);
+ const walk=e=>[e,...e.children.flatMap(walk)];
+ const custom=walk($("levelCategories")).find(e=>e.attrs["aria-describedby"]==="levelCustomError");
+ check(!!custom&&!!customRow.customError,"ui","custom input");
+ $("levelXP").value="1.000";out.levelRender();
+ out.levelSetView("extended",false);
+ custom.value="12.5";custom.oninput();
+ check(customRow.xp===0&&!customRow.customError.hidden&&customRow.normal.textContent==="—","ui","custom invalid");
+ out.levelSetView("simple",false);
+ check(customRow.customError.hidden,"ui","custom error hidden in Simple");
+ out.levelSetView("extended",false);
+ check(!customRow.customError.hidden,"ui","custom error restored in Extended");
+ custom.value="1.500";custom.oninput();
+ check(customRow.xp===1500&&customRow.customError.hidden,"ui","custom valid");
+ custom.value="0";custom.oninput();
+ check(customRow.xp===0&&!customRow.customError.hidden,"ui","custom minimum");
+ custom.value="1.000.000.001";custom.oninput();
+ check(customRow.xp===0&&!customRow.customError.hidden,"ui","custom maximum");
+ custom.value="1.000";custom.oninput();
+ const legacy=clone();legacy.schema=1;legacy.version=99;
+ storage.set("iv-calculator-xp-db-v1-cache",JSON.stringify(legacy));out.xpRestore();
+ check(out.getCurrent().version===4&&storage.has("iv-calculator-xp-db-v1-cache"),"validation","legacy storage ignored but retained");
+ storage.set(out.XP_CACHE_KEY,JSON.stringify(legacy));out.xpRestore();
+ check(out.getCurrent().version===4,"validation","legacy schema rejected in new storage");
+ const same=clone();same.actions["Primal raid"].xp=999;storage.set(out.XP_CACHE_KEY,JSON.stringify(same));out.xpRestore();
+ check(out.getCurrent().version===4,"validation","changed same-revision cache rejected");
+ const older=clone();older.version=2;storage.set(out.XP_CACHE_KEY,JSON.stringify(older));out.xpRestore();
+ check(out.getCurrent().version===4,"validation","older cache rejected");
+ const next=clone();next.version=5;next.actions["Primal raid"].xp=12000;storage.set(out.XP_CACHE_KEY,JSON.stringify(next));out.xpRestore();
+ check(out.getCurrent().version===5&&rows.find(r=>r.name==="Primal raid").xp===12000,"validation","new cache accepted");
+
  return stats;
 }
 console.log(JSON.stringify(runTests(fs.readFileSync('index.html','utf8'),fs.readFileSync('sw.js','utf8'),fs.readFileSync('xp-database-v2.json','utf8'))));
