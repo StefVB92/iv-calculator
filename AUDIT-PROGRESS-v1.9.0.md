@@ -86,10 +86,10 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N01 | Critical | Build 1 implementation; simulated checks passed; desktop checklists completed without reported issues; mobile/PWA checks open |
 | N02 | High | Build 2; isolated checks passed; user provisionally positive; final visual/device and actual database checks open |
 | N03 | High | Build 1 implementation; simulated and desktop same-build recovery checks passed; alternate-release, upgrade and mobile/PWA checks open |
-| N04 | High | Build 6 alignment refinement; Build 5 screenshot shows visible update actions; awaiting Build 6 visual acceptance |
-| N05 | Medium | Open |
-| N06 | Medium | Open |
-| N07 | Medium | Open |
+| N04 | High | Build 6 provisionally accepted; five-item user checklist completed; final cumulative device/PWA checks open |
+| N05 | Medium | Build 7 implemented; isolated lifecycle/offer checks passed; actual PWA upgrade tests open |
+| N06 | Medium | Historical limitation documented; actual v1.8.1 to v1.9.0 migration regression open |
+| N07 | Medium | Build 7 implemented; isolated decision/content checks passed; visual and actual feed tests open |
 | N08 | Medium | Build 4 provisionally accepted; simulated checks passed; final regressions open |
 | N09 | Medium | Open |
 | N10 | Medium | Open – preserve Unconfirmed; evidence required |
@@ -105,7 +105,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N20 | Low | Build 3/4 provisionally accepted; Light Mode desktop screenshots supplied; full visual/device testing open |
 | N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
-Provisionally accepted: 5/21 (N01/N03 desktop scenarios; N02 and N08/N20 general user feedback; individual checklist/device results not all specified; no final acceptance). Implemented for testing: 6/21. B15: 0/5. Final report and new baseline only after explicit approval.
+Provisionally accepted: 6/21 (N01/N03 desktop scenarios; N02 and N08/N20 general user feedback; individual checklist/device results not all specified; no final acceptance). Implemented for testing: 8/21; N06 documented separately, pending historical upgrade test. B15: 0/5. Final report and new baseline only after explicit approval.
 
 ## Build 5 – 1 Dec 2026 · 22:28 CET (test only)
 - User explicitly approved N04–N07 and the two-build split: N04 first, N05–N07 in Build 6 after the N04 check. All application text remains English; illustrative Dutch labels are not part of N07.
@@ -117,3 +117,11 @@ Provisionally accepted: 5/21 (N01/N03 desktop scenarios; N02 and N08/N20 general
 - User supplied a landscape browser screenshot showing 0/15/14, 156 Rank 1 matches, fully visible Update/Skip and the compact footer. User noted Add me/Share jump horizontally when the compact layout activates. User approved a stable landscape layout: Rank 1 left, Add me/Share right in every state, separate update row only when present, portrait unchanged. N05–N07 move to Build 7 after N04 acceptance.
 - Build 6 replaces only the N04 CSS block and advances synchronized build metadata and test notes. Both footer states share grid row 4, Rank 1 left, sharing links right; update actions always row 5 when visible. Wrapping and vertical overflow remain possible for constrained viewports. No functional update, data, or portrait change. Existing temporary layout-test harness retained, remove before public release.
 - Parsed 3 HTML script/JSON blocks plus worker; exact reversal to Build 5 passed; FORCED=false. No actual browser geometry or device test of Build 6 performed here. User screenshot is evidence for Build 5 only. All other pending N04 checks remain open, awaiting acceptance. B15 0/5. No public release.
+
+## Build 6 user acceptance and Build 7 – 1 Dec 2026 · 22:47 CET (test only)
+- User replied “oke” following the Build 6 acceptance checklist; all five checklist items were checked (landscape without/with Rank 1, reset, simulated update, portrait). N04 provisionally accepted; individual devices/themes not specified. Final cumulative mobile and real update checks remain open. Build 6 commit 57186350431ab329d251cce8528221e319e45a35 preserved.
+- N05: explicit service-worker update discovery on registration/open, visible return, focus (throttled), and reconnect, including manual mode. Uses existing serialized check, current-release pin, candidate selection, same-version forced-higher-build gate, modal deferral and retry protections. Ordinary releases can be staged by the browser but are not offered/selected by manual-mode discovery. No periodic network check in manual mode; existing pending-hotfix refresh retained. Database preferences, skip decisions and installation protocol unchanged.
+- N06: known historical limitation: “If you are updating from v1.8.1 and the app refreshes without installing the new version, tap Update app in Settings once more.” No retroactive fix possible; no new compatibility code or permanent in-app Help note. Repeat actual v1.8.1 → v1.9.0 upgrade with legacy History, theme, preference and IV output migration before closure; carry this technical note into the final audit documentation. Three original attempts needed two taps; no new historical migration run in this build.
+- N07: compare visible content (ID, type, title, message, publication date) rather than IDs alone. Refresh open dialog in place, keeping scroll position, status and surviving focus; restore focus to remaining action if necessary. Reconcile deferred changes after update action ends. Shared-state decision sync uses same reconciliation. Acknowledgement and 30-day postponement remain ID-based; use a new ID for a new reason or information-to-update type change. Feed validation, cache-on-success, failure retention, version/platform filters and grouping remain. Help log description updated; all app text English.
+- Test-only `?announcement-test=edit` and `?announcement-test=decisions` work only on raw.githack.com. Simulated feed changes 15 and 35 seconds after the first announcement opens; edit scenario changes duration from 30 to 60 minutes then withdraws; decisions scenario corrects two existing IDs then adds a new ID. Test uses actual annCheck/validation/render/decision path, but no HTTP feed and no feed-cache writes; unique test IDs can persist in Githack-only local decisions. Remove harness and original N04 preview harness before public release. Public feed unchanged.
+- Executed 4 syntax/JSON checks and 41 isolated JavaScript assertions using extracted actual lifecycle, offer and decision functions with mocked registration/DOM/reload/render. Added repeatable `node scripts/test-updates-announcements.mjs`. Exact reversal to Build 6 verified outside approved HTML patches; worker only BUILD advanced; FORCED=false. No real service-worker update, browser layout, HTTP feed change or historical migration performed here; physical and cumulative PWA tests remain open. Awaiting user acceptance. Main/public database branches unchanged; B15 0/5.
