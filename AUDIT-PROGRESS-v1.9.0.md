@@ -86,7 +86,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N01 | Critical | Build 1 implementation; simulated checks passed; desktop checklists completed without reported issues; mobile/PWA checks open |
 | N02 | High | Build 2; isolated checks passed; user provisionally positive; final visual/device and actual database checks open |
 | N03 | High | Build 1 implementation; simulated and desktop same-build recovery checks passed; alternate-release, upgrade and mobile/PWA checks open |
-| N04 | High | Build 5 implemented; source checks passed; visual/device acceptance open |
+| N04 | High | Build 6 alignment refinement; Build 5 screenshot shows visible update actions; awaiting Build 6 visual acceptance |
 | N05 | Medium | Open |
 | N06 | Medium | Open |
 | N07 | Medium | Open |
@@ -112,3 +112,8 @@ Provisionally accepted: 5/21 (N01/N03 desktop scenarios; N02 and N08/N20 general
 - N04: only when both the Rank 1 link and update offer are visible in landscape at 540px or wider and 430px or shorter, share a row between the Rank 1 link and footer, put Update/Skip on the next full-width row, and permit vertical overflow with bottom safe-area clearance. No reduction of number-key sizes. Normal states preserve prior layout; exceptional short viewports can scroll. No change to calculation, update preferences, update installation, user data or public databases/feed.
 - Temporary test-only `?layout-test=1` on non-production origin exposes the existing Update/Skip row and intercepts its clicks with an English test notice, without installing or skipping. Remove this harness before public release. The normal commit-pinned link has no simulated offer. This is a layout simulation, not an actual available release or worker upgrade.
 - Source checks: parsed 3 HTML script/JSON blocks plus service worker; verified VERSION/BUILD alignment, FORCED=false and exact reversal of the scoped HTML and worker edits back to Build 4. No real browser measurements or physical device tests in this commit; small-screen, safe-area, browser chrome, simultaneous status and ordinary layout visual checks remain open. No main/public DB changes; B15 0/5. Awaiting user acceptance.
+
+## Build 5 feedback and Build 6 – 1 Dec 2026 · 22:41 CET (test only)
+- User supplied a landscape browser screenshot showing 0/15/14, 156 Rank 1 matches, fully visible Update/Skip and the compact footer. User noted Add me/Share jump horizontally when the compact layout activates. User approved a stable landscape layout: Rank 1 left, Add me/Share right in every state, separate update row only when present, portrait unchanged. N05–N07 move to Build 7 after N04 acceptance.
+- Build 6 replaces only the N04 CSS block and advances synchronized build metadata and test notes. Both footer states share grid row 4, Rank 1 left, sharing links right; update actions always row 5 when visible. Wrapping and vertical overflow remain possible for constrained viewports. No functional update, data, or portrait change. Existing temporary layout-test harness retained, remove before public release.
+- Parsed 3 HTML script/JSON blocks plus worker; exact reversal to Build 5 passed; FORCED=false. No actual browser geometry or device test of Build 6 performed here. User screenshot is evidence for Build 5 only. All other pending N04 checks remain open, awaiting acceptance. B15 0/5. No public release.
