@@ -41,11 +41,18 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - For the audit, keep the same cumulative test branch and sequential builds. Next conversation: `IV Calculator v1.9.0 – Raid Assistant (N02)`. N02 gets a separate correction/build; N08 may follow after agreement, not bundled silently.
 - Build 1 app-code commit e58337434220c653673d479d964a5dbab7ddda9a is accepted as the next development basis, subject to outstanding upgrade, alternate-release recovery and mobile/PWA checks. Later commits on this branch record documentation only. No live release approved.
 
+## Build 2 – 1 Dec 2026 · 21:31 CET (test only)
+- N02 approved for implementation by the user. Raid-only catch mapping for Black/White Kyurem, Dawn Wings/Dusk Mane Necrozma, Crowned Sword Zacian and Crowned Shield Zamazenta. Catch CP, minimum CP and weather use the encounter; weaknesses, resistances and neutral damage use the boss.
+- Conditional `Catch form: <name>` text between the form selector and perfect CP line, also for existing Mega/Primal encounters; hidden for unchanged and Shadow forms. Help updated.
+- Explicit ID mappings in the app and generator. Schema 1 and older/cached databases remain compatible through app fallback. The generator writes and preserves catchId metadata; missing targets, conflicting mappings and chains are rejected. Shadow clones do not inherit normal boss exceptions. The new generator does not publish to the public database branch during this test phase. A metadata-only future generator run after the eventual approved release can create a new database revision. No change to the PvP engine or rank index, user data logic, existing recovery logic, public feed, main, public databases or idea board.
+- Executed isolated JavaScript logic checks on actual extracted app and generator functions with mocked DOM nodes: 5 syntax/JSON checks, 1613 raid options, 6452 CP formula comparisons, 1613 weather checks, 1613 boss type-group comparisons against Build 1, 1614 mock UI assertions and 23 database assertions. Six fixed expected CP/weather cases passed. Ordinary, Mega, Primal and Shadow encounter stats/types unchanged versus Build 1. The generator was exercised with a synthetic upstream fixture derived from the embedded database, not a live upstream run; mapping-only revision, no-op regeneration, unchanged PvP rank index and rejection of invalid/missing targets confirmed. Added repeatable `node scripts/test-raid-catch-forms.mjs` (optional Build 1 HTML comparison).
+- Actual browser, visual/portrait/landscape, physical device, real database installation, and cumulative N01/N03 upgrade/PWA regression tests remain open. No user acceptance of Build 2 yet. FORCED=false; no public deployment. The Build 2 commit is preserved on test-v1.9.0.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
 | N01 | Critical | Build 1 implementation; simulated checks passed; desktop checklists completed without reported issues; mobile/PWA checks open |
-| N02 | High | Open – next separate correction |
+| N02 | High | Implemented in Build 2; isolated checks passed; desktop/visual/device and actual database checks open |
 | N03 | High | Build 1 implementation; simulated and desktop same-build recovery checks passed; alternate-release, upgrade and mobile/PWA checks open |
 | N04 | High | Open – landscape update button with Rank 1 match |
 | N05 | Medium | Open |
@@ -64,4 +71,4 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N18 | Improvement | Open – separate design discussion |
 | N19 | Low | Open |
 
-Accepted for desktop scenarios: 2/19 (provisional; no final acceptance). Implemented for testing: 2/19. B15: 0/5. Final report and new baseline only after explicit approval.
+Accepted for desktop scenarios: 2/19 (provisional; no final acceptance). Implemented for testing: 3/19. B15: 0/5. Final report and new baseline only after explicit approval.

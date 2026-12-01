@@ -1,5 +1,23 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+/* Raid boss -> encounter form. Keep this list aligned with the database generator. */
+const RAID_CATCH_EXCEPTIONS=new Map([
+ ['kyurem_black','kyurem'],['kyurem_white','kyurem'],
+ ['necrozma_dawn_wings','necrozma'],['necrozma_dusk_mane','necrozma'],
+ ['zacian_crowned_sword','zacian_hero'],['zamazenta_crowned_shield','zamazenta_hero']
+]);
+function raidCatchMappings(groups){
+ const ids=new Map(groups.flatMap(g=>g.forms.map(f=>[f.id,g.dex]))),mappings=new Map();
+ for(const [id,target] of RAID_CATCH_EXCEPTIONS){if(!ids.has(id)||ids.get(target)!==ids.get(id))throw Error('Missing raid catch form: '+id)}
+ for(const g of groups)for(const f of g.forms){
+  const expected=RAID_CATCH_EXCEPTIONS.get(f.id);
+  if(Object.hasOwn(f,'catchId')&&(typeof f.catchId!=='string'||(expected&&f.catchId!==expected)))throw Error('Invalid raid catch mapping: '+f.id);
+  const target=f.catchId??expected;
+  if(target!==undefined){if(target===f.id||!target||ids.get(target)!==g.dex)throw Error('Invalid raid catch target: '+f.id);mappings.set(f.id,target)}
+ }
+ for(const [id,target] of mappings)if(mappings.has(target))throw Error('Chained raid catch mapping: '+id);
+ return mappings;
+}
 const DB_TYPES=new Set('normal fire water electric grass ice fighting poison ground flying psychic bug rock ghost dragon dark steel fairy'.split(' '));
 function validateDatabase(db,baseline){
  if(!db||db.schema!==1||!Number.isSafeInteger(db.version)||db.version<1||typeof db.simulated!=='boolean')throw Error('Unsupported database format');
@@ -9,6 +27,7 @@ function validateDatabase(db,baseline){
  const ids=new Map(),dexes=new Set();function types(t){return Array.isArray(t)&&t.length>=1&&t.length<=2&&new Set(t).size===t.length&&t.every(x=>DB_TYPES.has(x))}
  for(const g of d.groups){if(!Number.isInteger(g.dex)||g.dex<1||dexes.has(g.dex)||typeof g.name!=='string'||!g.name.trim()||!Array.isArray(g.forms)||!g.forms.length)throw Error('Invalid Pokémon group');dexes.add(g.dex);for(const f of g.forms){if(typeof f.id!=='string'||!f.id||ids.has(f.id)||typeof f.name!=='string'||!f.name.trim()||!Array.isArray(f.stats)||f.stats.length!==3||!f.stats.every(v=>Number.isInteger(v)&&v>0&&v<=1000)||!types(f.types)||typeof f.shadow!=='boolean')throw Error('Invalid Pokémon form');ids.set(f.id,g.dex)}}
  if(ids.size<baseline.data.groups.reduce((n,g)=>n+g.forms.length,0)*.95)throw Error('Incomplete form data');
+ raidCatchMappings(d.groups);
  for(const cap of [500,1500,2500]){const index=d.rank1?.[cap];if(!index||typeof index!=='object'||Array.isArray(index))throw Error('Missing PvP index');const covered=new Set();for(const [k,list] of Object.entries(index)){if(!/^\d+$/.test(k)||Number(k)>4095||!Array.isArray(list)||!list.length||new Set(list).size!==list.length||list.some(id=>!ids.has(id)))throw Error('Invalid PvP index');list.forEach(id=>covered.add(id))}if(covered.size!==ids.size)throw Error('Incomplete PvP index')}
  if(!Array.isArray(db.megaForms)||db.megaForms.length<baseline.megaForms.length*.95)throw Error('Incomplete Mega database');const extra=new Set();for(const f of db.megaForms){if(typeof f.id!=='string'||!f.id||ids.has(f.id)||extra.has(f.id)||typeof f.name!=='string'||!f.name.trim()||!['mega','primal'].includes(f.kind)||ids.get(f.catchId)!==f.dex||!types(f.types))throw Error('Invalid Mega form');extra.add(f.id)}
  return db;
@@ -47,8 +66,10 @@ function buildDatabase(old,gm,pokemonJS,source){
  const cosmeticPikachu=new Set(['pikachu_5th_anniversary','pikachu_flying','pikachu_horizons','pikachu_kariyushi','pikachu_libre','pikachu_pop_star','pikachu_rock_star','pikachu_shaymin']);
  for(const p of gm.pokemon){if(p.released!==true||p.tags?.includes('mega')||p.tags?.includes('shadow')||cosmeticPikachu.has(p.speciesId))continue;
  const f={id:p.speciesId,name:p.speciesName,stats:[p.baseStats.atk,p.baseStats.def,p.baseStats.hp],types:p.types.filter(t=>t!=='none'),shadow:shadow.has(p.speciesId)};
+ const catchId=RAID_CATCH_EXCEPTIONS.get(f.id)??previous.get(f.id)?.catchId;if(catchId!==undefined)f.catchId=catchId;
  if(!groups.has(p.dex))groups.set(p.dex,{dex:p.dex,name:old.data.groups.find(g=>g.dex===p.dex)?.name||p.speciesName.split(' (')[0],forms:[]});groups.get(p.dex).forms.push(f)}
  const list=[...groups.values()].sort((a,b)=>a.dex-b.dex);for(const g of list){const prev=old.data.groups.find(x=>x.dex===g.dex);const order=new Map((prev?.forms||[]).map((f,i)=>[f.id,i]));g.forms.sort((a,b)=>(order.get(a.id)??1e6)-(order.get(b.id)??1e6)||a.name.localeCompare(b.name))}
+ raidCatchMappings(list);
  const ids=new Map(list.flatMap(g=>g.forms.map(f=>[f.id,g])));for(const id of previous.keys())if(!ids.has(id))throw Error('Existing form disappeared: '+id);
  const megaForms=[];for(const p of gm.pokemon.filter(p=>p.released===true&&p.tags?.includes('mega'))){const catchId=p.speciesId.replace(/_(mega(?:_[xyz])?|primal)$/,'');const group=ids.get(catchId),suffix=p.speciesName.match(/\((Mega(?: [XYZ])?|Primal)\)$/)?.[1];if(!group||group.dex!==p.dex||!suffix)throw Error('Unsupported Mega/Primal catch mapping: '+p.speciesId);megaForms.push({id:p.speciesId,name:suffix==='Primal'?'Primal '+group.name:'Mega '+group.name+(suffix.length>4?suffix.slice(4):''),types:p.types.filter(t=>t!=='none'),catchId,dex:p.dex,kind:suffix==='Primal'?'primal':'mega'})}
  const byId=new Map(megaForms.map(f=>[f.id,f]));for(const f of old.megaForms)if(!byId.has(f.id))throw Error('Existing Mega disappeared: '+f.id);
