@@ -54,6 +54,11 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - N20: Pokémon card type colours are missing in Light Mode (“in white”). Code confirms the generic light-theme button background has greater specificity than the .pvpCard type-tinted background; affects button cards shared by PvP Assistant, Rank 1 matches and Raid Assistant. Selected non-button cards may behave differently. Proposed scoped light-mode CSS fix preserving the original type palette, dark mode and contrast; verify all card variants. No visual reproduction in this session.
 - N21: Settings > Backup & restore uses a down arrow for Export app data and an up arrow for Import app data, confirmed in HTML. User requests adjustment. Proposed outward/up arrow for export, inward/down arrow for import, from the app's perspective; agree on final icon design before changing. No change to export/import behaviour.
 
+## Agreed next phase – 1 Dec 2026
+- User agrees to combine N08 (wrong PvP search form selection) and N20 (type-tinted Pokémon cards in Light Mode) in Build 3, in a new regular ChatGPT conversation titled `IV Calculator v1.9.0 – Pokémon Search & Appearance (N08, N20)`. Discuss exact implementation first, then obtain approval before modifying code.
+- For N21, user wants to explore nicer, more expressive export/import icons instead of simply reversing the existing arrows. Discuss visual alternatives matching the existing app style (e.g. outlined file/folder or tray with outward/inward arrow), ensure consistent Light/Dark appearance and unambiguous app-relative direction; no icon choice approved yet. Defer N21 to a later UI correction phase.
+- Build 2 app-code commit d48ae4e3ba66e5484c73614c868736923a69c220 is the next development basis, provisionally accepted from user feedback. All final regressions remain open. No live release approved. The idea board and B15 remain unchanged.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
@@ -77,6 +82,6 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N18 | Improvement | Open – separate design discussion |
 | N19 | Low | Open |
 | N20 | Low | Open – Pokémon type-tinted cards in Light Mode; user reported, CSS cause identified |
-| N21 | Low | Open – export/import arrow directions; user reported, markup confirmed |
+| N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
 Provisionally accepted: 3/21 (N01/N03 tested desktop scenarios; N02 user feedback, device/checklist unspecified; no final acceptance). Implemented for testing: 3/21. B15: 0/5. Final report and new baseline only after explicit approval.
