@@ -283,7 +283,7 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 
 ## Ideeënbord – toekomstige updates
 
-Bijgewerkt: 30 november 2026. Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
+Bijgewerkt: 1 december 2026. Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
 
 | ID | Idee | Gewenste inhoud / eerste scope | Status |
 |---|---|---|---|
@@ -292,6 +292,7 @@ Bijgewerkt: 30 november 2026. Dit is een backlog van ideeën, geen goedgekeurde 
 | I03 | Team GO Rocket boss line-up | Actuele line-ups van Arlo, Cliff, Sierra en Giovanni. Databronnen, actualisering en eventuele counters nog bespreken. | Idee |
 | I04 | Raid Assistant – Recommended counters | Eerder uitgesteld idee: aanbevolen Pokémon en movesets tegen raidbosses. Berekeningsmethode, benodigde gegevens en exacte scope nog bespreken. | Uitgesteld / idee |
 | I05 | Kort splash screen | Kort tonen bij heropenen na force close of na langere tijd zonder gebruik. Duur, vormgeving en inactiviteitsgrens nog bespreken. | Idee |
+| I06 | History direct op het hoofdscherm | History uit het Menu halen en rechtstreeks bereikbaar maken naast Menu. Portrait: History links en Menu rechts op dezelfde rij. Landscape: History naast Menu, links van het Output-vak. Schetsen van de gebruiker (1 december 2026) zijn richtinggevend voor de plaatsing; kleur, iconen, afmetingen, exacte layout en gedrag bij uitgeschakelde History nog bespreken. Geen implementatie in de lopende v1.9.0-audit. | Idee |
 
 ### Technische opvolgpunten (geen nieuwe functies)
 
