@@ -76,6 +76,10 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - Accepted app-code basis for the next phase: v1.9.0 Build 4, b8e64b7313c3b5ffa6a9159041d92f66c4f2c62c. Archive: https://github.com/StefVB92/iv-calculator/archive/b8e64b7313c3b5ffa6a9159041d92f66c4f2c62c.zip. Named local ZIP not yet confirmed.
 - User proposed future idea I06: move History out of Menu onto the main calculator, alongside Menu. Portrait: History left, Menu right on one row; landscape: History next to Menu, before Output. Sketch colour is not binding. Exact design, layout constraints and disabled-history behaviour to be discussed before implementation. This is an idea, not a new audit finding; keep outside v1.9.0. I01–I05 unchanged.
 
+## Agreed next phase and post-audit priority (1 Dec 2026)
+- User approved grouping N04–N07 for the next regular conversation: `IV Calculator v1.9.0 – Updates & Service Announcements (N04–N07)`. Discuss exact solutions before implementation. Build 4 remains the accepted app-code basis; next test build is Build 5. No public release approved.
+- I06 (History shortcut) is the user's first development priority after the audit is closed and the public quality update is approved. It remains outside v1.9.0; exact design still requires discussion and approval. I01–I05 unchanged.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
