@@ -71,6 +71,11 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - N08 refinement: exact form names retain precedence. For partial matches, ordinary Pokémon forms take precedence over matching raid-only Shadow/Mega/Primal variants; if no ordinary form matches, explicit or partial special-form searches remain available. Ambiguous ordinary matches still use the group default and form selector. Shared search function retained; no CSS/layout, calculation, data or N21 changes. Build 3 archived by its immutable commit de1c60dd228c591031231c0b6b422168f6524a2a.
 - Reran search checks, including new regional parity, ordinary preference and explicit raid variant regressions: {"syntax":4,"groupNames":1908,"dex":1908,"formNames":2680,"aliases":608,"partial":9,"ui":2680,"contrast":18,"css":5,"unchanged":12,"regional":54,"ordinaryPreference":138,"explicitVariants":549}. All CSS blocks byte-identical to Build 3. Raid regression rerun: {"syntax":5,"forms":1613,"cpComparisons":6452,"weather":1613,"typeGroups":1613,"ui":1614,"db":23}. These are isolated logic/mock DOM tests; actual Build 4 desktop/mobile and cumulative PWA checks remain open. No main/public DB changes, B15 0/5. Awaiting user acceptance.
 
+## User feedback – Build 4 (1 Dec 2026)
+- User reported "Ziet er goed uit" after the Build 4 retest request. N08 and N20 provisionally accepted; individual checklist items, devices and modes not separately confirmed. Previous desktop Light Mode screenshots are evidence for the card tints and uniform labels. Full mobile, Dark/System, Rank 1 Detection, selected cards, damage chips, actual database installation and cumulative PWA regressions remain open.
+- Accepted app-code basis for the next phase: v1.9.0 Build 4, b8e64b7313c3b5ffa6a9159041d92f66c4f2c62c. Archive: https://github.com/StefVB92/iv-calculator/archive/b8e64b7313c3b5ffa6a9159041d92f66c4f2c62c.zip. Named local ZIP not yet confirmed.
+- User proposed future idea I06: move History out of Menu onto the main calculator, alongside Menu. Portrait: History left, Menu right on one row; landscape: History next to Menu, before Output. Sketch colour is not binding. Exact design, layout constraints and disabled-history behaviour to be discussed before implementation. This is an idea, not a new audit finding; keep outside v1.9.0. I01–I05 unchanged.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
@@ -81,7 +86,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N05 | Medium | Open |
 | N06 | Medium | Open |
 | N07 | Medium | Open |
-| N08 | Medium | Build 4 refinement after desktop feedback; simulated checks passed; retest open |
+| N08 | Medium | Build 4 provisionally accepted; simulated checks passed; final regressions open |
 | N09 | Medium | Open |
 | N10 | Medium | Open – preserve Unconfirmed; evidence required |
 | N11 | Low | Open |
@@ -93,7 +98,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N17 | Improvement | Open – separate design discussion |
 | N18 | Improvement | Open – separate design discussion |
 | N19 | Low | Open |
-| N20 | Low | Build 3 implementation; Light Mode desktop search card screenshots supplied; full visual/device testing open |
+| N20 | Low | Build 3/4 provisionally accepted; Light Mode desktop screenshots supplied; full visual/device testing open |
 | N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
-Provisionally accepted: 3/21 (N01/N03 tested desktop scenarios; N02 user feedback, device/checklist unspecified; no final acceptance). Implemented for testing: 5/21. B15: 0/5. Final report and new baseline only after explicit approval.
+Provisionally accepted: 5/21 (N01/N03 desktop scenarios; N02 and N08/N20 general user feedback; individual checklist/device results not all specified; no final acceptance). Implemented for testing: 5/21. B15: 0/5. Final report and new baseline only after explicit approval.
