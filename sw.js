@@ -1,7 +1,7 @@
 // Release protocol: VERSION and BUILD match index.html. Only the explicit retired-test migration can change a selected version without approval.
-const VERSION='1.8.7';
-const BUILD=5;
-const FORCED=true;
+const VERSION='1.9.0';
+const BUILD=1;
+const FORCED=false;
 const RETIRED_TEST_RELEASES=new Set(['1.8.4','1.8.5','1.8.6','1.8.7']);
 const RELEASE_GENERATION=1;
 const PREFIX='iv-calculator-release-';
@@ -21,12 +21,111 @@ async function selectedBuild(v){const c=await caches.open(META);const r=await c.
 async function select(v,b){const c=await caches.open(META);await c.put(buildKey(v),new Response(String(b)));await c.put(generationKey(v),new Response(String(RELEASE_GENERATION)));await c.put(PIN,new Response(v))}
 async function stage(){const html=await fetch(new Request(INDEX,{cache:'reload'}));if(!html.ok)throw Error('Missing HTML');const t=await html.clone().text();if(!t.includes("const VERSION='"+VERSION+"'")||!t.includes("const BUILD="+BUILD+";")||!t.includes("Build revision: "+VERSION+"-"+BUILD))throw Error('Release files not synchronized');const c=await caches.open(CACHE);await c.addAll(FILES.map(f=>new Request(new URL(f,ROOT),{cache:'reload'})));await c.put(INDEX,html.clone());if(!FORCED&&!RETIRED_TEST_RELEASES.has(VERSION)){const legacy=await caches.open(PREFIX+VERSION);await legacy.addAll(FILES.map(f=>new Request(new URL(f,ROOT),{cache:'reload'})));await legacy.put(INDEX,html)}}
 async function staged(){return !!(await (await caches.open(CACHE)).match(INDEX))}
+
+/* N03: restore a pinned release without changing the release selection or user storage.
+   Only a deliberate recovery action may select a different release. */
+const sameOriginProduction=ROOT.origin==='https://stefvb92.github.io'&&ROOT.pathname==='/iv-calculator/';
+const RECOVERY_ARCHIVES={
+ '1.8.7/5/1':{commit:'85bbde317154e9ef3026281230bdac85a24c0659',blob:'629c6d33b5837cdda7262171f58537ce301b026b'}
+};
+async function selectedTuple(){const v=await selected()||VERSION;return {v,b:await selectedBuild(v),g:await selectedGeneration(v)}}
+function tupleEqual(a,b){return a.v===b.v&&a.b===b.b&&a.g===b.g}
+function validBuildHTML(t,v,b,g){
+ if(typeof t!=='string'||!/^<!doctype html>/i.test(t)||!/<\/body>\s*<\/html>\s*$/i.test(t))return false;
+ if(!/^\d+\.\d+\.\d+$/.test(v)||!Number.isSafeInteger(b)||b<0)return false;
+ if(!t.includes("const VERSION='"+v+"'"))return false;
+ if(b>0&&(!t.includes("const BUILD="+b+";")||!t.includes("Build revision: "+v+"-"+b)))return false;
+ if(b===0)return false; // Historical version without a verified build number requires explicit recovery.
+ if(RETIRED_TEST_RELEASES.has(v)&&g===RELEASE_GENERATION&&!t.includes("const RELEASE_GENERATION="+g+";"))return false;
+ return true;
+}
+async function validatedHTML(response,tuple){
+ if(!response?.ok)return null;
+ try{const t=await response.clone().text();return validBuildHTML(t,tuple.v,tuple.b,tuple.g)?t:null}catch{return null}
+}
+function htmlResponse(t){return new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}})}
+async function fetchForRecovery(url,timeout=5000){
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeout);
+ try{return await fetch(url,{cache:'no-store',credentials:'omit',signal:controller.signal})}catch{return null}finally{clearTimeout(timer)}
+}
+async function gitBlobMatches(t,expected){
+ try{const body=new TextEncoder().encode(t),header=new TextEncoder().encode('blob '+body.byteLength+'\0');
+ const bytes=new Uint8Array(header.length+body.length);bytes.set(header);bytes.set(body,header.length);
+ const hash=await crypto.subtle.digest('SHA-1',bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')===expected}catch{return false}
+}
+async function restoreSelectedHTML(tuple,cache){
+ // A legacy alias is staged for regular releases. Accept it only if the exact build matches.
+ for(const name of new Set([PREFIX+tuple.v,CACHE])){
+   if(name===releaseCache(tuple.v,tuple.b,tuple.g))continue;
+   if(!(await caches.keys()).includes(name))continue;
+   const source=await caches.open(name),response=await source.match(INDEX),text=await validatedHTML(response,tuple);
+   if(text!==null){await cache.put(INDEX,htmlResponse(text));return await cache.match(INDEX)}
+ }
+ // Same-origin current file may be the exact selected build; never serve a different build silently.
+ const response=await fetchForRecovery(INDEX),live=await validatedHTML(response,tuple);
+ if(live!==null){await cache.put(INDEX,htmlResponse(live));return await cache.match(INDEX)}
+ // An immutable, digest-checked historical file can restore the audited production release.
+ const archive=sameOriginProduction&&RECOVERY_ARCHIVES[tuple.v+'/'+tuple.b+'/'+tuple.g];
+ if(archive){const raw=await fetchForRecovery('https://raw.githubusercontent.com/StefVB92/iv-calculator/'+archive.commit+'/index.html');const text=await validatedHTML(raw,tuple);
+   if(text!==null&&await gitBlobMatches(text,archive.blob)){await cache.put(INDEX,htmlResponse(text));return await cache.match(INDEX)}
+ }
+ return null;
+}
+async function recoveryCandidate(){
+ const c=await caches.open(CACHE),t={v:VERSION,b:BUILD,g:RELEASE_GENERATION};
+ if(await validatedHTML(await c.match(INDEX),t)===null)return null;
+ for(const f of FILES)if(!await c.match(new URL(f,ROOT).href))return null;
+ return t;
+}
+async function pinnedHTMLMissing(){
+ const v=await selected();if(!v)return false;
+ const b=await selectedBuild(v),g=await selectedGeneration(v);
+ const c=await caches.open(releaseCache(v,b,g));return !await c.match(INDEX);
+}
+const escapeRecovery=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function recoveryResponse(tuple){
+ const candidate=await recoveryCandidate().catch(()=>null);
+ const other=candidate&&!tupleEqual(tuple,candidate)?candidate:null;
+ const display=t=>'v'+escapeRecovery(t.v)+(t.b?' · Build '+escapeRecovery(t.b):'');
+ const payload=other?JSON.stringify({type:'RECOVER_RELEASE',selected:tuple,version:other.v,build:other.b}).replace(/</g,'\\u003c'):'null';
+ const page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>IV Calculator — App recovery</title><style>:root{color-scheme:light dark;--bg:#fff;--fg:#16181c;--muted:#555b65;--border:#d9dce1;--panel:#f4f5f7}@media(prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#f4f5f7;--muted:#aeb3be;--border:#3a3e45;--panel:#22252a}}:root[data-theme=dark]{color-scheme:dark;--bg:#16181c;--fg:#f4f5f7;--muted:#aeb3be;--border:#3a3e45;--panel:#22252a}:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#16181c;--muted:#555b65;--border:#d9dce1;--panel:#f4f5f7}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));min-height:100vh;display:grid;place-items:center}main{max-width:440px;width:100%;text-align:center}h1{font-size:25px;margin:0}header small{color:var(--muted)}h2{font-size:21px;margin:22px 0 8px}p{line-height:1.45;color:var(--muted)}section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;margin:18px 0;text-align:left}section p{display:flex;justify-content:space-between;gap:12px;margin:6px 0;font-size:14px}strong{color:var(--fg)}button{display:block;width:100%;min-height:44px;font:inherit;font-weight:600;border-radius:9px;border:1px solid var(--border);padding:10px;background:var(--panel);color:var(--fg);margin-top:10px}button.primary{background:#2469d7;color:#fff;border-color:#2469d7}button:disabled{opacity:.55}#status{min-height:1.3em;font-size:14px}</style></head><body><main><header><h1>IV Calculator</h1><small>by StefVB</small></header><h2>App recovery</h2><p>The saved app version could not be restored.</p><p><strong>Recovery does not delete your calculation history or settings.</strong></p><section><p>Selected version <strong>'+display(tuple)+'</strong></p>'+(other?'<p>Available version <strong>'+display(other)+'</strong></p>':'')+'</section>'+(other?'<p>Restore the available release, or try the original version again. Your update preferences will stay unchanged.</p><button class="primary" id="restore">Restore app</button>':'<p>No verified replacement is available. If you are offline, reconnect to the internet and try again.</p>')+'<button id="retry">Try again</button><p id="status" role="status" aria-live="polite"></p></main><script>(function(){try{var raw=localStorage.getItem("iv-calculator-user-data-v2"),p=raw!==null?JSON.parse(raw)?.settings?.appearance:JSON.parse(localStorage.getItem("iv-calculator-settings")||"null")?.appearance;if(p==="light"||p==="dark")document.documentElement.dataset.theme=p}catch{}var message='+payload+';var retry=document.getElementById("retry"),button=document.getElementById("restore"),status=document.getElementById("status");retry.onclick=function(){location.reload()};if(button&&message)button.onclick=async function(){button.disabled=retry.disabled=true;status.textContent="Restoring app…";try{var worker=navigator.serviceWorker.controller;if(!worker)throw Error();var result=await new Promise(function(resolve,reject){var channel=new MessageChannel(),timer=setTimeout(function(){channel.port1.close();reject(Error())},15000);channel.port1.onmessage=function(e){clearTimeout(timer);channel.port1.close();resolve(e.data)};worker.postMessage(message,[channel.port2])});if(!result?.ok)throw Error();location.reload()}catch{status.textContent="Could not restore the app. Try again when online.";button.disabled=retry.disabled=false}}})();<\/script></body></html>';
+ return new Response(page,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
+}
+let recoveryTail=Promise.resolve();
+function serializeRecovery(task){const next=recoveryTail.then(task,task);recoveryTail=next.catch(()=>{});return next}
+async function serveSelectedNavigation(){
+ return serializeRecovery(async()=>{
+   await restoreTestRelease();
+   const tuple=await selectedTuple(),c=await caches.open(releaseCache(tuple.v,tuple.b,tuple.g));
+   const stored=await c.match(INDEX);if(stored)return stored;
+   try{const restored=await restoreSelectedHTML(tuple,c);if(restored)return restored}catch{}
+   // An update may have changed the selected release while the network was being checked.
+   const latest=await selectedTuple();
+   if(!tupleEqual(tuple,latest)){const next=await caches.open(releaseCache(latest.v,latest.b,latest.g));const html=await next.match(INDEX);if(html)return html;return recoveryResponse(latest)}
+   return recoveryResponse(tuple);
+ });
+}
+async function approveRecovery(data){
+ return serializeRecovery(async()=>{
+   try{const pinned=await selectedTuple();
+     if(!data.selected||!tupleEqual(pinned,data.selected)||data.version!==VERSION||data.build!==BUILD)throw Error('Recovery selection changed');
+     const c=await caches.open(releaseCache(pinned.v,pinned.b,pinned.g));
+     if(await c.match(INDEX))return {ok:true}; // Original release has already been repaired.
+     const candidate=await recoveryCandidate();if(!candidate||tupleEqual(candidate,pinned))throw Error('Missing replacement');
+     if(!tupleEqual(pinned,await selectedTuple()))throw Error('Recovery selection changed');
+     await select(VERSION,BUILD);
+     return {ok:true,version:VERSION,build:BUILD};
+   }catch{return {ok:false}}
+ });
+}
+
 // Stage completely before allowing a silent migration of the metadata-only test releases.
 async function restoreTestRelease(){const current=await selected();if(!await isRetiredTest(current)||!await staged())return false;await select(VERSION,BUILD);return true}
-self.addEventListener('install',e=>e.waitUntil((async()=>{await stage();if(await isRetiredTest(await selected()))await self.skipWaiting()})()));
+self.addEventListener('install',e=>e.waitUntil((async()=>{await stage();if(await isRetiredTest(await selected())||await pinnedHTMLMissing())await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{if(!await selected())await select(VERSION,BUILD);else await restoreTestRelease();await self.clients.claim()})()));
 self.addEventListener('message',e=>{
  const reply=data=>e.ports[0]?.postMessage(data);
+ if(e.data?.type==='RECOVER_RELEASE'){e.waitUntil(approveRecovery(e.data).then(reply));return}
  if(e.data?.type==='GET_VERSION'){reply({version:VERSION,build:BUILD,forced:FORCED,generation:RELEASE_GENERATION});return}
  if(e.data?.type==='SKIP_WAITING'){e.waitUntil((async()=>{if(!await selected()&&await staged()){await select(VERSION,BUILD);await self.skipWaiting()}})());return}
  if(e.data?.type==='APPROVE_RELEASE'&&e.data.version===VERSION){e.waitUntil((async()=>{try{if(!await staged())throw Error('Missing release');await select(VERSION,BUILD);await self.skipWaiting();reply({ok:true,version:VERSION,build:BUILD})}catch(err){reply({ok:false})}})());return}
@@ -38,5 +137,7 @@ self.addEventListener('message',e=>{
 });
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
  if(u.pathname===new URL('service-announcements.json',ROOT).pathname){e.respondWith(fetch(e.request,{cache:'no-store'}));return}
- e.respondWith((async()=>{if(e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname)await restoreTestRelease();const v=await selected()||VERSION;const b=await selectedBuild(v);const g=await selectedGeneration(v);const c=await caches.open(releaseCache(v,b,g));if(e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname){return await c.match(INDEX)||new Response('The selected offline release is missing. Clear site data and reopen the app online to recover.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}return await c.match(e.request)||fetch(e.request)})());
+ const navigation=e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname;
+ if(navigation){e.respondWith(serveSelectedNavigation());return}
+ e.respondWith((async()=>{const v=await selected()||VERSION,b=await selectedBuild(v),g=await selectedGeneration(v),c=await caches.open(releaseCache(v,b,g));return await c.match(e.request)||fetch(e.request)})());
 });

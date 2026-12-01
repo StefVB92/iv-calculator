@@ -1,0 +1,47 @@
+# IV Calculator – v1.9.0 quality update – audit progress
+
+Status: OPEN; no public release or audit acceptance. B15 remains 0/5. User approved the approach to N01/N03, not the implementation or release.
+
+## Basis
+- Last approved public build: v1.8.7 Build 5, publication 85bbde317154e9ef3026281230bdac85a24c0659.
+- Branch base: 654e2b7b2c2371fde521578df4445cfca27454bd; test branch: test-v1.9.0.
+- Leading project documentation: project-docs/IV-Calculator-Projectdocumentatie-Revisie-1.md.
+- Initial audit: IV-Calculator-Nulmeting-v1.8.7-Build-5.md (1 Dec 2026).
+- One cumulative v1.9.0 update, successive test builds and conversations; publish only after explicit user approval. Keep I01–I05 outside this round.
+
+## Build 1 – 1 Dec 2026, 20:43 CET (test only)
+N01: canonical user-state record, exclusive Web Locks across tabs, atomic snapshot writes, stable History row IDs, per-field settings changes, per-ID service announcement decisions, replacement epoch and reset generation, storage/focus synchronization. Existing backup schema 1 remains. The legacy data is migrated once; older app versions cannot read/write the canonical record. Reopen older tabs after updating; calculations entered in an older tab after migration cannot be merged safely. If locks/storage are unavailable, saving fails closed rather than overwriting data. Ordinary calculations/copy remain available.
+N03: same pinned build restored from verified intact cache alias or exact live HTML; the audited v1.8.7 B5 also has a commit-pinned, Git-blob-digest-checked historical recovery source on the production origin. If exact recovery fails, explicitly offer the complete staged candidate; no automatic change to the user's selection or settings. Offline without a usable copy: recovery screen and retry. A newer worker can activate without changing the pin when the selected HTML is missing. A user still running an older worker needs the new recovery code before its behaviour changes. No general cache cleanup (N18).
+Help updated. No changes to the IV/PvP/XP engines, data sources, main, public feed, or idea board. FORCED=false.
+
+## Tests actually performed for Build 1
+- JavaScript syntax checked for all inline scripts, structured data and service worker; generated recovery page action script checked.
+- Eight pure state assertions, six recovery helper assertions.
+- Seventeen further isolated mocked checks using the actual new core and worker functions: legacy migration, simultaneous writes, grouped duplicates, reset plus stale legacy write, import plus write, disabling History, stable deletion, announcement merge, simulated storage failure, stale settings rejection, exact offline/online restore, wrong-version recovery offer, page script, stale approval rejection, explicit selection and offline without a valid replacement.
+- These are simulated logic tests, not actual browser/service-worker tests or physical device tests. Full app startup, multi-tab storage events and locks in Chromium/Safari, upgrade and recovery in real Cache Storage, desktop isolation, iPhone 13 mini/18 Pro, OnePlus Nord 5, installed PWA/offline startup, actual backup export/import and interruption tests remain open. No user acceptance yet.
+- Keep this document on the test branch; update with test and decision evidence. Remove temporary test-only material from the public candidate.
+
+## Findings register
+| ID | Priority | Status |
+|---|---|---|
+| N01 | Critical | Build 1 implementation; simulated checks passed; browser and user acceptance open |
+| N02 | High | Open – next separate correction |
+| N03 | High | Build 1 implementation; simulated checks passed; browser and user acceptance open |
+| N04 | High | Open – landscape update button with Rank 1 match |
+| N05 | Medium | Open |
+| N06 | Medium | Open |
+| N07 | Medium | Open |
+| N08 | Medium | Open |
+| N09 | Medium | Open |
+| N10 | Medium | Open – preserve Unconfirmed; evidence required |
+| N11 | Low | Open |
+| N12 | Medium | Open |
+| N13 | Low | Open |
+| N14 | Low | Open |
+| N15 | Low | Open |
+| N16 | Low | Open |
+| N17 | Improvement | Open – separate design discussion |
+| N18 | Improvement | Open – separate design discussion |
+| N19 | Low | Open |
+
+Accepted: 0/19. Implemented for testing: 2/19. B15: 0/5. Final report and new baseline only after explicit approval.
