@@ -292,7 +292,7 @@ Bijgewerkt: 1 december 2026. Dit is een backlog van ideeën, geen goedgekeurde v
 | I03 | Team GO Rocket boss line-up | Actuele line-ups van Arlo, Cliff, Sierra en Giovanni. Databronnen, actualisering en eventuele counters nog bespreken. | Idee |
 | I04 | Raid Assistant – Recommended counters | Eerder uitgesteld idee: aanbevolen Pokémon en movesets tegen raidbosses. Berekeningsmethode, benodigde gegevens en exacte scope nog bespreken. | Uitgesteld / idee |
 | I05 | Kort splash screen | Kort tonen bij heropenen na force close of na langere tijd zonder gebruik. Duur, vormgeving en inactiviteitsgrens nog bespreken. | Idee |
-| I06 | History direct op het hoofdscherm | History uit het Menu halen en rechtstreeks bereikbaar maken naast Menu. Portrait: History links en Menu rechts op dezelfde rij. Landscape: History naast Menu, links van het Output-vak. Schetsen van de gebruiker (1 december 2026) zijn richtinggevend voor de plaatsing; kleur, iconen, afmetingen, exacte layout en gedrag bij uitgeschakelde History nog bespreken. Geen implementatie in de lopende v1.9.0-audit. | Idee |
+| I06 | History direct op het hoofdscherm | History uit het Menu halen en rechtstreeks bereikbaar maken naast Menu. Portrait: History links en Menu rechts op dezelfde rij. Landscape: History naast Menu, links van het Output-vak. Schetsen van de gebruiker (1 december 2026) zijn richtinggevend voor de plaatsing; kleur, iconen, afmetingen, exacte layout en gedrag bij uitgeschakelde History nog bespreken. Geen implementatie in de lopende v1.9.0-audit. Eerste ontwikkelonderwerp na afsluiting van de audit en goedkeuring van de publieke kwaliteitsupdate. | Eerste prioriteit na audit |
 
 ### Technische opvolgpunten (geen nieuwe functies)
 
