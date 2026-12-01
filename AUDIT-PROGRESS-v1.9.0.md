@@ -1,6 +1,6 @@
 # IV Calculator – v1.9.0 quality update – audit progress
 
-Status: OPEN; no public release or audit acceptance. B15 remains 0/5. User approved the approach to N01/N03, not the implementation or release.
+Status: OPEN; no public release or audit acceptance. B15 remains 0/5. User approved the approach to N01/N03 and accepted Build 1 for the tested desktop scenarios. Remaining checks and final release/audit acceptance are still open.
 
 ## Basis
 - Last approved public build: v1.8.7 Build 5, publication 85bbde317154e9ef3026281230bdac85a24c0659.
@@ -33,6 +33,13 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - N03: both index.html copies removed offline; screenshot confirms the recovery page, v1.9.0 Build 1, dark appearance, no verified replacement, Try again and the data-preservation text.
 - N03: after reconnect and Try again, user reported 'Ziet er goed uit' in response to the app reopening and data-preservation checklist. No issues reported.
 - Desktop same-build recovery checks completed successfully. Real-browser recovery to a different staged release, original historical source verification on production-equivalent setup, actual upgrade from v1.8.7, interrupted recovery and physical device/PWA checks remain open; the commit-pinned Githack URL does not reproduce an evolving release on one scope. No public-site destructive tests.
+
+## Agreed conversation workflow (1 Dec 2026; incorporate into Revision 1 at audit close)
+- Use a separate, clearly titled conversation for each update or coherent development phase: `IV Calculator vX.Y.Z – specific subject`, adding the N-number(s) for audit phases. Avoid generic continuation titles.
+- Discuss the next update's rough scope at the end of the current conversation, using ideas and decisions already discussed during development. Do not implement unrelated ideas without agreement.
+- End each approved phase with a self-contained, copyable handover prompt starting with the intended conversation title, links/commits, decisions, open tests and any necessary files. Request that the new conversation use that title; actual automatic title generation is controlled by the ChatGPT interface and may require manual renaming.
+- For the audit, keep the same cumulative test branch and sequential builds. Next conversation: `IV Calculator v1.9.0 – Raid Assistant (N02)`. N02 gets a separate correction/build; N08 may follow after agreement, not bundled silently.
+- Build 1 app-code commit e58337434220c653673d479d964a5dbab7ddda9a is accepted as the next development basis, subject to outstanding upgrade, alternate-release recovery and mobile/PWA checks. Later commits on this branch record documentation only. No live release approved.
 
 ## Findings register
 | ID | Priority | Status |
