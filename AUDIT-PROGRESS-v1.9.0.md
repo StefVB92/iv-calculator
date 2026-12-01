@@ -21,10 +21,15 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 - These are simulated logic tests, not actual browser/service-worker tests or physical device tests. Full app startup, multi-tab storage events and locks in Chromium/Safari, upgrade and recovery in real Cache Storage, desktop isolation, iPhone 13 mini/18 Pro, OnePlus Nord 5, installed PWA/offline startup, actual backup export/import and interruption tests remain open. No user acceptance yet.
 - Keep this document on the test branch; update with test and decision evidence. Remove temporary test-only material from the public candidate.
 
+## User desktop browser test – Build 1 (1 Dec 2026)
+- User completed all eight N01 checklist steps: two tabs, both results preserved, duplicate grouped x2, reset in A, B restarted, fresh calculation did not resurrect old History. User reported all worked perfectly.
+- Additional observations: choosing Automatic updates in one tab after reset closed the initial preference question in the other tab; dismissing What have you missed? was also reflected in the other tab.
+- Desktop basic browser test passed. Cross-tab import, individual deletion, clear history and disabling History still require targeted browser tests. N03 real Cache Storage tests and physical phone/PWA tests remain open. No overall audit acceptance.
+
 ## Findings register
 | ID | Priority | Status |
 |---|---|---|
-| N01 | Critical | Build 1 implementation; simulated checks passed; browser and user acceptance open |
+| N01 | Critical | Build 1 implementation; simulated and first user desktop checks passed; remaining targeted and mobile checks open |
 | N02 | High | Open – next separate correction |
 | N03 | High | Build 1 implementation; simulated checks passed; browser and user acceptance open |
 | N04 | High | Open – landscape update button with Rank 1 match |
