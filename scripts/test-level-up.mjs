@@ -1,0 +1,43 @@
+import fs from 'node:fs';
+function runTests(html,worker,json){
+ let stats={syntax:0,parse:0,format:0,rows:0,calc:0,validation:0,ui:0,regression:0};
+ function check(ok,k,msg){if(!ok)throw Error(k+": "+msg);stats[k]++}
+ for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(m[1].includes("application/ld+json"))JSON.parse(m[2]);else new Function(m[2]);stats.syntax++}
+ new Function(worker);stats.syntax++;JSON.parse(json);stats.syntax++;
+ const nodes=new Map();
+ class E{constructor(tag="",text=""){this.tag=tag;this.textContent=text;this.children=[];this.value="";this.hidden=false;this.attrs={};this.style={}}append(...els){for(const e of els){e.parentNode=this;this.children.push(e);if(this.tag==="select"&&!this.value)this.value=e.value}}replaceChildren(...e){this.children=[];this.value="";this.append(...e)}replaceWith(e){const p=this.parentNode;if(!p)throw Error("missing parent");const i=p.children.indexOf(this);p.children[i]=e;e.parentNode=p}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}querySelector(){return this.q||(this.q=new E())}}
+ const $=id=>{if(!nodes.has(id)){let e=new E(id==="levelCurrent"||id==="levelTarget"?"select":"");if(id==="levelXPMode")e.value="progress";if(id==="levelXP")e.value="0";nodes.set(id,e)}return nodes.get(id)};
+ const pvpEl=(tag,cls,txt)=>new E(tag,txt);
+ const document={createElement:tag=>new E(tag)};
+ function Option(text,value){const e=new E("option",text);e.value=String(value);return e}
+ const start=html.indexOf("let LEVEL_XP="),end=html.indexOf("// Run only after all app features are initialized.",start);
+ const source=html.slice(start,end);
+ const storage=new Map();
+ const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
+ const out=new Function("$","document","pvpEl","Option","settings","saveSettings","location","localStorage","setDatabaseStatus",source+"\nreturn {levelParseXP,levelFmt,levelCalculate,levelCount,levelRows,LEVEL_SIMPLE,LEVEL_UNCONFIRMED,XP_BASE,validateXpDatabase,xpActivate,xpRestore,levelRender,levelSetView,XP_CACHE_KEY,XP_DB_URL,getCurrent:()=>xpCurrent};")($,document,pvpEl,Option,{levelView:"simple"},()=>{},{hostname:"raw.githack.com"},localStorage,()=>{});
+ const p=out.levelParseXP;
+ for(const [input,n] of [["0",0],["000",0],["1250000",1250000],["1.250.000",1250000],["1,250,000",1250000],["1 250 000",1250000],["1\u00a0250\u00a0000",1250000],["1\u202f250\u202f000",1250000],["  135.456.447  ",135456447],["1.000",1000],["1,000",1000],["9007199254740991",Number.MAX_SAFE_INTEGER]])check(p(input)===n,"parse",input);
+ for(const input of [""," ","12.5","12,5","1.25.000","1,250.000","100_000","-500","+1","1e6","0x10","1  000","1234.567","1.000.","1\t000","9007199254740992","１２３"]){let failed=false;try{p(input)}catch{failed=true}check(failed,"parse",input)}
+ for(const [input,limit] of [["0",{min:1}],["1.000.000.001",{max:1e9}]]){let bad=false;try{p(input,limit)}catch{bad=true}check(bad,"parse",input)}
+ for(const n of [0,999,1000,1000000,135456447,Number.MAX_SAFE_INTEGER])check(p(out.levelFmt(n))===n&&out.levelFmt(n)===n.toLocaleString("de-DE"),"format",n);
+ const d=JSON.parse(json);check(JSON.stringify(d)===JSON.stringify(out.XP_BASE),"validation","embedded/external identical");
+ const rows=out.levelRows.filter(r=>!r.custom);check(rows.length===73&&Object.keys(d.actions).length===73,"rows","count");
+ check(out.LEVEL_SIMPLE.size===37&&out.LEVEL_UNCONFIRMED.size===7,"rows","simple/uncertain count");
+ for(const row of rows){const a=d.actions[row.name];check(a&&row.xp===a.xp&&row.egg===a.egg&&row.unconfirmed===a.unconfirmed,"rows",row.name);check(!!row.tag===a.unconfirmed,"rows","tag "+row.name);if(row.name.startsWith("Gym spin"))check(!row.simple,"rows","extended gym")}
+ for(const [name,n] of [["Mega Legendary raid",13000],["Primal raid",10000],["Eternamax Max Battle",50000],["6-star Max Battle (Gigantamax)",25000],["Gym spin — your team, gold",125]])check(d.actions[name].xp===n,"rows",name);
+ for(let l=1;l<80;l++)for(const target of [l+1,80])for(const x of [0,1,1000])for(const mode of ["progress","total"]){const v=mode==="total"?d.levels[l-1]+x:x;check(out.levelCalculate(l,target,v,mode).remaining===Math.max(0,d.levels[target-1]-d.levels[l-1]-x),"calc","level")}
+ for(const row of rows)for(const m of [1,2,4,5]){const n=100001;const a=out.levelCount(n,row.xp,m,row.egg);check(a[0]===Math.ceil(n/(row.xp*m))&&a[1]===Math.ceil(n/(row.xp*m*(row.egg?2:1))),"calc",row.name)}
+ const clone=()=>JSON.parse(json);const bad=(change)=>{const a=clone();change(a);let fail=false;try{out.validateXpDatabase(a)}catch{fail=true}check(fail,"validation","rejected invalid candidate")};
+ out.validateXpDatabase(d);stats.validation++;
+ bad(a=>a.schema=1);bad(a=>delete a.actions["Primal raid"]);bad(a=>a.actions["Primal raid"].xp=0);bad(a=>{a.actions["2-star Max Battle"].unconfirmed=false;delete a.actions["2-star Max Battle"].evidence});bad(a=>{a.actions["Regular catch"].xp=999;delete a.actions["Regular catch"].evidence});bad(a=>a.levels[3]=0);bad(a=>a.tasks["71"]=[]);
+ const later=clone();later.version++;later.actions["Primal raid"].xp=11000;out.validateXpDatabase(later);out.xpActivate(later);check(out.getCurrent().version===4&&rows.find(r=>r.name==="Primal raid").xp===11000,"validation","revision activation");
+ check(out.XP_CACHE_KEY.includes("-v2-")&&out.XP_DB_URL.includes("/test-v1.9.0/xp-database-v2.json"),"validation","isolated test feed");
+ $("levelXP").value="12.5";out.levelRender();check($("levelOutput").hidden&&!$("levelError").hidden&&rows.every(r=>r.normal.textContent==="—"&&r.lucky.textContent==="—"),"ui","invalid input hides stale results");
+ $("levelXP").value="1.000";out.levelRender();check(!$("levelOutput").hidden&&$("levelError").hidden,"ui","valid correction");
+ $("levelXP").value="12.5";$("levelXPMode").value="total";$("levelXPMode").onchange();check($("levelOutput").hidden,"ui","invalid mode switch");
+ out.levelSetView("extended",false);check(rows.every(r=>!r.tr.hidden),"ui","extended");
+ out.levelSetView("simple",false);check(rows.filter(r=>r.simple).every(r=>!r.tr.hidden)&&rows.filter(r=>!r.simple).every(r=>r.tr.hidden),"ui","simple");
+ check(html.includes("const BUILD=9;")&&worker.includes("const BUILD=9;")&&worker.includes("const FORCED=false;"),"regression","build alignment");
+ return stats;
+}
+console.log(JSON.stringify(runTests(fs.readFileSync('index.html','utf8'),fs.readFileSync('sw.js','utf8'),fs.readFileSync('xp-database-v2.json','utf8'))));
