@@ -6,7 +6,7 @@ Last verified: 2 december 2026 (CET). **Current status below takes precedence ov
 - Public app: v1.8.7 Build 5, publication 85bbde317154e9ef3026281230bdac85a24c0659; main 654e2b7b2c2371fde521578df4445cfca27454bd; [Pages cleanup deployment successful](https://github.com/StefVB92/iv-calculator/actions/runs/46525015333). No tree differences vs publication; empty public announcement feed.
 - Active development: v1.9.0 Build 13, 4888c0071f2a2edcb549bf0a4d65c215668bac75, branch test-v1.9.0. [Test](https://raw.githack.com/StefVB92/iv-calculator/4888c0071f2a2edcb549bf0a4d65c215668bac75/index.html). [Current audit register](https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md).
 - Public IV database Rev. 2 (526e9d642e862cf842bbdf7b03f1dd6485f86443), embedded Rev. 1. Public XP schema 1 Rev. 2 (9a4396bc3bb7d5edb09e01a6e35451aef48cab08), test schema 2 Rev. 3; separate feed publication approval required.
-- N15/N16 document corrections approved for implementation; archiving method remains undecided. Build 13 unchanged. N17 and N18 follow separately after current phase, then cumulative Work audit and explicit release approval.
+- N15/N16 document corrections approved for implementation; direct conversation ZIP delivery and local user storage approved; actual Build 13 ZIP delivery remains blocked/unverified. Build 13 unchanged. N17 and N18 follow separately after current phase, then cumulative Work audit and explicit release approval.
 - B15 0/5. I01–I07 preserved; I06 earlier first preference, selectable after audit release. See leading document and audit register for open end checks; [archive evidence register](ARCHIVE-REGISTER.md).
 
 ## Historical snapshot – 29 November 2026
