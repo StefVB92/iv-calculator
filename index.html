@@ -570,8 +570,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.0';
-const BUILD=13;
-// Build revision: 1.9.0-13
+const BUILD=14;
+// Build revision: 1.9.0-14
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -1361,6 +1361,18 @@ if(location.origin!=='https://stefvb92.github.io'&&new URLSearchParams(location.
  observer.observe(skip,{attributes:true,attributeFilter:['hidden']});
  row.addEventListener('click',e=>{if(!e.target.closest('button'))return;e.preventDefault();e.stopImmediatePropagation();alert('Layout test only — no update or skip preference was applied.');},true);
  expose();
+}
+
+// N18: local confirmation after successful initialization; no tracking or network request.
+if('serviceWorker' in navigator&&window.isSecureContext){
+ const confirmOpenedRelease=()=>{
+  if(document.hidden)return;
+  try{navigator.serviceWorker.controller?.postMessage({type:'CONFIRM_RELEASE',version:VERSION,build:BUILD,generation:RELEASE_GENERATION})}catch{}
+ };
+ navigator.serviceWorker.addEventListener('controllerchange',confirmOpenedRelease);
+ document.addEventListener('visibilitychange',confirmOpenedRelease);
+ window.addEventListener('focus',confirmOpenedRelease);
+ confirmOpenedRelease();
 }
 
 })().catch(err=>{console.error('IV Calculator initialization failed',err);const s=document.getElementById('status');if(s)s.textContent='Could not open the app safely. Reload to try again.'});

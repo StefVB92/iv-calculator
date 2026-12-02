@@ -1,6 +1,6 @@
 // Release protocol: VERSION and BUILD match index.html. Only the explicit retired-test migration can change a selected version without approval.
 const VERSION='1.9.0';
-const BUILD=13;
+const BUILD=14;
 const FORCED=false;
 const RETIRED_TEST_RELEASES=new Set(['1.8.4','1.8.5','1.8.6','1.8.7']);
 const RELEASE_GENERATION=1;
@@ -95,6 +95,12 @@ let recoveryTail=Promise.resolve();
 function serializeRecovery(task){const next=recoveryTail.then(task,task);recoveryTail=next.catch(()=>{});return next}
 async function serveSelectedNavigation(){
  return serializeRecovery(async()=>{
+   const v=await selected();
+   if(v&&!await isRetiredTest(v)){
+     const tuple=await selectedTuple(),c=await caches.open(releaseCache(tuple.v,tuple.b,tuple.g)),stored=await c.match(INDEX);
+     if(stored&&tupleEqual(tuple,await selectedTuple()))return stored;
+   }
+   return releaseLock(async()=>{
    await restoreTestRelease();
    const tuple=await selectedTuple(),c=await caches.open(releaseCache(tuple.v,tuple.b,tuple.g));
    const stored=await c.match(INDEX);if(stored)return stored;
@@ -103,10 +109,11 @@ async function serveSelectedNavigation(){
    const latest=await selectedTuple();
    if(!tupleEqual(tuple,latest)){const next=await caches.open(releaseCache(latest.v,latest.b,latest.g));const html=await next.match(INDEX);if(html)return html;return recoveryResponse(latest)}
    return recoveryResponse(tuple);
+   });
  });
 }
 async function approveRecovery(data){
- return serializeRecovery(async()=>{
+ return serializeRecovery(()=>releaseLock(async()=>{
    try{const pinned=await selectedTuple();
      if(!data.selected||!tupleEqual(pinned,data.selected)||data.version!==VERSION||data.build!==BUILD)throw Error('Recovery selection changed');
      const c=await caches.open(releaseCache(pinned.v,pinned.b,pinned.g));
@@ -116,24 +123,116 @@ async function approveRecovery(data){
      await select(VERSION,BUILD);
      return {ok:true,version:VERSION,build:BUILD};
    }catch{return {ok:false}}
- });
+ }));
+}
+
+/* N18: conservative, scope-local retention of successfully opened releases.
+   Never delete a cache container: cache names are shared across an origin.
+   Unknown historical caches and unconfirmed staged releases are not candidates. */
+const RETENTION_KEY=new URL('__iv_confirmed_releases_v1__',ROOT).href;
+const RELEASE_LOCK='iv-calculator-release-lock:'+ROOT.href;
+const RETAIN_CONFIRMED=3;
+function releaseLock(task){
+ const locks=self.navigator?.locks;
+ return locks?.request?locks.request(RELEASE_LOCK,{mode:'exclusive'},task):task();
+}
+function managedTuple(t){
+ return !!t&&typeof t.v==='string'&&/^\d+\.\d+\.\d+$/.test(t.v)&&Number.isSafeInteger(t.b)&&t.b>0&&t.g===1&&!RETIRED_TEST_RELEASES.has(t.v);
+}
+function retentionPlan(history,current){
+ if(!managedTuple(current)||!Array.isArray(history)||history.length>1000||history.some(t=>!managedTuple(t)))throw Error('Uncertain release history');
+ if(new Set(history.map(t=>t.v+'/'+t.b+'/'+t.g)).size!==history.length)throw Error('Duplicate release history');
+ const ordered=[current,...history.filter(t=>!tupleEqual(t,current))];
+ return {ordered,keep:ordered.slice(0,RETAIN_CONFIRMED),older:ordered.slice(RETAIN_CONFIRMED)};
+}
+async function readRetention(){
+ const c=await caches.open(META),r=await c.match(RETENTION_KEY);
+ return r?JSON.parse(await r.text()):[];
+}
+async function saveRetention(history){
+ const c=await caches.open(META);
+ await c.put(RETENTION_KEY,new Response(JSON.stringify(history)));
+}
+function scopedClient(client){
+ try{const u=new URL(client.url);return u.origin===ROOT.origin&&u.pathname.startsWith(ROOT.pathname)}catch{return false}
+}
+function appClient(client){
+ if(!client?.id||!scopedClient(client))return false;
+ const u=new URL(client.url);
+ return u.pathname===ROOT.pathname||u.pathname===new URL(INDEX).pathname;
+}
+async function safeCleanup(source,current){
+ if(!appClient(source)||self.registration.active?.state!=='activated'||self.registration.installing||self.registration.waiting)return false;
+ if(!tupleEqual(current,await selectedTuple()))return false;
+ const clients=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(scopedClient);
+ return clients.length===1&&clients[0].id===source.id&&appClient(clients[0])&&
+   !self.registration.installing&&!self.registration.waiting&&self.registration.active?.state==='activated'&&tupleEqual(current,await selectedTuple());
+}
+const scopedAssets=new Set([INDEX,...FILES.map(f=>new URL(f,ROOT).href)]);
+async function removeOwnedEntries(name,tuple,source,current){
+ if(!(await caches.keys()).includes(name))return true;
+ const c=await caches.open(name),entries=(await c.keys()).filter(r=>scopedAssets.has(r.url));
+ if(!entries.length)return true;
+ const html=await validatedHTML(await c.match(INDEX),tuple);
+ // Without matching HTML we cannot establish ownership of these entries.
+ if(html===null||!html.includes('const RELEASE_GENERATION='+tuple.g+';'))return false;
+ if(!await safeCleanup(source,current))return false;
+ // Delete HTML last, so an interrupted cleanup can verify ownership on retry.
+ entries.sort((a,b)=>Number(a.url===INDEX)-Number(b.url===INDEX));
+ for(const entry of entries){
+   if(!await safeCleanup(source,current))return false;
+   if(!await c.delete(entry))return false;
+ }
+ return !(await c.keys()).some(r=>scopedAssets.has(r.url));
+}
+async function confirmRelease(source,data){
+ // No cleanup without a cross-worker lock. Never block app startup or updates for cleanup.
+ const locks=self.navigator?.locks;
+ if(!locks?.request||!appClient(source))return false;
+ const current={v:VERSION,b:BUILD,g:RELEASE_GENERATION};
+ if(!managedTuple(current)||!tupleEqual(current,{v:data.version,b:data.build,g:data.generation}))return false;
+ try{return await locks.request(RELEASE_LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{
+   if(!lock||!tupleEqual(current,await selectedTuple()))return false;
+   const candidate=await recoveryCandidate();
+   if(!candidate||!tupleEqual(current,candidate))return false;
+   const plan=retentionPlan(await readRetention(),current);
+   await saveRetention(plan.ordered);
+   if(!plan.older.length||!await safeCleanup(source,current))return true;
+   let retained=plan.ordered;
+   for(const old of plan.older){
+     if(!await safeCleanup(source,current))break;
+     const name=releaseCache(old.v,old.b,old.g);
+     if(name===CACHE||name===META)continue;
+     // Alias is shared across builds of a version. Never touch one used by a kept release.
+     if(!plan.keep.some(t=>t.v===old.v)){
+       const alias=PREFIX+old.v;
+       if(alias!==name)await removeOwnedEntries(alias,old,source,current);
+     }
+     if(await removeOwnedEntries(name,old,source,current)){
+       retained=retained.filter(t=>!tupleEqual(t,old));
+       await saveRetention(retained);
+     }
+   }
+   return true;
+ })}catch{return false}
 }
 
 // Stage completely before allowing a silent migration of the metadata-only test releases.
 async function restoreTestRelease(){const current=await selected();if(!await isRetiredTest(current)||!await staged())return false;await select(VERSION,BUILD);return true}
-self.addEventListener('install',e=>e.waitUntil((async()=>{await stage();if(await isRetiredTest(await selected())||await pinnedHTMLMissing())await self.skipWaiting()})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{if(!await selected())await select(VERSION,BUILD);else await restoreTestRelease();await self.clients.claim()})()));
+self.addEventListener('install',e=>e.waitUntil(releaseLock(async()=>{await stage();if(await isRetiredTest(await selected())||await pinnedHTMLMissing())await self.skipWaiting()})));
+self.addEventListener('activate',e=>e.waitUntil(releaseLock(async()=>{if(!await selected())await select(VERSION,BUILD);else await restoreTestRelease();await self.clients.claim()})));
 self.addEventListener('message',e=>{
  const reply=data=>e.ports[0]?.postMessage(data);
+ if(e.data?.type==='CONFIRM_RELEASE'){e.waitUntil(confirmRelease(e.source,e.data));return}
  if(e.data?.type==='RECOVER_RELEASE'){e.waitUntil(approveRecovery(e.data).then(reply));return}
  if(e.data?.type==='GET_VERSION'){reply({version:VERSION,build:BUILD,forced:FORCED,generation:RELEASE_GENERATION});return}
- if(e.data?.type==='SKIP_WAITING'){e.waitUntil((async()=>{if(!await selected()&&await staged()){await select(VERSION,BUILD);await self.skipWaiting()}})());return}
- if(e.data?.type==='APPROVE_RELEASE'&&e.data.version===VERSION){e.waitUntil((async()=>{try{if(!await staged())throw Error('Missing release');await select(VERSION,BUILD);await self.skipWaiting();reply({ok:true,version:VERSION,build:BUILD})}catch(err){reply({ok:false})}})());return}
- if(e.data?.type==='APPLY_HOTFIX'){e.waitUntil((async()=>{try{
+ if(e.data?.type==='SKIP_WAITING'){e.waitUntil(releaseLock(async()=>{if(!await selected()&&await staged()){await select(VERSION,BUILD);await self.skipWaiting()}}));return}
+ if(e.data?.type==='APPROVE_RELEASE'&&e.data.version===VERSION){e.waitUntil(releaseLock(async()=>{try{if(!await staged())throw Error('Missing release');await select(VERSION,BUILD);await self.skipWaiting();reply({ok:true,version:VERSION,build:BUILD})}catch(err){reply({ok:false})}}));return}
+ if(e.data?.type==='APPLY_HOTFIX'){e.waitUntil(releaseLock(async()=>{try{
   if(!FORCED||e.data.version!==VERSION||e.data.build!==BUILD||await selected()!==VERSION||!await staged())throw Error('Hotfix not eligible');
   const current=await selectedBuild(VERSION);if(current>BUILD)throw Error('Stale hotfix');
   await select(VERSION,BUILD);await self.skipWaiting();reply({ok:true,version:VERSION,build:BUILD})
- }catch(err){reply({ok:false})}})())}
+ }catch(err){reply({ok:false})}}))}
 });
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
  if(u.pathname===new URL('service-announcements.json',ROOT).pathname){e.respondWith(fetch(e.request,{cache:'no-store'}));return}
