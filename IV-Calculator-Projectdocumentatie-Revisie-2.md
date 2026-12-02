@@ -141,6 +141,7 @@ De oorspronkelijke releasechecklist uit Revisie 1, in dezelfde volgorde (D07 en 
 - [ ] Syntaxcontrole uitvoeren
 - [ ] Berekeningen controleren
 - [ ] Regressiecontrole uitvoeren
+  - [ ] Bronconsistentiecontrole uitvoeren: `node scripts/test-source-consistency.mjs` (SC01–SC11; zie `SOURCE-STRUCTURE.md` op de kandidaatbranch; afwijkingen onderzoeken vóór technische goedkeuring).
 - [ ] Instellingen en History controleren
 - [ ] Offlinefunctionaliteit controleren
 - [ ] PWA-updatemechanisme controleren
