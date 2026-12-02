@@ -570,8 +570,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.0';
-const BUILD=15;
-// Build revision: 1.9.0-15
+const BUILD=16;
+// Build revision: 1.9.0-16
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -654,10 +654,11 @@ if('serviceWorker' in navigator && window.isSecureContext){
   return check().catch(()=>{});
  }
  function autoCheck(force=false){if(settings.autoUpdates===true)return eventCheck(force)}
- async function installHotfix(offer){if(applying||offer.v!==VERSION||offer.build<=BUILD||!offer.forced)return false;if(!preserve())return false;try{sessionStorage.setItem(ATTEMPT_KEY,JSON.stringify({version:VERSION,build:offer.build}))}catch(e){return false}applying=true;hotfixRetryAfter=Date.now()+60000;const reply=await request(offer.w,{type:'APPLY_HOTFIX',version:VERSION,build:offer.build},10000);if(!reply?.ok||reply.version!==VERSION||reply.build!==offer.build){applying=false;showStatus('Hotfix will retry automatically.');return false}if(!preserve()){applying=false;return false}location.reload();return true}
+ async function activatedOffer(offer,reply){if(!reply?.ok||reply.version!==offer.v||reply.build!==offer.build||(reply.generation!==undefined&&reply.generation!==offer.generation))return false;const deadline=Date.now()+15000;while(Date.now()<deadline){const w=navigator.serviceWorker.controller;if(w?.state==='activated'){const info=await versionOf(w);if(info?.version===offer.v&&info.build===offer.build&&info.generation===offer.generation)return true}await new Promise(r=>setTimeout(r,150))}return false}
+ async function installHotfix(offer){if(applying||offer.v!==VERSION||offer.build<=BUILD||!offer.forced)return false;if(!preserve())return false;try{sessionStorage.setItem(ATTEMPT_KEY,JSON.stringify({version:VERSION,build:offer.build}))}catch(e){return false}applying=true;hotfixRetryAfter=Date.now()+60000;const reply=await request(offer.w,{type:'APPLY_HOTFIX',version:VERSION,build:offer.build,generation:offer.generation},15000);if(!await activatedOffer(offer,reply)){applying=false;showStatus('Hotfix will retry automatically.');return false}if(!preserve()){applying=false;return false}location.reload();return true}
  function preserve(){try{sessionStorage.setItem('iv-update-values',JSON.stringify({values:vals,calculated,fromVersion:VERSION}));return true}catch(e){return false}}
  function fail(message){applying=false;manualBusy=false;manual.disabled=false;manual.textContent='Update app';renderOffer();showStatus(message)}
- async function install(offer){if(!preserve()){fail('Could not preserve your current calculation. Please try again.');return}applying=true;btn.disabled=true;skip.disabled=true;manual.disabled=true;btn.textContent='Updating…';manual.textContent='Updating…';showStatus('Installing update…');const reply=await request(offer.w,{type:'APPROVE_RELEASE',version:offer.v},10000);if(!reply?.ok){fail('Could not install the update. Please try again.');return}if(!preserve()){fail('Could not preserve your calculation. Please try again.');return}location.reload()}
+ async function install(offer){if(!preserve()){fail('Could not preserve your current calculation. Please try again.');return}applying=true;btn.disabled=true;skip.disabled=true;manual.disabled=true;btn.textContent='Updating…';manual.textContent='Updating…';showStatus('Installing update…');const reply=await request(offer.w,{type:'APPROVE_RELEASE',version:offer.v,build:offer.build,generation:offer.generation},15000);if(!await activatedOffer(offer,reply)){fail('Could not install the update. Please try again.');return}if(!preserve()){fail('Could not preserve your calculation. Please try again.');return}location.reload()}
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!applying)refresh()});
  btn.onclick=async()=>{if(applying||manualBusy||!offerVisible())return;await refresh();if(offerVisible()&&!applying&&!manualBusy)install(candidate)};
  skip.onclick=async()=>{if(applying||manualBusy||settings.doNotPrompt===true||!offerVisible())return;settings.skippedVersion=candidate.v;resumeEpoch++;const ok=await saveSettings();renderOffer();showStatus(ok?'':'Could not save the skipped version. Please try again.',true)};
