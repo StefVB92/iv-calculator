@@ -7,8 +7,8 @@ function check(condition,label){assert(condition,label);count++}
 const base='https://test.example/iv-calculator/',other='https://test.example/another-app/';
 const rootIndex=base+'index.html',files=['manifest.webmanifest','icon-192.png','icon-512.png'];
 const tuple=(v,b=1,g=1)=>({v,b,g});
-const current=tuple('1.9.0',14);
-const old1=tuple('1.9.0',13),old2=tuple('1.9.0',12),old3=tuple('1.8.9',1),old4=tuple('1.8.8',1);
+const current=tuple(worker.match(/^const VERSION='([^']+)';$/m)[1],Number(worker.match(/^const BUILD=(\d+);$/m)[1]),Number(worker.match(/^const RELEASE_GENERATION=(\d+);$/m)[1]));
+const old1=current.b>2?tuple(current.v,current.b-1):tuple('0.99.2'),old2=current.b>2?tuple(current.v,current.b-2):tuple('0.99.1'),old3=tuple('1.8.9',1),old4=tuple('1.8.8',1);
 const mkHTML=t=>'<!doctype html><html><body><script>const VERSION=\''+t.v+'\';const BUILD='+t.b+';const RELEASE_GENERATION='+t.g+';// Build revision: '+t.v+'-'+t.b+'\n</script></body></html>';
 const maps=new Map(),deletions=[];
 const caches={
@@ -46,7 +46,7 @@ self.registration.waiting=null;self.registration.installing={};await api.confirm
 self.registration.installing=null;busy=true;check(!await api.confirmRelease(source,msg),'busy lock skip');check(await exists(old3),'busy retains old');
 busy=false;self.navigator.locks=null;check(!await api.confirmRelease(source,msg),'no locks skip');check(await exists(old3),'no lock retains old');
 self.navigator.locks=locks;failLocks=true;check(!await api.confirmRelease(source,msg),'lock error skip');failLocks=false;
-check(!await api.confirmRelease(source,{...msg,build:13}),'stale page rejected');
+check(!await api.confirmRelease(source,{...msg,build:old1.v===current.v?old1.b:current.b+1}),'stale page rejected');
 check(!await api.confirmRelease(foreign,msg),'foreign source rejected');
 await api.select(old1.v,old1.b);check(!await api.confirmRelease(source,msg),'different pin rejected');await api.select(current.v,current.b);
 const currentCache=await caches.open(api.CACHE);await currentCache.delete(base+'icon-192.png');check(!await api.confirmRelease(source,msg),'incomplete current rejected');await fill(current);
@@ -59,7 +59,7 @@ check(await exists(old3,false,other),'other scope primary untouched');check(awai
 check(await exists(unknown),'legacy unknown retained');check(await exists(staged),'unconfirmed staged retained');
 check(!!await otherApp.match(other+'index.html'),'other app untouched');
 check((await api.readRetention()).length===3,'ledger pruned');
-check((await api.selectedTuple()).b===14,'pin unchanged');
+check((await api.selectedTuple()).b===current.b,'pin unchanged');
 check((await api.serveSelectedNavigation()).ok,'selected navigation still works');
 check(deletions.every(([n,k])=>k.startsWith(base)),'only owned scope entries deleted');
 const stale=tuple('1.8.6',1,0);rejected=false;try{api.retentionPlan([stale],current)}catch{rejected=true}check(rejected,'legacy generation not a deletion candidate');
