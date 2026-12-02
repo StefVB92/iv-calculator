@@ -289,7 +289,7 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 
 ## Ideeënbord – toekomstige updates
 
-Bijgewerkt: 2 december 2026 (I01–I07 inhoudelijk behouden; I08 toegevoegd; B18–B19 bepalen de volgorde en selectie). Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
+Bijgewerkt: 2 december 2026 (I01–I07 inhoudelijk behouden; I08–I10 toegevoegd; B18–B19 bepalen de volgorde en selectie). Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
 
 | ID | Idee | Gewenste inhoud / eerste scope | Status |
 |---|---|---|---|
@@ -303,6 +303,9 @@ Bijgewerkt: 2 december 2026 (I01–I07 inhoudelijk behouden; I08 toegevoegd; B18
 | I07 | Service Announcement Log – statuslabel | Klein Engelstalig statuslabel per servicemelding in het log. Exacte betekenis (bijv. Active/Ended of gebruikersstatus), plaatsing, kleuren en vormgeving later bespreken. Geen implementatie tijdens v1.9.0-audit. | Idee |
 
 | I08 | Easter eggs | Verborgen speelse animaties. Eerste idee: na tien opeenvolgende berekeningen met 15/15/15 verschijnt een 8-bit bom die ontploft. Exacte animatie, tellergedrag, herhaling, toegankelijkheid en eventuele andere easter eggs later bespreken. Geen implementatie tijdens de audit. | Idee |
+
+| I09 | Instelbare History-capaciteit | Gebruiker kan het maximale aantal History-items instellen op 20, 50, 100 of 150. Standaardwaarde, gedrag bij verlagen van de limiet, groepering, back-up/import en reset later bespreken. | Idee |
+| I10 | Favorites – Raid & PvP Assistant | Favoriete Pokémon in beide assistants kunnen bewaren en snel opnieuw openen. Exacte plaatsing, vorm-/leaguekeuze, afzonderlijke of gedeelde lijsten en gegevensbehoud later bespreken. | Idee |
 
 ### Technische opvolgpunten (geen nieuwe functies)
 
