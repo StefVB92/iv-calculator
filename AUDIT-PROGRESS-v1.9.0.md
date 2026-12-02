@@ -91,9 +91,9 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N06 | Medium | Historical limitation documented; actual v1.8.1 to v1.9.0 migration regression open |
 | N07 | Medium | Build 8 provisionally accepted; all four user revision-preview steps passed; actual HTTP feed and cumulative regressions open |
 | N08 | Medium | Build 4 provisionally accepted; simulated checks passed; final regressions open |
-| N09 | Medium | Open |
-| N10 | Medium | Open – preserve Unconfirmed; evidence required |
-| N11 | Low | Open |
+| N09 | Medium | Build 9 provisionally accepted; user XP input and formatting checklist passed; final regressions open |
+| N10 | Medium | Build 9 provisionally accepted for UI/calculations; seven Unconfirmed estimates retained; actual database installation and separate feed publication approval open |
+| N11 | Low | Build 9 provisionally accepted; eight Extended Gym spin rows tested; final regressions open |
 | N12 | Medium | Open |
 | N13 | Low | Open |
 | N14 | Low | Open |
@@ -105,7 +105,7 @@ Help updated. No changes to the IV/PvP/XP engines, data sources, main, public fe
 | N20 | Low | Build 3/4 provisionally accepted; Light Mode desktop screenshots supplied; full visual/device testing open |
 | N21 | Low | Open – export/import icon direction and design; discuss nicer alternatives before implementation |
 
-Provisionally accepted: 7/21 (N01/N02/N03/N04/N07/N08/N20; device coverage incomplete; no final audit acceptance). Implemented for testing: 8/21; N06 documented separately, pending historical upgrade test. B15: 0/5. Final report and new baseline only after explicit approval.
+Provisionally accepted: 10/21 (N01/N02/N03/N04/N07/N08/N09/N10/N11/N20; device coverage incomplete; no final audit acceptance). Implemented for testing: 11/21; N06 documented separately, pending historical upgrade test. B15: 0/5. Final report and new baseline only after explicit approval.
 
 ## Build 5 – 1 Dec 2026 · 22:28 CET (test only)
 - User explicitly approved N04–N07 and the two-build split: N04 first, N05–N07 in Build 6 after the N04 check. All application text remains English; illustrative Dutch labels are not part of N07.
@@ -146,3 +146,9 @@ Provisionally accepted: 7/21 (N01/N02/N03/N04/N07/N08/N20; device coverage incom
 - Executed isolated actual-source JS/mock DOM checks {"syntax":5,"parse":31,"format":6,"rows":161,"calc":1240,"validation":11,"ui":5,"regression":1}, including embedded/candidate equality, validation, level arithmetic, rows, error and mode handling. Exact reversal of scoped HTML edits to Build 8; worker BUILD only. Repeatable scripts/test-level-up.mjs. No actual browser/mobile, HTTP database update or PWA upgrade performed; final regressions and user acceptance remain open. Treated 12/21, implemented 11/21, provisionally accepted 7/21, B15 0/5. Named ZIP not yet confirmed.
 
 - Pre-delivery Build 9 refinement: hide invalid Custom XP error in Simple, restore it in Extended; no change to other rows or settings. Additional actual-source mock DOM tests cover custom validation and mode switching, legacy/new cache isolation, stale/same-version changed cache rejection and newer cached revision activation. Final check counts: {"syntax":5,"parse":31,"format":6,"rows":161,"calc":1240,"validation":16,"ui":12,"regression":1} (1467 assertions and 5 syntax/JSON checks). First Build 9 commit 3f036e7857570d9b6fa51d4fefbbffbbf8bbf953 was internal, not handed to user as a test link; final Build 9 uses the follow-up commit. No public release or DB change.
+
+
+## Build 9 user acceptance (2 Dec 2026)
+- User explicitly confirmed all 17/17 Build 9 practical checklist items passed: integer and grouped input, dot output, invalid decimals/negative/empty input, clearing stale counts, mode conversion, custom research input, split raid and Eternamax rows, seven Unconfirmed tags, Normal/Lucky Egg/event calculations, eight Gym spin rows including own-team gold 125 XP, Extended-only Gym rows, Light/Dark, portrait/landscape, and manual database check without XP error. Device(s) and individual test circumstances were not specified. Earlier 0/17 submission was accidental and withdrawn; not a failed test. Numeric-only mobile keyboard is intentional; grouped/invalid strings can be pasted. User agreed to retain current Level Up state behavior: Simple/Extended preference persists; calculation inputs, multipliers, custom XP and expanded categories persist when closing/reopening the dialog but reset on full reload. No reset button approved or implemented.
+- N09/N10/N11 provisionally accepted for the tested scenarios; this does not independently confirm the underlying uncertain base XP values, real installation of a newer schema 2 revision, actual PWA upgrades, or full device regression coverage. Seven Unconfirmed labels retained. Public v2 feed publication still requires separate explicit approval; remove test endpoint and other temporary harnesses before public release.
+- Accepted Build 9 app-code commit f16a58cbaccd1030690696bad4e65339a0eeb7d4. Test: https://raw.githack.com/StefVB92/iv-calculator/f16a58cbaccd1030690696bad4e65339a0eeb7d4/index.html . ZIP: https://github.com/StefVB92/iv-calculator/archive/f16a58cbaccd1030690696bad4e65339a0eeb7d4.zip . Separately named E13 ZIP not confirmed. Treated 12/21, implemented 11/21, provisionally accepted 10/21, B15 0/5. Suggested next phase N12/N13/N21 (Accessibility & Interface), subject to agreement; discuss icon alternatives before implementation. No public release authorized.
