@@ -1,0 +1,324 @@
+# IV Calculator – Projectdocumentatie – Revisie 2
+
+Status: leidende projectdocumentatie; Revisie 2 en onderstaande documentatiecorrecties goedgekeurd op 2 december 2026 in N15/N16. De audit en de publieke v1.9.0-release zijn nog niet definitief goedgekeurd. De lijst telt **97 genummerde afspraken** (A09 + B19 + C14 + D08 + E14 + F09 + G14 + H10). De oorspronkelijke documentatie van vóór de reconstructie is niet volledig teruggevonden: 93 was een eerdere onbevestigde telling, 86 de goedgekeurde reconstructie, 87 na E13 en 92 na B11–B15. B16–B19 en E14 brengen het totaal op 97; D07 is verduidelijkt zonder extra nummer. [Historische Revisie 1](IV-Calculator-Projectdocumentatie-Revisie-1.md).
+
+## 1. Algemene afspraken
+
+- **A01** – De app heet IV Calculator, met de branding *by StefVB*.
+- **A02** – De app blijft gratis te gebruiken.
+- **A03** – Geen advertenties.
+- **A04** – Geen tracking van gebruikers.
+- **A05** – De app is niet officieel verbonden aan Pokémon GO, Niantic of The Pokémon Company.
+- **A06** – De voertaal van de app is Engels.
+- **A07** – De app moet eenvoudig en intuïtief blijven, ook wanneer er nieuwe functionaliteiten bijkomen.
+- **A08** – Bestaande functionaliteiten mogen niet onbedoeld veranderen bij het toevoegen van nieuwe functies.
+- **A09** – Geen onnodige wijzigingen aan onderdelen die al goed werken.
+
+## 2. Samenwerking en ontwikkeling
+
+- **B01** – Nieuwe functionaliteiten bespreken we eerst.
+- **B02** – Pas na jouw goedkeuring gaan we over tot implementatie.
+- **B03** – Wanneer ik een probleem of een betere oplossing zie, bespreek ik dat eerst met jou.
+- **B04** – Geen ongevraagde wijzigingen aan de app.
+- **B05** – Wijzigingen zoveel mogelijk groeperen per onderwerp.
+- **B06** – De bestaande broncode gebruiken als uitgangspunt, niet zomaar onderdelen opnieuw schrijven.
+- **B07** – Eerst een testversie, daarna pas een publieke release.
+- **B08** – Nooit zonder jouw toestemming een publieke update publiceren.
+- **B09** – Voor publicatie controleren of alle besproken wijzigingen daadwerkelijk aanwezig zijn.
+- **B10** – Rekening houden met het verbruik van TinyFish-credits. Waar mogelijk rechtstreeks via GitHub werken.
+- **B11** – Gericht broncode analyseren en onnodige herhaling vermijden.
+- **B12** – Efficiëntie mag nooit ten koste gaan van kwaliteit, betrouwbaarheid of noodzakelijke controles.
+- **B13** – Help, uitlegteksten en rondleiding bij relevante wijzigingen actueel houden.
+- **B14** – Een permanent ideeënbord bijhouden en na iedere goed bevonden update een overdracht maken.
+- **B15** – Na elke vijf significante updates een grondige appcontrole in Work uitvoeren. ChatGPT schrijft de overdrachtsprompt naar Work; Work schrijft na afronding de prompt voor het volgende reguliere gesprek. Testbuilds en kleine hotfixes tellen niet mee.
+- **B16** – Voor iedere update of logisch gegroepeerde ontwikkelfase gebruiken we een afzonderlijk gesprek. De gesprekstitel bevat de beoogde appversie en het specifieke onderwerp. Bij auditcorrecties worden ook de betreffende N-nummers vermeld.
+- **B17** – Aan het einde van het huidige gesprek bespreken we de volgende update op hoofdlijnen. Na iedere goedgekeurde ontwikkelfase voorziet ChatGPT een volledige, zelfstandig bruikbare startprompt met de gesprekstitel, benodigde bestanden, actuele links, commits, beslissingen en openstaande controles.
+- **B18** – Openstaande auditbevindingen (N-nummers) hebben altijd voorrang op functionele uitbreidingen (I-nummers). Auditbevindingen worden logisch gegroepeerd en systematisch behandeld. Tijdens een auditrelease worden geen I-nummers geïmplementeerd.
+- **B19** – Na afronding van de audit en publicatie van de goedgekeurde auditrelease presenteert ChatGPT een interactief keuzemenu met alle openstaande I-nummers, inclusief een korte omschrijving, verwachte omvang en eventuele afhankelijkheden. De gebruiker bepaalt welke update in het volgende gesprek wordt voorbereid.
+
+## 3. Vormgeving en gebruikservaring
+
+- **C01** – De bestaande huisstijl behouden.
+- **C02** – Nieuwe knoppen, schakelaars en menu's baseren op bestaande elementen.
+- **C03** – Zowel Light, Dark als System Appearance ondersteunen.
+- **C04** – Zowel portrait als landscape ondersteunen.
+- **C05** – De app moet bruikbaar blijven op kleine en grote schermen.
+- **C06** – De iPhone 13 mini en iPhone 18 Pro gebruiken we als belangrijke praktijktesttoestellen.
+- **C07** – Android-compatibiliteit behouden.
+- **C08** – Het hoofdscherm van de IV Calculator mag niet onnodig scrollen.
+- **C09** – Nieuwe labels en meldingen mogen bestaande vakken niet onnodig groter maken.
+- **C10** – Simple/Extended-schakelaars moeten dezelfde vormgeving gebruiken.
+- **C11** – Belangrijke actieknoppen moeten logisch en gemakkelijk bereikbaar zijn.
+- **C12** – Tijdelijke succesmeldingen verdwijnen na vijf seconden.
+- **C13** – Foutmeldingen blijven zichtbaar zodat de gebruiker ze kan lezen.
+- **C14** – Geen officiële Pokémon-artwork gebruiken; waar nodig werken met silhouetten.
+
+## 4. Testversies en builds
+
+- **D01** – Testversies mogen de publieke app niet beïnvloeden.
+- **D02** – Iedere nieuwe testbuild krijgt een opvolgend buildnummer.
+- **D03** – Een nieuwe build vertrekt vanuit de laatste goedgekeurde build.
+- **D04** – Testlinks via Githack moeten verwijzen naar een specifieke commit, niet naar een veranderlijke branch.
+- **D05** – Bij een testbuild duidelijk aangeven wat er gewijzigd is en wat er getest moet worden.
+- **D06** – Goedgekeurde testbuilds archiveren.
+- **D07** – Bij een publieke release alle tijdelijke testinstellingen, testmeldingen, gesimuleerde scenario's, testendpoints en overige tijdelijke testvoorzieningen verwijderen. Controleer vóór publicatie dat deze niet meer actief of bereikbaar zijn in de productieversie. Publieke tests vormen uitsluitend een uitzondering na afzonderlijke, expliciete toestemming van de gebruiker en vereisen een gecontroleerde opschoning achteraf.
+- **D08** – De goedgekeurde vormgeving van een testbuild mag bij de omzetting naar een publieke release niet meer veranderen.
+
+## 5. Versienummers en GitHub
+
+- **E01** – Versienummers gebruiken volgens het formaat `v1.8.3`.
+- **E02** – Revisies binnen dezelfde versie onderscheiden met buildnummers.
+- **E03** – Commit messages zijn altijd Engelstalig.
+- **E04** – Commit messages bevatten maximaal 50 tekens.
+- **E05** – Het versienummer staat vooraan in de commit message.
+- **E06** – Het woord "Release" niet gebruiken in commit messages.
+- **E07** – Commit messages moeten de belangrijkste wijziging beschrijven.
+- **E08** – Bij ieder updateoverzicht ook de voorgestelde commit message vermelden.
+- **E09** – De GitHub-geschiedenis niet herschrijven.
+- **E10** – De versies in `index.html` en `sw.js` moeten altijd overeenkomen.
+- **E11** – Een publieke release zoveel mogelijk in één duidelijke commit publiceren.
+- **E12** – ZIP-back-ups van belangrijke versies bewaren.
+- **E13** – Nieuwe ZIP-back-ups krijgen een herkenbare bestandsnaam met appnaam, versie en buildnummer: `IV-Calculator-v1.8.5-Build-1.zip`. Voor een testbuild voegen we `-Test` toe vóór de extensie.
+- **E14** – Van iedere goedgekeurde testbuild en publieke release wordt een commitgebonden ZIP-archief bewaard volgens E12 en E13. De integriteit en overeenkomst met de betreffende Git-bron worden gecontroleerd. De commit, bestandsnaam, controlewaarde, opslaglocatie en bezorgstatus worden geregistreerd. Een beschikbare archieflink geldt niet als bewijs dat een afzonderlijk ZIP-bestand daadwerkelijk is gecontroleerd, opgeslagen of bezorgd. Niet-uitgevoerde archiveringsstappen blijven uitdrukkelijk openstaan.
+
+Voorbeeld: `v1.8.4 - Improve XP Calculator`
+
+## 6. Update Log en What's New
+
+- **F01** – Iedere significante publieke update krijgt een vermelding in het Update Log.
+- **F02** – De meest recente update wordt groen gemarkeerd.
+- **F03** – De datum en het tijdstip moeten overeenkomen met het werkelijke build- of releasemoment.
+- **F04** – Tijdzone CET of CEST gebruiken, afhankelijk van zomer- of wintertijd.
+- **F05** – What's New bevat een kort, begrijpelijk overzicht voor gebruikers.
+- **F06** – Het Update Log mag uitgebreider zijn dan What's New.
+- **F07** – Enige humor in de updateberichten mag, zolang de informatie duidelijk blijft.
+- **F08** – Interne testupdates hoeven niet in het definitieve publieke Update Log te blijven staan.
+- **F09** – Revisiedatum en revisienummer correct bijhouden.
+
+## 7. Updatemechanisme
+
+- **G01** – Gebruikers kunnen automatische updatecontroles in- of uitschakelen.
+- **G02** – Gebruikers kunnen kiezen om updates zonder voorafgaande melding te installeren.
+- **G03** – De instelling Do not prompt is alleen beschikbaar wanneer automatische updatecontroles ingeschakeld zijn.
+- **G04** – Bij het uitschakelen van automatische updatecontroles wordt Do not prompt eveneens uitgeschakeld.
+- **G05** – Bij het opnieuw inschakelen blijft Do not prompt standaard uitgeschakeld.
+- **G06** – Gebruikers moeten updates ook handmatig kunnen controleren.
+- **G07** – Een overgeslagen update mag niet voortdurend opnieuw voorgesteld worden.
+- **G08** – Een nieuwere update moet wel opnieuw voorgesteld kunnen worden.
+- **G09** – Gebruikers moeten gemiste wijzigingen kunnen bekijken via What have you missed?
+- **G10** – Geforceerde updates alleen gebruiken wanneer dat noodzakelijk en goedgekeurd is.
+- **G11** – Bestaande instellingen en geschiedenis behouden tijdens updates.
+- **G12** – Gebruikers die eerder een instelling bewust gekozen hebben, mogen niet opnieuw dezelfde instellingsvraag krijgen.
+- **G13** – Updates moeten correct werken bij een geïnstalleerde PWA, niet alleen bij gebruik in de browser.
+- **G14** – Offlinefunctionaliteit moet behouden blijven.
+
+## 8. Gegevens en berekeningen
+
+- **H01** – IV-percentages berekenen op basis van de som van Attack, Defence en HP gedeeld door 45.
+- **H02** – IV-percentages afronden naar het dichtstbijzijnde gehele getal.
+- **H03** – Outputformaat behouden, bijvoorbeeld `98⑮⑭⑮`.
+- **H04** – Resultaten gemakkelijk kopieerbaar maken.
+- **H05** – Opeenvolgende identieke resultaten in History groeperen met een teller.
+- **H06** – History moet uitschakelbaar zijn.
+- **H07** – Bij het uitschakelen van History vragen of de bestaande geschiedenis behouden of verwijderd moet worden.
+- **H08** – Onbevestigde XP-waarden duidelijk aanduiden.
+- **H09** – Het Unconfirmed-label direct naast de betreffende XP-waarde plaatsen.
+- **H10** – Instellingen voor automatische resets moeten onafhankelijk van andere functionaliteiten blijven werken.
+
+## 9. Standaard releaseprocedure
+
+De oorspronkelijke releasechecklist uit Revisie 1, in dezelfde volgorde (D07 en E14 zijn aanvullende toepasselijke eisen):
+
+- [ ] Laatste goedgekeurde testbuild identificeren
+- [ ] Alle afgesproken wijzigingen controleren
+- [ ] Goedgekeurde build archiveren (D06, E12–E14)
+- [ ] Versie- en buildnummer aanpassen
+- [ ] Update Log bijwerken
+- [ ] What's New bijwerken
+- [ ] Werkelijke buildtijd instellen
+- [ ] Testinstellingen en alle tijdelijke testvoorzieningen verwijderen en controleren (D07)
+- [ ] index.html en sw.js synchroniseren
+- [ ] Syntaxcontrole uitvoeren
+- [ ] Berekeningen controleren
+- [ ] Regressiecontrole uitvoeren
+- [ ] Instellingen en History controleren
+- [ ] Offlinefunctionaliteit controleren
+- [ ] PWA-updatemechanisme controleren
+- [ ] Voorgestelde commit message vermelden
+- [ ] Definitieve toestemming vragen
+- [ ] Publiceren op GitHub
+- [ ] Deployment controleren
+- [ ] Praktijktest uitvoeren op telefoon
+
+## 10. Verplicht releaseoverzicht
+
+Voor iedere update, inclusief hotfixes, vóór publicatie een definitief overzicht maken. Onderstaande structuur is de later in hetzelfde gesprek goedgekeurde releaseoverzichtafspraak.
+
+### Release overview (Awaiting approval)
+
+| Parameter | Waarde |
+|---|---|
+| Version | vX.Y.Z |
+| Build | Buildnummer |
+| Release date | DD/MM/YYYY |
+| Release time | HH:MM CET/CEST |
+| Update type | Regular / Hotfix |
+| Forced update | Yes / No |
+| Approved test build | Laatste goedgekeurde build, commitreferentie |
+
+### 1. What's New
+De exacte Engelstalige tekst die gebruikers in de What's New-pop-up te zien krijgen. Een aantrekkelijke titel met maximaal twee à drie korte zinnen. Geen lange technische opsomming.
+
+### 2. Update Log
+De exacte Engelstalige tekst voor het publieke Update Log. Volledig overzicht van de wijzigingen; nieuwste versie bovenaan; datum en tijd in 24-uursnotatie; nieuwste datum en tijd in het groen; oudere datums en tijden in het grijs.
+
+### 3. Gedetailleerd wijzigingsoverzicht
+Een genummerd overzicht van alle wijzigingen, waaronder nieuwe functionaliteiten, interfacewijzigingen, bugfixes en technische verbeteringen.
+
+### 4. Revision & database
+Indien relevant: revisienummer, revisiedatum en wijzigingen aan de Pokémon-database.
+
+### 5. Releasecontroles
+Vermeld de werkelijk uitgevoerde en nog openstaande controles: JavaScript-syntax, versienummers, berekeningen, regressies, portrait en landscape, Light/Dark/System, Settings en History, offlinefunctionaliteit, updatemechanisme en archivering van de goedgekeurde testbuild. Claim geen uitgevoerde tests die niet werkelijk zijn uitgevoerd.
+
+### 6. Gewijzigde bestanden
+Een overzicht van alle gewijzigde, toegevoegde en eventueel verwijderde bestanden.
+
+### 7. GitHub commit message
+Altijd Engelstalig, inhoudelijk beschrijvend, maximaal 50 tekens, versienummer vooraan, geen woord Release en in een afzonderlijk kopieerbaar codeblok.
+
+### 8. Back-ups en publicatie
+Vermeld de back-up van de vorige release, back-up van de nieuwe release, releasebranch (main), commitstatus, deploymentstatus en live URL. Pas na uitdrukkelijke goedkeuring publiceren. Na publicatie de definitieve commit, deploymentstatus en ZIP-back-uplinks bevestigen. Registreer voor de vorige release, goedgekeurde testbuild en nieuwe release de feitelijke E14-status in [ARCHIVE-REGISTER.md](ARCHIVE-REGISTER.md); benoem niet-uitgevoerde controles expliciet.
+
+## 11. Aanvullende context bij overdracht (29 november 2026)
+
+Dit is een momentopname, geen uitbreiding van de genummerde afspraken. Controleer bij hervatting de actuele repository.
+
+- Repository: https://github.com/StefVB92/iv-calculator
+- Publieke app: https://stefvb92.github.io/iv-calculator/
+- Laatst door gebruiker bevestigde publieke versie: v1.8.4 Build 1, gepubliceerd op 29 november 2026 om 23:07 CET.
+- Commit: `b55d485b926619af2c4916bdc4e71ab3ee29e89e`
+- Commit message: `v1.8.4 - Refine app text and expand Help`
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/b55d485b926619af2c4916bdc4e71ab3ee29e89e.zip
+- Goedgekeurde testbuild: `480d7fc1db8b68b16e4e78a223fd7c1adb1942a5`
+- Testversies 1.8.4–1.8.7 zijn eerder uitgefaseerd; behoud en controleer de release-generation-, cache- en migratielogica bij hergebruik van deze nummers.
+- Maak testbuilds op een afzonderlijke branch en geef een commitgebonden Githack-testlink.
+- Volgende geplande reguliere versie: v1.8.5.
+- Werkpunt 1: Restore to default, met bevestiging, wissen van gebruikersgegevens en opnieuw tonen van eerste-gebruiksvragen, zonder onbedoelde versie- of offlineproblemen. Eerst exacte werking en plaatsing bespreken.
+- Werkpunt 2: Android-layout op OnePlus Nord 5; screenshot van v1.8.1 toont afgesneden Menu-knop en onzichtbare footer. Eerst nagaan of het probleem in de actuele versie nog aanwezig is; bestaande iOS-layout beschermen.
+
+## Publicatie v1.8.5 Build 2
+
+- Reguliere update, buildtijd 30 november 2026 om 13:21 CET.
+- Publieke commit: https://github.com/StefVB92/iv-calculator/commit/dc0879883fa012f4f03aa6dc1f921cfa358d3d53
+- Goedgekeurde testcommit: ec877291ade77ca583aefe0fd3e25d757025a846.
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/dc0879883fa012f4f03aa6dc1f921cfa358d3d53.zip
+- Historische telling op dit moment: 87 genummerde afspraken inclusief E13.
+
+## Historische planning na v1.8.5 (30 november 2026)
+
+- Bespreken: korte rondleiding bij de eerste opening en na Reset app, met Skip. Bespreek hoe What have you missed? daarin past. Bij de update die de rondleiding introduceert, vraagt What’s New bestaande gebruikers meteen of ze de korte rondleiding willen starten. Wie die appversie overslaat en later naar een nieuwere versie gaat, krijgt het aanbod via What have you missed?. Het doel is bestaande gebruikers ook vertrouwd te maken met functies die ze nog niet kennen.
+- Servicemeldingen vormen een afzonderlijke functie, los van de rondleiding. Bij belangrijk nieuws kunnen we zonder apprelease een bericht publiceren dat in de app in een eigen venster verschijnt, zoals What’s New. Alle versies vanaf de introductie van deze functie moeten berichten kunnen ontvangen, ook als automatische updatecontroles uitstaan of iemand updates overslaat. Een bericht kan een update aanraden. De gebruiker behoudt de eigen updatekeuze. Voorgestelde acties: bij een updateadvies rechtstreeks vanuit de melding updaten of het advies negeren; bij andere meldingen OK en, indien toepasselijk, Ignore. Reset app wist ook welke servicemeldingen zijn genegeerd. Na de reset verschijnt een eerder genegeerde melding opnieuw als die nog actief is en op de geïnstalleerde versie van toepassing is. Bespreek vóór implementatie met Stef welke acties per melding passen en wat negeren precies doet. Aanleiding: gebruikers van de geïnstalleerde v1.8.1 kunnen de blauwe updateknop onder de footer missen. Op Lottes OnePlus Nord 5 is de layout in v1.8.4 goed en werkte de handmatige update via Settings. Voor v1.8.5 is geen gerichte upgrade vanaf v1.8.1 gevraagd.
+
+## Publicatie v1.8.6 Build 9
+
+- Reguliere update zonder dwang. Buildtijd 30 november 2026 om 20:22 CET. GitHub Pages bevestigde de deployment om 20:27 CET. De publieke index.html en sw.js komen byte voor byte overeen met de goedgekeurde kandidaat.
+- Publieke commit: https://github.com/StefVB92/iv-calculator/commit/c842ace8b1342fa2ebe35e5a45fba040c44bcfb0
+- Goedgekeurde testcommit: 1473430d0aca6d199db576a5f83dd1bbfd169537. ZIP: https://github.com/StefVB92/iv-calculator/archive/c842ace8b1342fa2ebe35e5a45fba040c44bcfb0.zip
+- De overslaanbare rondleiding is beschikbaar bij eerste gebruik, na reset en vanuit Help. What’s New biedt ze aan bij deze update. What have you missed? biedt ze aan wie v1.8.6 overslaat. De PvP-stap biedt Rank 1 Detection aan. Mobiele browsers krijgen installatiehulp per platform. De geïnstalleerde app en desktop eindigen bij History and settings.
+- De resetbevestiging toont Cancel groen en Reset app rood. Aanraakfocus en toetsenbordfocus hebben elk hun eigen weergave.
+- Upgrade vanaf v1.8.5, behoud van instellingen en geschiedenis, berekening en offline heropenen zijn lokaal getest. De volledige controle op de fysieke toestellen blijft open. Servicemeldingen staan apart op de planning.
+
+## Publicatie v1.8.6 Build 10
+
+- Hotfix voor de knopstijlen in What’s New. Start tour is groen, Skip tour heeft een neutrale rand en de afzonderlijke Let’s go!-knop is groen. Stef bevestigde via een screenshot dat de touruitnodiging bij de publieke update naar v1.8.6 verscheen.
+- Buildtijd 30 november 2026 om 20:39 CET, deployment geslaagd om 20:40 CET. Publieke HTML en service worker zijn gecontroleerd. Zelfde versienummer, FORCED=true voor oudere builds van v1.8.6. Databases ongewijzigd.
+- Commit: https://github.com/StefVB92/iv-calculator/commit/a5e24f203451b70cb310afccd5badeadc451f2f9
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/a5e24f203451b70cb310afccd5badeadc451f2f9.zip
+- Licht en donker, de drie knoppen en de lokale PWA-upgrade vanaf Build 9 gecontroleerd, met behoud van geschiedenis, updatevoorkeur en IV-output.
+
+## Publicatie v1.8.6 Build 11
+
+- Hotfix gebouwd op 30 november 2026 om 20:46 CET. In What’s New staan de actieknoppen vast onderaan terwijl de releaseberichten scrollen. Dit geldt ook voor Let’s go! zonder touruitnodiging.
+- De sprong vanaf v1.8.3 is in Chromium gesimuleerd op het schermformaat van de iPhone 13 mini. De acties waren meteen bereikbaar in portrait en landscape, in lichte en donkere modus. Build 11 is niet fysiek getest.
+- Commit: https://github.com/StefVB92/iv-calculator/commit/08487cb62952abb5eba3b876f2d75bfb4a2a5f11
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/08487cb62952abb5eba3b876f2d75bfb4a2a5f11.zip
+
+## Servicemeldingen – goedgekeurde functionele afspraken (30 november 2026)
+
+- Servicemeldingen zijn een afzonderlijke functie vanaf v1.8.7. Publicatie, wijziging en intrekking gebeuren via `service-announcements.json`, zonder versie- of buildverhoging van de app. Eerdere appversies ondersteunen dit niet.
+- Meldingen worden onafhankelijk van automatische updatecontroles of overgeslagen appupdates gecontroleerd bij openen, terugkeren, reconnect en ongeveer elke minuut tijdens actief gebruik. Bij een netwerkfout blijft de calculator werken. Geen pushnotificaties en geen tracking.
+- Een melding krijgt een uniek ID, type (Information, Warning of Update recommendation), titel, tekst, publicatiedatum en -tijd (CET/CEST), actieve status, optionele vervaldatum en optionele versiegrenzen. Platformselectie (iOS, Android en/of desktop) en versiecontrole gebeuren lokaal.
+- De pop-up is afzonderlijk van What’s New en de rondleiding. Geen stapeling van pop-ups: relevante nieuwe meldingen worden in één scrollbaar venster gebundeld. Gebruik de bestaande maximale vensterhoogte, vaste bovenpositie, huisstijl en vaste actieknoppen. Toon geen pop-up boven een bestaand dialoogvenster.
+- Gewone informatie en waarschuwingen krijgen OK, of Dismiss all bij meerdere meldingen. Bevestigde gewone meldingen worden permanent onthouden.
+- Relevante updateadviezen worden samengevoegd tot één overzicht van de redenen met Update app en Ignore. Update app gebruikt het bestaande handmatige updatemechanisme. Status- en foutmeldingen blijven in de servicepop-up en veranderen de IV-output of de status daarvan niet.
+- Ignore stelt de getoonde updateredenen 30 dagen uit; Dismiss all doet hetzelfde voor daarin opgenomen updateadviezen. Na de termijn verschijnt een reden opnieuw uitsluitend als deze nog actief en relevant is. Een nieuwe reden met een nieuw ID kan tussentijds meteen worden aangeboden.
+- Updateadviezen zijn alleen bedoeld voor belangrijke functionele problemen, bijvoorbeeld een onbereikbare knop of foutieve berekeningen, niet voor normale nieuwe features of cosmetische updates. Een advies mag geen update afdwingen of updatevoorkeuren wijzigen.
+- Help bevat een alleen-lezen Service Announcement Log, nieuwste eerst, met alle gepubliceerde meldingen voor alle platformen en versies, ook verlopen of ingetrokken meldingen. Toon datum, tijd, status, platform en versiegrenzen. Geen Update app- of Ignore-knoppen; lezen verandert geen meldingskeuzes.
+- Reset app verwijdert de lokale bevestigingen en uitsteltermijnen, waardoor nog actieve en toepasselijke meldingen opnieuw kunnen verschijnen.
+- Testmeldingen blijven uitsluitend op testbranches en worden vóór publieke uitrol verwijderd, behoudens een afzonderlijk expliciet goedgekeurde publieke test en gecontroleerde opschoning volgens D07. Behoud de eerdere goedgekeurde build als archief volgens E12–E14.
+
+Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgekeurd.
+
+## Publicatie v1.8.7 Build 4
+
+- Reguliere update zonder dwang. Buildtijd 30 november 2026 om 22:24 CET. Publicatiecommit op main om 22:33 CET. GitHub Pages-deployment: nog niet bevestigd bij oorspronkelijke registratie; opnieuw gecontroleerd op 2 december 2026: geslaagd (run 46518071681, bijgewerkt 30 november om 22:34:41 CET).
+- Publieke commit: https://github.com/StefVB92/iv-calculator/commit/9022cb4681b03e8f1c813e83cd965292b66a28e6
+- Deployment: https://github.com/StefVB92/iv-calculator/actions/runs/46518071681
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/9022cb4681b03e8f1c813e83cd965292b66a28e6.zip
+- Goedgekeurde functionele testbuild: 65a7ee709cbfccbe383387d6c0fab4c77422a694. Schone releasekandidaat: 7171232a83950aa88ae92744ca9b52e256adf64a. Het gepubliceerde bestand service-announcements.json bevat geen testmeldingen.
+- JavaScript-syntax, versie/buildsynchronisatie en 25 gesimuleerde controles van de servicemeldingscode geslaagd; de statusisolatie is afzonderlijk gecontroleerd. Fysieke Android-test, landscape en Light Mode, volledige PWA-upgrade en offlinepraktijktest staan nog open.
+
+## Publicatie v1.8.7 Build 5
+
+- Hotfix: de pop-up gebruikt Service announcement bij één zichtbaar bericht (ook bij één gebundeld updateadvies) en Service announcements bij meerdere. De titel wordt bij iedere weergave opnieuw bepaald, ook na reset, update en Ignore.
+- Buildtijd 30 november 2026 om 23:03 CET; commit op main om 23:04 CET. FORCED=true uitsluitend voor eerdere builds van dezelfde versie volgens de bestaande hotfixlogica. Geen nieuwe What's New-pop-up; Update Log aangevuld.
+- Publieke commit: https://github.com/StefVB92/iv-calculator/commit/85bbde317154e9ef3026281230bdac85a24c0659
+- Deployment: https://github.com/StefVB92/iv-calculator/actions/runs/46523367289
+- ZIP: https://github.com/StefVB92/iv-calculator/archive/85bbde317154e9ef3026281230bdac85a24c0659.zip
+- Testcommit: a990bab377b754c23a5338c379c94ab5fc47a4ae. De vijf titelscenario's en syntax zijn gecontroleerd. De gebruiker bevestigde de drie live bananentests afzonderlijk en de gezamenlijke pop-up op een tweede telefoon na update naar Build 4. Alle fictieve testmeldingen zijn verwijderd uit het publieke bestand. De gebruiker bevestigde op 30 november 2026 dat de afzonderlijke testmelding op Build 5 de juiste enkelvoudige titel heeft; Build 5 is goed bevonden. GitHub Pages-deployment geslaagd om 23:05 CET. De laatste fictieve testmelding is uit de publieke lijst verwijderd (commit 654e2b7b2c2371fde521578df4445cfca27454bd). De deployment van deze opschoning was bij oorspronkelijke registratie nog niet bevestigd. Nulmeting en GitHub-hercontrole op 2 december bevestigen geslaagde [Pages-run 46525015333](https://github.com/StefVB92/iv-calculator/actions/runs/46525015333) (bijgewerkt 30 november 2026 om 23:14:55 CET). De vergelijking met publicatiecommit 85bbde3 bevat nul bestandsverschillen; de nulmeting vergeleek live HTML, service worker en feed byte voor byte met main.
+
+## Periodieke appcontrole (B15)
+
+- Startpunt: v1.8.7 Build 5, goed bevonden op 30 november 2026.
+- Teller sinds startpunt of laatste afgeronde controle: **0/5 significante updates**.
+- Verhoog de teller eenmaal per goed bevonden significante publieke update; testbuilds en kleine hotfixes tellen niet mee.
+- Bij 5/5 een overdrachtsprompt naar Work maken. Na afronding van de controle de teller op 0/5 zetten, de gecontroleerde versie vastleggen en vanuit Work een overdrachtsprompt voor het volgende reguliere gesprek maken.
+- Eerste nulmeting in Work: 1 december 2026 (v1.8.7 Build 5). De cumulatieve correctieaudit is nog open; datum van definitieve aanvaarding en nieuwe baseline pas registreren na goedkeuring. B15 blijft 0/5. Het startpunt is geen afgeronde audit.
+
+## Ideeënbord – toekomstige updates
+
+Bijgewerkt: 2 december 2026 (I01–I07 inhoudelijk behouden; B18–B19 bepalen de volgorde en selectie). Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
+
+| ID | Idee | Gewenste inhoud / eerste scope | Status |
+|---|---|---|---|
+| I01 | Type Effectiveness Tester | Type-effectiviteit eenvoudig kunnen testen. Invoer, weergave en eventuele ondersteuning voor dubbele types nog bespreken. | Idee |
+| I02 | Pokémon GO Agenda | Een eenvoudig overzicht van raidbosses van alle tiers, events, geplande Community Days en andere relevante Pokémon GO-activiteiten. Databronnen, tijdzones, actualiteit en beheer nog bespreken. | Idee |
+| I03 | Team GO Rocket boss line-up | Actuele line-ups van Arlo, Cliff, Sierra en Giovanni. Databronnen, actualisering en eventuele counters nog bespreken. | Idee |
+| I04 | Raid Assistant – Recommended counters | Eerder uitgesteld idee: aanbevolen Pokémon en movesets tegen raidbosses. Berekeningsmethode, benodigde gegevens en exacte scope nog bespreken. | Uitgesteld / idee |
+| I05 | Kort splash screen | Kort tonen bij heropenen na force close of na langere tijd zonder gebruik. Duur, vormgeving en inactiviteitsgrens nog bespreken. | Idee |
+| I06 | History direct op het hoofdscherm | History uit het Menu halen en rechtstreeks bereikbaar maken naast Menu. Portrait: History links en Menu rechts op dezelfde rij. Landscape: History naast Menu, links van het Output-vak. Schetsen van de gebruiker (1 december 2026) zijn richtinggevend voor de plaatsing; kleur, iconen, afmetingen, exacte layout en gedrag bij uitgeschakelde History nog bespreken. Geen implementatie in de lopende v1.9.0-audit. Eerder aangegeven eerste voorkeur na afsluiting van de audit en publicatie van de goedgekeurde kwaliteitsupdate; de gebruiker kan deze via het keuzemenu van B19 wijzigen. | Eerste voorkeur na audit |
+
+| I07 | Service Announcement Log – statuslabel | Klein Engelstalig statuslabel per servicemelding in het log. Exacte betekenis (bijv. Active/Ended of gebruikersstatus), plaatsing, kleuren en vormgeving later bespreken. Geen implementatie tijdens v1.9.0-audit. | Idee |
+
+### Technische opvolgpunten (geen nieuwe functies)
+
+- Volledige fysieke PWA-upgrade en offlinepraktijktest.
+- Android-compatibiliteit (OnePlus Nord 5) en resterende controles in landscape en Light Mode.
+- Report an issue: feedbackverzending opnieuw controleren indien relevant.
+- Level Up Calculator (Beta): resterende onbevestigde XP-waarden verifiëren.
+
+Bij toekomstige modules met veranderlijke Pokémon GO-gegevens eerst bespreken of een afzonderlijk, valideerbaar databestand bruikbaar is, zodat inhoudelijke updates indien haalbaar zonder apprelease kunnen plaatsvinden. Dit is een ontwerpvoorstel, geen vastgelegde implementatiekeuze.
+
+## Actuele auditcontext – 2 december 2026
+
+- Publiek goedgekeurd: v1.8.7 Build 5; main 654e2b7b2c2371fde521578df4445cfca27454bd; publicatie 85bbde317154e9ef3026281230bdac85a24c0659.
+- Voorlopig goedgekeurde testbasis: v1.9.0 Build 13, 4888c0071f2a2edcb549bf0a4d65c215668bac75; test-v1.9.0. Documentatiecorrecties veranderen de appbuild niet.
+- Actuele auditregistratie: https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md. N15-documentatie goedgekeurd voor uitvoering; definitieve controle/aanvaarding nog open. N16-afspraken goedgekeurd, archiveringsmethode nog te bespreken. Geen archief als geslaagd registreren zonder bewijs.
+- Open controles: blijvende foutmelding bij ongeldig back-upbestand; Share app-kopieerfallback; daadwerkelijk toetsenbord en schermlezers; historische upgrades en datamigratie N05/N06; daadwerkelijke IV/XP-installaties vanaf oudere revisies; echte HTTP-controles met oudere, afwijkende en ongeldige feeds; databasegedrag over meerdere tabbladen; cumulatieve browser-, apparaat-, offline- en PWA-regressies; volledige regressiesuite; E13-archieven.
+- Voor publieke release: verwijder layout-test (N04), announcement-test edit/decisions/revision (N07), tijdelijk XP-schema 2-testendpoint en overige tijdelijke voorzieningen. Publicatie van de XP-schema 2-feed vereist afzonderlijk expliciet akkoord. Geen fictieve publieke meldingen. N17/N18 afzonderlijk bespreken; geen I-nummers implementeren tijdens audit.
+- Volg [ARCHIVE-REGISTER.md](ARCHIVE-REGISTER.md) voor de archiefbewijzen. Een commitgebonden bronlink is geen gecontroleerd of bezorgd ZIP-bestand.
+
+## Onderhoud
+
+Revisie 2 blijft leidend. Ontbrekende afspraken worden gaandeweg toegevoegd. Nieuwe afspraken en wijzigingen worden verwerkt in de documentatie; bij tegenstrijdigheden eerst bespreken welke afspraak voorrang krijgt. Historische bestanden en commits worden niet herschreven; historische momentopnamen zijn geen actuele instructies. Controleer bij hervatting [PROJECT_STATUS.md](PROJECT_STATUS.md), de repository en het actuele auditvoortgangsdocument. De oorspronkelijke 86 gereconstrueerde afspraken en alle aanvullingen zijn opgenomen; actuele telling 97.

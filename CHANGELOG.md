@@ -1,5 +1,7 @@
 # Development changelog
 
+> Historical development checkpoint; not the current public Update Log or current status. For later public releases see the leading [Revision 2](IV-Calculator-Projectdocumentatie-Revisie-2.md); for v1.9.0 see the [audit register](https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md). Earlier unconfirmed items are historical records, not automatically closed.
+
 Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
 
 ## v1.8.0 — Build 20 (TEST), 2026-11-29

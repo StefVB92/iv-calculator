@@ -1,5 +1,7 @@
 # Project decisions and working agreements
 
+> Historical decision log (29 November 2026); preserved for context. [Revision 2](IV-Calculator-Projectdocumentatie-Revisie-2.md) is the current leading documentation. Later decisions (e.g. D41 supersedes the no-reuse part of D40) and verified current audit state take precedence. No historical entry is silently rewritten.
+
 Status vocabulary: confirmed = explicitly agreed; observed = present in inspected code; proposed = not yet fully approved/implemented; recovered = earlier conversation context, verify if consequential.
 
 ## D01 — Product and UI

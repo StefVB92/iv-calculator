@@ -1,5 +1,7 @@
 # IV Calculator – Projectdocumentatie – Revisie 1
 
+> **Historische documentrevisie.** Sinds 2 december 2026 is [Revisie 2](IV-Calculator-Projectdocumentatie-Revisie-2.md) leidend. De oorspronkelijke Revisie 1 is ongewijzigd beschikbaar op commit `1451d3eb8f8769d99644a4f24252cafee1a95780`. De tekst hieronder blijft een historische momentopname.
+
 Status: goedgekeurd door de gebruiker. De nummering en formulering van de gereconstrueerde afspraken zijn behouden. Correctie: de lijst bevat 86 afspraken, niet 93. De oorspronkelijke documentatie van vóór de reconstructie is niet volledig teruggevonden.
 
 ## 1. Algemene afspraken
