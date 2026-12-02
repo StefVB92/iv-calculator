@@ -289,7 +289,7 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 
 ## Ideeënbord – toekomstige updates
 
-Bijgewerkt: 2 december 2026 (I01–I07 inhoudelijk behouden; B18–B19 bepalen de volgorde en selectie). Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
+Bijgewerkt: 2 december 2026 (I01–I07 inhoudelijk behouden; I08 toegevoegd; B18–B19 bepalen de volgorde en selectie). Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
 
 | ID | Idee | Gewenste inhoud / eerste scope | Status |
 |---|---|---|---|
@@ -301,6 +301,8 @@ Bijgewerkt: 2 december 2026 (I01–I07 inhoudelijk behouden; B18–B19 bepalen d
 | I06 | History direct op het hoofdscherm | History uit het Menu halen en rechtstreeks bereikbaar maken naast Menu. Portrait: History links en Menu rechts op dezelfde rij. Landscape: History naast Menu, links van het Output-vak. Schetsen van de gebruiker (1 december 2026) zijn richtinggevend voor de plaatsing; kleur, iconen, afmetingen, exacte layout en gedrag bij uitgeschakelde History nog bespreken. Geen implementatie in de lopende v1.9.0-audit. Eerder aangegeven eerste voorkeur na afsluiting van de audit en publicatie van de goedgekeurde kwaliteitsupdate; de gebruiker kan deze via het keuzemenu van B19 wijzigen. | Eerste voorkeur na audit |
 
 | I07 | Service Announcement Log – statuslabel | Klein Engelstalig statuslabel per servicemelding in het log. Exacte betekenis (bijv. Active/Ended of gebruikersstatus), plaatsing, kleuren en vormgeving later bespreken. Geen implementatie tijdens v1.9.0-audit. | Idee |
+
+| I08 | Easter eggs | Verborgen speelse animaties. Eerste idee: na tien opeenvolgende berekeningen met 15/15/15 verschijnt een 8-bit bom die ontploft. Exacte animatie, tellergedrag, herhaling, toegankelijkheid en eventuele andere easter eggs later bespreken. Geen implementatie tijdens de audit. | Idee |
 
 ### Technische opvolgpunten (geen nieuwe functies)
 
