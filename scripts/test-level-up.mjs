@@ -14,7 +14,7 @@ function runTests(html,worker,json){
  const source=html.slice(start,end);
  const storage=new Map();
  const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
- const out=new Function("$","document","pvpEl","Option","settings","saveSettings","location","localStorage","setDatabaseStatus",source+"\nreturn {levelParseXP,levelFmt,levelCalculate,levelCount,levelRows,LEVEL_SIMPLE,LEVEL_UNCONFIRMED,XP_BASE,validateXpDatabase,xpActivate,xpRestore,levelRender,levelSetView,XP_CACHE_KEY,XP_DB_URL,getCurrent:()=>xpCurrent};")($,document,pvpEl,Option,{levelView:"simple"},()=>{},{hostname:"raw.githack.com"},localStorage,()=>{});
+ const out=new Function("$","document","pvpEl","Option","settings","saveSettings","location","localStorage","setDatabaseStatus",source+"\nreturn {levelParseXP,levelReadXP,levelFmt,levelCalculate,levelCount,levelRows,LEVEL_SIMPLE,LEVEL_UNCONFIRMED,XP_BASE,validateXpDatabase,xpActivate,xpRestore,levelRender,levelSetView,XP_CACHE_KEY,XP_DB_URL,getCurrent:()=>xpCurrent};")($,document,pvpEl,Option,{levelView:"simple"},()=>{},{hostname:"raw.githack.com"},localStorage,()=>{});
  const p=out.levelParseXP;
  for(const [input,n] of [["0",0],["000",0],["1250000",1250000],["1.250.000",1250000],["1,250,000",1250000],["1 250 000",1250000],["1\u00a0250\u00a0000",1250000],["1\u202f250\u202f000",1250000],["  135.456.447  ",135456447],["1.000",1000],["1,000",1000],["9007199254740991",Number.MAX_SAFE_INTEGER]])check(p(input)===n,"parse",input);
  for(const input of [""," ","12.5","12,5","1.25.000","1,250.000","100_000","-500","+1","1e6","0x10","1  000","1234.567","1.000.","1\t000","9007199254740992","１２３"]){let failed=false;try{p(input)}catch{failed=true}check(failed,"parse",input)}
@@ -32,6 +32,13 @@ function runTests(html,worker,json){
  bad(a=>a.schema=1);bad(a=>delete a.actions["Primal raid"]);bad(a=>a.actions["Primal raid"].xp=0);bad(a=>{a.actions["2-star Max Battle"].unconfirmed=false;delete a.actions["2-star Max Battle"].evidence});bad(a=>{a.actions["Regular catch"].xp=999;delete a.actions["Regular catch"].evidence});bad(a=>a.levels[3]=0);bad(a=>a.tasks["71"]=[]);
  const later=clone();later.version++;later.actions["Primal raid"].xp=11000;out.validateXpDatabase(later);out.xpActivate(later);check(out.getCurrent().version===4&&rows.find(r=>r.name==="Primal raid").xp===11000,"validation","revision activation");
  check(out.XP_CACHE_KEY.includes("-v2-")&&out.XP_DB_URL.includes("/test-v1.9.0/xp-database-v2.json"),"validation","isolated test feed");
+ $("levelXP").value="0";out.levelRender();const zeroRemaining=$("levelRemaining").textContent;
+ for(const blank of [""," ","\u00a0","\u202f"]){$("levelXP").value=blank;out.levelRender();check(out.levelReadXP()===0&&!$("levelOutput").hidden&&$("levelError").hidden&&$("levelRemaining").textContent===zeroRemaining&&$("levelXP").value===blank,"ui","blank equals zero without rewriting");}
+ $("levelCurrent").value="2";$("levelTarget").value="3";$("levelXPMode").value="total";$("levelXP").value="";out.levelRender();check($("levelOutput").hidden&&!$("levelError").hidden&&$("levelError").textContent.includes("current level threshold"),"ui","blank total XP respects threshold");
+ $("levelCurrent").value="1";$("levelTarget").value="2";out.levelRender();check(!$("levelOutput").hidden&&$("levelError").hidden,"ui","blank total XP at level one");
+ $("levelXPMode").value="progress";$("levelXP").value="";out.levelRender();check(!$("levelOutput").hidden,"ui","blank progress");
+ $("levelXPMode").value="total";$("levelXPMode").onchange();check(!$("levelOutput").hidden&&out.levelReadXP()===0,"ui","blank mode switch");
+ $("levelXPMode").value="progress";$("levelXPMode").onchange();
  $("levelXP").value="12.5";out.levelRender();check($("levelOutput").hidden&&!$("levelError").hidden&&rows.every(r=>r.normal.textContent==="—"&&r.lucky.textContent==="—"),"ui","invalid input hides stale results");
  $("levelXP").value="1.000";out.levelRender();check(!$("levelOutput").hidden&&$("levelError").hidden,"ui","valid correction");
  $("levelXP").value="12.5";$("levelXPMode").value="total";$("levelXPMode").onchange();check($("levelOutput").hidden,"ui","invalid mode switch");
@@ -62,6 +69,7 @@ function runTests(html,worker,json){
  check(!customRow.customError.hidden,"ui","custom error restored in Extended");
  custom.value="1.500";custom.oninput();
  check(customRow.xp===1500&&customRow.customError.hidden,"ui","custom valid");
+ custom.value="";custom.oninput();check(customRow.xp===0&&!customRow.customError.hidden,"ui","custom blank remains invalid");
  custom.value="0";custom.oninput();
  check(customRow.xp===0&&!customRow.customError.hidden,"ui","custom minimum");
  custom.value="1.000.000.001";custom.oninput();

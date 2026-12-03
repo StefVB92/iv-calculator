@@ -324,6 +324,9 @@ html[data-theme="light"] .raidBoost .raidCPValue{color:#986014}html[data-theme="
  @media (display-mode:standalone) and (orientation:portrait){main{padding-top:20px;padding-bottom:36px}}
  @media (display-mode:standalone) and (orientation:portrait) and (max-height:700px){main{padding-bottom:28px}}
 }
+/* N29: allow pan and pinch zoom, but not double-tap zoom. Keep viewport zoom accessible. */
+html,body,main,dialog,button,a,summary,label,input,select,textarea{touch-action:manipulation}
+dialog input:not([type]),dialog input:is([type="text"],[type="search"],[type="email"],[type="url"],[type="tel"],[type="password"],[type="number"]),dialog textarea,dialog select{font-size:max(16px,1em)}
 </style><style>
 #updateRow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,1fr);gap:6px;padding:0;background:transparent;color:inherit;align-items:stretch}
 #updateRow:has(>#skipUpdate[hidden]){grid-template-columns:minmax(0,1fr)}
@@ -570,8 +573,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.0';
-const BUILD=17;
-// Build revision: 1.9.0-17
+const BUILD=18;
+// Build revision: 1.9.0-18
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -1171,7 +1174,7 @@ for(const [category,actions] of LEVEL_ACTIONS){
  if(category==='Research'){const customLabel=pvpEl('label','pvpField','Custom research XP reward'),custom=document.createElement('input');custom.className='pvpControl';custom.type='text';custom.inputMode='numeric';custom.autocomplete='off';custom.value='1.000';custom.setAttribute('aria-describedby','levelCustomError');customLabel.append(custom);body.append(customLabel);const error=pvpEl('p','levelError','');error.id='levelCustomError';error.hidden=true;error.setAttribute('role','status');body.append(error);levelExtendedControls.push(customLabel);const row=addRow('Custom XP reward',1000);row.custom=true;row.customError=error;custom.oninput=()=>{try{row.xp=levelParseXP(custom.value,{min:1,max:1000000000});custom.removeAttribute('aria-invalid');error.hidden=true}catch(e){row.xp=0;custom.setAttribute('aria-invalid','true');error.textContent=e.message;error.hidden=false}levelRender(false)}}
  mult.onchange=()=>levelRender(false);
 }
-function levelReadXP(){return levelParseXP(levelXP.value)}
+function levelReadXP(){return levelXP.value.trim()===''?0:levelParseXP(levelXP.value)}
 function levelRenderRows(result){for(const row of levelRows){const m=levelView==='extended'?Number(row.mult.value):1,xp=row.xp;row.rate.textContent=xp?levelFmt(xp*m)+' XP'+(row.egg?'':' · not doubled'):(row.custom?'Enter a valid reward':'XP not confirmed');const counts=xp&&result?levelCount(result.remaining,xp,m,row.egg):null;row.normal.textContent=counts?(row.unconfirmed?'≈ ':'')+levelFmt(counts[0]):'—';row.lucky.textContent=counts?(row.unconfirmed?'≈ ':'')+levelFmt(counts[1]):'—'}}
 function levelRender(research=true){
  const l=Number(levelSelect.value),t=Number(levelTarget.value),mode=levelMode.value;let result;
@@ -1183,7 +1186,7 @@ function levelRender(research=true){
 }
 levelSelect.onchange=()=>{const previous=Number(levelTarget.value);levelTargets(previous);levelXP.value=levelMode.value==='total'?levelFmt(LEVEL_XP[Number(levelSelect.value)-1]):'0';levelRender()};
 levelTarget.onchange=()=>levelRender();levelXP.oninput=()=>levelRender(false);
-let priorMode='progress';levelMode.onchange=()=>{try{const result=levelCalculate(Number(levelSelect.value),Number(levelTarget.value),levelReadXP(),priorMode);levelXP.value=levelFmt(levelMode.value==='total'?result.total:result.earned)}catch(e){try{levelParseXP(levelXP.value);levelXP.value=''}catch(invalid){}}priorMode=levelMode.value;levelRender(false)};
+let priorMode='progress';levelMode.onchange=()=>{try{const result=levelCalculate(Number(levelSelect.value),Number(levelTarget.value),levelReadXP(),priorMode);levelXP.value=levelFmt(levelMode.value==='total'?result.total:result.earned)}catch(e){try{levelReadXP();levelXP.value=''}catch(invalid){}}priorMode=levelMode.value;levelRender(false)};
 $('levelOpen').onclick=()=>{$('levelDialog').showModal();levelRender();$('levelBody').scrollTop=0};$('levelClose').onclick=()=>$('levelDialog').close();$('levelSimple').onclick=()=>levelSetView('simple');$('levelExtended').onclick=()=>levelSetView('extended');levelRender();levelSetView(levelView,false);
 
 // XP data schema v2: fixed approved action keys, separate from the legacy schema 1 feed.
