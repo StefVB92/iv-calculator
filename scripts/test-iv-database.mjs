@@ -12,11 +12,11 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const base={schema:1,version:1,simulated:false,data:JSON.parse(html.match(/let PVP_DATA=(\{[^\n]*\});/)[1]),megaForms:JSON.parse(html.match(/let RAID_MEGA_FORMS=(\[[^\n]*\]);/)[1])};
  const newer=publicFeed||{...clone(base),version:base.version+1};
  const core=slice("const RAID_CATCH_EXCEPTIONS=","function raidCatchForm(")+slice("const DB_TYPES=","const DB_BASE=");
- const net=slice("async function dbCheck(","// Shared database entry point");
+ const net=slice("// N24: compare and commit","// Shared database entry point");
  const restore=slice("function dbRestore()","dbRestore();");
  const runtime=new Function("DB_BASE",core+`
  let dbCurrent=DB_BASE,dbBusy=false,dbLastCheck=0,dbPreferenceGeneration=0,combinedDbBusy=false;
- const DB_URL='test',DB_CACHE_KEY='cache',settings={autoUpdates:true},navigator={onLine:true};
+ const DB_URL='test',DB_CACHE_KEY='cache',settings={autoUpdates:true},navigator={onLine:true,locks:{request:async(key,fn)=>fn()}};
  let status='',temporary=false,raw=null,stored=0,activated=0,assistant=false,failWrite=false,response=null,fetchCount=0,afterFetch=null;
  const node={disabled:false};const $=()=>node;
  const setDatabaseStatus=(id,msg,temp=false)=>{status=msg;temporary=temp};

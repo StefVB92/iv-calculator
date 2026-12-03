@@ -37,7 +37,16 @@ function runTests(html,worker,json){
  $("levelXP").value="12.5";$("levelXPMode").value="total";$("levelXPMode").onchange();check($("levelOutput").hidden,"ui","invalid mode switch");
  out.levelSetView("extended",false);check(rows.every(r=>!r.tr.hidden),"ui","extended");
  out.levelSetView("simple",false);check(rows.filter(r=>r.simple).every(r=>!r.tr.hidden)&&rows.filter(r=>!r.simple).every(r=>r.tr.hidden),"ui","simple");
- check(html.includes("const BUILD=9;")&&worker.includes("const BUILD=9;")&&worker.includes("const FORCED=false;"),"regression","build alignment");
+ function checkReleaseAlignment(html,worker){
+  const read=(s,key,pattern)=>{const a=[...s.matchAll(new RegExp("^const "+key+"="+pattern+";\\r?$","gm"))];if(a.length!==1)throw Error("release metadata: "+key);return a[0][1]};
+  const tuple=s=>[read(s,"VERSION","'([0-9]+\\.[0-9]+\\.[0-9]+)'"),read(s,"BUILD","([1-9][0-9]*)"),read(s,"RELEASE_GENERATION","([0-9]+)")];
+  const a=tuple(html),b=tuple(worker);
+  const markers=[...html.matchAll(/^\/\/ Build revision: ([^\r\n]+)\r?$/gm)];
+  if(a.some((v,i)=>v!==b[i])||markers.length!==1||markers[0][1]!==a[0]+"-"+a[1]||read(worker,"FORCED","(true|false)")!=="false")throw Error("release alignment");
+ }
+ checkReleaseAlignment(html,worker);stats.regression++;
+ for(const [a,b] of [[html,worker.replace(/^const BUILD=\d+;$/m,'const BUILD=999999;')],[html.replace(/^\/\/ Build revision: .*$/m,'// Build revision: 0.0.0-1'),worker],[html,worker.replace(/^const VERSION=.*;$/m,"const VERSION='0.0.0';")],[html,worker.replace(/^const RELEASE_GENERATION=\d+;$/m,'const RELEASE_GENERATION=999999;')],[html,worker.replace(/^const FORCED=false;$/m,'const FORCED=true;')]]){let failed=false;try{checkReleaseAlignment(a,b)}catch{failed=true}check(failed,"regression","mismatched release rejected")}
+
 
  const customRow=out.levelRows.find(r=>r.custom);
  const walk=e=>[e,...e.children.flatMap(walk)];

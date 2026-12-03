@@ -570,8 +570,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.0';
-const BUILD=16;
-// Build revision: 1.9.0-16
+const BUILD=17;
+// Build revision: 1.9.0-17
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -1080,12 +1080,38 @@ function setDatabaseStatus(id,message,temporary=false){
  el.textContent=message;
  if(temporary){const timer=setTimeout(()=>{if(databaseStatusTimers.get(id)!==timer)return;databaseStatusTimers.delete(id);el.textContent=''},5000);databaseStatusTimers.set(id,timer)}
 }
+// N24: compare and commit under a per-database lock shared by cooperating tabs.
+function databaseStoredCurrent(key,current,base,choose){
+ const raw=localStorage.getItem(key);if(raw===null)return current;
+ let saved;try{saved=choose(base,JSON.parse(raw),base)}catch(e){return current}
+ return saved.version<current.version?current:choose(current,saved,base);
+}
+async function databaseInstall(key,getCurrent,base,choose,activate,isOpen,candidate,allowed){
+ if(!navigator.locks?.request)throw Error('Safe database storage unavailable');
+ return navigator.locks.request('iv-calculator-database:'+key,()=>{
+  if(!allowed())return 'cancelled';
+  if(isOpen())return 'deferred';
+  const current=getCurrent(),latest=databaseStoredCurrent(key,current,base,choose);
+  if(latest!==current)activate(latest);
+  const next=choose(latest,candidate,base);
+  if(next===latest)return 'unchanged';
+  // Validate against the embedded baseline as well before persisting.
+  choose(base,next,base);
+  localStorage.setItem(key,JSON.stringify(next));activate(next);
+  return 'updated';
+ });
+}
+function dbSync(){
+ if(dbAssistantOpen())return;
+ try{const next=databaseStoredCurrent(DB_CACHE_KEY,dbCurrent,DB_BASE,chooseDatabase);if(next!==dbCurrent)dbActivate(next)}
+ catch(e){setDatabaseStatus('dbStatus','Cached IV database rejected. Last working data retained.')}
+}
 async function dbCheck(manual=false){
  if(!manual&&settings.autoUpdates!==true)return;if(dbBusy)return;if(dbAssistantOpen()){if(manual)setDatabaseStatus('dbStatus','IV database: close the assistant before checking.');return}
  if(!manual&&Date.now()-dbLastCheck<3600000)return;dbLastCheck=Date.now();
  if(!navigator.onLine){setDatabaseStatus('dbStatus','IV database: offline. Last working data retained.');return}
  dbBusy=true;const generation=dbPreferenceGeneration,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);$('dbCheck').disabled=true;setDatabaseStatus('dbStatus','Checking IV database…');
- try{const response=await fetch(DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Database download failed');const candidate=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;const next=chooseDatabase(dbCurrent,candidate,DB_BASE);if(next===dbCurrent){setDatabaseStatus('dbStatus','IV database is up to date.',true);return}if(dbAssistantOpen()){setDatabaseStatus('dbStatus','IV database update available. Close the assistant and check again.');dbLastCheck=0;return}localStorage.setItem(DB_CACHE_KEY,JSON.stringify(next));dbActivate(next);setDatabaseStatus('dbStatus','IV database updated. Saved for offline use.',true)}
+ try{const response=await fetch(DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Database download failed');const candidate=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;const result=await databaseInstall(DB_CACHE_KEY,()=>dbCurrent,DB_BASE,chooseDatabase,dbActivate,dbAssistantOpen,candidate,()=>manual||(settings.autoUpdates===true&&generation===dbPreferenceGeneration));if(result==='cancelled')return;if(result==='deferred'){setDatabaseStatus('dbStatus','IV database update available. Close the assistant and check again.');dbLastCheck=0;return}setDatabaseStatus('dbStatus',result==='updated'?'IV database updated. Saved for offline use.':'IV database is up to date.',true)}
  catch(e){if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;setDatabaseStatus('dbStatus','IV update not applied: '+(navigator.onLine?e.message:'Offline')+'. Last working data retained.')}
  finally{clearTimeout(timeout);dbBusy=false;if(!combinedDbBusy)$('dbCheck').disabled=false}
 }
@@ -1181,7 +1207,19 @@ function validateXpDatabase(d,previous=XP_BASE){
 }
 function xpRenderStatus(){$('xpDbVersion').textContent=xpCurrent.version?'XP database · '+xpCurrent.updatedAt.slice(0,10)+' · Rev. '+xpCurrent.version:'XP database · Built-in data'}
 function xpActivate(d){LEVEL_XP=d.levels.slice();LEVEL_TASKS=JSON.parse(JSON.stringify(d.tasks));for(const row of levelRows){if(row.custom)continue;const a=d.actions[row.name];row.xp=a.xp;row.egg=a.egg;row.unconfirmed=a.unconfirmed;if(a.unconfirmed&&!row.tag){row.tag=pvpEl('span','levelUnconfirmed','Unconfirmed');const line=pvpEl('div','levelRateLine');row.rate.replaceWith(line);line.append(row.rate,row.tag)}else if(!a.unconfirmed&&row.tag){const line=row.tag.parentNode;line.replaceWith(row.rate);row.tag=null}}xpCurrent=d;xpRenderStatus();levelRender()}
-function xpRestore(){try{const cached=JSON.parse(localStorage.getItem(XP_CACHE_KEY)||'null');if(cached){validateXpDatabase(cached);if(cached.version<XP_BASE.version)throw Error('Older revision rejected');if(cached.version===XP_BASE.version&&JSON.stringify(cached)!==JSON.stringify(XP_BASE))throw Error('Changed data must use a new revision');if(cached.version>XP_BASE.version)xpActivate(cached);}const checked=localStorage.getItem(XP_CHECK_KEY);if(checked&&Number.isFinite(Date.parse(checked)))xpLastSuccess=checked}catch(e){setDatabaseStatus('xpDbStatus','Cached XP database rejected. Built-in data retained.')}xpRenderStatus()}
+function xpChoose(current,candidate,base=XP_BASE){
+ validateXpDatabase(candidate,current);
+ if(candidate.version<current.version)throw Error('Older revision rejected');
+ if(candidate.version===current.version){if(JSON.stringify(candidate)!==JSON.stringify(current))throw Error('Changed data must use a new revision');return current}
+ validateXpDatabase(candidate,base);return candidate;
+}
+function xpAssistantOpen(){return $('levelDialog').open===true}
+function xpSync(){
+ if(xpAssistantOpen())return;
+ try{const next=databaseStoredCurrent(XP_CACHE_KEY,xpCurrent,XP_BASE,xpChoose);if(next!==xpCurrent)xpActivate(next);const checked=localStorage.getItem(XP_CHECK_KEY);if(checked&&Number.isFinite(Date.parse(checked))&&(!xpLastSuccess||Date.parse(checked)>Date.parse(xpLastSuccess)))xpLastSuccess=checked}
+ catch(e){setDatabaseStatus('xpDbStatus','Cached XP database rejected. Last working data retained.')}
+}
+function xpRestore(){try{const cached=JSON.parse(localStorage.getItem(XP_CACHE_KEY)||'null');if(cached){validateXpDatabase(cached);if(cached.version<XP_BASE.version)throw Error('Older revision rejected');if(cached.version===XP_BASE.version&&JSON.stringify(cached)!==JSON.stringify(XP_BASE))throw Error('Changed data must use a new revision');if(cached.version>xpCurrent.version)xpActivate(cached);}const checked=localStorage.getItem(XP_CHECK_KEY);if(checked&&Number.isFinite(Date.parse(checked)))xpLastSuccess=checked}catch(e){setDatabaseStatus('xpDbStatus','Cached XP database rejected. Built-in data retained.')}xpRenderStatus()}
 async function xpDatabaseCheck(manual=false){
  if(!manual&&settings.autoUpdates!==true)return;if(xpBusy)return;
  if(!manual&&Date.now()-xpLastCheck<3600000)return;xpLastCheck=Date.now();
@@ -1189,16 +1227,21 @@ async function xpDatabaseCheck(manual=false){
  xpBusy=true;const generation=dbPreferenceGeneration,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
  setDatabaseStatus('xpDbStatus','Checking XP database…');
  try{const response=await fetch(XP_DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Download failed');const d=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;
- validateXpDatabase(d,xpCurrent);if(d.version<xpCurrent.version)throw Error('Older revision rejected');
- if(d.version===xpCurrent.version&&JSON.stringify(d)!==JSON.stringify(xpCurrent))throw Error('Changed data must use a new revision');
- const changed=d.version>xpCurrent.version;if(changed){validateXpDatabase(d,XP_BASE);localStorage.setItem(XP_CACHE_KEY,JSON.stringify(d));xpActivate(d)}
+ const result=await databaseInstall(XP_CACHE_KEY,()=>xpCurrent,XP_BASE,xpChoose,xpActivate,xpAssistantOpen,d,()=>manual||(settings.autoUpdates===true&&generation===dbPreferenceGeneration));if(result==='cancelled')return;if(result==='deferred'){setDatabaseStatus('xpDbStatus','XP database update available. Close the assistant and check again.');xpLastCheck=0;return}const changed=result==='updated';
  xpLastSuccess=new Date().toISOString();try{localStorage.setItem(XP_CHECK_KEY,xpLastSuccess)}catch(e){}xpRenderStatus();setDatabaseStatus('xpDbStatus',changed?'XP database updated. Saved for offline use.':'XP database is up to date.',true);
  }catch(e){if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;setDatabaseStatus('xpDbStatus','XP update not applied: '+(navigator.onLine?e.message:'Offline')+'. Last working data retained.')}
  finally{clearTimeout(timeout);xpBusy=false}
 }
 
 // Run only after all app features are initialized.
-xpRestore();onUpdatePreference();onDatabasePreference();
+xpRestore();
+function syncDownloadedDatabases(){dbSync();xpSync()}
+window.addEventListener('storage',e=>{if(e.key===DB_CACHE_KEY||e.key===XP_CACHE_KEY||e.key===XP_CHECK_KEY||e.key===null)syncDownloadedDatabases()});
+window.addEventListener('focus',syncDownloadedDatabases);
+window.addEventListener('pageshow',syncDownloadedDatabases);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDownloadedDatabases()});
+for(const id of ['pvpDialog','pvpMatchesDialog','raidDialog','levelDialog'])$(id).addEventListener('close',()=>{syncDownloadedDatabases();if(id==='levelDialog')checkDatabases()});
+onUpdatePreference();onDatabasePreference();
 
 /* Service announcements: independent, read-only feed; never selects an app release. */
 const ANN_INTERVAL=60000, ANN_SNOOZE=30*24*60*60*1000;
