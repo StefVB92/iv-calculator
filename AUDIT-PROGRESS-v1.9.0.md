@@ -1,6 +1,6 @@
 # IV Calculator – v1.9.0 quality update – audit progress
 
-Status: OPEN; no public release or final audit acceptance. Build 18 candidate implements N29/N30; Build 17 is the provisionally accepted practical baseline (9/9). Real browser/database and PWA validation remains open; N28 device observation unconfirmed, N16 archive execution open. N18 option B retained. Revision 2 remains leading (97 agreements, I01–I10). B15 0/5. No I-number implementation.
+Status: OPEN; no public release or final audit acceptance. Build 18 practical checks 11/12; N30 provisionally accepted, N29 double-tap zoom on main screen remains open. Build 17 remains previous accepted basic baseline. N28 device observation unconfirmed; N16 archive execution and real browser/database/PWA validation open. N18 option B retained. Revision 2 remains leading (97 agreements, I01–I10). B15 0/5.
 
 [Leading Revision 2](https://github.com/StefVB92/iv-calculator/blob/project-docs/IV-Calculator-Projectdocumentatie-Revisie-2.md) · [Archive register](https://github.com/StefVB92/iv-calculator/blob/project-docs/ARCHIVE-REGISTER.md). The following build-by-build records and intermediate status counts are historical snapshots, not the current checkpoint.
 
@@ -282,3 +282,6 @@ Provisionally accepted: 10/21 (N01/N02/N03/N04/N07/N08/N09/N10/N11/N20; device c
 ## Build 18 – N29/N30 (test only)
 - User explicitly approved prevention of accidental double-tap and input-focus zoom, retaining intentional pinch zoom and scrolling, plus empty main XP field equals zero without rewriting input. CSS touch-action:manipulation; viewport unrestricted; minimum 16px editable control/select font. Existing input font rule retained. No JS gesture cancellation. Browser/device behavior still needs physical verification. N30 main field only, whitespace accepted as zero; Total XP minimum threshold and custom reward minimum remain intact; mode switch uses same main-field reader. No database or cache policy changes.
 - Executed isolated actual-source JavaScript tests: XP {"syntax":5,"parse":31,"format":6,"rows":161,"calc":1240,"validation":16,"ui":21,"regression":6}, IV {"syntax":4,"revision":13,"cache":10,"network":14,"help":2,"raid":1,"build":1}, concurrency 28, zoom source checks 6. Not real browser or Node CLI execution. N28 remains separate device observation. No publication, no final acceptance, B15 0/5. Archive delivery remains open.
+
+## Build 18 practical feedback – 3 Dec 2026
+- User reports 11/12 checks passed. Double-tap zoom still occurs, observed only on main screen so far. Intentional pinch zoom, scrolling, input focus and N30 checks passed. N30 provisionally accepted; N29 remains open. Discuss targeted refinement before implementation; preserve native pinch and normal rapid IV taps. No app changes or public release in this feedback step.
