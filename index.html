@@ -573,8 +573,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.0';
-const BUILD=18;
-// Build revision: 1.9.0-18
+const BUILD=19;
+// Build revision: 1.9.0-19
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -1389,6 +1389,45 @@ function refreshSharedState(ownEpoch=null){
    annQueue();
  }
 }
+// N29 main-screen fallback: intercept only a second nearby stationary single-finger tap.
+// Native pinch/pan, long press, keyboard and first taps remain untouched.
+function installMainTapGuard(doc,now=()=>performance.now()){
+ const main=doc.querySelector('main');
+ if(!main)return;
+ let active=null,last=null;
+ const near=(a,b,r)=>Math.hypot(a.x-b.x,a.y-b.y)<=r;
+ const point=t=>({x:t.clientX,y:t.clientY,id:t.identifier});
+ const reset=()=>{active=null;last=null};
+ const inMain=target=>main.contains(target)&&!doc.querySelector('dialog[open]');
+ doc.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||e.changedTouches.length!==1||!inMain(e.target)){reset();return}
+  const p=point(e.changedTouches[0]);
+  active={...p,at:now(),button:e.target.closest?.('button')||null};
+ },{capture:true,passive:true});
+ doc.addEventListener('touchmove',e=>{
+  if(!active)return;
+  const t=e.touches[0];
+  if(e.touches.length!==1||!t||t.identifier!==active.id||!near(active,point(t),10))reset();
+ },{capture:true,passive:true});
+ doc.addEventListener('touchcancel',reset,{capture:true,passive:true});
+ doc.addEventListener('touchend',e=>{
+  const start=active;active=null;
+  if(!start||e.touches.length!==0||e.changedTouches.length!==1||!inMain(e.target)){reset();return}
+  const p=point(e.changedTouches[0]),at=now();
+  if(p.id!==start.id||!near(start,p,10)||at-start.at>300){reset();return}
+  const second=last&&at-last.at<=350&&near(last,p,32);
+  last={...p,at};
+  if(!second||!e.cancelable||e.defaultPrevented)return;
+  // Do not swallow a button activation when suppressing the native second tap.
+  const button=e.target.closest?.('button')||null;
+  if(button!==start.button)return;
+  e.preventDefault();
+  if(e.defaultPrevented&&button&&!button.disabled&&main.contains(button))button.click();
+ },{capture:true,passive:false});
+}
+// End N29 main-screen fallback.
+installMainTapGuard(document);
+
 appReady=true;
 window.addEventListener('storage',e=>{if(e.key===USER_STATE_KEY||e.key===null)refreshSharedState(false)});
 window.addEventListener('focus',()=>refreshSharedState(false));
