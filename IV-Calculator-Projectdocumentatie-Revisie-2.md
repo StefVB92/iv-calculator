@@ -1,6 +1,6 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
-Status: leidende projectdocumentatie; Revisie 2 en onderstaande documentatiecorrecties goedgekeurd op 2 december 2026 in N15/N16. De audit en de publieke v1.9.0-release zijn nog niet definitief goedgekeurd. De lijst telt **97 genummerde afspraken** (A09 + B19 + C14 + D08 + E14 + F09 + G14 + H10). De oorspronkelijke documentatie van vóór de reconstructie is niet volledig teruggevonden: 93 was een eerdere onbevestigde telling, 86 de goedgekeurde reconstructie, 87 na E13 en 92 na B11–B15. B16–B19 en E14 brengen het totaal op 97; D07 is verduidelijkt zonder extra nummer. [Historische Revisie 1](IV-Calculator-Projectdocumentatie-Revisie-1.md).
+Status: leidende projectdocumentatie; Revisie 2 en onderstaande documentatiecorrecties goedgekeurd op 2 december 2026 in N15/N16. De volledige v1.9.0-audit is op 4 december 2026 definitief goedgekeurd op Build 22; de publieke v1.9.0-release is nog niet goedgekeurd. B15 is op dezelfde datum aangepast zonder nieuwe nummering. De lijst telt **97 genummerde afspraken** (A09 + B19 + C14 + D08 + E14 + F09 + G14 + H10). De oorspronkelijke documentatie van vóór de reconstructie is niet volledig teruggevonden: 93 was een eerdere onbevestigde telling, 86 de goedgekeurde reconstructie, 87 na E13 en 92 na B11–B15. B16–B19 en E14 brengen het totaal op 97; D07 is verduidelijkt zonder extra nummer. [Historische Revisie 1](IV-Calculator-Projectdocumentatie-Revisie-1.md).
 
 ## 1. Algemene afspraken
 
@@ -30,7 +30,7 @@ Status: leidende projectdocumentatie; Revisie 2 en onderstaande documentatiecorr
 - **B12** – Efficiëntie mag nooit ten koste gaan van kwaliteit, betrouwbaarheid of noodzakelijke controles.
 - **B13** – Help, uitlegteksten en rondleiding bij relevante wijzigingen actueel houden.
 - **B14** – Een permanent ideeënbord bijhouden en na iedere goed bevonden update een overdracht maken.
-- **B15** – Na elke vijf significante updates een grondige appcontrole in Work uitvoeren. ChatGPT schrijft de overdrachtsprompt naar Work; Work schrijft na afronding de prompt voor het volgende reguliere gesprek. Testbuilds en kleine hotfixes tellen niet mee.
+- **B15** – Richtwaarde: na ongeveer tien functionele updates een grondige cumulatieve appcontrole in Work uitvoeren. De frequentie is flexibel: in onderling overleg vroeger of later naargelang complexiteit, omvang, risico, stabiliteit en logische mijlpalen. Bij grote architectuurwijzigingen, veiligheidsproblemen of ernstige bugs tussentijds gericht controleren en indien nodig een volledige audit uitvoeren. Per testbuild blijven gerichte praktijktests en noodzakelijke regressiecontroles gelden; kleine kwaliteitsproblemen en hertests mogen verantwoord worden gebundeld. ChatGPT schrijft de overdrachtsprompt naar Work; Work schrijft na afronding de prompt voor het volgende reguliere gesprek. Testbuilds en kleine hotfixes tellen niet mee.
 - **B16** – Voor iedere update of logisch gegroepeerde ontwikkelfase gebruiken we een afzonderlijk gesprek. De gesprekstitel bevat de beoogde appversie en het specifieke onderwerp. Bij auditcorrecties worden ook de betreffende N-nummers vermeld.
 - **B17** – Aan het einde van het huidige gesprek bespreken we de volgende update op hoofdlijnen. Na iedere goedgekeurde ontwikkelfase voorziet ChatGPT een volledige, zelfstandig bruikbare startprompt met de gesprekstitel, benodigde bestanden, actuele links, commits, beslissingen en openstaande controles.
 - **B18** – Openstaande auditbevindingen (N-nummers) hebben altijd voorrang op functionele uitbreidingen (I-nummers). Auditbevindingen worden logisch gegroepeerd en systematisch behandeld. Tijdens een auditrelease worden geen I-nummers geïmplementeerd.
@@ -281,11 +281,11 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 
 ## Periodieke appcontrole (B15)
 
-- Startpunt: v1.8.7 Build 5, goed bevonden op 30 november 2026.
-- Teller sinds startpunt of laatste afgeronde controle: **0/5 significante updates**.
-- Verhoog de teller eenmaal per goed bevonden significante publieke update; testbuilds en kleine hotfixes tellen niet mee.
-- Bij 5/5 een overdrachtsprompt naar Work maken. Na afronding van de controle de teller op 0/5 zetten, de gecontroleerde versie vastleggen en vanuit Work een overdrachtsprompt voor het volgende reguliere gesprek maken.
-- Eerste nulmeting in Work: 1 december 2026 (v1.8.7 Build 5). De cumulatieve correctieaudit is nog open; datum van definitieve aanvaarding en nieuwe baseline pas registreren na goedkeuring. B15 blijft 0/5. Het startpunt is geen afgeronde audit.
+- Historische nulmeting: v1.8.7 Build 5, Work op 1 december 2026.
+- Definitief aanvaarde auditbaseline: **v1.9.0 Build 22**, 4 december 2026, commit `229d29290d55031f26322ad1a4e442e5a857c827`, tree `ac737ad50fccb7cd4b818bc45c93097fb716d461`.
+- Teller: **0/10 functionele updates (flexibele richtwaarde)**. De bijbehorende auditrelease en de D07-productievoorbereiding tellen niet als nieuwe functionele updates.
+- Verhoog de teller eenmaal per goed bevonden functionele publieke update; testbuilds en kleine hotfixes tellen niet mee. Bepaal de volgende volledige audit in onderling overleg volgens B15, niet op een harde grens.
+- De aanvaarde audit omvat de gerichte B22-hertest (4/4 criteria, 1.828/1.828 Node-controles), het historische cumulatieve bewijs en de afgesloten fysieke ronde met expliciete beperkingen. N16: B22 en publieke B5 geverifieerd en lokaal opgeslagen; overige historische archieven met toestemming uitgesteld. Geen nieuwe volledige audit vereist voor D07. D07 en beide afzonderlijke publicatieakkoorden blijven vereist.
 
 ## Ideeënbord – toekomstige updates
 
@@ -322,8 +322,8 @@ Bij toekomstige modules met veranderlijke Pokémon GO-gegevens eerst bespreken o
 
 - Publiek goedgekeurd: v1.8.7 Build 5; main 654e2b7b2c2371fde521578df4445cfca27454bd; publicatie 85bbde317154e9ef3026281230bdac85a24c0659.
 - Voorlopig goedgekeurde testbasis: v1.9.0 Build 13, 4888c0071f2a2edcb549bf0a4d65c215668bac75; test-v1.9.0. Documentatiecorrecties veranderen de appbuild niet.
-- Actuele auditregistratie: https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md. N15-documentatie goedgekeurd voor uitvoering; definitieve controle/aanvaarding nog open. N16-afspraken en praktische archiveringsmethode goedgekeurd; daadwerkelijke bestandsbezorging en open archiefbewijzen nog te controleren. Geen archief als geslaagd registreren zonder bewijs.
-- Open controles: blijvende foutmelding bij ongeldig back-upbestand; Share app-kopieerfallback; daadwerkelijk toetsenbord en schermlezers; historische upgrades en datamigratie N05/N06; daadwerkelijke IV/XP-installaties vanaf oudere revisies; echte HTTP-controles met oudere, afwijkende en ongeldige feeds; databasegedrag over meerdere tabbladen; cumulatieve browser-, apparaat-, offline- en PWA-regressies; volledige regressiesuite; E13-archieven.
+- Historische auditregistratie: https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md. De definitieve aanvaarding van Build 22 op 4 december 2026 is geregistreerd in PROJECT_STATUS.md. N15 aanvaard; N16-releasegate aanvaard met uitstel van overige historische ZIP's. Geen archief als geslaagd registreren zonder bewijs.
+- Aanvaarde bewijsgrenzen: mobiele toetsenborden, schermlezers, bestandskiezer, delen en werkelijke mobiele upgrades beperkt gedekt; iPhone 18 Pro Safari 17/29, 12 niet uitgevoerd, N28 Safari/PWA 16/16; Nord 5 algemeen OK; 13 mini niet opnieuw getest. Fysieke ronde en technische audit afgesloten. Historische ZIP's blijven als afzonderlijke administratieve opvolging open.
 - Voor publieke release: verwijder layout-test (N04), announcement-test edit/decisions/revision (N07), tijdelijk XP-schema 2-testendpoint en overige tijdelijke voorzieningen. Publicatie van de XP-schema 2-feed vereist afzonderlijk expliciet akkoord. Geen fictieve publieke meldingen. N17/N18 afzonderlijk bespreken; geen I-nummers implementeren tijdens audit.
 - Volg [ARCHIVE-REGISTER.md](ARCHIVE-REGISTER.md) voor de archiefbewijzen. Een commitgebonden bronlink is geen gecontroleerd of bezorgd ZIP-bestand.
 - Praktische uitvoering E14 (goedgekeurd 2 december 2026): ChatGPT bezorgt het afzonderlijke, gecontroleerde ZIP-bestand met de E13-bestandsnaam als downloadbaar bestand in het gesprek; de gebruiker bewaart het lokaal. Geen aparte archiefbranch, aanvullende GitHub Actions-workflow of GitHub Releases voor archivering. Registreer de feitelijke bezorging en eventueel bevestigde lokale opslag. Als toegang tot de bronbytes of bestandsbezorging technisch niet lukt, meld dit en laat de ontbrekende stappen open; een GitHub-bronlink blijft uitsluitend een alternatief, geen voltooide archivering.
