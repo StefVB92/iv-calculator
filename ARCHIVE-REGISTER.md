@@ -75,3 +75,14 @@ B22 root tree `ac737ad50fccb7cd4b818bc45c93097fb716d461`; public B5 root tree `3
 ## N16 release gate — user confirmation, 4 December 2026
 
 The user explicitly confirmed local storage of the two verified ZIP backups (v1.9.0 Build 22 test and public v1.8.7 Build 5) and approved bundling the remaining historical archives later, without blocking final audit acceptance. This supersedes the pending local-storage status for these two files and the earlier N16 release-gate status. Their E14 verification, delivery and user-confirmed local storage are complete. N16 is accepted for the current release gate; historical archive evidence remains explicitly open and must be retained for later bundling. Build 15 local storage confirmation and Build 16 fresh verification/local storage are not inferred. No historical GitHub versions removed. No final audit acceptance, new baseline, B15 policy change, D07 or public approval is inferred from this N16 confirmation. B15 remains 0/5 pending separate final audit acceptance.
+
+
+## D07 production candidate — 4 December 2026
+
+The complete audit was explicitly accepted by the user on 4 December 2026. B22 remains the immutable accepted audit baseline; the B15 flexible guideline is now 0/10 functional updates. D07 production preparation produced v1.9.0 B23 on the separate development branch release-v1.9.0, parent B22. The candidate is not yet approved or published.
+
+| Version | Commit | Filename | Files / bytes | SHA-256 | Storage / delivery |
+|---|---|---|---|---|---|
+| v1.9.0 B23 | `350dd56b70ecfbbe820f581f781268316a2f1d2e` | IV-Calculator-v1.9.0-Build-23-Test.zip | 28 / 326953 | `5e7a428acc5956bf558d002b0f908585454ccd6fe7ce271157edd98f99801552` | Generated and verified conversation file /mnt/data/IV-Calculator-v1.9.0-Build-23-Test.zip; delivered as download link; local confirmation pending |
+
+B23 root tree `a805a0ff96a17316be52c274646a2e95e3906b35`. Archive generated locally from verified B22 source and three exactly matched candidate blobs, with commit comment, CRC, full path/byte and Git tree verification. The final public archive remains a separate requirement after candidate approval. No public app or database publication. Historical archive backlog remains deferred as agreed.
