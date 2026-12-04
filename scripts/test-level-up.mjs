@@ -6,7 +6,7 @@ async function runTests(html,worker,json){
  new Function(worker);stats.syntax++;JSON.parse(json);stats.syntax++;
  const nodes=new Map();
  class E{constructor(tag="",text=""){this.tag=tag;this.textContent=text;this.children=[];this.value="";this.hidden=false;this.attrs={};this.style={}}append(...els){for(const e of els){e.parentNode=this;this.children.push(e);if(this.tag==="select"&&!this.value)this.value=e.value}}replaceChildren(...e){this.children=[];this.value="";this.append(...e)}replaceWith(e){const p=this.parentNode;if(!p)throw Error("missing parent");const i=p.children.indexOf(this);p.children[i]=e;e.parentNode=p}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}querySelector(){return this.q||(this.q=new E())}}
- const $=id=>{if(!nodes.has(id)){let e=new E(id==="levelCurrent"||id==="levelTarget"?"select":"");if(id==="levelXPMode")e.value="progress";if(id==="levelXP")e.value="0";nodes.set(id,e)}return nodes.get(id)};
+ const $=id=>{if(!nodes.has(id)){let e=new E(id==="levelCurrent"||id==="levelTarget"?"select":"");if(id==="levelXPMode")e.value="progress";nodes.set(id,e)}return nodes.get(id)};
  const pvpEl=(tag,cls,txt)=>new E(tag,txt);
  const document={createElement:tag=>new E(tag)};
  function Option(text,value){const e=new E("option",text);e.value=String(value);return e}
@@ -30,6 +30,20 @@ async function runTests(html,worker,json){
  const clone=()=>JSON.parse(json);const bad=(change)=>{const a=clone();change(a);let fail=false;try{out.validateXpDatabase(a)}catch{fail=true}check(fail,"validation","rejected invalid candidate")};
  out.validateXpDatabase(d);stats.validation++;
  bad(a=>a.schema=1);bad(a=>delete a.actions["Primal raid"]);bad(a=>a.actions["Primal raid"].xp=0);bad(a=>{a.actions["2-star Max Battle"].unconfirmed=false;delete a.actions["2-star Max Battle"].evidence});bad(a=>{a.actions["Regular catch"].xp=999;delete a.actions["Regular catch"].evidence});bad(a=>a.levels[3]=0);bad(a=>a.tasks["71"]=[]);
+
+ const xpInput=html.match(/<input\b[^>]*\bid="levelXP"[^>]*>/);
+ check(!!xpInput&&/\bplaceholder="0"/.test(xpInput[0])&&!/\bvalue=/.test(xpInput[0]),"ui","main XP input uses placeholder, not a prefilled value");
+ check($("levelXP").value===""&&out.levelReadXP()===0&&!$("levelOutput").hidden,"ui","initial blank is zero");
+ $("levelXP").value+="500";$("levelXP").oninput();check($("levelXP").value==="500"&&out.levelReadXP()===500,"ui","first typing adds no leading zero");
+ $("levelCurrent").value="2";$("levelCurrent").onchange();check($("levelXP").value===""&&out.levelReadXP()===0,"ui","change level in progress mode clears input");
+ $("levelXPMode").value="total";$("levelXPMode").onchange();check(out.levelReadXP()===d.levels[1]&&!$("levelError").hidden===false,"ui","mode switch keeps required nonzero total");
+ $("levelXPMode").value="progress";$("levelXPMode").onchange();check($("levelXP").value===""&&out.levelReadXP()===0,"ui","mode switch back to zero progress is blank");
+ $("levelXP").value="500";$("levelXP").oninput();$("levelXPMode").value="total";$("levelXPMode").onchange();check(out.levelReadXP()===d.levels[1]+500,"ui","positive progress converts to total");
+ $("levelXPMode").value="progress";$("levelXPMode").onchange();check(out.levelReadXP()===500,"ui","positive total converts back");
+ $("levelCurrent").value="1";$("levelCurrent").onchange();$("levelXPMode").value="total";$("levelXPMode").onchange();check($("levelXP").value===""&&out.levelReadXP()===0,"ui","zero total at level one is blank");
+ $("levelCurrent").value="2";$("levelCurrent").onchange();check(out.levelReadXP()===d.levels[1],"ui","total mode level change retains nonzero threshold");
+ $("levelCurrent").value="1";$("levelCurrent").onchange();check($("levelXP").value===""&&out.levelReadXP()===0,"ui","total mode level one resets blank");
+ $("levelXPMode").value="progress";$("levelXPMode").onchange();$("levelTarget").value="2";out.levelRender();
  const later=clone();later.version++;later.actions["Primal raid"].xp=11000;out.validateXpDatabase(later);out.xpActivate(later);check(out.getCurrent().version===4&&rows.find(r=>r.name==="Primal raid").xp===11000,"validation","revision activation");
  check(out.XP_CACHE_KEY.includes("-v2-")&&out.XP_DB_URL.includes("/test-v1.9.0/xp-database-v2.json"),"validation","isolated test feed");
  $("levelXP").value="0";out.levelRender();const zeroRemaining=$("levelRemaining").textContent;
