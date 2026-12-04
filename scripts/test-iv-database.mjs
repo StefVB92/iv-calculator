@@ -17,7 +17,7 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const runtime=new Function("DB_BASE",core+`
  let dbCurrent=DB_BASE,dbBusy=false,dbLastCheck=0,dbPreferenceGeneration=0,combinedDbBusy=false,dbMigrationReady=true;
  const DB_URL='test',DB_CACHE_KEY='cache',settings={autoUpdates:true},navigator={onLine:true,locks:{request:async(key,fn)=>fn()}};
- let status='',temporary=false,raw=null,stored=0,activated=0,assistant=false,failWrite=false,response=null,fetchCount=0,afterFetch=null;
+ let status='',temporary=false,raw=JSON.stringify(DB_BASE),stored=0,activated=0,assistant=false,failWrite=false,response=null,fetchCount=0,afterFetch=null;
  const node={disabled:false};const $=()=>node;
  const setDatabaseStatus=(id,msg,temp=false)=>{status=msg;temporary=temp};
  const dbActivate=d=>{raidBuildGroups(d.data.groups,d.megaForms);dbCurrent=d;activated++};

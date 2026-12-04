@@ -573,8 +573,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.0';
-const BUILD=21;
-// Build revision: 1.9.0-21
+const BUILD=22;
+// Build revision: 1.9.0-22
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -782,7 +782,7 @@ function pvpSyncCheckButton(){$('pvpCheckNow').disabled=!pvpCheckReady()}
 function pvpClearCheck(clearIVs=false){if(clearIVs)for(let i=0;i<3;i++)$('pvpIV'+i).value='';$('pvpCheckResult').replaceChildren();$('pvpResultPanel').hidden=true;$('pvpCheckReset').hidden=true;$('pvpUseIVs').hidden=vals.includes(null);pvpSyncCheckButton()}
 $('pvpCheckReset').onclick=()=>pvpClearCheck(true);
 function pvpCheck(){pvpClearCheck();if(!pvpCheckReady())return;$('pvpResultPanel').hidden=false;const raw=[0,1,2].map(i=>$('pvpIV'+i).value);const box=$('pvpCheckResult');box.replaceChildren();if(raw.some(v=>v==='')){box.textContent='Select all three IV values.';return}const [a,d,h]=raw.map(Number);const row=pvpRows.find(x=>x.id===a*256+d*16+h);if(!row){box.textContent='No valid level within this CP limit.';return}$('pvpUseIVs').hidden=true;$('pvpCheckReset').hidden=false;box.append(pvpEl('h3','','Rank #'+row.rank+' / '+pvpRows.length),pvpEl('p','','Level '+row.level+' · '+row.cp+' CP'),pvpEl('p','',''+Math.min(100,row.percent).toFixed(2)+'% of best stat product'))}
-function refreshPvPMatches(){const link=$('pvpMatchLink');link.hidden=true;pvpMatchSnapshot=null;if(!settings.pvpDetect||!calculated||vals.includes(null))return;const groups=IVPvP.matches(PVP_DATA,vals);const count=new Set(groups.flatMap(g=>g.ids)).size;if(!count)return;pvpMatchSnapshot={ivs:[...vals],groups};link.textContent=count+' Rank 1 PvP '+(count===1?'match':'matches')+' found';link.hidden=false}
+function refreshPvPMatches(){const link=$('pvpMatchLink');link.hidden=true;pvpMatchSnapshot=null;if(link.disabled||!settings.pvpDetect||!calculated||vals.includes(null))return;const groups=IVPvP.matches(PVP_DATA,vals);const count=new Set(groups.flatMap(g=>g.ids)).size;if(!count)return;pvpMatchSnapshot={ivs:[...vals],groups};link.textContent=count+' Rank 1 PvP '+(count===1?'match':'matches')+' found';link.hidden=false}
 $('pvpMatchLink').onclick=()=>{if(!pvpMatchSnapshot)return;const snapshot=pvpMatchSnapshot,box=$('pvpMatchesBody');box.replaceChildren(pvpEl('h3','','Selected IVs: '+snapshot.ivs.join(' / ')));for(const group of snapshot.groups){if(!group.ids.length)continue;const details=pvpEl('details','pvpLeagueGroup');details.open=group.ids.length===1;details.append(pvpEl('summary','',pvpLeagues[group.cap]+' · '+group.ids.length));const forms=group.ids.map(id=>pvpForms.get(id)).filter(Boolean).sort((a,b)=>a.form.name.localeCompare(b.form.name));for(const {group:g,form:f} of forms){const card=pvpCard(g,f,()=>{pvpFromMatches=true;$('pvpMatchesDialog').close();$('pvpLeague').value=String(group.cap);$('pvpDialog').showModal();pvpSelect(g,f.id);snapshot.ivs.forEach((v,i)=>$('pvpIV'+i).value=String(v));pvpSetMode('check');pvpCheck()});card.querySelector('strong').textContent=f.name;details.append(card)}box.append(details)}box.append(pvpEl('p','pvpNote','Rank 1 is based on stat product. CP limits do not guarantee cup eligibility.'));$('pvpMatchesDialog').showModal()};
 let pvpFromMatches=false;
 $('pvpSearch').onclick=()=>{pvpClearCheck(true);pvpFromMatches=false;$('pvpDialog').showModal();$('pvpQuery').value='';pvpSearchResults();$('pvpBody').scrollTop=0};$('pvpClose').onclick=()=>$('pvpDialog').close();$('pvpDialog').addEventListener('close',()=>{if(!$('pvpDialog').open)pvpClearCheck(true)});$('pvpMatchesClose').onclick=()=>$('pvpMatchesDialog').close();$('pvpQuery').oninput=pvpSearchResults;$('pvpForm').onchange=pvpUpdateForm;$('pvpLeague').onchange=pvpRank;$('pvpMore').onclick=()=>{pvpShown+=50;pvpRenderRows()};$('pvpUseIVs').onclick=()=>{vals.forEach((v,i)=>$('pvpIV'+i).value=v===null?'':String(v));pvpCheck()};$('pvpCheckNow').onclick=pvpCheck;for(let i=0;i<3;i++)$('pvpIV'+i).onchange=()=>pvpClearCheck();$('pvpDetect').onchange=()=>{settings.pvpDetect=$('pvpDetect').checked;settings.featureChoices.rank1Detection='chosen';saveSettings();refreshPvPMatches()};
@@ -1086,17 +1086,38 @@ function setDatabaseStatus(id,message,temporary=false){
  if(temporary){const timer=setTimeout(()=>{if(databaseStatusTimers.get(id)!==timer)return;databaseStatusTimers.delete(id);el.textContent=''},5000);databaseStatusTimers.set(id,timer)}
 }
 // N24: compare and commit under a per-database lock shared by cooperating tabs.
-function databaseStoredCurrent(key,current,base,choose){
- const raw=localStorage.getItem(key);if(raw===null)return current;
- let saved;try{saved=choose(base,JSON.parse(raw),base)}catch(e){return current}
- return saved.version<current.version?current:choose(current,saved,base);
+function databaseStoredSnapshot(key,base,choose){
+ const raw=localStorage.getItem(key);if(raw===null)return null;
+ try{return choose(base,JSON.parse(raw),base)}catch(e){return null}
 }
-async function databaseInstall(key,getCurrent,base,choose,activate,isOpen,candidate,allowed){
+function databaseStoredCurrent(key,current,base,choose){
+ const saved=databaseStoredSnapshot(key,base,choose);
+ return !saved||saved.version<current.version?current:choose(current,saved,base);
+}
+// N24.1: only protected IV requires repair of a validated but not yet persisted memory revision.
+function databaseInstallProtected(key,current,base,choose,activate,candidate){
+ const saved=databaseStoredSnapshot(key,base,choose);
+ const latest=saved&&saved.version>=current.version?choose(current,saved,base):current;
+ if(latest!==current)activate(latest);
+ choose(base,candidate,base);
+ // Refuse conflicting contents even if another, higher revision is active.
+ if(saved&&saved.version===candidate.version)choose(saved,candidate,base);
+ const older=candidate.version<latest.version;
+ const next=older?latest:choose(latest,candidate,base);
+ choose(base,next,base);
+ const needsWrite=!saved||saved.version<next.version;
+ if(needsWrite){localStorage.setItem(key,JSON.stringify(next));if(next!==latest)activate(next)}
+ if(older)choose(latest,candidate,base);
+ return needsWrite?'updated':'unchanged';
+}
+async function databaseInstall(key,getCurrent,base,choose,activate,isOpen,candidate,allowed,persistCurrent=false){
  if(!navigator.locks?.request)throw Error('Safe database storage unavailable');
  return navigator.locks.request('iv-calculator-database:'+key,()=>{
   if(!allowed())return 'cancelled';
   if(isOpen())return 'deferred';
-  const current=getCurrent(),latest=databaseStoredCurrent(key,current,base,choose);
+  const current=getCurrent();
+  if(persistCurrent)return databaseInstallProtected(key,current,base,choose,activate,candidate);
+  const latest=databaseStoredCurrent(key,current,base,choose);
   if(latest!==current)activate(latest);
   const next=choose(latest,candidate,base);
   if(next===latest)return 'unchanged';
@@ -1128,8 +1149,14 @@ async function databaseMigrate(key,legacyKey,base,choose,current=base){
   return rejected;
  });
 }
-async function dbPrepareStorage(){
- if(dbMigrationReady)return;
+// N24.2: startup and a simultaneous check share one migration attempt.
+let dbPreparation=null;
+function dbPrepareStorage(){
+ if(dbMigrationReady)return Promise.resolve();
+ if(!dbPreparation)dbPreparation=dbPrepareStorageOnce().finally(()=>{dbPreparation=null});
+ return dbPreparation;
+}
+async function dbPrepareStorageOnce(){
  try{
   const rejected=await databaseMigrate(DB_CACHE_KEY,DB_LEGACY_CACHE_KEY,DB_BASE,chooseDatabase,dbCurrent);
   dbMigrationReady=true;dbSync();
@@ -1150,7 +1177,7 @@ async function dbCheck(manual=false){
  if(!manual&&Date.now()-dbLastCheck<3600000)return;dbLastCheck=Date.now();
  if(!navigator.onLine){setDatabaseStatus('dbStatus','IV database: offline. Last working data retained.');return}
  dbBusy=true;const generation=dbPreferenceGeneration,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);$('dbCheck').disabled=true;setDatabaseStatus('dbStatus','Checking IV database…');
- try{if(!dbMigrationReady)await dbPrepareStorage();if(!dbMigrationReady)throw Error('Safe database storage unavailable');const response=await fetch(DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Database download failed');const candidate=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;const result=await databaseInstall(DB_CACHE_KEY,()=>dbCurrent,DB_BASE,chooseDatabase,dbActivate,dbAssistantOpen,candidate,()=>manual||(settings.autoUpdates===true&&generation===dbPreferenceGeneration));if(result==='cancelled')return;if(result==='deferred'){setDatabaseStatus('dbStatus','IV database update available. Close the assistant and check again.');dbLastCheck=0;return}setDatabaseStatus('dbStatus',result==='updated'?'IV database updated. Saved for offline use.':'IV database is up to date.',true)}
+ try{if(!dbMigrationReady)await dbPrepareStorage();if(!dbMigrationReady)throw Error('Safe database storage unavailable');const response=await fetch(DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Database download failed');const candidate=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;const result=await databaseInstall(DB_CACHE_KEY,()=>dbCurrent,DB_BASE,chooseDatabase,dbActivate,dbAssistantOpen,candidate,()=>manual||(settings.autoUpdates===true&&generation===dbPreferenceGeneration),true);if(result==='cancelled')return;if(result==='deferred'){setDatabaseStatus('dbStatus','IV database update available. Close the assistant and check again.');dbLastCheck=0;return}setDatabaseStatus('dbStatus',result==='updated'?'IV database updated. Saved for offline use.':'IV database is up to date.',true)}
  catch(e){if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;setDatabaseStatus('dbStatus','IV update not applied: '+(navigator.onLine?e.message:'Offline')+'. Last working data retained.')}
  finally{clearTimeout(timeout);dbBusy=false;if(!combinedDbBusy)$('dbCheck').disabled=false}
 }
@@ -1160,7 +1187,6 @@ function onDatabasePreference(){dbPreferenceGeneration++;dbLastCheck=0;xpLastChe
 $('dbCheck').onclick=()=>checkDatabases(true);
 function dbRestore(){try{const raw=localStorage.getItem(DB_CACHE_KEY);if(raw===null)return;const next=chooseDatabase(DB_BASE,JSON.parse(raw),DB_BASE);if(next!==DB_BASE)dbActivate(next)}catch(e){setDatabaseStatus('dbStatus','Cached IV database rejected. Built-in data retained.')}}
 dbRestore();
-await dbPrepareStorage();
 dbRender();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDatabases()});window.addEventListener('online',()=>{dbLastCheck=0;xpLastCheck=0;checkDatabases()});for(const id of ['pvpDialog','pvpMatchesDialog','raidDialog'])$(id).addEventListener('close',()=>checkDatabases());setInterval(()=>{if(!document.hidden)checkDatabases()},3600000);
 
@@ -1281,6 +1307,17 @@ window.addEventListener('focus',syncDownloadedDatabases);
 window.addEventListener('pageshow',syncDownloadedDatabases);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDownloadedDatabases()});
 for(const id of ['pvpDialog','pvpMatchesDialog','raidDialog','levelDialog'])$(id).addEventListener('close',()=>{syncDownloadedDatabases();if(id==='levelDialog')checkDatabases()});
+// All synchronous UI/XP initialization has completed before the initial IV migration can yield.
+function startInitialIVPreparation(){
+ const entries=['pvpSearch','raidSearch'].map(id=>{const button=$(id),label=button.querySelector('small');return {button,label,text:label.textContent}});
+ for(const {button,label} of entries){button.disabled=true;label.textContent='Loading IV database…'}
+ $('pvpMatchLink').disabled=true;refreshPvPMatches();
+ return dbPrepareStorage().finally(()=>{
+  for(const {button,label,text} of entries){button.disabled=false;label.textContent=text}
+  $('pvpMatchLink').disabled=false;refreshPvPMatches();dbRender();
+ });
+}
+const initialIVPreparation=startInitialIVPreparation();
 onUpdatePreference();onDatabasePreference();
 
 /* Service announcements: independent, read-only feed; never selects an app release. */
@@ -1488,6 +1525,8 @@ if(location.origin!=='https://stefvb92.github.io'&&new URLSearchParams(location.
  expose();
 }
 
+// Preserve confirmation timing without suspending initialization of the other features.
+await initialIVPreparation;
 // N18: local confirmation after successful initialization; no tracking or network request.
 if('serviceWorker' in navigator&&window.isSecureContext){
  const confirmOpenedRelease=()=>{
