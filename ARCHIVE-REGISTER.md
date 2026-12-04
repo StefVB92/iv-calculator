@@ -97,3 +97,8 @@ B23 is retained, superseded by B24 production candidate solely for the approved 
 | v1.9.0 B24 | `a74d301a60a224372f2c3c890db3e043a2c88aec` | IV-Calculator-v1.9.0-Build-24-Test.zip | 28 / 327234 | `deb0056cef595f806cee77f556fa4ccc4bf981174a036a81e79d1f8a2dfe9a8a` | Verified conversation ZIP /mnt/data/IV-Calculator-v1.9.0-Build-24-Test.zip; supplied in conversation; local confirmation pending |
 
 B24 tree `0918258df58512a18cce27737205197be01afd37`, generated from verified B23 archive and two exact candidate blobs, CRC and full Git tree verified. Build time 4 December 2026 23:23 CET. No public app or database publication.
+
+
+## B24 local storage confirmation and XP feed approval
+
+User explicitly confirmed the verified v1.9.0 B24 ZIP was saved locally and approved publication of XP schema 2 Rev. 3 only, with schema 1 retained. B24 E14 verification, delivery and local storage confirmation complete. B23 and historical archives remain preserved with their own recorded evidence limits. The approved XP feed was published on xp-data at `a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce`; no public app release authorized or performed. B22 remains the audit baseline. The B24 candidate ZIP remains unchanged.
