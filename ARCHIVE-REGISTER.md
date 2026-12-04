@@ -86,3 +86,14 @@ The complete audit was explicitly accepted by the user on 4 December 2026. B22 r
 | v1.9.0 B23 | `350dd56b70ecfbbe820f581f781268316a2f1d2e` | IV-Calculator-v1.9.0-Build-23-Test.zip | 28 / 326953 | `5e7a428acc5956bf558d002b0f908585454ccd6fe7ce271157edd98f99801552` | Generated and verified conversation file /mnt/data/IV-Calculator-v1.9.0-Build-23-Test.zip; delivered as download link; local confirmation pending |
 
 B23 root tree `a805a0ff96a17316be52c274646a2e95e3906b35`. Archive generated locally from verified B22 source and three exactly matched candidate blobs, with commit comment, CRC, full path/byte and Git tree verification. The final public archive remains a separate requirement after candidate approval. No public app or database publication. Historical archive backlog remains deferred as agreed.
+
+
+## B24 – approved What's New wording, 4 December 2026
+
+B23 is retained, superseded by B24 production candidate solely for the approved What's New copy/formatting and synchronized build metadata. The user corrected the proposed button to retain the existing “Let's go!” label. Update Log text and tour/skip behavior unchanged. No public approval. Audit baseline B22 unchanged.
+
+| Version | Commit | Filename | Files / bytes | SHA-256 | Storage / delivery |
+|---|---|---|---|---|---|
+| v1.9.0 B24 | `a74d301a60a224372f2c3c890db3e043a2c88aec` | IV-Calculator-v1.9.0-Build-24-Test.zip | 28 / 327234 | `deb0056cef595f806cee77f556fa4ccc4bf981174a036a81e79d1f8a2dfe9a8a` | Verified conversation ZIP /mnt/data/IV-Calculator-v1.9.0-Build-24-Test.zip; supplied in conversation; local confirmation pending |
+
+B24 tree `0918258df58512a18cce27737205197be01afd37`, generated from verified B23 archive and two exact candidate blobs, CRC and full Git tree verified. Build time 4 December 2026 23:23 CET. No public app or database publication.
