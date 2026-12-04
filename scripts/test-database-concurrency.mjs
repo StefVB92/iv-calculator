@@ -20,6 +20,36 @@ export async function testDatabaseConcurrency(html){
   b.allowed(false);assert(await b.install({version:5,value:'five'})==='cancelled','preference change');b.allowed(true);
   await Promise.allSettled([a.install({version:6,value:'six'}),b.install({version:5,value:'five'})]);assert(JSON.parse(shared.get(key)).version===6,'concurrent newest wins');
  }
+
+ // N24: migration is atomic under the same lock as installation. No legacy writes/deletes.
+ const {databaseMigrate}=new Function('localStorage','navigator',helper+'\nreturn {databaseMigrate}')(localStorage,navigator);
+ const base={version:1,value:'base'},old={version:2,value:'old'},newer={version:3,value:'new'};
+ const legacy='legacy',key='protected';
+ shared.set(legacy,JSON.stringify(old));
+ await Promise.all([databaseMigrate(key,legacy,base,choose),databaseMigrate(key,legacy,base,choose)]);
+ assert(JSON.parse(shared.get(key)).version===2,'legacy migrated once');
+ assert(JSON.parse(shared.get(legacy)).version===2,'legacy retained');
+ const a=make(key,base),b=make(key,base);await a.install(newer);
+ shared.set(legacy,JSON.stringify(base));await databaseMigrate(key,legacy,base,choose);
+ b.sync();assert(b.current().version===3&&JSON.parse(shared.get(key)).version===3,'old writer isolated');
+ assert(JSON.parse(shared.get(legacy)).version===1,'old writer not modified');
+ shared.delete(key);shared.delete(legacy);await databaseMigrate(key,legacy,base,choose);
+ shared.set(legacy,JSON.stringify(newer));await databaseMigrate(key,legacy,base,choose);
+ assert(JSON.parse(shared.get(key)).version===1,'first fresh start also seals migration');
+ shared.delete(key);shared.set(legacy,'{');assert(await databaseMigrate(key,legacy,base,choose),'invalid legacy reported');
+ assert(JSON.parse(shared.get(key)).version===1&&shared.get(legacy)==='{','invalid legacy retained, baseline protected');
+ shared.delete(key);shared.set(legacy,JSON.stringify(old));failWrite=true;
+ await rejects(databaseMigrate(key,legacy,base,choose),'write failed');failWrite=false;
+ assert(!shared.has(key)&&JSON.parse(shared.get(legacy)).version===2,'quota failure retains old data');
+ failLock=true;await rejects(databaseMigrate(key,legacy,base,choose),'lock failed');failLock=false;
+ assert(!shared.has(key),'lock denial no migration');
+ const lockApi=navigator.locks;navigator.locks=null;await rejects(databaseMigrate(key,legacy,base,choose),'Safe database storage unavailable');navigator.locks=lockApi;
+ assert(!shared.has(key),'absent lock no migration');
+ await databaseMigrate(key,legacy,base,choose,newer);
+ assert(JSON.parse(shared.get(key)).version===3,'retry keeps newer in-memory revision');
+ shared.delete(key);shared.set(legacy,JSON.stringify({...base,value:'conflicting'}));
+ assert(await databaseMigrate(key,legacy,base,choose),'same revision conflict rejected');
+ assert(JSON.parse(shared.get(key)).value==='base','conflict does not replace baseline');
  return checks;
 }
 if(process.argv[1]?.endsWith('test-database-concurrency.mjs'))console.log(await testDatabaseConcurrency(fs.readFileSync('index.html','utf8')));

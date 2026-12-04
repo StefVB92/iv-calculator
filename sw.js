@@ -1,6 +1,6 @@
 // Release protocol: VERSION and BUILD match index.html. Only the explicit retired-test migration can change a selected version without approval.
 const VERSION='1.9.0';
-const BUILD=19;
+const BUILD=20;
 const FORCED=false;
 const RETIRED_TEST_RELEASES=new Set(['1.8.4','1.8.5','1.8.6','1.8.7']);
 const RELEASE_GENERATION=1;
@@ -282,9 +282,26 @@ self.addEventListener('message',e=>{
  if(e.data?.type==='APPROVE_RELEASE'){e.waitUntil(approveUpdate(e.data).then(reply));return}
  if(e.data?.type==='APPLY_HOTFIX'){e.waitUntil(approveUpdate(e.data,true).then(reply));return}
 });
+// N27: read existing caches only, using an exact-release alias for known scoped assets.
+async function serveSelectedAsset(request){
+ for(let attempt=0;attempt<2;attempt++){
+  const tuple=await selectedTuple(),name=releaseCache(tuple.v,tuple.b,tuple.g);
+  const primary=await caches.match(request,{cacheName:name});
+  if(primary){if(tupleEqual(tuple,await selectedTuple()))return primary;continue}
+  if(FILES.some(f=>new URL(f,ROOT).href===request.url)){
+   for(const source of new Set([PREFIX+tuple.v,CACHE])){
+    if(source===name||!await existingHTML(source,tuple))continue;
+    const response=await caches.match(request,{cacheName:source});
+    if(response?.ok&&tupleEqual(tuple,await selectedTuple()))return response;
+   }
+  }
+  if(tupleEqual(tuple,await selectedTuple()))break;
+ }
+ return fetch(request);
+}
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
  if(u.pathname===new URL('service-announcements.json',ROOT).pathname){e.respondWith(fetch(e.request,{cache:'no-store'}));return}
  const navigation=e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname;
  if(navigation){e.respondWith(serveSelectedNavigation());return}
- e.respondWith((async()=>{const v=await selected()||VERSION,b=await selectedBuild(v),g=await selectedGeneration(v),c=await caches.open(releaseCache(v,b,g));return await c.match(e.request)||fetch(e.request)})());
+ e.respondWith(serveSelectedAsset(e.request));
 });

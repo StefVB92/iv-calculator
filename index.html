@@ -573,8 +573,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.0';
-const BUILD=19;
-// Build revision: 1.9.0-19
+const BUILD=20;
+// Build revision: 1.9.0-20
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
 $('brandVersion').textContent='v'+VERSION;
 const updateChoice=$('updateChoiceDialog');
@@ -1070,7 +1070,9 @@ function chooseDatabase(current,candidate,baseline){
 }
 
 const DB_BASE={schema:1,version:1,simulated:false,data:PVP_DATA,megaForms:RAID_MEGA_FORMS};
-const DB_CACHE_KEY='iv-calculator-pokemon-db-v1-cache';
+// N24: isolate the protected storage protocol; the public database schema stays v1.
+const DB_LEGACY_CACHE_KEY='iv-calculator-pokemon-db-v1-cache',DB_CACHE_KEY='iv-calculator-pokemon-db-v1-protected-cache';
+let dbMigrationReady=false;
 const DB_URL='https://raw.githubusercontent.com/StefVB92/iv-calculator/pokemon-data/pokemon-database-v1.json';
 let dbCurrent=DB_BASE,dbBusy=false,dbLastCheck=0,dbPreferenceGeneration=0;
 function dbRender(){const date=dbCurrent.data.source.timestamp.slice(0,10);$('dbVersion').textContent='IV database · '+date+' · Rev. '+dbCurrent.version;for(const el of document.querySelectorAll('.dbSource'))el.textContent='Data: PvPoke · '+date+' · MIT. No Pokémon artwork used.'}
@@ -1109,12 +1111,46 @@ function dbSync(){
  try{const next=databaseStoredCurrent(DB_CACHE_KEY,dbCurrent,DB_BASE,chooseDatabase);if(next!==dbCurrent)dbActivate(next)}
  catch(e){setDatabaseStatus('dbStatus','Cached IV database rejected. Last working data retained.')}
 }
+// The new key itself is the durable migration marker, including when there was no old cache.
+async function databaseMigrate(key,legacyKey,base,choose,current=base){
+ if(localStorage.getItem(key)!==null)return false;
+ if(!navigator.locks?.request)throw Error('Safe database storage unavailable');
+ return navigator.locks.request('iv-calculator-database:'+key,()=>{
+  if(localStorage.getItem(key)!==null)return false;
+  let next=current,rejected=false;
+  const raw=localStorage.getItem(legacyKey);
+  if(raw!==null){
+   try{const old=choose(base,JSON.parse(raw),base);if(old.version>=current.version)next=choose(current,old,base)}
+   catch(e){rejected=true}
+  }
+  choose(base,next,base);
+  localStorage.setItem(key,JSON.stringify(next));
+  return rejected;
+ });
+}
+async function dbPrepareStorage(){
+ if(dbMigrationReady)return;
+ try{
+  const rejected=await databaseMigrate(DB_CACHE_KEY,DB_LEGACY_CACHE_KEY,DB_BASE,chooseDatabase,dbCurrent);
+  dbMigrationReady=true;dbSync();
+  if(rejected)setDatabaseStatus('dbStatus','Cached IV database rejected. Last working data retained.');
+ }catch(e){
+  // If migration cannot persist, retain valid legacy data in memory only. Do not write either key.
+  try{
+   if(localStorage.getItem(DB_CACHE_KEY)===null&&!dbAssistantOpen()){
+    const raw=localStorage.getItem(DB_LEGACY_CACHE_KEY);
+    if(raw!==null){const next=chooseDatabase(dbCurrent,JSON.parse(raw),DB_BASE);chooseDatabase(DB_BASE,next,DB_BASE);if(next!==dbCurrent)dbActivate(next)}
+   }else dbSync();
+  }catch{}
+  setDatabaseStatus('dbStatus','IV database migration not saved. Last working data retained.');
+ }
+}
 async function dbCheck(manual=false){
  if(!manual&&settings.autoUpdates!==true)return;if(dbBusy)return;if(dbAssistantOpen()){if(manual)setDatabaseStatus('dbStatus','IV database: close the assistant before checking.');return}
  if(!manual&&Date.now()-dbLastCheck<3600000)return;dbLastCheck=Date.now();
  if(!navigator.onLine){setDatabaseStatus('dbStatus','IV database: offline. Last working data retained.');return}
  dbBusy=true;const generation=dbPreferenceGeneration,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);$('dbCheck').disabled=true;setDatabaseStatus('dbStatus','Checking IV database…');
- try{const response=await fetch(DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Database download failed');const candidate=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;const result=await databaseInstall(DB_CACHE_KEY,()=>dbCurrent,DB_BASE,chooseDatabase,dbActivate,dbAssistantOpen,candidate,()=>manual||(settings.autoUpdates===true&&generation===dbPreferenceGeneration));if(result==='cancelled')return;if(result==='deferred'){setDatabaseStatus('dbStatus','IV database update available. Close the assistant and check again.');dbLastCheck=0;return}setDatabaseStatus('dbStatus',result==='updated'?'IV database updated. Saved for offline use.':'IV database is up to date.',true)}
+ try{if(!dbMigrationReady)await dbPrepareStorage();if(!dbMigrationReady)throw Error('Safe database storage unavailable');const response=await fetch(DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Database download failed');const candidate=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;const result=await databaseInstall(DB_CACHE_KEY,()=>dbCurrent,DB_BASE,chooseDatabase,dbActivate,dbAssistantOpen,candidate,()=>manual||(settings.autoUpdates===true&&generation===dbPreferenceGeneration));if(result==='cancelled')return;if(result==='deferred'){setDatabaseStatus('dbStatus','IV database update available. Close the assistant and check again.');dbLastCheck=0;return}setDatabaseStatus('dbStatus',result==='updated'?'IV database updated. Saved for offline use.':'IV database is up to date.',true)}
  catch(e){if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;setDatabaseStatus('dbStatus','IV update not applied: '+(navigator.onLine?e.message:'Offline')+'. Last working data retained.')}
  finally{clearTimeout(timeout);dbBusy=false;if(!combinedDbBusy)$('dbCheck').disabled=false}
 }
@@ -1124,6 +1160,7 @@ function onDatabasePreference(){dbPreferenceGeneration++;dbLastCheck=0;xpLastChe
 $('dbCheck').onclick=()=>checkDatabases(true);
 function dbRestore(){try{const raw=localStorage.getItem(DB_CACHE_KEY);if(raw===null)return;const next=chooseDatabase(DB_BASE,JSON.parse(raw),DB_BASE);if(next!==DB_BASE)dbActivate(next)}catch(e){setDatabaseStatus('dbStatus','Cached IV database rejected. Built-in data retained.')}}
 dbRestore();
+await dbPrepareStorage();
 dbRender();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDatabases()});window.addEventListener('online',()=>{dbLastCheck=0;xpLastCheck=0;checkDatabases()});for(const id of ['pvpDialog','pvpMatchesDialog','raidDialog'])$(id).addEventListener('close',()=>checkDatabases());setInterval(()=>{if(!document.hidden)checkDatabases()},3600000);
 
@@ -1232,7 +1269,7 @@ async function xpDatabaseCheck(manual=false){
  try{const response=await fetch(XP_DB_URL,{cache:'no-store',signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error('Download failed');const d=await response.json();if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;
  const result=await databaseInstall(XP_CACHE_KEY,()=>xpCurrent,XP_BASE,xpChoose,xpActivate,xpAssistantOpen,d,()=>manual||(settings.autoUpdates===true&&generation===dbPreferenceGeneration));if(result==='cancelled')return;if(result==='deferred'){setDatabaseStatus('xpDbStatus','XP database update available. Close the assistant and check again.');xpLastCheck=0;return}const changed=result==='updated';
  xpLastSuccess=new Date().toISOString();try{localStorage.setItem(XP_CHECK_KEY,xpLastSuccess)}catch(e){}xpRenderStatus();setDatabaseStatus('xpDbStatus',changed?'XP database updated. Saved for offline use.':'XP database is up to date.',true);
- }catch(e){if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;setDatabaseStatus('xpDbStatus','XP update not applied: '+(navigator.onLine?e.message:'Offline')+'. Last working data retained.')}
+ }catch(e){if(!manual&&(settings.autoUpdates!==true||generation!==dbPreferenceGeneration))return;setDatabaseStatus('xpDbStatus','XP update not applied: '+(navigator.onLine?e.message.replace(/[.]+$/,''):'Offline')+'. Last working data retained.')}
  finally{clearTimeout(timeout);xpBusy=false}
 }
 

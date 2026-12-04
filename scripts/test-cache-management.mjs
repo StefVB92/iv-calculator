@@ -97,6 +97,19 @@ response=await api.serveSelectedNavigation();check(response.ok&&(await response.
 await alias.put(rootIndex,new Response(corrupt));w=writes.length;d=deletions.length;n=maps.size;response=await api.serveSelectedNavigation();check(response.status===503&&(await response.text()).includes('App recovery'),'rejected lock with no valid copy recovery page');check(writes.length===w&&deletions.length===d&&maps.size===n,'recovery page does not mutate caches');
 reply=await api.approveRecovery({selected:current,version:current.v,build:current.b});check(!reply.ok,'recovery approval fails safely on lock denial');
 failLocks=false;self.navigator.locks=null;await fill(current,true);response=await api.serveSelectedNavigation();check(response.ok&&!!await primary.match(rootIndex),'absent locks API retains prior alias recovery');self.navigator.locks=locks;
+
+ // N27: complete cache loss, including the actual fetch handler for all subrequests.
+ const assetRequest=async f=>{let pending;events.fetch({request:{method:'GET',mode:'no-cors',url:base+f},respondWith(p){pending=p}});return await pending};
+ await api.select(current.v,current.b);await fill(current,true);maps.delete(api.CACHE);failLocks=true;
+ w=writes.length;d=deletions.length;n=maps.size;
+ response=await api.serveSelectedNavigation();check(response.ok,'full loss navigation from alias');
+ for(const f of files){response=await assetRequest(f);check(response.ok&&await response.text()==='asset','full loss alias '+f)}
+ check(!maps.has(api.CACHE)&&writes.length===w&&deletions.length===d&&maps.size===n,'whole page requests read only');
+ await alias.put(rootIndex,new Response(mkHTML(old1)));w=writes.length;response=await assetRequest('icon-192.png');check(response.status===503&&!maps.has(api.CACHE)&&writes.length===w,'wrong alias cannot serve assets');
+ await fill(current,true);response=await assetRequest('not-an-app-asset.png');check(response.status===503&&!maps.has(api.CACHE),'unknown file network fallback');
+ failLocks=false;response=await api.serveSelectedNavigation();check(response.ok,'normal lock restores HTML');
+ w=writes.length;for(const f of files){response=await assetRequest(f);check(response.ok,'partial primary reads alias '+f)}
+ check(writes.length===w,'partial asset reads do not write');
 return {assertions:count};
 
 }

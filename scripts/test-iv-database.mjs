@@ -15,7 +15,7 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const net=slice("// N24: compare and commit","// Shared database entry point");
  const restore=slice("function dbRestore()","dbRestore();");
  const runtime=new Function("DB_BASE",core+`
- let dbCurrent=DB_BASE,dbBusy=false,dbLastCheck=0,dbPreferenceGeneration=0,combinedDbBusy=false;
+ let dbCurrent=DB_BASE,dbBusy=false,dbLastCheck=0,dbPreferenceGeneration=0,combinedDbBusy=false,dbMigrationReady=true;
  const DB_URL='test',DB_CACHE_KEY='cache',settings={autoUpdates:true},navigator={onLine:true,locks:{request:async(key,fn)=>fn()}};
  let status='',temporary=false,raw=null,stored=0,activated=0,assistant=false,failWrite=false,response=null,fetchCount=0,afterFetch=null;
  const node={disabled:false};const $=()=>node;
