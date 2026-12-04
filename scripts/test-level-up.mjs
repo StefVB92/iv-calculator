@@ -45,7 +45,7 @@ async function runTests(html,worker,json){
  $("levelCurrent").value="1";$("levelCurrent").onchange();check($("levelXP").value===""&&out.levelReadXP()===0,"ui","total mode level one resets blank");
  $("levelXPMode").value="progress";$("levelXPMode").onchange();$("levelTarget").value="2";out.levelRender();
  const later=clone();later.version++;later.actions["Primal raid"].xp=11000;out.validateXpDatabase(later);out.xpActivate(later);check(out.getCurrent().version===4&&rows.find(r=>r.name==="Primal raid").xp===11000,"validation","revision activation");
- check(out.XP_CACHE_KEY.includes("-v2-")&&out.XP_DB_URL.includes("/test-v1.9.0/xp-database-v2.json"),"validation","isolated test feed");
+ check(out.XP_CACHE_KEY.includes("-v2-")&&out.XP_DB_URL==="https://raw.githubusercontent.com/StefVB92/iv-calculator/xp-data/xp-database-v2.json","validation","production schema 2 feed");
  $("levelXP").value="0";out.levelRender();const zeroRemaining=$("levelRemaining").textContent;
  for(const blank of [""," ","\u00a0","\u202f"]){$("levelXP").value=blank;out.levelRender();check(out.levelReadXP()===0&&!$("levelOutput").hidden&&$("levelError").hidden&&$("levelRemaining").textContent===zeroRemaining&&$("levelXP").value===blank,"ui","blank equals zero without rewriting");}
  $("levelCurrent").value="2";$("levelTarget").value="3";$("levelXPMode").value="total";$("levelXP").value="";out.levelRender();check($("levelOutput").hidden&&!$("levelError").hidden&&$("levelError").textContent.includes("current level threshold"),"ui","blank total XP respects threshold");
