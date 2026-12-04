@@ -1,13 +1,14 @@
 # Current project status
 
-Last verified: 2 december 2026 (CET). **Current status below takes precedence over historical snapshots.**
+Last verified: 4 December 2026 (CET). **Current status below takes precedence over historical snapshots.**
 
 - Leading agreements: [Revision 2](IV-Calculator-Projectdocumentatie-Revisie-2.md), 97 numbered agreements. [Revision 1](IV-Calculator-Projectdocumentatie-Revisie-1.md) is historical.
-- Public app: v1.8.7 Build 5, publication 85bbde317154e9ef3026281230bdac85a24c0659; main 654e2b7b2c2371fde521578df4445cfca27454bd; [Pages cleanup deployment successful](https://github.com/StefVB92/iv-calculator/actions/runs/46525015333). No tree differences vs publication; empty public announcement feed.
-- Active development: v1.9.0 Build 13, 4888c0071f2a2edcb549bf0a4d65c215668bac75, branch test-v1.9.0. [Test](https://raw.githack.com/StefVB92/iv-calculator/4888c0071f2a2edcb549bf0a4d65c215668bac75/index.html). [Current audit register](https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md).
+- Public app: v1.8.7 Build 5, publication 85bbde317154e9ef3026281230bdac85a24c0659; main 654e2b7b2c2371fde521578df4445cfca27454bd. No public release authorized.
+- Active development: v1.9.0 Build 20 test candidate, runtime 43c81fdf521fe1fd64fb2efd84f475c050cb433e, complete test head f61a9246002f0c2051de8e1fddb3ed90805ee26a. [Test](https://raw.githack.com/StefVB92/iv-calculator/f61a9246002f0c2051de8e1fddb3ed90805ee26a/index.html). [Current audit register](https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md).
+- N24: protected IV storage with one-time validated migration and retention of legacy key. N27: non-creating scoped asset fallback; N18 option B unchanged. XP punctuation corrected. Isolated tests passed; targeted actual browser retests still required. Build 19 physical phase closed; no new device round. Build 20 not yet accepted.
 - Public IV database Rev. 2 (526e9d642e862cf842bbdf7b03f1dd6485f86443), embedded Rev. 1. Public XP schema 1 Rev. 2 (9a4396bc3bb7d5edb09e01a6e35451aef48cab08), test schema 2 Rev. 3; separate feed publication approval required.
-- N15/N16 document corrections approved for implementation; direct conversation ZIP delivery and local user storage approved; actual Build 13 ZIP delivery remains blocked/unverified. Build 13 unchanged. N17 and N18 follow separately after current phase, then cumulative Work audit and explicit release approval.
-- B15 0/5. I01–I07 preserved; I06 earlier first preference, selectable after audit release. See leading document and audit register for open end checks; [archive evidence register](ARCHIVE-REGISTER.md).
+- After targeted retests: N16 separate archive execution, definitive audit acceptance, D07 and separate explicit public feed/app approvals. Verified ZIP delivery for Build 20 remains open. See [archive evidence register](ARCHIVE-REGISTER.md).
+- B15 0/5. I01–I12; I08 expanded with original logo fallback idea, I12 local version synchronization and conditional old database cleanup registered for later. I06 earlier first preference. B19 menu after audit acceptance AND public release.
 
 ## Historical snapshot – 29 November 2026
 

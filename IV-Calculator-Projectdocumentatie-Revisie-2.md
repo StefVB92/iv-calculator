@@ -289,7 +289,7 @@ Status: functionele afspraken vastgelegd en publicatie door de gebruiker goedgek
 
 ## Ideeënbord – toekomstige updates
 
-Bijgewerkt: 3 december 2026 (I01–I10 inhoudelijk behouden; I11 toegevoegd; B18–B19 bepalen de volgorde en selectie). Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
+Bijgewerkt: 4 december 2026 (I01–I07 en I09–I11 inhoudelijk behouden; I08 uitgebreid, I12 toegevoegd; B18–B19 bepalen de volgorde en selectie). Dit is een backlog van ideeën, geen goedgekeurde versieplanning. Geen implementatie zonder voorafgaande bespreking en akkoord.
 
 | ID | Idee | Gewenste inhoud / eerste scope | Status |
 |---|---|---|---|
@@ -302,11 +302,12 @@ Bijgewerkt: 3 december 2026 (I01–I10 inhoudelijk behouden; I11 toegevoegd; B18
 
 | I07 | Service Announcement Log – statuslabel | Klein Engelstalig statuslabel per servicemelding in het log. Exacte betekenis (bijv. Active/Ended of gebruikersstatus), plaatsing, kleuren en vormgeving later bespreken. Geen implementatie tijdens v1.9.0-audit. | Idee |
 
-| I08 | Easter eggs | Verborgen speelse animaties. Eerste idee: na tien opeenvolgende berekeningen met 15/15/15 verschijnt een 8-bit bom die ontploft. Exacte animatie, tellergedrag, herhaling, toegankelijkheid en eventuele andere easter eggs later bespreken. Geen implementatie tijdens de audit. | Idee |
+| I08 | Easter eggs | Verborgen speelse animaties. Eerste idee: na tien opeenvolgende berekeningen met 15/15/15 verschijnt een 8-bit bom die ontploft. Tweede idee: het oorspronkelijke app-logo als verborgen fallback tonen wanneer het huidige logo niet geladen kan worden; eventueel lichtgewicht rechtstreeks in HTML opnemen. Exacte animatie, tellergedrag, herhaling, toegankelijkheid, logo-ontwerp en fallbackgedrag later bespreken. Geen implementatie tijdens de audit. | Idee |
 
 | I09 | Instelbare History-capaciteit | Gebruiker kan het maximale aantal History-items instellen op 20, 50, 100 of 150. Standaardwaarde, gedrag bij verlagen van de limiet, groepering, back-up/import en reset later bespreken. | Idee |
 | I10 | Favorites – Raid & PvP Assistant | Favoriete Pokémon in beide assistants kunnen bewaren en snel opnieuw openen. Exacte plaatsing, vorm-/leaguekeuze, afzonderlijke of gedeelde lijsten en gegevensbehoud later bespreken. | Idee |
 | I11 | Best moveset database | Database met aanbevolen movesets per Pokémon. Criteria voor beste moveset, PvE/PvP, vormen, beschikbare aanvallen, databronnen, actualisering en integratie met bestaande assistants later bespreken. Geen implementatie tijdens de audit. | Idee |
+| I12 | Lokale appversies synchroniseren | Een oudere draaiende appversie biedt aan over te schakelen naar de nieuwste aantoonbaar lokaal beschikbare, volledig gevalideerde versie, onafhankelijk van de nieuwste online release. Voorbeeld: browser 1.8.1, PWA 1.8.5, online 1.9.0; aangeboden doel 1.8.5 waar gedeelde opslag dit mogelijk maakt. Respecteer updatevoorkeuren, actieve handelingen en expliciete keuze; geen automatische downgrade of gedwongen online update. Oude clients zonder nieuwe detectiecode en geïsoleerde browser/PWA-opslag kunnen niet rechtstreeks meedoen. Veilige opruiming van oude databaseopslag uitsluitend na succesvolle migratie en aantoonbare afwezigheid van afhankelijke clients, anders behouden. Platformmogelijkheden, protocol, melding, exacte versie/build/generatie en opruimvoorwaarden later bespreken. Geen implementatie tijdens de audit. | Idee |
 
 ### Technische opvolgpunten (geen nieuwe functies)
 
