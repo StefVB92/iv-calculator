@@ -50,6 +50,19 @@ export async function testDatabaseConcurrency(html){
  shared.delete(key);shared.set(legacy,JSON.stringify({...base,value:'conflicting'}));
  assert(await databaseMigrate(key,legacy,base,choose),'same revision conflict rejected');
  assert(JSON.parse(shared.get(key)).value==='base','conflict does not replace baseline');
+
+ // Exercise the real startup/retry wrapper, not just the storage helper.
+ shared.delete(key);shared.set(legacy,JSON.stringify(newer));
+ const makeMigration=new Function('localStorage','navigator','DB_BASE','DB_CACHE_KEY','DB_LEGACY_CACHE_KEY','chooseDatabase',
+  "let dbCurrent=DB_BASE,dbMigrationReady=false,status='';const dbAssistantOpen=()=>false,dbActivate=d=>dbCurrent=d,setDatabaseStatus=(id,msg)=>status=msg;\n"+helper+"\nreturn {prepare:dbPrepareStorage,state:()=>({ready:dbMigrationReady,current:dbCurrent,status})}")(localStorage,navigator,base,key,legacy,choose);
+ failWrite=true;await makeMigration.prepare();failWrite=false;
+ assert(!makeMigration.state().ready&&makeMigration.state().current.version===3&&!shared.has(key),'failed migration keeps valid legacy in memory only');
+ assert(makeMigration.state().status.includes('migration not saved'),'failed migration status');
+ shared.set(legacy,JSON.stringify(old));await makeMigration.prepare();
+ assert(makeMigration.state().ready&&JSON.parse(shared.get(key)).version===3,'migration retry preserves last working revision');
+ assert(JSON.parse(shared.get(legacy)).version===2,'retry never writes legacy key');
+ shared.set(key,'{');const beforeCorrupt=writes;await databaseMigrate(key,legacy,base,choose);
+ assert(shared.get(key)==='{'&&writes===beforeCorrupt,'existing invalid protected record never triggers legacy remigration');
  return checks;
 }
 if(process.argv[1]?.endsWith('test-database-concurrency.mjs'))console.log(await testDatabaseConcurrency(fs.readFileSync('index.html','utf8')));

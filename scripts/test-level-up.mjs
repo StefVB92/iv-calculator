@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-function runTests(html,worker,json){
+async function runTests(html,worker,json){
  let stats={syntax:0,parse:0,format:0,rows:0,calc:0,validation:0,ui:0,regression:0};
  function check(ok,k,msg){if(!ok)throw Error(k+": "+msg);stats[k]++}
  for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(m[1].includes("application/ld+json"))JSON.parse(m[2]);else new Function(m[2]);stats.syntax++}
@@ -87,6 +87,15 @@ function runTests(html,worker,json){
  const next=clone();next.version=5;next.actions["Primal raid"].xp=12000;storage.set(out.XP_CACHE_KEY,JSON.stringify(next));out.xpRestore();
  check(out.getCurrent().version===5&&rows.find(r=>r.name==="Primal raid").xp===12000,"validation","new cache accepted");
 
+
+ // Exercise the actual XP check catch path with an incomplete candidate.
+ const checkSource=html.slice(html.indexOf("async function xpDatabaseCheck("),html.indexOf("// Run only after all app features are initialized."));
+ let errorStatus='';
+ const invalid=clone();delete invalid.actions['Primal raid'];
+ const xpFailure=new Function('validateXpDatabase','invalid','setDatabaseStatus',
+  "let xpBusy=false,xpLastCheck=0,dbPreferenceGeneration=0;const settings={autoUpdates:true},navigator={onLine:true},XP_DB_URL='test',XP_CACHE_KEY='xp';const xpCurrent=invalid,XP_BASE=invalid,xpChoose=()=>{},xpActivate=()=>{},xpAssistantOpen=()=>false;const AbortController=class{signal={};abort(){}};const setTimeout=()=>1,clearTimeout=()=>{};const fetch=async()=>({ok:true,json:async()=>invalid});const databaseInstall=async()=>validateXpDatabase(invalid);\n"+checkSource+"\nreturn xpDatabaseCheck;")(out.validateXpDatabase,invalid,(id,msg)=>errorStatus=msg);
+ await xpFailure(true);
+ check(errorStatus==="XP update not applied: Incomplete XP rewards. Last working data retained.","regression","XP error punctuation");
  return stats;
 }
-console.log(JSON.stringify(runTests(fs.readFileSync('index.html','utf8'),fs.readFileSync('sw.js','utf8'),fs.readFileSync('xp-database-v2.json','utf8'))));
+console.log(JSON.stringify(await runTests(fs.readFileSync('index.html','utf8'),fs.readFileSync('sw.js','utf8'),fs.readFileSync('xp-database-v2.json','utf8'))));
