@@ -146,3 +146,8 @@ User approved moving the selector from What's New to the History and settings to
 ### B8 – exclusive capacity offer routing (test only)
 
 User clarified that the capacity selector must be available in all three surfaces but offered according to the user's path: tour first if relevant, What's New on direct v1.9.1 update without tour, missed features on skipped update/tour. B7 superseded without final acceptance; both commits preserved. B8 test commit [1320ff4f5b345bb01b5046e9a4434e93c5d24a0c](https://github.com/StefVB92/iv-calculator/commit/1320ff4f5b345bb01b5046e9a4434e93c5d24a0c), tree `f8d516081c43bf95b046191b5c0c18722be0eba3`; intended filename IV-Calculator-v1.9.1-Build-8-Test.zip. No definitive B8 acceptance or named ZIP verification/delivery yet. Approved B3 E14 remains open. Production preparation deferred until B8 physical checks and approval. Main unchanged.
+
+
+### B9 – capacity button alignment (test only)
+
+User approved a strictly visual correction for the capacity selector in the tour and other introductory surfaces. B8 retained; no functional routing change. B9 test commit [4116efe0e11aaab14fbc8f2df54fe9ecb4341b54](https://github.com/StefVB92/iv-calculator/commit/4116efe0e11aaab14fbc8f2df54fe9ecb4341b54), tree `1e6aebbc2fdd95a88b9a831f2037b49f154b977c`; intended filename IV-Calculator-v1.9.1-Build-9-Test.zip. Physical confirmation and definitive acceptance pending; no verified named ZIP or delivery. Approved B3 E14 remains open. Production preparation deferred until B9 acceptance; main unchanged.
