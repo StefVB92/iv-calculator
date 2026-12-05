@@ -113,3 +113,18 @@ The user explicitly approved public app publication. The approved candidate tree
 | v1.9.0 B24 public | `67b91ac15e305bc7902eb908b122a5ff09bf3ebf` | IV-Calculator-v1.9.0-Build-24.zip | 28 / 328468 | `203e687c08dc6b2db197b7028f1b9f17e0a37352f89be26cce1ea55b221921c0` | Generated verified conversation attachment /mnt/data/IV-Calculator-v1.9.0-Build-24.zip; delivered download link; user local storage confirmation pending |
 
 Tree `0918258df58512a18cce27737205197be01afd37` equals approved candidate `a74d301a60a224372f2c3c890db3e043a2c88aec`. All 28 file paths and bytes verified; CRC passed, root and ZIP comment identify production commit. GitHub Pages run 47491735931 completed successfully at 08:00:27 CET. Live HTTP byte verification not available due to environment network/DNS restrictions; on-device smoke test pending. This is separate from completed E14 archive integrity verification.
+
+
+## v1.9.1 History Alteration — final test approval and production preparation, 5 December 2026
+
+Build 3 definitively approved after 170/170 scoped automated checks and 10/10 physical iPhone 18 Pro retests. B1 had provisional physical acceptance (18/18); B2 had 9/11 and was superseded. No historical Git commits removed. Build 4 production candidate prepared without public publication. User explicitly withheld publication permission. Source archive URLs below are not evidence of ZIP retrieval, integrity or delivery.
+
+| Version | Commit | Intended E13 filename | Files / bytes | SHA-256 | Evidence / storage / delivery |
+|---|---|---|---|---|---|
+| v1.9.1 B1 TEST | [765053a43a16470ab3f9322e9820e4b53ec84c81](https://github.com/StefVB92/iv-calculator/archive/765053a43a16470ab3f9322e9820e4b53ec84c81.zip) | IV-Calculator-v1.9.1-Build-1-Test.zip | Unverified ZIP | Pending | 18/18 device checks; superseded by later requested refinements; provisional only; named ZIP open |
+| v1.9.1 B2 TEST | [22ded2aabcd2054e6f57eb5bd4fe88dc289b72f4](https://github.com/StefVB92/iv-calculator/archive/22ded2aabcd2054e6f57eb5bd4fe88dc289b72f4.zip) | IV-Calculator-v1.9.1-Build-2-Test.zip | Unverified ZIP | Pending | 9/11; superseded, immutable commit only |
+| v1.9.1 B3 TEST | [34f89aaa6f8ff544d827efc901e29c93d53d128d](https://github.com/StefVB92/iv-calculator/archive/34f89aaa6f8ff544d827efc901e29c93d53d128d.zip) | IV-Calculator-v1.9.1-Build-3-Test.zip | Git tree 31 files; ZIP bytes pending | Pending | Definitive test approval; direct ZIP retrieval blocked by DNS/network; no CRC, complete ZIP tree verification, named storage, delivery or local storage confirmation |
+| v1.9.1 B4 candidate | [a178ebefa28f8bc9c489fcb65dd629d6084081df](https://github.com/StefVB92/iv-calculator/archive/a178ebefa28f8bc9c489fcb65dd629d6084081df.zip) | IV-Calculator-v1.9.1-Build-4-Test.zip | Git tree 31 files; ZIP bytes pending | Pending | Candidate not yet approved for publication; source link only, no verified ZIP |
+| v1.9.1 B4 public | Not yet created | IV-Calculator-v1.9.1-Build-4.zip | Pending | Pending | No public commit, publication, archive or delivery |
+
+B3 tree `acdf1b79aa05fb81ad3e1f798c939fc67af93b74`; B4 tree `c79eb038f642cd9efbf3845c0ccff2b4ae6443c0`. Production v1.9.0 B24 verified ZIP remains recorded above; user said backup was already made, but fresh explicit local storage confirmation for production ZIP is not inferred. No archive branches, release objects or additional Actions workflows created. Candidate branch is development-only; main unchanged. E14 gate remains open; no substitute claim of named ZIP delivery.
