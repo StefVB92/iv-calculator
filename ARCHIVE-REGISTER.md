@@ -191,3 +191,14 @@ User explicitly confirmed local storage of all three verified E13-named B3/B10/B
 
 
 Production smoke test: user confirmed 4/4 passed on public v1.9.1 B11, no unconfirmed points. Public ZIP verification/delivery/local storage remain open; the production test does not substitute for archive verification.
+
+
+### B11 public archive – verified delivery
+
+User supplied the commit-bound public ZIP. CRC test passed, archive comment equals public commit, recursive Git-tree reconstruction matches exact approved/public tree using GitHub-confirmed 100644 modes (ZIP external mode fields absent), 33/33 files, version/build verified in index.html and sw.js. Byte-identical copy with E13 filename delivered in the conversation. This supersedes earlier pending verification/delivery evidence for the public archive. Local storage confirmation remains open.
+
+| Build | Public commit | Git tree SHA-1 | ZIP filename | Files | Bytes | SHA-256 | Delivery/storage |
+|---|---|---|---|---:|---:|---|---|
+| B11 public | `8422be8a93d1975df72b1d0511827aae399d6829` | `3d3c7b5336719467f492d1b9e1d7b1de44e5df3e` | IV-Calculator-v1.9.1-Build-11.zip | 33 | 347976 | `904063e12fe2bda67452ec93313b380745c68940a4a4dd1c7e007fa1886ee36d` | CRC and full tree OK; /mnt/data/IV-Calculator-v1.9.1-Build-11.zip; delivered in chat; local storage confirmation pending |
+
+B15 remains 1/10; production smoke tests 4/4 passed. No app modifications, new deployment, TinyFish or Work.
