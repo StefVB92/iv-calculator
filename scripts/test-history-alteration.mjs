@@ -55,7 +55,7 @@ async function testHistoryAlteration(html){
  check(await migrated.editUserState(d=>migrated.resetUserState(d),{ownReplacement:true}),'reset commit');const reset=migrated.readUserState();check(!reset.history.length&&reset.settings===null&&api.historyCapacity(reset.settings?.historyCapacity)===100&&reset.resetId===1,'reset');
  check((html.match(/id="history"/g)||[]).length===1&&!html.includes('id="backHistory"'),'navigation');check(html.includes('user-select:none')&&html.includes('user-select:text'),'selection CSS');
  check(html.includes('schema:2,exportedAt:')&&html.includes("historyEntries.length+' / '+settings.historyCapacity"),'export and capacity label');
- check(html.includes('HISTORY_PREVIEW=true')&&html.includes('history-alteration-test-v6-')&&html.includes("!HISTORY_PREVIEW&&'serviceWorker' in navigator")&&html.includes('Report submission is disabled in this test build.'),'preview isolation');
+ check(html.includes('HISTORY_PREVIEW=true')&&html.includes('history-alteration-test-v7-')&&html.includes("!HISTORY_PREVIEW&&'serviceWorker' in navigator")&&html.includes('Report submission is disabled in this test build.'),'preview isolation');
  return checks;
 }
 console.log(await testHistoryAlteration(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+' targeted checks passed');
