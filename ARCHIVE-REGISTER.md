@@ -136,3 +136,8 @@ Build 5 (5 December 2026 17:45 CET) supersedes unapproved candidate B4 solely fo
 ### B6 – additional approved scope (test only)
 
 User requested direct capacity selection in What's New and later missed-feature discovery, standard 100. B5 preserved but not final production candidate. B6 test commit [328253e01c2f6b3af5c8352b28b563548ea4032c](https://github.com/StefVB92/iv-calculator/commit/328253e01c2f6b3af5c8352b28b563548ea4032c), tree `535495908a3e2e75846f9de3497d50862eea98ba`; intended filename IV-Calculator-v1.9.1-Build-6-Test.zip; not yet physically or definitively approved; no named archive verification/delivery. Approved B3 E14 remains open. Next production candidate and public ZIP not yet created. No publication.
+
+
+### B7 – capacity control moved to the quick tour (test only)
+
+User approved moving the selector from What's New to the History and settings tour step, with missed-feature discovery retained. B6 superseded without final acceptance; both commits preserved. B7 test commit [c0fedc882e93172aeda5b0e082fc9d8606932082](https://github.com/StefVB92/iv-calculator/commit/c0fedc882e93172aeda5b0e082fc9d8606932082), tree `097ec895ccf96f392edc58e126e518c90ef26ee9`; intended filename IV-Calculator-v1.9.1-Build-7-Test.zip. No definitive B7 acceptance or named ZIP verification/delivery yet. Approved B3 E14 remains open. Production preparation deferred until B7 physical checks and approval. Main unchanged.
