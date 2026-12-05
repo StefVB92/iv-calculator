@@ -170,3 +170,16 @@ Build 10 definitively approved after user-reported 7/7 physical tests. Build 11 
 | v1.9.1 B11 public | Not created | IV-Calculator-v1.9.1-Build-11.zip | Public commit and verified archive pending |
 
 B5 historical candidate superseded; no Git history deleted. No new archive workflow, release object or archive branch created. E14 remains open, not bypassed. No public publication.
+
+
+### B3/B10/B11 – verified ZIP delivery (5 December 2026)
+
+User supplied all three commit-pinned ZIPs after direct download failed. Actual bytes verified: ZIP CRC and commit comment, exact reconstructed recursive Git tree hash (all file paths/content, GitHub-confirmed 100644 file modes; ZIP external Unix mode fields absent), file counts, matching version/build in index.html and sw.js. Three byte-identical copies created with agreed E13 filenames. SHA-256 of each copy matches uploaded original. Each named archive provided as a separate downloadable file in the conversation. Temporary working/chat file storage paths below; user local durable storage under final names not yet confirmed. This verification supersedes earlier pending ZIP evidence for these three builds only, not the historical record of the failed direct download. No public commit created.
+
+| Build | Commit | Git tree SHA-1 | ZIP filename | Files | Bytes | SHA-256 | Delivery/storage |
+|---|---|---|---|---:|---:|---|---|
+| B3 TEST | `34f89aaa6f8ff544d827efc901e29c93d53d128d` | `acdf1b79aa05fb81ad3e1f798c939fc67af93b74` | IV-Calculator-v1.9.1-Build-3-Test.zip | 31 | 339514 | `fdeb655b625843a06ecd7b91ffab13a86d4d995f77b3c1653b6c8634b76330a1` | CRC and full tree OK; /mnt/data/IV-Calculator-v1.9.1-Build-3-Test.zip; delivered in chat; local storage confirmation pending |
+| B10 TEST | `2136a674bc6f076e110bf84f1ddef36cac530eda` | `1fc49e9bdbc15926741b720cde9ddaa43a01fa17` | IV-Calculator-v1.9.1-Build-10-Test.zip | 33 | 348508 | `e67fc481826578916eb883cfa7065e9774956561e37aa851a60a8aa513226bf6` | CRC and full tree OK; /mnt/data/IV-Calculator-v1.9.1-Build-10-Test.zip; delivered in chat; local storage confirmation pending |
+| B11 candidate | `96944f73a7b47da19f2ca5218ebe66cf1a3aebd8` | `3d3c7b5336719467f492d1b9e1d7b1de44e5df3e` | IV-Calculator-v1.9.1-Build-11-Test.zip | 33 | 347976 | `f8bb5730dbeb0ac65468af23fd742ceb93db294c61915e7428310039c976dc78` | CRC and full tree OK; /mnt/data/IV-Calculator-v1.9.1-Build-11-Test.zip; delivered in chat; local storage confirmation pending |
+
+Verification and delivery complete for the approved test builds and current candidate. Local storage confirmation, explicit publication approval, public commit and distinct verified public ZIP remain pending. No TinyFish or archive branch/workflow used.
