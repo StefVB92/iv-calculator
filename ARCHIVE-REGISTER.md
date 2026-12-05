@@ -155,4 +155,18 @@ User approved a strictly visual correction for the capacity selector in the tour
 
 ### B10 – suppress repeated capacity offer after history tour step (test only)
 
-User approved a strictly limited tour skip correction; B9 retained. B10 test commit [2136a674bc6f076e110bf84f1ddef36cac530eda](https://github.com/StefVB92/iv-calculator/commit/2136a674bc6f076e110bf84f1ddef36cac530eda), tree `1fc49e9bdbc15926741b720cde9ddaa43a01fa17`; intended filename IV-Calculator-v1.9.1-Build-10-Test.zip. 336/336 technical checks passed. User reported 7/7 physical checks passed without unconfirmed points or remarks. Definitive acceptance pending; no verified named ZIP or delivery. Approved B3 E14 remains open. Production preparation deferred until B10 acceptance; main unchanged.
+User approved a strictly limited tour skip correction; B9 retained. B10 test commit [2136a674bc6f076e110bf84f1ddef36cac530eda](https://github.com/StefVB92/iv-calculator/commit/2136a674bc6f076e110bf84f1ddef36cac530eda), tree `1fc49e9bdbc15926741b720cde9ddaa43a01fa17`; intended filename IV-Calculator-v1.9.1-Build-10-Test.zip. 336/336 technical checks passed. User reported 7/7 physical checks passed without unconfirmed points or remarks. Definitive acceptance explicitly granted. No verified named ZIP or delivery. Approved B3 E14 remains open. Production preparation authorized, public publication withheld; main unchanged.
+
+
+### B11 – renewed production preparation (5 December 2026)
+
+Build 10 definitively approved after user-reported 7/7 physical tests. Build 11 prepared on the existing candidate branch without changing main or publishing. Direct codeload ZIP download again failed DNS resolution in the working environment. Source links are not evidence of actual ZIP verification or delivery.
+
+| Version | Commit | Intended filename | Integrity/storage/delivery |
+|---|---|---|---|
+| v1.9.1 B3 TEST | [34f89aaa6f8ff544d827efc901e29c93d53d128d](https://github.com/StefVB92/iv-calculator/archive/34f89aaa6f8ff544d827efc901e29c93d53d128d.zip) | IV-Calculator-v1.9.1-Build-3-Test.zip | Approved earlier; E14 open |
+| v1.9.1 B10 TEST | [2136a674bc6f076e110bf84f1ddef36cac530eda](https://github.com/StefVB92/iv-calculator/archive/2136a674bc6f076e110bf84f1ddef36cac530eda.zip) | IV-Calculator-v1.9.1-Build-10-Test.zip | Definitive approval, E14 open |
+| v1.9.1 B11 candidate | [96944f73a7b47da19f2ca5218ebe66cf1a3aebd8](https://github.com/StefVB92/iv-calculator/archive/96944f73a7b47da19f2ca5218ebe66cf1a3aebd8.zip) | IV-Calculator-v1.9.1-Build-11-Test.zip | Candidate tree `3d3c7b5336719467f492d1b9e1d7b1de44e5df3e`, 33 blobs; ZIP bytes, CRC/tree comparison, SHA-256, named delivery and local storage pending |
+| v1.9.1 B11 public | Not created | IV-Calculator-v1.9.1-Build-11.zip | Public commit and verified archive pending |
+
+B5 historical candidate superseded; no Git history deleted. No new archive workflow, release object or archive branch created. E14 remains open, not bypassed. No public publication.
