@@ -9,7 +9,7 @@ function testHeaderBadge(html){
  check(/main>header>#pvpMatchLink\{[^}]*position:absolute[^}]*height:44px/.test(html),'out of flow hit target');
  check(/\.rankBadgeFace\{[^}]*height:38px[^}]*background:#1766bd[^}]*border-radius:9px/.test(html),'approved face');
  check(/\.rankBadgeWatermark\{[^}]*opacity:\.13[^}]*font-size:40px/.test(html),'watermark');
- check(html.includes('main>.output{grid-template-columns:max-content minmax(0,1fr) 32px}'),'center between actual label and reset');
+ check(html.includes('main>.output{grid-template-columns:70px minmax(0,1fr) 30px;'),'center between actual label and reset');
  check(html.includes('<h3 class="settingsSection">History</h3><label class="settingRow settingRowInternal">')&&html.includes('<h3 class="settingsSection settingsSectionDivider">PvP Assistant</h3>'),'divider positions');
  check(html.includes('#historyCapacityLabel{font-size:15px}')&&html.includes('.settingRow strong{font-size:15px}'),'label matches');
  check(/#historyCapacityOptions button\{[^}]*min-height:32px[^}]*font-size:14px/.test(html),'compact capacity');

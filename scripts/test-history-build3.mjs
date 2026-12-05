@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+// Build 3: unified Output layout, separate persistent errors, original status channels.
+function testOutputFeedback(html){
+ let count=0;const check=(x,m)=>{if(!x)throw Error(m);count++};
+ const start=html.indexOf('/* Independent status channels.'),end=html.indexOf('function cleanFeatureChoices(',start);
+ check(start>=0&&end>start,'notice source');
+ let seq=0;const nodes=new Map(),jobs=new Map();
+ const $=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',hidden:false,attrs:new Set(),toggleAttribute(k,v){if(v)this.attrs.add(k);else this.attrs.delete(k)}});return nodes.get(id)};
+ const api=new Function('$','setTimeout','clearTimeout',html.slice(start,end)+';return {setNotice,beginNotice}')($,(fn,ms)=>{check(ms===5000,'original five-second duration');jobs.set(++seq,fn);return seq},id=>jobs.delete(id));
+ const {setNotice,beginNotice}=api,feedback=$('outputFeedback'),errors=$('outputErrors'),status=$('status');
+ setNotice('status','');check(feedback.textContent==='Output'&&!feedback.attrs.has('data-success')&&errors.hidden,'initial label');
+ setNotice('status','Copied to clipboard!',true);const ivTimer=jobs.get(seq);
+ check(feedback.textContent==='Copied to\nclipboard!'&&feedback.attrs.has('data-success')&&errors.hidden,'IV two lines');
+ check(status.textContent==='Copied to clipboard!','accessible original IV text');
+ const share=beginNotice('status','sharing');setNotice('status','Trainer code copied!',true,'sharing',share);const trainerTimer=jobs.get(seq);
+ check(feedback.textContent==='Trainer code\ncopied!'&&errors.hidden,'trainer two lines');
+ ivTimer();check(feedback.textContent==='Trainer code\ncopied!','older timer does not clear trainer');
+ setNotice('status','History could not be saved safely.',false,'history');
+ check(!errors.hidden&&errors.textContent==='History could not be saved safely.'&&feedback.textContent==='Trainer code\ncopied!','error plus success');
+ check(status.attrs.has('data-persistent')&&status.textContent.includes('History could not be saved safely.'),'persistent error accessible');
+ trainerTimer();check(feedback.textContent==='Output'&&!feedback.attrs.has('data-success')&&!errors.hidden,'trainer timer preserves error');
+ setNotice('status','Could not save safely.',false,'storage');
+ check(errors.textContent==='History could not be saved safely.\nCould not save safely.','multiple errors complete');
+ setNotice('status','App link copied!',true,'sharing');
+ check(feedback.textContent==='App link\ncopied!'&&!errors.hidden,'share two lines with error');
+ jobs.get(seq)();check(feedback.textContent==='Output'&&!errors.hidden,'share timer');
+ setNotice('status','',false,'history');check(errors.textContent==='Could not save safely.'&&!errors.hidden,'independent storage error');
+ setNotice('status','',false,'storage');check(errors.hidden&&!status.attrs.has('data-persistent'),'no reserved error row');
+ setNotice('status','Could not copy. Please try Calculate & Copy again.');check(feedback.textContent==='Output'&&!errors.hidden&&errors.textContent.includes('Please try Calculate & Copy again.'),'copy failure visible');
+ setNotice('status','Copied to clipboard!',true);const newTimer=jobs.get(seq);setNotice('status','');newTimer();check(feedback.textContent==='Output'&&errors.hidden,'reset clears temporary feedback');
+ setNotice('historyStatus','History copied!',true);check($('historyStatus').textContent==='History copied!'&&feedback.textContent==='Output','other notice unaffected');
+ const oldTicket=beginNotice('status','sharing'),newTicket=beginNotice('status','sharing');
+ check(!setNotice('status','Trainer code copied!',true,'sharing',oldTicket),'stale share rejected');
+ check(setNotice('status','App link copied!',true,'sharing',newTicket)&&feedback.textContent==='App link\ncopied!','current share accepted');
+ check(html.includes('top:calc(50% + 5px);transform:translateY(-50%)'),'badge lowered five pixels');
+ check(html.includes('grid-template-columns:78px minmax(0,1fr) 36px;grid-template-rows:36px')&&html.includes('grid-template-columns:70px minmax(0,1fr) 30px;grid-template-rows:30px'),'fixed columns and row in both orientations');
+ check(/main>\.output>#outputFeedback\{[^}]*grid-column:1;grid-row:1[^}]*text-align:center;white-space:pre-line/.test(html),'centered label lines');
+ check(/main>\.output>#out\{[^}]*grid-column:2;grid-row:1[^}]*align-self:center;text-align:center/.test(html),'result centered in same row');
+ check(/main>\.output>#reset\{[^}]*grid-column:3;grid-row:1[^}]*align-self:center/.test(html),'reset centered in same row');
+ check(/main>\.output>#status\{[^}]*position:absolute[^}]*clip-path:inset\(50%\)/.test(html),'live status out of flow');
+ check(html.includes('id="outputErrors" aria-hidden="true" hidden')&&html.includes('main>.output:has(>#outputErrors:not([hidden])){height:auto;grid-template-rows:36px auto}'),'only errors expand box');
+ check(html.includes('if(errors){errors.textContent=message;errors.hidden=false}'),'startup error still visible');
+ check(html.includes('Copied to clipboard!')&&html.includes('Trainer code copied!'),'original words preserved');
+ return count;
+}
+console.log(testOutputFeedback(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+' Build 3 checks passed');
