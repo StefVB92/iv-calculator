@@ -1,15 +1,10 @@
 # Roadmap
 
-Updated 2 december 2026 (CET). Current approved sequence (no public release authorized):
+Updated 5 December 2026 (CET). v1.9.0 Build 24 published; Pages deployment verified successful. Audit closed, B22 remains accepted baseline, B15 0/10 flexible functional-update guideline. N15/N16 release gate, N17, N18, D07 and XP schema 2 publication completed in approved scope. Historical ZIP backlog deferred; production ZIP local confirmation and post-publication phone smoke test pending.
 
-1. N15/N16 documentation and archive evidence; Revision 2 approved, archiving method undecided.
-2. N17 Source Structure — separate design discussion.
-3. N18 Cache Management — separate design discussion.
-4. Full cumulative quality check in Work; preserve all outstanding tests in the audit register.
-5. Final release preparation and explicit public v1.9.0 authorization, including test-only cleanup and separate XP schema 2 publication approval.
-6. After approved audit closure and public release, interactive I01–I07 choice under B18–B19. I06 remains earlier first preference, not a binding order. B15 stays in force.
+Next step under B19: choose one of I01–I12 from the leading Revision 2 idea board. I06 (History directly on main screen) was the earlier first preference; user decides. Discuss scope before implementation, use a separate conversation for the chosen functional update. No additional feature work approved. No new cumulative audit.
 
-Current sources: [Revision 2](IV-Calculator-Projectdocumentatie-Revisie-2.md), [Project status](PROJECT_STATUS.md), [audit register](https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md). Historical roadmap below is preserved as written; unresolved items are not silently closed. Refer to current audit and release gates.
+Current sources: [Revision 2](IV-Calculator-Projectdocumentatie-Revisie-2.md), [Project status](PROJECT_STATUS.md), [archive register](ARCHIVE-REGISTER.md). Historical roadmap below remains a record, not today's instructions.
 
 ## Historical roadmap – 29 November 2026
 

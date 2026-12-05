@@ -102,3 +102,14 @@ B24 tree `0918258df58512a18cce27737205197be01afd37`, generated from verified B23
 ## B24 local storage confirmation and XP feed approval
 
 User explicitly confirmed the verified v1.9.0 B24 ZIP was saved locally and approved publication of XP schema 2 Rev. 3 only, with schema 1 retained. B24 E14 verification, delivery and local storage confirmation complete. B23 and historical archives remain preserved with their own recorded evidence limits. The approved XP feed was published on xp-data at `a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce`; no public app release authorized or performed. B22 remains the audit baseline. The B24 candidate ZIP remains unchanged.
+
+
+## Public v1.9.0 Build 24 — 5 December 2026
+
+The user explicitly approved public app publication. The approved candidate tree was copied into a single new production commit on main, without altering any file bytes. Previous public B5 and B22/B24 test backups remain verified and locally confirmed; historical backlog remains deferred. No archive branches, releases or additional Actions workflows created.
+
+| Version | Commit | Filename | Files / bytes | SHA-256 | Storage / delivery |
+|---|---|---|---|---|---|
+| v1.9.0 B24 public | `67b91ac15e305bc7902eb908b122a5ff09bf3ebf` | IV-Calculator-v1.9.0-Build-24.zip | 28 / 328468 | `203e687c08dc6b2db197b7028f1b9f17e0a37352f89be26cce1ea55b221921c0` | Generated verified conversation attachment /mnt/data/IV-Calculator-v1.9.0-Build-24.zip; delivered download link; user local storage confirmation pending |
+
+Tree `0918258df58512a18cce27737205197be01afd37` equals approved candidate `a74d301a60a224372f2c3c890db3e043a2c88aec`. All 28 file paths and bytes verified; CRC passed, root and ZIP comment identify production commit. GitHub Pages run 47491735931 completed successfully at 08:00:27 CET. Live HTTP byte verification not available due to environment network/DNS restrictions; on-device smoke test pending. This is separate from completed E14 archive integrity verification.

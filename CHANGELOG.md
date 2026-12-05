@@ -1,8 +1,15 @@
 # Development changelog
 
-> Historical development checkpoint; not the current public Update Log or current status. For later public releases see the leading [Revision 2](IV-Calculator-Projectdocumentatie-Revisie-2.md); for v1.9.0 see the [audit register](https://github.com/StefVB92/iv-calculator/blob/test-v1.9.0/AUDIT-PROGRESS-v1.9.0.md). Earlier unconfirmed items are historical records, not automatically closed.
+## v1.9.0 Build 24 — public, 5 December 2026
 
-Project handoff log, not necessarily the public release-notes source. Historical entries reconstructed from available conversation excerpts; verify release tags/commits before relying on them.
+- Explicit publication approval; production commit `67b91ac15e305bc7902eb908b122a5ff09bf3ebf` on main, one commit ahead of previous head, exact approved B24 tree `0918258df58512a18cce27737205197be01afd37`.
+- Build time 4 December 2026 23:23 CET; deployment successful 5 December 2026 08:00:27 CET, [Pages run 47491735931](https://github.com/StefVB92/iv-calculator/actions/runs/47491735931). Regular/nonforced, generation 1.
+- Protected shared History/settings, safe recovery, database migration/concurrency, conservative cache retention; improved Raid/PvP search and type labels, Level Up XP validation/empty input/formatting, Check IV, layout, zoom, accessibility, backup actions, notifications and Help. D07 removed all temporary runtime test harnesses. What's New “We did a biggie.”; “Let's go!” retained; approved Update Log preserved.
+- Audit baseline B22 accepted 4 December; B15 0/10 functional updates, flexible guideline. XP schema 2 Rev. 3 published separately, schema 1 Rev. 2 unchanged; IV Rev. 2 unchanged. No I-number implemented.
+- Preflight: CRC/tree, source metadata/syntax, SC01–SC11 11/11, XP 1498, updates/announcements 67, cache 102, exit 0. Pages build/deploy/report all successful. Direct live HTTP comparison blocked by network restrictions; phone smoke test pending.
+- Production ZIP IV-Calculator-v1.9.0-Build-24.zip verified, 28 files, SHA-256 `203e687c08dc6b2db197b7028f1b9f17e0a37352f89be26cce1ea55b221921c0`, delivered; local storage confirmation pending. See [Archive register](ARCHIVE-REGISTER.md) and [Project status](PROJECT_STATUS.md).
+
+## Historical development entries
 
 ## v1.8.0 — Build 20 (TEST), 2026-11-29
 - Commit: 56e8bc04f38f634da5dcdfba12f05f96df18835c.
