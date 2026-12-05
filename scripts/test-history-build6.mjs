@@ -170,7 +170,7 @@ async function testCapacityOffers(html){
  check(html.includes('id="tourHistoryChoice" hidden')&&html.includes("renderTourHistoryCapacity(title);"),'tour markup');
  check(html.includes("renderHistoryCapacityOffer('release')")&&html.includes("renderHistoryCapacityOffer('feature')")&&html.includes("renderHistoryCapacityOffer('tour')"),'all three surfaces shared renderer');
  check(html.includes("historyReleaseFinalized=true;historyReleaseOffered=false;"),'external replacement invalidates release offer');
- check(html.includes('HISTORY_PREVIEW=true')&&html.includes("'tour-confirm'")&&html.includes("'tour-offer'"),'isolated scenarios');
+ check(!html.includes('HISTORY_PREVIEW')&&!html.includes('history-preview')&&!html.includes('history-alteration-test'),'production scenarios removed');
  return n;
 }
-console.log(await testCapacityOffers(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+' Build 10 capacity checks passed');
+console.log(await testCapacityOffers(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+' Production capacity checks passed');

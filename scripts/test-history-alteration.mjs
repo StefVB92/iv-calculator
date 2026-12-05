@@ -18,7 +18,7 @@ async function testHistoryAlteration(html){
  const doc={getElementById:()=>null};
  const mockGlobal={crypto:{randomUUID:()=>String(++ids)}};
  const init=new AsyncFunction('localStorage','navigator','globalThis','document','setNotice',
- 'const HISTORY_PREVIEW=false,HISTORY_PREVIEW_SCENARIO="unit";'+storageCode+settingsCode+';const circles=Array.from("⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮");'+backupCode+
+ storageCode+settingsCode+';const circles=Array.from("⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮");'+backupCode+
  ';function refreshSharedState(){try{sharedState=readUserState()}catch{}};return {historyCapacity,historyRemovalIds,changeHistoryCapacity,validateUserState,migrateUserState,appendUserHistory,replaceUserState,resetUserState,validateBackup,normalizeUserSettings,editUserState,readUserState,state:()=>sharedState,writable:()=>storageWritable,lock:USER_LOCK,key:USER_STATE_KEY}');
  const start=()=>init(storage,nav,mockGlobal,doc,()=>{});
  const initial=()=>({schema:3,epoch:2,resetId:0,settings:{keepHistory:true,historyCapacity:100,autoUpdates:false},history:[],gap:false,lastRelease:"1.9.0",tour:{index:1},announcements:{a:1}});
@@ -55,7 +55,7 @@ async function testHistoryAlteration(html){
  check(await migrated.editUserState(d=>migrated.resetUserState(d),{ownReplacement:true}),'reset commit');const reset=migrated.readUserState();check(!reset.history.length&&reset.settings===null&&api.historyCapacity(reset.settings?.historyCapacity)===100&&reset.resetId===1,'reset');
  check((html.match(/id="history"/g)||[]).length===1&&!html.includes('id="backHistory"'),'navigation');check(html.includes('user-select:none')&&html.includes('user-select:text'),'selection CSS');
  check(html.includes('schema:2,exportedAt:')&&html.includes("historyEntries.length+' / '+settings.historyCapacity"),'export and capacity label');
- check(html.includes('HISTORY_PREVIEW=true')&&html.includes('history-alteration-test-v10-')&&html.includes("!HISTORY_PREVIEW&&'serviceWorker' in navigator")&&html.includes('Report submission is disabled in this test build.'),'preview isolation');
+ check(!html.includes('HISTORY_PREVIEW')&&!html.includes('history-alteration-test')&&html.includes("if('serviceWorker' in navigator && window.isSecureContext){")&&html.includes("const USER_STATE_KEY='iv-calculator-user-data-v2';"),'production isolation guards removed');
  return checks;
 }
 console.log(await testHistoryAlteration(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+' targeted checks passed');
