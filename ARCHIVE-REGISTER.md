@@ -141,3 +141,8 @@ User requested direct capacity selection in What's New and later missed-feature 
 ### B7 – capacity control moved to the quick tour (test only)
 
 User approved moving the selector from What's New to the History and settings tour step, with missed-feature discovery retained. B6 superseded without final acceptance; both commits preserved. B7 test commit [c0fedc882e93172aeda5b0e082fc9d8606932082](https://github.com/StefVB92/iv-calculator/commit/c0fedc882e93172aeda5b0e082fc9d8606932082), tree `097ec895ccf96f392edc58e126e518c90ef26ee9`; intended filename IV-Calculator-v1.9.1-Build-7-Test.zip. No definitive B7 acceptance or named ZIP verification/delivery yet. Approved B3 E14 remains open. Production preparation deferred until B7 physical checks and approval. Main unchanged.
+
+
+### B8 – exclusive capacity offer routing (test only)
+
+User clarified that the capacity selector must be available in all three surfaces but offered according to the user's path: tour first if relevant, What's New on direct v1.9.1 update without tour, missed features on skipped update/tour. B7 superseded without final acceptance; both commits preserved. B8 test commit [1320ff4f5b345bb01b5046e9a4434e93c5d24a0c](https://github.com/StefVB92/iv-calculator/commit/1320ff4f5b345bb01b5046e9a4434e93c5d24a0c), tree `f8d516081c43bf95b046191b5c0c18722be0eba3`; intended filename IV-Calculator-v1.9.1-Build-8-Test.zip. No definitive B8 acceptance or named ZIP verification/delivery yet. Approved B3 E14 remains open. Production preparation deferred until B8 physical checks and approval. Main unchanged.
