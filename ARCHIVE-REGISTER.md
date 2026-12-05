@@ -188,3 +188,6 @@ Verification and delivery complete for the approved test builds and current cand
 ### B11 public rollout – 5 December 2026
 
 User explicitly confirmed local storage of all three verified E13-named B3/B10/B11 candidate ZIPs and authorized publication. The local-storage-pending markers in the previous table are historical and superseded by this confirmation. Public commit `8422be8a93d1975df72b1d0511827aae399d6829` at 20:10:50 CET, exact approved candidate tree `3d3c7b5336719467f492d1b9e1d7b1de44e5df3e` (33 files); direct parent previous public B24. GitHub Pages run 47558080473 completed/success per 2026-12-05T19:11:35Z (20:11:35 CET). Public source archive [commit-pinned ZIP](https://github.com/StefVB92/iv-calculator/archive/8422be8a93d1975df72b1d0511827aae399d6829.zip); intended name IV-Calculator-v1.9.1-Build-11.zip. Public ZIP bytes, commit comment, CRC, full tree and SHA-256 verification, delivery and local storage remain open. Earlier verified candidate ZIP is not substituted for the distinct public archive. No Git history removed.
+
+
+Production smoke test: user confirmed 4/4 passed on public v1.9.1 B11, no unconfirmed points. Public ZIP verification/delivery/local storage remain open; the production test does not substitute for archive verification.
