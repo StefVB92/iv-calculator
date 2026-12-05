@@ -2,7 +2,7 @@
 
 Updated 5 December 2026 (CET). v1.9.0 Build 24 published; Pages deployment verified successful. Audit closed, B22 remains accepted baseline, B15 0/10 flexible functional-update guideline. N15/N16 release gate, N17, N18, D07 and XP schema 2 publication completed in approved scope. Historical ZIP backlog deferred; production ZIP local confirmation and post-publication phone smoke test pending.
 
-Next step under B19: choose one of I01–I12 from the leading Revision 2 idea board. I06 (History directly on main screen) was the earlier first preference; user decides. Discuss scope before implementation, use a separate conversation for the chosen functional update. No additional feature work approved. No new cumulative audit.
+Next step under B19: user selected I06 + I09 together for History Alteration (proposed v1.9.1), one functional update. Discuss main-screen History access, configurable History capacity and data retention/migration before implementation in a separate regular ChatGPT conversation. No implementation or publication approved. I13 Development Timeline added to the leading Revision 2 idea board as a future idea; graphical horizontal scrolling with width-only zoom, chronological overview, Update Log link, online-only and independent maintenance. Proposed B20 remains pending implementation approval. B15 remains 0/10; no new cumulative audit.
 
 Current sources: [Revision 2](IV-Calculator-Projectdocumentatie-Revisie-2.md), [Project status](PROJECT_STATUS.md), [archive register](ARCHIVE-REGISTER.md). Historical roadmap below remains a record, not today's instructions.
 
