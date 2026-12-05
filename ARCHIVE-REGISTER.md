@@ -202,3 +202,8 @@ User supplied the commit-bound public ZIP. CRC test passed, archive comment equa
 | B11 public | `8422be8a93d1975df72b1d0511827aae399d6829` | `3d3c7b5336719467f492d1b9e1d7b1de44e5df3e` | IV-Calculator-v1.9.1-Build-11.zip | 33 | 347976 | `904063e12fe2bda67452ec93313b380745c68940a4a4dd1c7e007fa1886ee36d` | CRC and full tree OK; /mnt/data/IV-Calculator-v1.9.1-Build-11.zip; delivered in chat; local storage confirmation pending |
 
 B15 remains 1/10; production smoke tests 4/4 passed. No app modifications, new deployment, TinyFish or Work.
+
+
+### v1.9.1 administrative closure
+
+User objected to repeated downloading and storage confirmations for identical archives and agreed to close v1.9.1. The public source archive was already supplied by the user, fully verified, and delivered as a byte-identical E13-named copy. No repeat download or separate storage confirmation is required. Local storage of the renamed copy is not independently confirmed. Earlier pending confirmation entries are superseded by this closure decision, not by an invented storage confirmation. Future process: deliver each approved version ZIP once, verify and register it, request user intervention only for a necessary technical limitation. Release closed; B15 remains 1/10. No app changes or deployment.
