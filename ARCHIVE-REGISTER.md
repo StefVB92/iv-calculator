@@ -131,3 +131,8 @@ Build 3 definitively approved after 170/170 scoped automated checks and 10/10 ph
 B3 tree `acdf1b79aa05fb81ad3e1f798c939fc67af93b74`; B4 tree `c79eb038f642cd9efbf3845c0ccff2b4ae6443c0`. Production v1.9.0 B24 verified ZIP remains recorded above; user said backup was already made, but fresh explicit local storage confirmation for production ZIP is not inferred. No archive branches, release objects or additional Actions workflows created. Candidate branch is development-only; main unchanged. E14 gate remains open; no substitute claim of named ZIP delivery.
 
 Build 5 (5 December 2026 17:45 CET) supersedes unapproved candidate B4 solely for the requested release title and synchronized build metadata. Tree `ac8102462ca472b3f1f90a7680f7afeac7dafcdd`. B4 preserved, not separately approved; current E14 gate is B3 and B5. No archive bytes, CRC, SHA-256, named delivery or public approval inferred.
+
+
+### B6 – additional approved scope (test only)
+
+User requested direct capacity selection in What's New and later missed-feature discovery, standard 100. B5 preserved but not final production candidate. B6 test commit [328253e01c2f6b3af5c8352b28b563548ea4032c](https://github.com/StefVB92/iv-calculator/commit/328253e01c2f6b3af5c8352b28b563548ea4032c), tree `535495908a3e2e75846f9de3497d50862eea98ba`; intended filename IV-Calculator-v1.9.1-Build-6-Test.zip; not yet physically or definitively approved; no named archive verification/delivery. Approved B3 E14 remains open. Next production candidate and public ZIP not yet created. No publication.
