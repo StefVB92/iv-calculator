@@ -38,7 +38,7 @@ async function testCapacityOffers(html){
  refreshSharedState();VERSION=state.version;previousKnown=state.previous;showRelease=state.release;
  };
  const tail=function(){
- return {showWhatsNew,openFeatures,finishFeatures,syncHistoryCapacity,requestHistoryCapacity,acknowledgeHistoryCapacity,historyCapacityOfferPending,historyCapacityReleaseRoute,changeHistoryCapacity,refreshSharedState,renderHistoryCapacityOffer,rememberHistoryCapacityOffer,commitHistoryCapacity,settings:()=>settings,reset(next,version,previous){state.data=clone(next);state.version=VERSION=version;previousKnown=previous;refreshSharedState();tourIndex=-1;tourOrigin='setup';historyReleaseOffered=false;historyReleaseFinalized=false;tourCapacityShown=false;incomingUpdate=!!previous;$('tourDialog').open=false;$('tourHistoryChoice').hidden=true;$('tourHistoryChoice').replaceChildren();featureActive=[];pendingCapacity=null;capacityBusy=false;$('whatsNewDialog').open=false;$('featureDialog').open=false;$('whatsNewEntries').replaceChildren();$('featureRows').replaceChildren();},openTour,renderTour,finishTour,tourIndex:()=>tourIndex,finishHistoryRelease,offerFeatures,acceptRelease(){return finishHistoryRelease(true)},dismissRelease(){return finishHistoryRelease(false)},setWritable(v){storageWritable=v;syncHistoryCapacity()}};
+ return {showWhatsNew,openFeatures,finishFeatures,syncHistoryCapacity,requestHistoryCapacity,acknowledgeHistoryCapacity,historyCapacityOfferPending,historyCapacityReleaseRoute,changeHistoryCapacity,refreshSharedState,renderHistoryCapacityOffer,rememberHistoryCapacityOffer,commitHistoryCapacity,settings:()=>settings,reset(next,version,previous){state.data=clone(next);state.version=VERSION=version;previousKnown=previous;refreshSharedState();tourIndex=-1;tourOrigin='setup';historyReleaseOffered=false;historyReleaseFinalized=false;tourCapacityShown=false;historyTourSkipSeen=false;incomingUpdate=!!previous;$('tourDialog').open=false;$('tourHistoryChoice').hidden=true;$('tourHistoryChoice').replaceChildren();featureActive=[];pendingCapacity=null;capacityBusy=false;$('whatsNewDialog').open=false;$('featureDialog').open=false;$('whatsNewEntries').replaceChildren();$('featureRows').replaceChildren();},openTour,renderTour,finishTour,tourIndex:()=>tourIndex,finishHistoryRelease,offerFeatures,acceptRelease(){return finishHistoryRelease(true)},dismissRelease(){return finishHistoryRelease(false)},setWritable(v){storageWritable=v;syncHistoryCapacity()}};
  };
  const body=f=>f.toString().slice(f.toString().indexOf('{')+1,f.toString().lastIndexOf('}'));
  const api=new Function('$','document','state',body(setup)+code+body(tail))($,document,state);
@@ -99,7 +99,30 @@ async function testCapacityOffers(html){
  await api.finishFeatures(false);
  check(choices().historyCapacity==='later:1.9.1','missed offer defers');
  reset(freshUser,'1.9.1',null);lastTour();await skipTour();
- check(!!featurePanel()&&$('featureDialog').open&&choices().historyCapacity===undefined,'skip at history step routes to missed');
+ check(!$('featureDialog').open&&!$('tourDialog').open&&choices().historyCapacity==='chosen','skip at history step does not repeat capacity');
+ check(state.data.settings.historyCapacity===100,'skip preserves default');
+ reset(state.data,'1.9.2','1.9.1');api.openFeatures();check(!$('featureDialog').open,'seen capacity remains acknowledged on later release');
+ reset(fresh(25,150),'1.9.1',null);lastTour();await skipTour();
+ check(state.data.settings.historyCapacity===150&&state.data.history.length===25&&choices().historyCapacity==='chosen','skip preserves existing capacity and history');
+ reset(fresh(0,100,false),'1.9.1',null);lastTour();await skipTour();
+ check(choices().historyCapacity==='chosen'&&!$('featureDialog').open&&!state.data.settings.keepHistory,'skip after dimmed offer also acknowledges without enabling history');
+ reset(freshUser,'1.9.1',null);lastTour();$('tourBack').onclick();await skipTour();
+ check(choices().historyCapacity==='chosen'&&!$('featureDialog').open,'skip after going back from history step does not repeat');
+ const otherMissing=fresh();delete otherMissing.settings.featureChoices.rank1Detection;
+ reset(otherMissing,'1.9.1',null);lastTour();await skipTour();
+ check($('featureDialog').open&&!featurePanel()&&$('featureRows').children.length===1,'other missed feature remains offered');
+ await api.finishFeatures(false);
+ reset(freshUser,'1.9.1',null);api.openTour(3);await skipTour();
+ check($('featureDialog').open&&!!featurePanel(),'skip immediately before history still offers capacity');
+ await api.finishFeatures(false);
+ reset(freshUser,'1.9.1',null);lastTour();await click(tourPanel(),50);await skipTour();
+ check(state.data.settings.historyCapacity===50&&choices().historyCapacity==='chosen'&&!$('featureDialog').open,'skip retains already saved selection');
+ reset(freshUser,'1.9.1',null);lastTour();state.fail=true;await skipTour();
+ check(!featurePanel()&&!$('featureDialog').open&&state.data.settings.historyCapacity===100&&choices().historyCapacity===undefined,'failed acknowledgment does not repeat in same session or claim durable choice');
+ state.fail=false;
+ reset(freshUser,'1.9.1',null);lastTour();api.setWritable(false);await skipTour();
+ check(!$('featureDialog').open&&choices().historyCapacity===undefined,'unwritable storage no immediate duplicate');
+ api.setWritable(true);
  const unfinished=fresh();delete unfinished.settings.featureChoices.quickTour;
  reset(unfinished);api.showWhatsNew();check(!releasePanel(),'pending tour has priority');
  await api.acceptRelease();api.openFeatures();
@@ -111,7 +134,9 @@ async function testCapacityOffers(html){
  await api.finishFeatures(false);
  check($('featureDialog').open&&!!featurePanel()&&$('missedTourOffer').hidden,'declined invitation gives missed capacity only');
  reset(unfinished);api.openFeatures();$('missedTourStart').onclick();await skipTour();
- check($('featureDialog').open&&!!featurePanel()&&$('missedTourOffer').hidden,'skipped invited tour reveals missed capacity');
+ check($('featureDialog').open&&!!featurePanel()&&$('missedTourOffer').hidden,'skipped invited tour before history reveals missed capacity');
+ reset(unfinished);api.openFeatures();$('missedTourStart').onclick();lastTour();await skipTour();
+ check(!$('featureDialog').open&&choices().historyCapacity==='chosen','skip invited tour after capacity step removes duplicate underlying offer');
  const resumed=fresh();resumed.tour={version:'1.8.6',stepCount:5,index:4,origin:'setup'};
  reset(resumed);api.showWhatsNew();check(!releasePanel(),'resumed tour has priority even if quickTour marked chosen');
  await api.acceptRelease();api.offerFeatures();check($('tourDialog').open&&!$('tourHistoryChoice').hidden,'resume correct step');
@@ -148,4 +173,4 @@ async function testCapacityOffers(html){
  check(html.includes('HISTORY_PREVIEW=true')&&html.includes("'tour-confirm'")&&html.includes("'tour-offer'"),'isolated scenarios');
  return n;
 }
-console.log(await testCapacityOffers(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+' Build 8 capacity checks passed');
+console.log(await testCapacityOffers(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+' Build 10 capacity checks passed');
