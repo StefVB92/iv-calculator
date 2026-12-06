@@ -238,3 +238,8 @@ Commit: 5aa443eb1304855408b0aa48c9abf293edcb49bb — v1.8.7 - Newer update verif
 - 6 Dec 2026: Pages deployment 47691825059 completed successfully at 20:30:48 CET.
 - User confirmed production tests 5/5: actual update and What's New, Android footer correction on both OnePlus Nord 5 and Google Pixel 9 after real update and Menu close, existing user data retained, offline use works. No unconfirmed checks or remarks.
 - Release and archiving administratively closed. B15 remains 2/10; maintenance fix, no functional update counted.
+
+
+### v1.9.4 Build 1 – Effective Changes (TEST), 6 December 2026
+- User authorized I01/I07 implementation including Attacking color inversion. Commit `f36a1e54fe643a645acd258e1a2a197d37b8eae9`, isolated branch `test-v1.9.4-effective-changes`, [preview](https://raw.githack.com/StefVB92/iv-calculator/f36a1e54fe643a645acd258e1a2a197d37b8eae9/index.html). Only index.html/sw.js changed. Main unchanged.
+- Added standalone type tester, independent announcement read indicators, protected schema 6 migration; backup schema 4 unchanged. Full reset clears read status, restore preserves local read state. Test-only fixtures for minor/major edits. 4,019 preflight assertions and 17 additional simulated popup/lifecycle checks passed. Physical validation pending. B15 2/10; no release or ZIP approval, no TinyFish/Work.
