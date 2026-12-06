@@ -257,3 +257,7 @@ Supersedes pending verification entries. Previous release already archived. No r
 
 ### v1.9.3 B3 public archive (6 December 2026)
 Explicit publication approval received. Main now points to the exact previously verified B3 candidate commit `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` and tree `39fc1b6c9461ce3c7e7baf40dbee7664c2ffc7f3`. The previously delivered IV-Calculator-v1.9.3-Build-3.zip is the public archive; no distinct archive or redundant download required. Local storage of renamed copy not independently confirmed. Pages run 47691825059: in_progress/pending at 2026-12-06T19:30:15Z. Production tests pending. B15 2/10.
+
+### v1.9.3 Build 3 – production validation and closure (6 December 2026)
+
+Pages run 47691825059 completed/success at 19:30:48 UTC (20:30:48 CET), exact approved and verified public commit `7b0e10bae7b9eca930c9c6055ba569e14b04ef82`. User confirmed production tests 5/5 passed, no outstanding confirmations or remarks. B2 test and B3 candidate ZIPs previously verified and delivered; B3 candidate ZIP is also the public archive. E14 administration closed, no repeat download or separate local-storage confirmation required; local storage of renamed copies not independently verified. B15 remains 2/10.
