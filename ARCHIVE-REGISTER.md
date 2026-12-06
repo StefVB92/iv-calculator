@@ -254,3 +254,6 @@ Both original commit-bound GitHub ZIPs supplied by user and verified. CRC, commi
 | B3 candidate | `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` | `39fc1b6c9461ce3c7e7baf40dbee7664c2ffc7f3` | IV-Calculator-v1.9.3-Build-3.zip | 33 | 356294 | `943c179d8cf3e2a506637ba452ec3b07cd97370ce51d025d2f3adb3bb71ed199` | CRC and complete tree OK; /mnt/data/IV-Calculator-v1.9.3-Build-3.zip; delivered in chat; local storage of renamed copy not independently confirmed |
 
 Supersedes pending verification entries. Previous release already archived. No repeated download or separate storage confirmation required. If exact B3 commit later published, same ZIP is public archive. Explicit publication approval still pending. B15 2/10.
+
+### v1.9.3 B3 public archive (6 December 2026)
+Explicit publication approval received. Main now points to the exact previously verified B3 candidate commit `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` and tree `39fc1b6c9461ce3c7e7baf40dbee7664c2ffc7f3`. The previously delivered IV-Calculator-v1.9.3-Build-3.zip is the public archive; no distinct archive or redundant download required. Local storage of renamed copy not independently confirmed. Pages run 47691825059: in_progress/pending at 2026-12-06T19:30:15Z. Production tests pending. B15 2/10.
