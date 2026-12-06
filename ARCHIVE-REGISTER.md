@@ -243,3 +243,14 @@ User confirmed 4/4 production practical tests passed, no unconfirmed points and 
 | B3 candidate | `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` | `39fc1b6c9461ce3c7e7baf40dbee7664c2ffc7f3` | [IV-Calculator-v1.9.3-Build-3.zip](https://github.com/StefVB92/iv-calculator/archive/7b0e10bae7b9eca930c9c6055ba569e14b04ef82.zip) | 33 Git blobs listed; ZIP CRC/tree/SHA-256/delivery/local storage pending |
 
 B2 approved functional candidate (11/11). B3 clean production candidate (59/59 preparation checks), direct parent public v1.9.2 B6. Previous public B6 verified and delivered; do not request it again. Runtime direct codeload ZIP download failed DNS, so request only two new original ZIPs once; no actual ZIP integrity verification or delivery claimed yet. Public main unchanged, publication approval pending. If B3 exact commit is fast-forwarded to main later, reuse its verified ZIP, no repeat download. B15 2/10.
+
+### v1.9.3 – E14 verification of B2 and B3 ZIPs
+
+Both original commit-bound GitHub ZIPs supplied by user and verified. CRC, commit comment, unique archive root, safe paths and no duplicate entries checked; complete recursive Git tree reconstructed from every file with GitHub-confirmed mode 100644, exact root match in both archives (33/33 files). Version and build verified in index.html and sw.js. Byte-identical E13 copies created for delivery.
+
+| Build | Commit | Git tree | ZIP | Files | Bytes | SHA-256 | Status |
+|---|---|---|---|---:|---:|---|---|
+| B2 TEST | `5b7922ea5f3cc0a0f3c8b5096dda93f3ef46cc32` | `8a76df7fb92da73ffa83f17826c838c5c17b94db` | IV-Calculator-v1.9.3-Build-2-Test.zip | 33 | 357089 | `a3148070955c693a286dce661ec8dce44fcdc5c73a5ac5752f4873202a54711c` | CRC and complete tree OK; /mnt/data/IV-Calculator-v1.9.3-Build-2-Test.zip; delivered in chat; local storage of renamed copy not independently confirmed |
+| B3 candidate | `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` | `39fc1b6c9461ce3c7e7baf40dbee7664c2ffc7f3` | IV-Calculator-v1.9.3-Build-3.zip | 33 | 356294 | `943c179d8cf3e2a506637ba452ec3b07cd97370ce51d025d2f3adb3bb71ed199` | CRC and complete tree OK; /mnt/data/IV-Calculator-v1.9.3-Build-3.zip; delivered in chat; local storage of renamed copy not independently confirmed |
+
+Supersedes pending verification entries. Previous release already archived. No repeated download or separate storage confirmation required. If exact B3 commit later published, same ZIP is public archive. Explicit publication approval still pending. B15 2/10.
