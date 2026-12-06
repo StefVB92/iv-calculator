@@ -207,3 +207,11 @@ B15 remains 1/10; production smoke tests 4/4 passed. No app modifications, new d
 ### v1.9.1 administrative closure
 
 User objected to repeated downloading and storage confirmations for identical archives and agreed to close v1.9.1. The public source archive was already supplied by the user, fully verified, and delivered as a byte-identical E13-named copy. No repeat download or separate storage confirmation is required. Local storage of the renamed copy is not independently confirmed. Earlier pending confirmation entries are superseded by this closure decision, not by an invented storage confirmation. Future process: deliver each approved version ZIP once, verify and register it, request user intervention only for a necessary technical limitation. Release closed; B15 remains 1/10. No app changes or deployment.
+
+
+### v1.9.2 – approved test and production candidate (pre-publication)
+| Build | Commit | Git tree | Intended ZIP | Verification and delivery |
+|---|---|---|---|---|
+| B5 TEST | `d1b2f828a8f97b09f2be85cd249bbce32839b00c` | `c4492a5938a988fe2c5b4b56556cf3bae69be9e5` | [IV-Calculator-v1.9.2-Build-5-Test.zip](https://github.com/StefVB92/iv-calculator/archive/d1b2f828a8f97b09f2be85cd249bbce32839b00c.zip) | 33 Git blobs checked; archive bytes unavailable; CRC/tree/SHA-256/delivery/local storage pending |
+| B6 candidate | `3eb55b7869616d14fd852dcb1e6eb5d88efbc91a` | `037efea2ebe5538b6e793d0c0814e7c854924ca0` | [IV-Calculator-v1.9.2-Build-6-Test.zip](https://github.com/StefVB92/iv-calculator/archive/3eb55b7869616d14fd852dcb1e6eb5d88efbc91a.zip) | 33 Git blobs expected; archive bytes unavailable; CRC/tree/SHA-256/delivery/local storage pending |
+Prior public v1.9.1 B11 archive already verified/delivered and administratively closed; do not request it again. Direct runtime ZIP download DNS failed and web download did not support archive; user may attach both exact commit ZIPs once. No new public archive exists yet. Do not substitute Git tree inspection for archive verification. No history removed.
