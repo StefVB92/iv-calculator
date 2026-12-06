@@ -226,3 +226,7 @@ Both original GitHub ZIPs supplied by Stef in chat on 6 December 2026. ZIP CRC, 
 | B6 candidate | `3eb55b7869616d14fd852dcb1e6eb5d88efbc91a` | `037efea2ebe5538b6e793d0c0814e7c854924ca0` | IV-Calculator-v1.9.2-Build-6-Test.zip | 33 | 354925 | `91d983a4e00aae12b09f7b1af4bc1f01a81582ef6c71d4dc2e44982dfdaf6a0a` | CRC and complete Git tree OK; /mnt/data/IV-Calculator-v1.9.2-Build-6-Test.zip; prepared for delivery in this chat; local storage not independently confirmed |
 
 Prior public v1.9.1 B11 archive already closed. No public v1.9.2 archive exists yet. Main unchanged; separate explicit publication approval pending. Production live update, offline and persistence checks after deployment remain pending. No new code changes, Work or TinyFish. B15 remains 1/10.
+
+
+### v1.9.2 B6 public archive
+User confirmed receipt of both verified ZIPs before publication. Public main points to the exact candidate commit `3eb55b7869616d14fd852dcb1e6eb5d88efbc91a`; no separate commit was created. Thus the original commit-bound B6 ZIP is also the public source archive. Verified copy `IV-Calculator-v1.9.2-Build-6.zip`, 354925 bytes, SHA-256 `91d983a4e00aae12b09f7b1af4bc1f01a81582ef6c71d4dc2e44982dfdaf6a0a`, 33 files, CRC and commit comment rechecked; same full Git tree as verified candidate. Path /mnt/data/IV-Calculator-v1.9.2-Build-6.zip, ready for one-time delivery in this chat; local storage of renamed public copy not independently confirmed. No additional downloads or confirmations required. Pages run 47681421250: completed/success at 2026-12-06T17:49:50Z.
