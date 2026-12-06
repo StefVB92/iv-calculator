@@ -234,3 +234,12 @@ User confirmed receipt of both verified ZIPs before publication. Public main poi
 
 ### v1.9.2 Build 6 – production validation and closure (6 December 2026)
 User confirmed 4/4 production practical tests passed, no unconfirmed points and no remarks: update to v1.9.2 B6 and What's New, retention of existing History/Settings, PvP/Raid favorites persist after closing/reopening, offline reopen/use. Pages deployment previously confirmed successful at 18:49:50 CET, exact approved candidate commit `3eb55b7869616d14fd852dcb1e6eb5d88efbc91a`. I10/I14/I15 implemented and publicly accepted; I06/I09 remain completed in v1.9.1 B11. B15 2/10. Small Android keyboard shift accepted; separate Android update footer issue remains open; I17 monthly monitoring remains active. All required release/archival steps complete: both prepublication ZIPs received and verified, public ZIP is same exact commit and delivered with public filename, no further download or separate local-storage confirmation required. Renamed public copy local storage not independently confirmed. v1.9.2 administratively closed. Next functional scope to be chosen under B17–B19. No app modifications, new deployment, TinyFish or Work.
+
+### v1.9.3 – approved test and production candidate (6 December 2026)
+
+| Build | Commit | Git tree | Intended ZIP | Verification and delivery |
+|---|---|---|---|---|
+| B2 TEST | `5b7922ea5f3cc0a0f3c8b5096dda93f3ef46cc32` | `8a76df7fb92da73ffa83f17826c838c5c17b94db` | [IV-Calculator-v1.9.3-Build-2-Test.zip](https://github.com/StefVB92/iv-calculator/archive/5b7922ea5f3cc0a0f3c8b5096dda93f3ef46cc32.zip) | 33 Git blobs listed; ZIP CRC/tree/SHA-256/delivery/local storage pending |
+| B3 candidate | `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` | `39fc1b6c9461ce3c7e7baf40dbee7664c2ffc7f3` | [IV-Calculator-v1.9.3-Build-3.zip](https://github.com/StefVB92/iv-calculator/archive/7b0e10bae7b9eca930c9c6055ba569e14b04ef82.zip) | 33 Git blobs listed; ZIP CRC/tree/SHA-256/delivery/local storage pending |
+
+B2 approved functional candidate (11/11). B3 clean production candidate (59/59 preparation checks), direct parent public v1.9.2 B6. Previous public B6 verified and delivered; do not request it again. Runtime direct codeload ZIP download failed DNS, so request only two new original ZIPs once; no actual ZIP integrity verification or delivery claimed yet. Public main unchanged, publication approval pending. If B3 exact commit is fast-forwarded to main later, reuse its verified ZIP, no repeat download. B15 2/10.
