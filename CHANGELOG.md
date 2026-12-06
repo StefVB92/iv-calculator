@@ -229,3 +229,7 @@ Commit: 5aa443eb1304855408b0aa48c9abf293edcb49bb — v1.8.7 - Newer update verif
 - Android-only early viewport cap and bounded layout reconciliation after reload; no extra reload, iOS changes, new I-number, update protocol changes or storage changes. What's New: Back in view! Removed temporary test facilities.
 - B2 physical tests 11/11: Nord 5 6/6, iPhone 18 Pro 5/5. B3 preparation checks 59/59. Actual update validation and Pixel 9 deferred to production by user agreement. Normal nonforced maintenance update; B15 remains 2/10.
 - Main unchanged; ZIP verification and explicit publication approval pending.
+
+## v1.9.3 — Build 3 (public publication), 6 December 2026
+- User explicitly approved; exact candidate `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` fast-forwarded to main. Normal, nonforced maintenance update; no new code changes. Pages run 47691825059: in_progress/pending at 2026-12-06T19:30:15Z.
+- Verified B2 and B3 ZIPs delivered before approval; public archive is identical B3 ZIP. Actual Android upgrade on Nord 5 and Pixel 9 and production regression validation pending. B15 remains 2/10.
