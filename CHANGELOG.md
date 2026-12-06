@@ -233,3 +233,8 @@ Commit: 5aa443eb1304855408b0aa48c9abf293edcb49bb — v1.8.7 - Newer update verif
 ## v1.9.3 — Build 3 (public publication), 6 December 2026
 - User explicitly approved; exact candidate `7b0e10bae7b9eca930c9c6055ba569e14b04ef82` fast-forwarded to main. Normal, nonforced maintenance update; no new code changes. Pages run 47691825059: in_progress/pending at 2026-12-06T19:30:15Z.
 - Verified B2 and B3 ZIPs delivered before approval; public archive is identical B3 ZIP. Actual Android upgrade on Nord 5 and Pixel 9 and production regression validation pending. B15 remains 2/10.
+
+### v1.9.3 Build 3 – production validation complete
+- 6 Dec 2026: Pages deployment 47691825059 completed successfully at 20:30:48 CET.
+- User confirmed production tests 5/5: actual update and What's New, Android footer correction on both OnePlus Nord 5 and Google Pixel 9 after real update and Menu close, existing user data retained, offline use works. No unconfirmed checks or remarks.
+- Release and archiving administratively closed. B15 remains 2/10; maintenance fix, no functional update counted.
