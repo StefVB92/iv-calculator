@@ -223,3 +223,9 @@ Commit: 5aa443eb1304855408b0aa48c9abf293edcb49bb — v1.8.7 - Newer update verif
 
 ## v1.8.3 Build 2 — rollback RC2 (not published)
 23f56778023b53d3f8fa96bc7b829aa9f66d7579: adapt rollback for reuse of public version numbers, next real 1.8.4 Build 1. Generation-aware legacy skip migration, worker offer discrimination and cache isolation. No user-visible feature changes. 20 client checks, 25 worker simulation checks and cache isolation checks passed. Actual device behavior pending. Supersedes RC1.
+
+## v1.9.3 — Android Update Fix (production candidate, unpublished)
+- 6 Dec 2026: approved B2 test commit `5b7922ea5f3cc0a0f3c8b5096dda93f3ef46cc32`; B3 candidate `7b0e10bae7b9eca930c9c6055ba569e14b04ef82`, branch `release-v1.9.3`. Commit message: v1.9.3 - Android update fix.
+- Android-only early viewport cap and bounded layout reconciliation after reload; no extra reload, iOS changes, new I-number, update protocol changes or storage changes. What's New: Back in view! Removed temporary test facilities.
+- B2 physical tests 11/11: Nord 5 6/6, iPhone 18 Pro 5/5. B3 preparation checks 59/59. Actual update validation and Pixel 9 deferred to production by user agreement. Normal nonforced maintenance update; B15 remains 2/10.
+- Main unchanged; ZIP verification and explicit publication approval pending.
