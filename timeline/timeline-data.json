@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "language": "en",
+  "timeZone": "Europe/Brussels",
+  "sourceBase": "28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
+  "coverage": {
+    "mainCommitsExamined": 95,
+    "earliestCommit": "2026-11-24T19:34:08Z",
+    "notes": "Initial selected history. Git commit timestamps are not publication timestamps. Test branch history, database updates, additional deployment evidence, audits and project decisions still require reconstruction."
+  },
+  "events": [
+    {
+      "id": "commit-de43a271405b31b9c7c0c393cefbadde12e1cd29",
+      "category": "feature",
+      "title": "Initial IV Calculator",
+      "version": "1.0",
+      "date": "2026-11-24T19:34:08Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/de43a271405b31b9c7c0c393cefbadde12e1cd29",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-251e568bcec829c9dd0817c674f5abe4a5327e60",
+      "category": "feature",
+      "title": "Automatic updates and scrolling",
+      "version": "1.1.0",
+      "date": "2026-11-24T19:52:57Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/251e568bcec829c9dd0817c674f5abe4a5327e60",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-40aecdae2d9cc5bafeb9ca07c966818ae273d950",
+      "category": "feature",
+      "title": "Calculation History",
+      "version": "1.2.0",
+      "date": "2026-11-24T20:45:40Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/40aecdae2d9cc5bafeb9ca07c966818ae273d950",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-0984441b5c46105fb6f004bab573565586d16ce0",
+      "category": "feature",
+      "title": "Customizable settings",
+      "version": "1.3.0",
+      "date": "2026-11-24T21:16:53Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/0984441b5c46105fb6f004bab573565586d16ce0",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-353a2048b90aafa0459f23a5f839e66e046bff90",
+      "category": "feature",
+      "title": "Update management",
+      "version": "1.4.0",
+      "date": "2026-11-24T21:46:34Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/353a2048b90aafa0459f23a5f839e66e046bff90",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-a3c4475cc45ae741a4b04e2a12fd535592510e26",
+      "category": "feature",
+      "title": "New branding and app icon",
+      "version": "1.4.2",
+      "date": "2026-11-24T22:22:13Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a3c4475cc45ae741a4b04e2a12fd535592510e26",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-5f60f9a116d43918d0083a8e70fb05545806f86e",
+      "category": "feature",
+      "title": "Backup and Restore",
+      "version": "1.4.3",
+      "date": "2026-11-24T22:36:16Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/5f60f9a116d43918d0083a8e70fb05545806f86e",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-7ac95c43f4d3f6b2761499da08b8d47bc8e11704",
+      "category": "feature",
+      "title": "Share app",
+      "version": "1.4.4",
+      "date": "2026-11-24T23:03:22Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/7ac95c43f4d3f6b2761499da08b8d47bc8e11704",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-aa61a2b31162ca3e7be266ac33aa4baaa4b662f3",
+      "category": "feature",
+      "title": "What's New and Update Log",
+      "version": "1.4.6",
+      "date": "2026-11-25T22:03:10Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-181408cac5aec5283e65b17c00c3b5acd2c78b1f",
+      "category": "feature",
+      "title": "Search engine optimization",
+      "version": "1.4.10",
+      "date": "2026-11-28T14:53:16Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/181408cac5aec5283e65b17c00c3b5acd2c78b1f",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-1886209fb7d14bb02f6d37822564f68795639b5f",
+      "category": "feature",
+      "title": "Colored stat icons",
+      "version": "1.4.12",
+      "date": "2026-11-28T15:55:18Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/1886209fb7d14bb02f6d37822564f68795639b5f",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-76f1d92bf9705e6218049f657dfddf6804450cd8",
+      "category": "fix",
+      "title": "Update reliability improvements",
+      "version": "1.4.13",
+      "date": "2026-11-28T16:28:50Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/76f1d92bf9705e6218049f657dfddf6804450cd8",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-ed9c401346098170b094b06c0eb9fb00708ac3e9",
+      "category": "feature",
+      "title": "Issue reporting",
+      "version": "1.5.0",
+      "date": "2026-11-28T18:08:11Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/ed9c401346098170b094b06c0eb9fb00708ac3e9",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-c15d81a3bf9b9b37ac54d279afa2d51072c6dc7e",
+      "category": "feature",
+      "title": "Appearance settings",
+      "version": "1.5.1",
+      "date": "2026-11-28T19:05:13Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c15d81a3bf9b9b37ac54d279afa2d51072c6dc7e",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-81d98433d046f84d9fc7b3f43844f0c450a91bdf",
+      "category": "feature",
+      "title": "PvP Assistant",
+      "version": "1.6.0",
+      "date": "2026-11-28T22:50:02Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/81d98433d046f84d9fc7b3f43844f0c450a91bdf",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
+      "category": "feature",
+      "title": "Raid Assistant and automatic database updates",
+      "version": "1.7.0",
+      "date": "2026-11-29T00:11:36Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-5989459aef218066fd5712f342d34f7fa4e5c24e",
+      "category": "feature",
+      "title": "Level Up Calculator beta",
+      "version": "1.8.0",
+      "date": "2026-11-29T14:11:47Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/5989459aef218066fd5712f342d34f7fa4e5c24e",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-21de8d356c13e2b91a4d8c6e2236d1d2c318292c",
+      "category": "fix",
+      "title": "Portrait alignment hotfix",
+      "version": "1.8.0",
+      "date": "2026-11-29T14:26:26Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/21de8d356c13e2b91a4d8c6e2236d1d2c318292c",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-da31b55c80c76d34906534520b9b71e6800f6735",
+      "category": "feature",
+      "title": "Update preferences and skip",
+      "version": "1.8.2",
+      "date": "2026-11-29T17:15:44Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/da31b55c80c76d34906534520b9b71e6800f6735",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
+      "category": "feature",
+      "title": "Silent automatic updates",
+      "version": "1.8.3",
+      "date": "2026-11-29T18:50:57Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-dc0879883fa012f4f03aa6dc1f921cfa358d3d53",
+      "category": "feature",
+      "title": "App reset and update notes",
+      "version": "1.8.5",
+      "date": "2026-11-30T13:00:00Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/dc0879883fa012f4f03aa6dc1f921cfa358d3d53",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-21b8483b60c986c5221c1aee35d5d67d57e00a7d",
+      "category": "test-build",
+      "title": "Quick Tour Build 1",
+      "version": "1.8.6",
+      "date": "2026-11-30T17:02:23Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/21b8483b60c986c5221c1aee35d5d67d57e00a7d",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-9022cb4681b03e8f1c813e83cd965292b66a28e6",
+      "category": "feature",
+      "title": "Service Announcements",
+      "version": "1.8.7",
+      "date": "2026-11-30T21:33:55Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/9022cb4681b03e8f1c813e83cd965292b66a28e6",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-85bbde317154e9ef3026281230bdac85a24c0659",
+      "category": "fix",
+      "title": "Announcement title correction",
+      "version": "1.8.7",
+      "date": "2026-11-30T22:04:42Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/85bbde317154e9ef3026281230bdac85a24c0659",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
+      "category": "feature",
+      "title": "Reliability and usability improvements",
+      "version": "1.9.0",
+      "date": "2026-12-05T06:59:09Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "release-1.9.0",
+      "category": "release",
+      "title": "Quality and usability improvements",
+      "version": "1.9.0",
+      "build": 24,
+      "date": "2026-12-05T07:00:27Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47491735931",
+      "commit": "67b91ac15e305bc7902eb908b122a5ff09bf3ebf"
+    },
+    {
+      "id": "commit-8422be8a93d1975df72b1d0511827aae399d6829",
+      "category": "feature",
+      "title": "Altering History",
+      "version": "1.9.1",
+      "date": "2026-12-05T19:10:50Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/8422be8a93d1975df72b1d0511827aae399d6829",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "commit-3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
+      "category": "feature",
+      "title": "Pokémon List Alteration",
+      "version": "1.9.2",
+      "date": "2026-12-06T17:32:45Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "release-1.9.2",
+      "category": "release",
+      "title": "Pokémon List Alteration",
+      "version": "1.9.2",
+      "build": 6,
+      "date": "2026-12-06T17:49:50Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47681421250",
+      "commit": "3eb55b7869616d14fd852dcb1e6eb5d88efbc91a"
+    },
+    {
+      "id": "commit-7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
+      "category": "fix",
+      "title": "Android Update Fix",
+      "version": "1.9.3",
+      "date": "2026-12-06T19:25:54Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "release-1.9.3",
+      "category": "release",
+      "title": "Android Update Fix",
+      "version": "1.9.3",
+      "build": 3,
+      "date": "2026-12-06T19:30:48Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47691825059",
+      "commit": "7b0e10bae7b9eca930c9c6055ba569e14b04ef82"
+    },
+    {
+      "id": "commit-05ffad97def64a37a4242a182a9ed869d5e94673",
+      "category": "feature",
+      "title": "Effective Changes",
+      "version": "1.9.4",
+      "date": "2026-12-07T12:17:41Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/05ffad97def64a37a4242a182a9ed869d5e94673",
+      "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "release-1.9.4",
+      "category": "release",
+      "title": "Effective Changes",
+      "version": "1.9.4",
+      "build": 2,
+      "date": "2026-12-07T12:23:35Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47819488624",
+      "commit": "05ffad97def64a37a4242a182a9ed869d5e94673"
+    }
+  ]
+}
