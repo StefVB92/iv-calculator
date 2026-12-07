@@ -7,7 +7,7 @@
   "coverage": {
     "mainCommitsExamined": 95,
     "earliestCommit": "2026-11-24T19:34:08Z",
-    "notes": "Initial selected history. Git commit timestamps are not publication timestamps. Test branch history, database updates, additional deployment evidence, audits and project decisions still require reconstruction."
+    "notes": "Selected history, not exhaustive. Commit times are not release times. Day-only records carry no invented time. Dates of database state are confirmation dates. Recent deployments confirmed in project documentation. Additional early releases, test builds and database history require review."
   },
   "events": [
     {
@@ -161,6 +161,85 @@
       "publicationStatus": "not inferred from commit"
     },
     {
+      "id": "decision-retire-tests",
+      "category": "decision",
+      "title": "Retire temporary update-verification releases",
+      "version": "1.8.3",
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md",
+      "description": "Restore the significant release after testing update paths; retain Git history."
+    },
+    {
+      "id": "release-1.8.1",
+      "category": "release",
+      "title": "Automatic update preferences",
+      "version": "1.8.1",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-publication-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/0dbf93402de435c9326be18e5a33c37371b160c7",
+      "description": "Publication to main recorded; exact Pages completion time not established.",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md"
+    },
+    {
+      "id": "release-1.8.2",
+      "category": "release",
+      "title": "Update preferences and skip",
+      "version": "1.8.2",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-publication-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/da31b55c80c76d34906534520b9b71e6800f6735",
+      "description": "Publication to main recorded; exact Pages completion time not established.",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md"
+    },
+    {
+      "id": "release-1.8.3",
+      "category": "release",
+      "title": "Silent automatic updates",
+      "version": "1.8.3",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-publication-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
+      "description": "Publication to main recorded; exact Pages completion time not established.",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md"
+    },
+    {
+      "id": "test-1.8.1-1",
+      "category": "test-build",
+      "title": "Automatic update preferences — test",
+      "version": "1.8.1",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/d0d7e6cd262f9b600f766a80583a6bc40c2861e2",
+      "description": "Test build recorded in project documentation. Not a public release."
+    },
+    {
+      "id": "test-1.8.2-1",
+      "category": "test-build",
+      "title": "Skip update — test",
+      "version": "1.8.2",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/ad155e08731708d295b4553659d89a21c178bc37",
+      "description": "Test build recorded in project documentation. Not a public release."
+    },
+    {
+      "id": "test-1.8.3-1",
+      "category": "test-build",
+      "title": "Silent updates — test",
+      "version": "1.8.3",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/291b9fb2167d1bfe48fe75838bee3160f4c8488e",
+      "description": "Test build recorded in project documentation. Not a public release."
+    },
+    {
       "id": "commit-42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
       "category": "feature",
       "title": "Raid Assistant and automatic database updates",
@@ -251,6 +330,59 @@
       "publicationStatus": "not inferred from commit"
     },
     {
+      "id": "audit-1.9.0-b22",
+      "category": "audit",
+      "title": "Reliability audit — accepted baseline",
+      "version": "1.9.0",
+      "build": 22,
+      "date": "2026-12-04",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Targeted technical and physical retests completed. Build 22 accepted as audit baseline."
+    },
+    {
+      "id": "iv-rev2",
+      "category": "database",
+      "title": "IV database — revision 2",
+      "version": null,
+      "date": "2026-12-05",
+      "dateType": "documented-state-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/526e9d642e862cf842bbdf7b03f1dd6485f86443",
+      "description": "Confirmed public by 5 December. Exact publication time not established."
+    },
+    {
+      "id": "test-1.9.1-10",
+      "category": "test-build",
+      "title": "Tour skip correction — approved test",
+      "version": "1.9.1",
+      "build": 10,
+      "date": "2026-12-05",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/2136a674bc6f076e110bf84f1ddef36cac530eda",
+      "description": "Test build recorded in project documentation. Not a public release."
+    },
+    {
+      "id": "test-1.9.1-3",
+      "category": "test-build",
+      "title": "History refinement — test",
+      "version": "1.9.1",
+      "build": 3,
+      "date": "2026-12-05",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/34f89aaa6f8ff544d827efc901e29c93d53d128d",
+      "description": "Test build recorded in project documentation. Not a public release."
+    },
+    {
+      "id": "xp-schema2-rev3",
+      "category": "database",
+      "title": "XP database — schema 2, revision 3",
+      "version": null,
+      "date": "2026-12-05",
+      "dateType": "documented-state-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce",
+      "description": "Confirmed public by 5 December. Legacy schema 1 retained; exact publication time not established."
+    },
+    {
       "id": "commit-67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
       "category": "feature",
       "title": "Reliability and usability improvements",
@@ -269,7 +401,9 @@
       "date": "2026-12-05T07:00:27Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47491735931",
-      "commit": "67b91ac15e305bc7902eb908b122a5ff09bf3ebf"
+      "commit": "67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/PROJECT_STATUS.md",
+      "description": "GitHub Pages deployment recorded as successful in the project documentation."
     },
     {
       "id": "commit-8422be8a93d1975df72b1d0511827aae399d6829",
@@ -280,6 +414,51 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/8422be8a93d1975df72b1d0511827aae399d6829",
       "publicationStatus": "not inferred from commit"
+    },
+    {
+      "id": "release-1.9.1",
+      "category": "release",
+      "title": "Altering History",
+      "version": "1.9.1",
+      "build": 11,
+      "date": "2026-12-05T19:11:35Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47558080473",
+      "description": "Successful Pages deployment. Configurable history capacity and Rank 1 detection improvements.",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/ARCHIVE-REGISTER.md"
+    },
+    {
+      "id": "test-1.9.2-5",
+      "category": "test-build",
+      "title": "League selector — approved test",
+      "version": "1.9.2",
+      "build": 5,
+      "date": "2026-12-06",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/d1b2f828a8f97b09f2be85cd249bbce32839b00c",
+      "description": "Test build recorded in project documentation. Not a public release."
+    },
+    {
+      "id": "test-1.9.3-2",
+      "category": "test-build",
+      "title": "Android layout — approved test",
+      "version": "1.9.3",
+      "build": 2,
+      "date": "2026-12-06",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/5b7922ea5f3cc0a0f3c8b5096dda93f3ef46cc32",
+      "description": "Test build recorded in project documentation. Not a public release."
+    },
+    {
+      "id": "test-1.9.4-1",
+      "category": "test-build",
+      "title": "Type tester and announcement log — test",
+      "version": "1.9.4",
+      "build": 1,
+      "date": "2026-12-06",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/f36a1e54fe643a645acd258e1a2a197d37b8eae9",
+      "description": "Test build recorded in project documentation. Not a public release."
     },
     {
       "id": "commit-3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
@@ -300,7 +479,9 @@
       "date": "2026-12-06T17:49:50Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47681421250",
-      "commit": "3eb55b7869616d14fd852dcb1e6eb5d88efbc91a"
+      "commit": "3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/PROJECT_STATUS.md",
+      "description": "GitHub Pages deployment recorded as successful in the project documentation."
     },
     {
       "id": "commit-7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
@@ -321,7 +502,9 @@
       "date": "2026-12-06T19:30:48Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47691825059",
-      "commit": "7b0e10bae7b9eca930c9c6055ba569e14b04ef82"
+      "commit": "7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md",
+      "description": "GitHub Pages deployment recorded as successful in the project documentation."
     },
     {
       "id": "commit-05ffad97def64a37a4242a182a9ed869d5e94673",
@@ -342,7 +525,9 @@
       "date": "2026-12-07T12:23:35Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47819488624",
-      "commit": "05ffad97def64a37a4242a182a9ed869d5e94673"
+      "commit": "05ffad97def64a37a4242a182a9ed869d5e94673",
+      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md",
+      "description": "GitHub Pages deployment recorded as successful in the project documentation."
     }
   ]
 }
