@@ -261,3 +261,13 @@ Explicit publication approval received. Main now points to the exact previously 
 ### v1.9.3 Build 3 – production validation and closure (6 December 2026)
 
 Pages run 47691825059 completed/success at 19:30:48 UTC (20:30:48 CET), exact approved and verified public commit `7b0e10bae7b9eca930c9c6055ba569e14b04ef82`. User confirmed production tests 5/5 passed, no outstanding confirmations or remarks. B2 test and B3 candidate ZIPs previously verified and delivered; B3 candidate ZIP is also the public archive. E14 administration closed, no repeat download or separate local-storage confirmation required; local storage of renamed copies not independently verified. B15 remains 2/10.
+
+
+### v1.9.4 – approved test and production candidate (7 December 2026)
+
+| Build | Commit | Git tree | Intended ZIP | Verification and delivery |
+|---|---|---|---|---|
+| B1 TEST | `f36a1e54fe643a645acd258e1a2a197d37b8eae9` | `7e6293121339bd4ef2f9b097a489525d301a9bbe` | [IV-Calculator-v1.9.4-Build-1-Test.zip](https://github.com/StefVB92/iv-calculator/archive/f36a1e54fe643a645acd258e1a2a197d37b8eae9.zip) | 33 Git blobs listed; ZIP CRC/tree/SHA-256/delivery/local storage pending |
+| B2 candidate | `05ffad97def64a37a4242a182a9ed869d5e94673` | `6940a9e72ce9d1338744e10bd26ddf6ef0e6b624` | [IV-Calculator-v1.9.4-Build-2.zip](https://github.com/StefVB92/iv-calculator/archive/05ffad97def64a37a4242a182a9ed869d5e94673.zip) | 33 Git blobs listed; ZIP CRC/tree/SHA-256/delivery/local storage pending |
+
+B1 definitive functional approval: 4,036 technical checks and iPhone 18 Pro 12/12. B2 clean production candidate incl. approved tour/Help text updates, 113/113 preparation checks. Both 33-file Git trees compared; only index.html/sw.js changed. Previous B3 archive closed. Runtime codeload download failed DNS; actual ZIP verification and delivery not claimed. Request both original commit-bound ZIPs once; if exact B2 later published, same ZIP is public archive. Main unchanged, separate publication approval pending. B15 2/10.

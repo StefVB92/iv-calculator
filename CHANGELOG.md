@@ -243,3 +243,7 @@ Commit: 5aa443eb1304855408b0aa48c9abf293edcb49bb — v1.8.7 - Newer update verif
 ### v1.9.4 Build 1 – Effective Changes (TEST), 6 December 2026
 - User authorized I01/I07 implementation including Attacking color inversion. Commit `f36a1e54fe643a645acd258e1a2a197d37b8eae9`, isolated branch `test-v1.9.4-effective-changes`, [preview](https://raw.githack.com/StefVB92/iv-calculator/f36a1e54fe643a645acd258e1a2a197d37b8eae9/index.html). Only index.html/sw.js changed. Main unchanged.
 - Added standalone type tester, independent announcement read indicators, protected schema 6 migration; backup schema 4 unchanged. Full reset clears read status, restore preserves local read state. Test-only fixtures for minor/major edits. 4,019 preflight assertions and 17 additional simulated popup/lifecycle checks passed. Physical validation pending. B15 2/10; no release or ZIP approval, no TinyFish/Work.
+
+
+### v1.9.4 Build 2 – Effective Changes (production candidate), 7 December 2026
+- Candidate `05ffad97def64a37a4242a182a9ed869d5e94673`; approved B1 `f36a1e54fe643a645acd258e1a2a197d37b8eae9`. Clean production build includes approved Quick Tour and Help updates, one new type tester tour step and favorites descriptions; Service Announcements excluded from tour. Resume migration protects saved tour progress. D07 cleanup, no functional UI changes. 113/113 preparation checks; 33 tracked files compared. ZIP verification pending due to runtime DNS. No public release, main unchanged, B15 2/10.
