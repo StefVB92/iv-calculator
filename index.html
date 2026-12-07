@@ -1557,12 +1557,16 @@ function rememberTour() {
 }
 function renderTourHistoryCapacity(title){
  const host=$('tourHistoryChoice');
- host.hidden=title!=='History and settings'||(!tourCapacityShown&&(historyReleaseOffered||!historyCapacityOfferPending(settings.featureChoices,VERSION)));
- if(!host.hidden){tourCapacityShown=true;if(!host.firstElementChild)host.append(renderHistoryCapacityOffer('tour'));syncHistoryCapacity()}
+ host.hidden=title!=='History and settings';
+ if(!host.hidden){
+  // Visibility is independent of whether the capacity is still eligible for an offer.
+  if(!historyReleaseOffered&&historyCapacityOfferPending(settings.featureChoices,VERSION))tourCapacityShown=true;
+  if(!host.firstElementChild)host.append(renderHistoryCapacityOffer('tour'));syncHistoryCapacity()
+ }
 }
 function tourCapacityBlocked(){return capacityBusy||$('historyCapacityDialog').open}
 async function completeTourCapacity(accepted){
- if(!accepted||$('tourHistoryChoice').hidden||settings.featureChoices.historyCapacity==='chosen'||!storageWritable)return true;
+ if(!accepted||!tourCapacityShown||$('tourHistoryChoice').hidden||settings.featureChoices.historyCapacity==='chosen'||!storageWritable)return true;
  capacityBusy=true;syncHistoryCapacity();
  let ok=false;
  try{ok=await rememberHistoryCapacityOffer(accepted)}
