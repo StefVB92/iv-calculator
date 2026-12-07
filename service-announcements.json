@@ -1,20 +1,4 @@
 {
   "schema": 1,
-  "announcements": [
-    {
-      "id": "live-test-20261207-01",
-      "revision": 2,
-      "type": "information",
-      "title": "Service Announcement Test",
-      "message": "This is an important revision of the temporary test announcement. Please tap OK to confirm that the revised message was offered again. No app update is required.",
-      "active": false,
-      "publishedAt": "2026-12-07T13:04:56Z",
-      "expiresAt": "2026-12-07T13:19:56Z",
-      "platforms": [
-        "ios"
-      ],
-      "minVersion": "1.9.4",
-      "maxVersion": "1.9.4"
-    }
-  ]
+  "announcements": []
 }
