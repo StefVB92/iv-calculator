@@ -3,10 +3,10 @@
   "announcements": [
     {
       "id": "live-test-20261207-01",
-      "revision": 1,
+      "revision": 2,
       "type": "information",
       "title": "Service Announcement Test",
-      "message": "This test announcement has been edited. Please check the blue unread indicator in the Service Announcement Log. No app update is required.",
+      "message": "This is an important revision of the temporary test announcement. Please tap OK to confirm that the revised message was offered again. No app update is required.",
       "active": true,
       "publishedAt": "2026-12-07T13:04:56Z",
       "expiresAt": "2026-12-07T13:19:56Z",
