@@ -271,3 +271,14 @@ Pages run 47691825059 completed/success at 19:30:48 UTC (20:30:48 CET), exact ap
 | B2 candidate | `05ffad97def64a37a4242a182a9ed869d5e94673` | `6940a9e72ce9d1338744e10bd26ddf6ef0e6b624` | [IV-Calculator-v1.9.4-Build-2.zip](https://github.com/StefVB92/iv-calculator/archive/05ffad97def64a37a4242a182a9ed869d5e94673.zip) | 33 Git blobs listed; ZIP CRC/tree/SHA-256/delivery/local storage pending |
 
 B1 definitive functional approval: 4,036 technical checks and iPhone 18 Pro 12/12. B2 clean production candidate incl. approved tour/Help text updates, 113/113 preparation checks. Both 33-file Git trees compared; only index.html/sw.js changed. Previous B3 archive closed. Runtime codeload download failed DNS; actual ZIP verification and delivery not claimed. Request both original commit-bound ZIPs once; if exact B2 later published, same ZIP is public archive. Main unchanged, separate publication approval pending. B15 2/10.
+
+
+### v1.9.4 – E14 verification of Build 1 and Build 2 ZIPs (7 December 2026)
+User supplied both original commit-bound GitHub ZIPs. Both CRC checks passed, commit comments match, archive paths safe and unique, full recursive Git tree reconstructed from every file with GitHub-confirmed mode 100644, exact tree match in both archives (33/33 files). index.html and sw.js blob hashes, version and build metadata confirmed. B1 test isolation present, B2 test keys/fixture modes/noindex/report guard removed, FORCED=false. Byte-identical copies created under E13 names.
+
+| Build | Commit | Git tree | ZIP | Files | Bytes | SHA-256 | Status |
+|---|---|---|---|---:|---:|---|---|
+| B1 TEST | `f36a1e54fe643a645acd258e1a2a197d37b8eae9` | `7e6293121339bd4ef2f9b097a489525d301a9bbe` | IV-Calculator-v1.9.4-Build-1-Test.zip | 33 | 360539 | `ca4b7000902226436080cbbcade8b6531b4afd10b0c235274c86884d57a239f0` | CRC and complete tree OK; /mnt/data/IV-Calculator-v1.9.4-Build-1-Test.zip; supplied in chat; local storage of renamed copy not independently confirmed |
+| B2 candidate | `05ffad97def64a37a4242a182a9ed869d5e94673` | `6940a9e72ce9d1338744e10bd26ddf6ef0e6b624` | IV-Calculator-v1.9.4-Build-2.zip | 33 | 360367 | `83cfb1653d8b22d76cfed66d10647c463eeb232c91ec3b17b1d0d4904a06f131` | CRC and complete tree OK; /mnt/data/IV-Calculator-v1.9.4-Build-2.zip; supplied in chat; local storage of renamed copy not independently confirmed |
+
+Supersedes pending E14 verification status. Previous release already archived; no repeat download or separate storage confirmation required. If exact B2 later published, same ZIP is public archive. Main last verified unchanged at v1.9.3 B3 `7b0e10bae7b9eca930c9c6055ba569e14b04ef82`. No app changes or publication performed. Explicit public release authorization still pending; remaining production tests deferred by agreement. B15 remains 2/10.
