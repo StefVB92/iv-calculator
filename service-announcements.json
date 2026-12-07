@@ -7,7 +7,7 @@
       "type": "information",
       "title": "Service Announcement Test",
       "message": "This is an important revision of the temporary test announcement. Please tap OK to confirm that the revised message was offered again. No app update is required.",
-      "active": true,
+      "active": false,
       "publishedAt": "2026-12-07T13:04:56Z",
       "expiresAt": "2026-12-07T13:19:56Z",
       "platforms": [
