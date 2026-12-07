@@ -653,6 +653,56 @@ html[data-theme="light"] .annReadError{color:#b33434}
 const USER_STATE_KEY='iv-calculator-user-data-v2';
 const USER_LOCK=USER_STATE_KEY+'-write';
 const HISTORY_CAPACITIES=[20,50,100,150],DEFAULT_HISTORY_CAPACITY=100;
+/* I08: local achievement data; stable IDs and append-only registry. */
+const ACHIEVEMENT_REGISTRY=Object.freeze([
+ {id:'perfect-explosion',name:'Perfect Explosion'},
+ {id:'back-to-roots',name:'Back to the Roots'},
+ {id:'knowledge-is-power',name:'Knowledge is Power'},
+ {id:'grand-tour',name:'The Grand Tour'},
+ {id:'ruin-maniac',name:'Ruin Maniac'},
+ {id:'region-kanto',name:'Kanto',threshold:151},
+ {id:'region-johto',name:'Johto',threshold:251},
+ {id:'region-hoenn',name:'Hoenn',threshold:386},
+ {id:'region-sinnoh',name:'Sinnoh',threshold:493},
+ {id:'region-unova',name:'Unova',threshold:649},
+ {id:'region-kalos',name:'Kalos',threshold:721},
+ {id:'region-alola',name:'Alola',threshold:809},
+ {id:'region-galar',name:'Galar',threshold:898},
+ {id:'region-hisui',name:'Hisui',threshold:905},
+ {id:'region-paldea',name:'Paldea',threshold:1025}
+].map(Object.freeze));
+const ACHIEVEMENT_HELP_PAGES=Object.freeze(['free','use','history','pvp','raid','typeTester','level','settings','install','updates','announcements','privacy']);
+function emptyAchievements(){return {calculations:0,perfectStreak:0,timelineVisits:0,helpPages:[],unlocked:{}}}
+function validateAchievements(a){
+ const integer=n=>Number.isSafeInteger(n)&&n>=0;
+ const idOk=k=>typeof k==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9-]{0,79}$/.test(k)&&!['constructor','prototype'].includes(k);
+ if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==5||!integer(a.calculations)||!integer(a.perfectStreak)||a.perfectStreak>9||a.perfectStreak>a.calculations||!integer(a.timelineVisits)||!Array.isArray(a.helpPages)||a.helpPages.length>256||a.helpPages.some(k=>!idOk(k))||new Set(a.helpPages).size!==a.helpPages.length||!a.unlocked||typeof a.unlocked!=='object'||Array.isArray(a.unlocked)||Object.keys(a.unlocked).length>4096)throw Error('Invalid local progress');
+ for(const [id,t] of Object.entries(a.unlocked))if(!idOk(id)||!integer(t)||t>8640000000000000)throw Error('Invalid local progress date');
+ return a;
+}
+function advanceAchievement(a,event,time){
+ validateAchievements(a);
+ if(!Number.isSafeInteger(time)||time<0||time>8640000000000000)throw Error('Invalid local progress date');
+ const newlyUnlocked=[];let bomb=false;
+ function unlock(id){if(!Object.hasOwn(a.unlocked,id)){a.unlocked[id]=time;newlyUnlocked.push(id)}}
+ const inc=n=>Math.min(Number.MAX_SAFE_INTEGER,n+1);
+ if(event.kind==='calculation'){
+  if(typeof event.perfect!=='boolean')throw Error('Invalid calculation event');
+  a.calculations=inc(a.calculations);
+  a.perfectStreak=event.perfect?a.perfectStreak+1:0;
+  if(a.perfectStreak===10){a.perfectStreak=0;bomb=true;unlock('perfect-explosion')}
+  for(const entry of ACHIEVEMENT_REGISTRY)if(entry.threshold!==undefined&&a.calculations>=entry.threshold)unlock(entry.id);
+ }else if(event.kind==='help'){
+  if(!ACHIEVEMENT_HELP_PAGES.includes(event.page))return {newlyUnlocked,bomb};
+  if(!a.helpPages.includes(event.page))a.helpPages.push(event.page);
+  if(ACHIEVEMENT_HELP_PAGES.every(k=>a.helpPages.includes(k)))unlock('knowledge-is-power');
+ }else if(event.kind==='tour-complete')unlock('grand-tour');
+ else if(event.kind==='fallback-shown')unlock('back-to-roots');
+ else if(event.kind==='timeline-visit'){a.timelineVisits=inc(a.timelineVisits);if(a.timelineVisits>=5)unlock('ruin-maniac')}
+ else throw Error('Invalid local progress event');
+ validateAchievements(a);return {newlyUnlocked,bomb};
+}
+
 function historyCapacity(value){return HISTORY_CAPACITIES.includes(value)?value:DEFAULT_HISTORY_CAPACITY}
 function historyRemovalIds(d,target){return d.history.slice(target).map(e=>e.id)}
 function changeHistoryCapacity(d,target,approvedIds,expectedCapacity){
@@ -669,7 +719,7 @@ function readLegacyUserState(){
  const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
  const json=(k,fallback)=>{try{return JSON.parse(get(k))??fallback}catch{return fallback}};
  const old=json(LEGACY_USER_KEYS[1],[]);
- return {schema:6,announcementReads:{},favorites:emptyFavorites(),epoch:0,resetId:0,settings:json(LEGACY_USER_KEYS[0],null),
+ return {schema:7,achievements:emptyAchievements(),announcementReads:{},favorites:emptyFavorites(),epoch:0,resetId:0,settings:json(LEGACY_USER_KEYS[0],null),
  history:(Array.isArray(old)?old:[]).filter(e=>e&&typeof e.value==='string'&&Number.isFinite(e.time)&&Number.isSafeInteger(e.count)&&e.count>0).slice(0,100).map(e=>({value:e.value,time:e.time,count:e.count,id:newHistoryId()})),
  gap:get(LEGACY_USER_KEYS[2])==='1',lastRelease:get(LEGACY_USER_KEYS[3]),tour:json(LEGACY_USER_KEYS[4],null),announcements:json(LEGACY_USER_KEYS[5],{})};
 }
@@ -720,10 +770,11 @@ function annSetRead(d,items){
   d.announcementReads[x.id]=annReadIdentity(x);
  }
 }
-function validateUserState(d,schema=6){
+function validateUserState(d,schema=7){
  if(!d||d.schema!==schema||!Number.isSafeInteger(d.epoch)||d.epoch<0||!Number.isSafeInteger(d.resetId)||d.resetId<0||!Array.isArray(d.history)||d.history.length>(schema===2?100:historyCapacity(d.settings?.historyCapacity))||(schema>=3&&d.settings?.historyCapacity!==undefined&&!HISTORY_CAPACITIES.includes(d.settings.historyCapacity))||typeof d.gap!=='boolean'||d.history.some(e=>!e||typeof e.id!=='string'||typeof e.value!=='string'||!Number.isFinite(e.time)||!Number.isSafeInteger(e.count)||e.count<1)||!(d.settings===null||typeof d.settings==='object'&&!Array.isArray(d.settings)))throw Error('Invalid user data');
  if(schema>=4)validateFavorites(d.favorites,schema===4);
- if(schema===6)validateAnnouncementReads(d.announcementReads);
+ if(schema>=6)validateAnnouncementReads(d.announcementReads);
+ if(schema>=7)validateAchievements(d.achievements);
  return d;
 }
 function readUserState(){
@@ -735,8 +786,9 @@ function migrateUserState(d){
  if(d.schema===2){validateUserState(d,2);d={...d,schema:3,settings:d.settings===null?null:{...d.settings,historyCapacity:DEFAULT_HISTORY_CAPACITY}}}
  if(d.schema===3){validateUserState(d,3);d={...d,schema:4,favorites:{pvp:[],raid:[]}}}
  if(d.schema===4){validateUserState(d,4);d={...d,schema:5,favorites:{...d.favorites,leagues:[]}}}
- validateUserState(d,5);
- return validateUserState({...d,schema:6,announcementReads:{}});
+ if(d.schema===5){validateUserState(d,5);d={...d,schema:6,announcementReads:{}}}
+ validateUserState(d,6);
+ return validateUserState({...d,schema:7,achievements:emptyAchievements()});
 }
 function appendUserHistory(d,value,time,enabled){
  if(!enabled){d.gap=true;return;}
@@ -760,8 +812,9 @@ function replaceUserState(d,backup){
  d.epoch++;
  d.settings=cloneUser(backup.settings);d.history=backup.history.map(e=>({value:e.value,time:e.time,count:e.count,id:newHistoryId()}));d.gap=backup.historyGap;
  if(backup.favorites!==undefined){const previous=d.favorites;d.favorites=cloneUser(backup.favorites);if(backup.legacyFavorites)d.favorites.leagues=previous.leagues.filter(e=>d.favorites.pvp.includes(e.id)).map(cloneUser)}
+ if(backup.achievements!==undefined)d.achievements=cloneUser(validateAchievements(backup.achievements));
 }
-function resetUserState(d){d.epoch++;d.resetId++;d.settings=null;d.history=[];d.favorites=emptyFavorites();d.gap=false;d.lastRelease=null;d.tour=null;d.announcements={};d.announcementReads={}}
+function resetUserState(d){d.epoch++;d.resetId++;d.settings=null;d.history=[];d.favorites=emptyFavorites();d.gap=false;d.lastRelease=null;d.tour=null;d.announcements={};d.announcementReads={};d.achievements=emptyAchievements()}
 function removeLegacyUserData(){for(const k of LEGACY_USER_KEYS)try{localStorage.removeItem(k)}catch{}}
 let sharedState,storageWritable=false;
 try{
@@ -769,7 +822,7 @@ try{
  await navigator.locks.request(USER_LOCK,()=>{
    const raw=localStorage.getItem(USER_STATE_KEY);
    if(raw===null){const initial=validateUserState(readLegacyUserState());localStorage.setItem(USER_STATE_KEY,JSON.stringify(initial))}
-   else {const prior=JSON.parse(raw);if([2,3,4,5].includes(prior.schema))localStorage.setItem(USER_STATE_KEY,JSON.stringify(migrateUserState(prior)))}
+   else {const prior=JSON.parse(raw);if([2,3,4,5,6].includes(prior.schema))localStorage.setItem(USER_STATE_KEY,JSON.stringify(migrateUserState(prior)))}
    sharedState=readUserState();
    // Only after a successful durable migration. Older tabs cannot alter the new record.
    removeLegacyUserData();
@@ -945,8 +998,12 @@ pages.updates=['App Updates',`<p>On first use, choose Automatic updates, Prompte
 const HISTORY_KEY='iv-calculator-history',HISTORY_GAP_KEY='iv-calculator-history-gap';
 let historyEntries=cloneUser(sharedState.history),historyGap=sharedState.gap,historyStorageOK=storageWritable;
 function recordHistory(value){
- return editUserState(d=>appendUserHistory(d,value,Date.now(),normalizeUserSettings(d.settings).keepHistory),{allowNewEpoch:true}).then(ok=>{historyStorageOK=ok;return ok});
+ let discovered=null;
+ return editUserState(d=>{const time=Date.now();appendUserHistory(d,value,time,normalizeUserSettings(d.settings).keepHistory);discovered=advanceAchievement(d.achievements,{kind:'calculation',perfect:value==='100⑮⑮⑮'},time)},{allowNewEpoch:true}).then(ok=>{historyStorageOK=ok;if(ok&&discovered)notifyAchievements(discovered);return ok});
 }
+function recordAchievementEvent(event){let discovered=null;return editUserState(d=>{discovered=advanceAchievement(d.achievements,event,Date.now())}).then(ok=>{if(ok&&discovered)notifyAchievements(discovered);return ok})}
+// I08: UI will consume committed discoveries; no notification before a durable write.
+function notifyAchievements(result){if(result.bomb||result.newlyUnlocked.length)document.dispatchEvent(new CustomEvent('iv-achievement-discovery',{detail:result}))}
 function formatHistoryTime(time){const d=new Date(time);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}
 const copyIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
 const trashIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/></svg>';
@@ -965,7 +1022,7 @@ pages.privacy[1]+=`<h3>Backup files</h3><p>You may export your settings and hist
 pages.privacy[1]+=`<h3>Issue reports (optional)</h3><p>Issue reports are optional and processed by Forminit. Your category, description and any email address, screenshot or technical information you choose to include are shared with the app creator.</p><p>Forminit may process connection metadata, including IP address, browser information and approximate location. Your calculation history and personal settings are not automatically attached. Screenshots over 5 MB are optimized locally.</p><p>The reporting service requires internet access and loads only when submitting a report. Reports are retained until manually deleted and reviewed for removal when no longer needed. See <a href="https://forminit.com/privacy-policy" target="_blank" rel="noopener noreferrer">Forminit's privacy policy</a>.</p><p>Avoid sharing sensitive personal information. No reply is guaranteed.</p>`;
 let currentHelpPage='menu';
 pages.typeTester=['Type Effectiveness Tester','<h3>Choose types</h3><p>Select one or two different types to explore type effectiveness in Pokémon GO.</p><h3>Defending</h3><p>View the combined weaknesses and resistances of your selected types.</p><h3>Attacking</h3><p>View the effectiveness of each selected attack type separately.</p><h3>Damage multipliers</h3><p>Green indicates favorable damage multipliers, while red indicates unfavorable ones. Neutral damage (×1) is hidden until expanded.</p><p>The tester works offline and applies to both PvP and raids. Tap Reset to clear your selection and return to Defending.</p>'];
-function showHelp(page){currentHelpPage=page;$('helpTitle').textContent=pages[page][0];$('helpBody').innerHTML=pages[page][1];if(page==='announcements')renderAnnouncementLog();$('helpBody').querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showHelp(b.dataset.page));$('helpBody').querySelector('[data-start-tour]')?.addEventListener('click', () => openTour(0, 'help'));$('helpBody').querySelector('[data-report]')?.addEventListener('click',openReport);$('helpBody').scrollTop=0;if($('helpDialog').open)$('helpTitle').focus({preventScroll:true});}
+function showHelp(page){if(ACHIEVEMENT_HELP_PAGES.includes(page)&&!sharedState.achievements.helpPages.includes(page))void recordAchievementEvent({kind:'help',page});currentHelpPage=page;$('helpTitle').textContent=pages[page][0];$('helpBody').innerHTML=pages[page][1];if(page==='announcements')renderAnnouncementLog();$('helpBody').querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showHelp(b.dataset.page));$('helpBody').querySelector('[data-start-tour]')?.addEventListener('click', () => openTour(0, 'help'));$('helpBody').querySelector('[data-report]')?.addEventListener('click',openReport);$('helpBody').scrollTop=0;if($('helpDialog').open)$('helpTitle').focus({preventScroll:true});}
 $('help').onclick=()=>{showHelp('menu');$('helpDialog').showModal()};$('back').onclick=()=>{if(currentHelpPage!=='menu')showHelp('menu');else{$('helpDialog').close();returnToMenu()}};$('closeHelp').onclick=()=>$('helpDialog').close();
 // Capture the existing update handoff before restoring and removing it.
 let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.getItem('iv-update-values');incomingUpdate=!!handoff;incomingVersion=JSON.parse(handoff||'null')?.fromVersion||null}catch(e){}
@@ -1008,13 +1065,13 @@ $('confirmAppReset').onclick = async () => {
  location.reload();
 };
 function validateBackup(data){
- if(!data||data.app!=='IV Calculator by StefVB'||![1,2,3,4].includes(data.schema)||!data.settings||!Array.isArray(data.history)||data.history.length>150||typeof data.historyGap!=='boolean')throw Error('Invalid or unsupported backup file.');
+ if(!data||data.app!=='IV Calculator by StefVB'||![1,2,3,4,5].includes(data.schema)||!data.settings||!Array.isArray(data.history)||data.history.length>150||typeof data.historyGap!=='boolean')throw Error('Invalid or unsupported backup file.');
  const restored={};if(data.schema>=2&&!HISTORY_CAPACITIES.includes(data.settings.historyCapacity))throw Error('Invalid history capacity in backup.');if(data.schema===1&&data.history.length>100)throw Error('Invalid legacy history capacity.');restored.historyCapacity=data.schema===1?DEFAULT_HISTORY_CAPACITY:data.settings.historyCapacity;if(data.history.length>restored.historyCapacity)throw Error('History exceeds backup capacity.');for(const k of ['autoReset','resetReturn','keepHistory','autoUpdates']){if(typeof data.settings[k]!=='boolean')throw Error('Invalid settings in backup.');restored[k]=data.settings[k]}if(data.settings.appearance!==undefined&&!['system','light','dark'].includes(data.settings.appearance))throw Error('Invalid appearance in backup.');restored.appearance=data.settings.appearance??'system';if(data.settings.pvpDetect!==undefined&&typeof data.settings.pvpDetect!=='boolean')throw Error('Invalid PvP setting.');restored.pvpDetect=data.settings.pvpDetect??false;if(data.settings.autoDatabase!==undefined&&data.settings.autoDatabase!==null&&typeof data.settings.autoDatabase!=='boolean')throw Error('Invalid database update setting.');restored.autoUpdates=migrateUpdatePreference(data.settings);restored.skippedVersion=migratedSkippedVersion(data.settings);restored.releaseGeneration=RELEASE_GENERATION;if(data.settings.doNotPrompt!==undefined&&typeof data.settings.doNotPrompt!=='boolean')throw Error('Invalid automatic installation setting.');restored.doNotPrompt=data.settings.doNotPrompt===true;if(data.settings.levelView!==undefined&&!['simple','extended'].includes(data.settings.levelView))throw Error('Invalid level calculator view.');restored.levelView=data.settings.levelView??settings.levelView;restored.featureChoices=cleanFeatureChoices(data.settings.featureChoices);if(restored.doNotPrompt)restored.featureChoices.doNotPrompt='chosen';if(restored.autoUpdates!==true)restored.doNotPrompt=false;if(restored.pvpDetect)restored.featureChoices.rank1Detection='chosen';
  const history=data.history.map(e=>{if(!e||typeof e.value!=='string'||!Number.isSafeInteger(e.time)||e.time<0||e.time>8640000000000000||!Number.isSafeInteger(e.count)||e.count<1)throw Error('Invalid history entry.');const m=e.value.match(/^(\d{1,3})([⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮]{3})$/u);if(!m||Number(m[1])!==Math.round(Array.from(m[2]).reduce((a,c)=>a+circles.indexOf(c),0)/45*100))throw Error('Invalid IV result.');return {value:e.value,time:e.time,count:e.count}});
- return {settings:restored,history,historyGap:data.historyGap,...(data.schema>=3?{favorites:cloneUser(validateFavorites(data.favorites,data.schema===3)),legacyFavorites:data.schema===3}:{})};
+ return {settings:restored,history,historyGap:data.historyGap,...(data.schema>=3?{favorites:cloneUser(validateFavorites(data.favorites,data.schema===3)),legacyFavorites:data.schema===3}:{}),...(data.schema===5?{achievements:cloneUser(validateAchievements(data.achievements))}:{})};
 }
 function backupFilename(date){const pad=n=>String(n).padStart(2,'0');return 'IV-Calculator-backup-'+date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+'_'+pad(date.getHours())+'-'+pad(date.getMinutes())+'-'+pad(date.getSeconds())+'.json'}
-$('exportData').onclick=async()=>{const ticket=beginNotice('backupStatus');try{const now=new Date();refreshSharedState();const data={app:'IV Calculator by StefVB',schema:4,favorites:cloneUser(sharedState.favorites),exportedAt:now.toISOString(),settings:normalizeUserSettings(sharedState.settings),history:sharedState.history.map(({value,time,count})=>({value,time,count})),historyGap:sharedState.gap};const filename=backupFilename(now);const contents=JSON.stringify(data,null,2);const blob=new Blob([contents],{type:'application/json'});const file=new File([blob],filename,{type:'application/json'});if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});setNotice('backupStatus','Backup shared. Check that your file has been saved.',false,'action',ticket);return}catch(e){if(e.name==='AbortError'){setNotice('backupStatus','Export cancelled.',true,'action',ticket);return}}}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setNotice('backupStatus','Backup download requested. Check your downloads or Files.',false,'action',ticket)}catch(e){setNotice('backupStatus','Could not export app data.',false,'action',ticket)}};
+$('exportData').onclick=async()=>{const ticket=beginNotice('backupStatus');try{const now=new Date();refreshSharedState();const data={app:'IV Calculator by StefVB',schema:5,achievements:cloneUser(sharedState.achievements),favorites:cloneUser(sharedState.favorites),exportedAt:now.toISOString(),settings:normalizeUserSettings(sharedState.settings),history:sharedState.history.map(({value,time,count})=>({value,time,count})),historyGap:sharedState.gap};const filename=backupFilename(now);const contents=JSON.stringify(data,null,2);const blob=new Blob([contents],{type:'application/json'});const file=new File([blob],filename,{type:'application/json'});if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});setNotice('backupStatus','Backup shared. Check that your file has been saved.',false,'action',ticket);return}catch(e){if(e.name==='AbortError'){setNotice('backupStatus','Export cancelled.',true,'action',ticket);return}}}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setNotice('backupStatus','Backup download requested. Check your downloads or Files.',false,'action',ticket)}catch(e){setNotice('backupStatus','Could not export app data.',false,'action',ticket)}};
 $('importData').onclick=()=>{beginNotice('backupStatus');$('backupFile').click()};
 $('backupFile').onchange=async()=>{const file=$('backupFile').files[0];$('backupFile').value='';if(!file)return;const ticket=beginNotice('backupStatus');try{if(file.size>1024*1024)throw Error('Backup file is too large.');pendingBackup=validateBackup(JSON.parse(await file.text()));$('importSummary').textContent='This backup contains your settings and '+pendingBackup.history.length+' saved history entries (capacity: '+pendingBackup.settings.historyCapacity+'). '+(pendingBackup.favorites?'Favorites: '+pendingBackup.favorites.pvp.length+' PvP, '+pendingBackup.favorites.raid.length+' Raid. Existing favorites will be replaced.'+(pendingBackup.legacyFavorites?' This older backup has no league assignments; assignments for matching saved forms will be kept.':''):'This older backup has no favorites; existing favorites will be kept.');$('importDialog').showModal()}catch(e){pendingBackup=null;setNotice('backupStatus','Could not read backup. '+(e instanceof SyntaxError?'Invalid JSON file.':e.message),false,'action',ticket)}};
 $('cancelImport').onclick=$('closeImport').onclick=()=>$('importDialog').close();$('importDialog').addEventListener('close',()=>{pendingBackup=null});
@@ -1730,7 +1787,7 @@ $('tourNext').onclick = async () => {
   if (!$('tourRankChoice').hidden && settings.featureChoices.rank1Detection !== 'chosen') saveTourRankChoice();
   if(!$('tourHistoryChoice').hidden&&!await completeTourCapacity(true))return;
   if(!$('tourDialog').open)return;
-  if (tourIndex === tourSteps.length - 1) return finishTour(true);
+  if (tourIndex === tourSteps.length - 1) {if(tourOrigin==='help'&&!Object.hasOwn(sharedState.achievements.unlocked,'grand-tour'))void recordAchievementEvent({kind:'tour-complete'});return finishTour(true)}
   tourIndex++;
   renderTour();
 };
