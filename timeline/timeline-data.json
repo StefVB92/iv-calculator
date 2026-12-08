@@ -2234,6 +2234,18 @@
       "dateType": "documented-build-preparation",
       "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.6-b8-production",
       "description": "Prepared the accepted minor visual refinement as a clean same-version hotfix candidate. Public release remains subject to archive verification and explicit approval."
+    },
+    {
+      "id": "fix-1.9.6-8",
+      "category": "fix",
+      "title": "Minor visual refinement – Build 8",
+      "version": "1.9.6",
+      "build": 8,
+      "date": "2026-12-08T23:40:44Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/48188869640",
+      "commit": "168490fa2a7bb45d407c55f15f79ed9b22f48922",
+      "description": "Build 8 includes a minor visual refinement. The same-version hotfix was deployed successfully; no new What's New announcement."
     }
   ]
 }
