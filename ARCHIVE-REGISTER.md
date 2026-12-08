@@ -363,3 +363,8 @@ User supplied all three original commit-bound GitHub ZIPs. All passed CRC, exact
 | 5 | `89450d628f0325cacd58280f624db7b833191f04` | `7b57beaf2dc29dc5c54f9fc1c6fa1aaf0b0c4da7` | IV-Calculator-v1.9.6-Build-5-Test.zip | 36 / 422546 | `647afbee83c163603657cf6276bb74b916aeb2832811d4197fab4d5099b80253` | /mnt/data/IV-Calculator-v1.9.6-Build-5-Test.zip; verified, linked in conversation; receipt pending |
 | 6 | `138784a1045626877820a7e20940b4cac6b1df81` | `4b3b48a3ca1a626b82af2370b6b75fbc70d8f6c6` | IV-Calculator-v1.9.6-Build-6.zip | 36 / 422440 | `535a23a349ad2363668bda0dac06e068281ad609a332588c61cafcded6a90b4e` | /mnt/data/IV-Calculator-v1.9.6-Build-6.zip; verified, linked in conversation; receipt pending |
 
+
+
+## v1.9.6 Build 6 – archive receipt and public promotion (9 December 2026)
+
+User explicitly confirmed receipt of the three verified E13 ZIP backups (B3 TEST, B5 TEST, B6 candidate) and definitively approved public publication. All three receipt statuses are now confirmed; no repeat download required. Main fast-forwarded without force to exact approved B6 commit `138784a1045626877820a7e20940b4cac6b1df81`, tree `4b3b48a3ca1a626b82af2370b6b75fbc70d8f6c6`. Existing IV-Calculator-v1.9.6-Build-6.zip (422440 bytes; SHA-256 `535a23a349ad2363668bda0dac06e068281ad609a332588c61cafcded6a90b4e`) is the public release archive; no duplicate public ZIP required. Prior public v1.9.5 B8 archive remains complete. Pages run 48185268266 initiated; build and report jobs successful, deploy in progress at initial verification. Deployment completion recorded separately in PROJECT_STATUS.md once confirmed. No new app changes during promotion.
