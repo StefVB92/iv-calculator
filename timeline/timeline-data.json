@@ -2039,6 +2039,17 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/4a4d2e59b2751102381ebbeb60026d7a8f10ab43",
       "description": "Prepared a follow-up test build with improvements to the animated splash screen and visual presentation. Targeted practical retesting is pending; not a public release."
+    },
+    {
+      "id": "test-1.9.5-3",
+      "category": "test-build",
+      "title": "Beyond the Calculator – Build 3",
+      "version": "1.9.5",
+      "build": 3,
+      "date": "2026-12-08T20:31:59Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/72531ce98760423b31e3da7e102099d78df01fdb",
+      "description": "Prepared a focused test build for shared logo loading and resilient image handling. The accepted animation behavior and previous feature scope are retained. Targeted practical retesting is pending; not a public release."
     }
   ]
 }
