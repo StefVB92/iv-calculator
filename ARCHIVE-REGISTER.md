@@ -322,3 +322,10 @@ v1.9.5 Build 8 – Beyond the Calculator (public deployment, 8 December 2026). U
 ### v1.9.5 Build 8 – production practical acceptance and closure (8 December 2026)
 
 On 8 December 2026, following the conversation limit, the user explicitly reconfirmed that the v1.9.5 Build 8 production practical tests were approved. The original item-by-item submission, exact numerical score and any separate remarks could not be recovered; do not invent them. Overall production practical acceptance is confirmed by the user, not independently tested in this conversation. The previously verified public deployment and delivered E14 archives remain valid. I05, I08, I09 follow-up and I13 are completed and accepted; v1.9.5 is administratively closed. B15 remains 4/10 functional updates (no second increment). No additional tests, ZIP downloads, app changes or deployment required. The existing public B20 release milestone already records the release; this is administrative confirmation only. Next scope to be selected under B17–B19.
+
+
+## v1.9.6 – phase A accepted test build
+
+| Build | Exact accepted preview commit | Intended E13 filename | Evidence / status |
+|---|---|---|---|
+| 3 TEST | [c500e729aa0fa5fd592635976f09b000422d4efe](https://github.com/StefVB92/iv-calculator/archive/c500e729aa0fa5fd592635976f09b000422d4efe.zip) | IV-Calculator-v1.9.6-Build-3-Test.zip | Phase A accepted 8 Dec 2026; tree `9e46868d033749465f70b799e12bc455548424fc`; ZIP retrieval, CRC/full tree verification, SHA-256, named storage and delivery pending. Carry to combined release gate. B1/B2 superseded. |
