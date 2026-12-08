@@ -329,3 +329,15 @@ On 8 December 2026, following the conversation limit, the user explicitly reconf
 | Build | Exact accepted preview commit | Intended E13 filename | Evidence / status |
 |---|---|---|---|
 | 3 TEST | [c500e729aa0fa5fd592635976f09b000422d4efe](https://github.com/StefVB92/iv-calculator/archive/c500e729aa0fa5fd592635976f09b000422d4efe.zip) | IV-Calculator-v1.9.6-Build-3-Test.zip | Phase A accepted 8 Dec 2026; tree `9e46868d033749465f70b799e12bc455548424fc`; ZIP retrieval, CRC/full tree verification, SHA-256, named storage and delivery pending. Carry to combined release gate. B1/B2 superseded. |
+
+
+## v1.9.6 – combined release preparation (9 December 2026)
+
+| Item | Exact commit / source | Intended E13 ZIP | Evidence / status |
+|---|---|---|---|
+| Previous v1.9.5 B8 PUBLIC | `e945bab539d4e3b09b1c1c90e38d5c39ca719c59` | IV-Calculator-v1.9.5-Build-8.zip | Previously CRC/full-tree/SHA-256 verified and delivered; user confirmed receipt. Main `5e5c2f56cb3e02578453768382987dedccca83dc` differs only in independent timeline/timeline-data.json; original release archive retained, no duplicate download. |
+| B3 TEST (phase A) | [c500e729aa0fa5fd592635976f09b000422d4efe](https://github.com/StefVB92/iv-calculator/archive/c500e729aa0fa5fd592635976f09b000422d4efe.zip) | IV-Calculator-v1.9.6-Build-3-Test.zip | Approved phase A, tree `9e46868d033749465f70b799e12bc455548424fc`; source link only, bytes/CRC/tree reconstruction/SHA-256/named delivery pending. |
+| B5 TEST (phase B) | [89450d628f0325cacd58280f624db7b833191f04](https://github.com/StefVB92/iv-calculator/archive/89450d628f0325cacd58280f624db7b833191f04.zip) | IV-Calculator-v1.9.6-Build-5-Test.zip | Approved phase B, tree `7b57beaf2dc29dc5c54f9fc1c6fa1aaf0b0c4da7`; source link only, bytes/CRC/tree reconstruction/SHA-256/named delivery pending. |
+| B6 production candidate | Not created | IV-Calculator-v1.9.6-Build-6.zip | Awaiting overview/copy approval and clean candidate preparation; all archive checks pending. |
+
+Direct codeload.github.com access failed DNS in current runtime. No archive bytes retrieved or delivered. Batch user assistance for B3/B5/B6 if required after candidate creation. B1/B2/B4 superseded, preserve Git commits. Historical deferred archives unchanged. No public release authorized or performed; B15 remains 4/10.
