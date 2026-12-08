@@ -378,3 +378,16 @@ User explicitly confirmed receipt of the three verified E13 ZIP backups (B3 TEST
 | B8 candidate | [168490fa2a7bb45d407c55f15f79ed9b22f48922](https://github.com/StefVB92/iv-calculator/archive/168490fa2a7bb45d407c55f15f79ed9b22f48922.zip) | `01c4789f59dc3bf2cbf90f7837ce575aab575b7b` | IV-Calculator-v1.9.6-Build-8.zip | Clean hotfix candidate, 63/63 technical; original ZIP bytes pending. |
 
 Attempted direct codeload download; DNS resolution failed (curl exit 6), so no source bytes retrieved, no ZIP CRC/tree/SHA-256 check or delivery/receipt yet. Request both originals once. B6 public archive already complete; no duplicate download. No public deployment, B15 unchanged 5/10.
+
+
+## v1.9.6 Build 7/8 – E14 ZIP verification (9 December 2026)
+
+Both original commit-bound GitHub ZIPs supplied by user and verified. CRC, exact commit comment, safe unique paths, full recursive Git tree reconstruction (36 files each, archive mode attributes absent; regular-file mode 100644 and directory mode 40000 exactly reproduce expected Git tree), HTML/SW version/build, test isolation in B7 and D07 cleanup in B8, FORCED flag, ten embedded and 35 archive notes, timeline counts 177/178 and exact identical approved Grand Tour SVG source (D08) verified. Byte-identical E13 copies created and linked in conversation; receipt/local storage not yet confirmed.
+
+| Build | Commit | Git tree | E13 file | Files / bytes | SHA-256 | Storage / delivery |
+|---|---|---|---|---|---|---|
+| 7 TEST | `33e5d1cc1d89dd93c0ce8fafa163908d2a0a54fc` | `9816f0d7b870400b27ca68f99dcff6974e6e8c8a` | IV-Calculator-v1.9.6-Build-7-Test.zip | 36 / 423327 | `bf90e6311522e134b2a6b2f48a83be5d0103ff0a52a893496193097ac2342ec6` | /mnt/data/IV-Calculator-v1.9.6-Build-7-Test.zip; verified and linked; receipt pending |
+| 8 candidate | `168490fa2a7bb45d407c55f15f79ed9b22f48922` | `01c4789f59dc3bf2cbf90f7837ce575aab575b7b` | IV-Calculator-v1.9.6-Build-8.zip | 36 / 423052 | `45daf377cc7a842fc8ab032740af4796b523f3c2ea6cc3ec5a1cfeb53df1869a` | /mnt/data/IV-Calculator-v1.9.6-Build-8.zip; verified and linked; receipt pending |
+
+Main, B7 and B8 branch heads verified unchanged. B6 prior public archive complete; no duplicate download. 67/67 B7 technical, 2/2 practical and 63/63 candidate controls accepted. Actual installed-device forced hotfix installation remains untested. Backup & Restore practical status unchanged. No publication or app changes. B15 remains 5/10. Separate explicit public approval and ZIP receipt pending.
+
