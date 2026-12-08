@@ -2017,6 +2017,17 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
       "description": "Live checks covered a new announcement, unread marking, an important revision and the Ended state. Temporary test messages were removed and the approved application tree restored."
+    },
+    {
+      "id": "test-1.9.5-1",
+      "category": "test-build",
+      "title": "Beyond the Calculator",
+      "version": "1.9.5",
+      "build": 1,
+      "date": "2026-12-08T19:02:16Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/e8034a7eb0e80e77de90d0b0cd7902714b3c4342",
+      "description": "Prepared an isolated preview with an animated splash screen, refined History capacity controls in the Quick Tour and the Development Timeline. Practical testing is pending; not a public release."
     }
   ]
 }
