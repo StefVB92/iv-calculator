@@ -851,7 +851,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46179313970",
       "description": "Introduced System, Light and Dark appearance choices in Settings. The public Pages workflow completed successfully.",
-      "commit": "3894e35668f4c7ea3202620c5cf31139253ed598"
+      "commit": "3894e35668f4c7ea3202620c5cf31139253ed598",
+      "whatsNew": {
+        "title": "Choose your side.",
+        "intro": "Team Light, Team Dark, or just going with the system? You can now choose your preferred appearance in Settings. Even Umbreon and Espeon can finally agree on something.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/3894e35668f4c7ea3202620c5cf31139253ed598/index.html"
+      }
     },
     {
       "id": "commit-c0ae85d1d3da4f10ce19003b055a7453a5eda06d",
@@ -897,7 +903,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46198704266",
       "description": "Added Pokémon and form search, PvP IV rankings, checking your own IVs and optional Rank 1 Detection directly from the calculator. The public Pages workflow completed successfully.",
-      "commit": "81d98433d046f84d9fc7b3f43844f0c450a91bdf"
+      "commit": "81d98433d046f84d9fc7b3f43844f0c450a91bdf",
+      "whatsNew": {
+        "title": "A perfect match?",
+        "intro": "Ready for your next battle? Meet the PvP Assistant: search Pokémon and forms, compare IV rankings across leagues, check your own IVs, and optionally discover Rank 1 PvP matches right from the calculator. Your favourite calculator is still just a tap away.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/81d98433d046f84d9fc7b3f43844f0c450a91bdf/index.html"
+      }
     },
     {
       "id": "release-1.6.0-b2",
@@ -1038,7 +1050,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46205216158",
       "description": "Added perfect catch CP, weather boost and type effectiveness for raids, including special forms. The assistants can receive Pokémon data updates independently of app releases. The public Pages workflow completed successfully.",
-      "commit": "42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45"
+      "commit": "42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
+      "whatsNew": {
+        "title": "Ready to raid?",
+        "intro": "Meet the Raid Assistant! Find perfect catch CPs, weather boosts, weaknesses and resistances for Pokémon, including Mega, Primal and Shadow forms. Both Assistants can now receive independent Pokémon database updates, so your next raid won't have to wait for an app update. You're in control: choose automatic or manual database updates.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45/index.html"
+      }
     },
     {
       "id": "xp-initial",
@@ -1081,7 +1099,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46271485926",
       "description": "Introduced an XP and level-up planning assistant, minimum raid catch CP, simpler navigation and one automatic-update setting. The public Pages workflow completed successfully.",
-      "commit": "5989459aef218066fd5712f342d34f7fa4e5c24e"
+      "commit": "5989459aef218066fd5712f342d34f7fa4e5c24e",
+      "whatsNew": {
+        "title": "Level up your game!",
+        "intro": "Plan your next level with the new Level Up Calculator (BETA), from XP rewards to level-up tasks. Enjoy minimum raid catch CP, smoother navigation and one setting for all automatic updates.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/5989459aef218066fd5712f342d34f7fa4e5c24e/index.html"
+      }
     },
     {
       "id": "commit-21de8d356c13e2b91a4d8c6e2236d1d2c318292c",
@@ -1127,7 +1151,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46285151595",
       "description": "Introduced the option to install updates automatically when returning to the app, while preserving manual and prompted choices. The public Pages workflow completed successfully.",
-      "commit": "0dbf93402de435c9326be18e5a33c37371b160c7"
+      "commit": "0dbf93402de435c9326be18e5a33c37371b160c7",
+      "whatsNew": {
+        "title": "Updates on your terms",
+        "intro": "Choose whether app updates install automatically when you return. Enable Do not prompt under Automatic update checks in Settings, or keep installing app updates manually. Your version and build display is now synchronized.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/0dbf93402de435c9326be18e5a33c37371b160c7/index.html"
+      }
     },
     {
       "id": "commit-da31b55c80c76d34906534520b9b71e6800f6735",
@@ -1150,7 +1180,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46288610829",
       "description": "Introduced automatic, prompted and manual update modes and a version-specific Skip option. Users can still update manually. The public Pages workflow completed successfully.",
-      "commit": "da31b55c80c76d34906534520b9b71e6800f6735"
+      "commit": "da31b55c80c76d34906534520b9b71e6800f6735",
+      "whatsNew": {
+        "title": "Your updates, your choice",
+        "intro": "Choose automatic, prompted or manual updates from the start. Not ready for a new version? Tap Skip and update whenever you like in Settings.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/da31b55c80c76d34906534520b9b71e6800f6735/index.html"
+      }
     },
     {
       "id": "commit-7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
@@ -1173,7 +1209,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46297544629",
       "description": "Kept the update button out of sight in silent mode and improved update checks on return. The public Pages workflow completed successfully.",
-      "commit": "7e2be1a75ee3935d016b73cf1e384fc589e8f9cf"
+      "commit": "7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
+      "whatsNew": {
+        "title": "Quietly up to date",
+        "intro": "Automatic app updates now keep the update button out of sight when Do not prompt is enabled. Returning to the app handles available updates more reliably, while manual and prompted updates stay in your hands.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/7e2be1a75ee3935d016b73cf1e384fc589e8f9cf/index.html"
+      }
     },
     {
       "id": "live-verification-1.8.4",
@@ -1284,7 +1326,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46316062158",
       "description": "Refined app text and Settings descriptions, with dedicated Help pages for the Raid Assistant and Level Up Calculator. The public Pages workflow completed successfully.",
-      "commit": "b55d485b926619af2c4916bdc4e71ab3ee29e89e"
+      "commit": "b55d485b926619af2c4916bdc4e71ab3ee29e89e",
+      "whatsNew": {
+        "title": "A little less confusion!",
+        "intro": "We’ve given our instructions, settings descriptions and Help section a little polish. The Raid Assistant and Level Up Calculator now have their own help pages. Even a Psyduck should feel right at home.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/b55d485b926619af2c4916bdc4e71ab3ee29e89e/index.html"
+      }
     },
     {
       "id": "commit-dc0879883fa012f4f03aa6dc1f921cfa358d3d53",
