@@ -2194,6 +2194,24 @@
       "dateType": "documented-build-preparation",
       "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.6-production",
       "description": "Prepared the clean production candidate from the accepted phase A and phase B builds. The public release remains subject to archive verification and explicit publication approval."
+    },
+    {
+      "id": "release-1.9.6",
+      "category": "release",
+      "title": "Beyond the Calculator: Refinements",
+      "version": "1.9.6",
+      "build": 6,
+      "date": "2026-12-08T23:18:25Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/48185268266",
+      "description": "Improved the Development Timeline with a cleaner layout and a single GitHub link. The Update Log now keeps the ten most recent entries available offline, with older updates accessible online through Read more. Includes additional visual refinements and minor bug fixes. The public Pages workflow completed successfully.",
+      "commit": "138784a1045626877820a7e20940b4cac6b1df81",
+      "whatsNew": {
+        "title": "Beyond the Calculator: Refinements",
+        "intro": "A cleaner Update Log, a more streamlined Development Timeline and a few refinements behind the scenes. The little things make a difference. And there's still more to discover…",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/138784a1045626877820a7e20940b4cac6b1df81/index.html"
+      }
     }
   ]
 }
