@@ -2171,6 +2171,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/62f41bb716a4842b9c67c899181175f5d5758879",
       "commit": "62f41bb716a4842b9c67c899181175f5d5758879",
       "description": "Phase A accepted. Continued the interface refinements in phase B; targeted technical checks completed, practical validation pending."
+    },
+    {
+      "id": "test-1.9.6-5",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 5",
+      "version": "1.9.6",
+      "build": 5,
+      "date": "2026-12-08T22:59:33Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/2d056a8d186d8e9b94b9af55966cbef2ef882f01",
+      "commit": "2d056a8d186d8e9b94b9af55966cbef2ef882f01",
+      "description": "Targeted interface correction following phase B practical validation; previous successful checks retained."
     }
   ]
 }
