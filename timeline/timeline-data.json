@@ -2123,6 +2123,77 @@
         "kind": "original",
         "source": "https://github.com/StefVB92/iv-calculator/blob/e945bab539d4e3b09b1c1c90e38d5c39ca719c59/index.html"
       }
+    },
+    {
+      "id": "test-1.9.6-1",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 1",
+      "version": "1.9.6",
+      "build": 1,
+      "date": "2026-12-08T22:21:03Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/27fea2460cd4998691864c357d444bfb331290f5",
+      "commit": "27fea2460cd4998691864c357d444bfb331290f5",
+      "description": "Prepared phase A of the refinements on a separate test branch. Simplified the Development Timeline to one repository link and limited the offline Update Log to the ten most recent entries, with older notes loaded online on demand. Public release and practical acceptance are pending."
+    },
+    {
+      "id": "test-1.9.6-2",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 2",
+      "version": "1.9.6",
+      "build": 2,
+      "date": "2026-12-08T22:34:07Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/3ac9352acde4c379e4b7df73dbe0752607f16ace",
+      "commit": "3ac9352acde4c379e4b7df73dbe0752607f16ace",
+      "description": "Phase A practical tests passed 5/5 on Build 1. Removed the redundant lower divider and spacing beneath the timeline release message card. Visual confirmation pending."
+    },
+    {
+      "id": "test-1.9.6-3",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 3",
+      "version": "1.9.6",
+      "build": 3,
+      "date": "2026-12-08T22:38:28Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/b0767d0b53f13f3101bdc12bda21e8e645888ab6",
+      "commit": "b0767d0b53f13f3101bdc12bda21e8e645888ab6",
+      "description": "Reduced bottom spacing in the collapsed timeline release message detail. Existing functional tests remain accepted; visual confirmation pending."
+    },
+    {
+      "id": "test-1.9.6-4",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 4",
+      "version": "1.9.6",
+      "build": 4,
+      "date": "2026-12-08T22:49:36Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/62f41bb716a4842b9c67c899181175f5d5758879",
+      "commit": "62f41bb716a4842b9c67c899181175f5d5758879",
+      "description": "Phase A accepted. Continued the interface refinements in phase B; targeted technical checks completed, practical validation pending."
+    },
+    {
+      "id": "test-1.9.6-5",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 5",
+      "version": "1.9.6",
+      "build": 5,
+      "date": "2026-12-08T22:59:33Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/2d056a8d186d8e9b94b9af55966cbef2ef882f01",
+      "commit": "2d056a8d186d8e9b94b9af55966cbef2ef882f01",
+      "description": "Targeted interface correction following phase B practical validation; previous successful checks retained."
+    },
+    {
+      "id": "candidate-1.9.6-6",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 6 production candidate",
+      "version": "1.9.6",
+      "build": 6,
+      "date": "2026-12-08T23:06:29Z",
+      "dateType": "documented-build-preparation",
+      "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.6-production",
+      "description": "Prepared the clean production candidate from the accepted phase A and phase B builds. The public release remains subject to archive verification and explicit publication approval."
     }
   ]
 }
