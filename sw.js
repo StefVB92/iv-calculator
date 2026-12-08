@@ -1,6 +1,6 @@
 // Release protocol: VERSION and BUILD match index.html. Only the explicit retired-test migration can change a selected version without approval.
-const VERSION='1.9.4';
-const BUILD=2;
+const VERSION='1.9.5';
+const BUILD=8;
 const FORCED=false;
 const RETIRED_TEST_RELEASES=new Set(['1.8.4','1.8.5','1.8.6','1.8.7']);
 const RELEASE_GENERATION=1;
@@ -300,6 +300,11 @@ async function serveSelectedAsset(request){
  return fetch(request);
 }
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
+ // I13: the timeline is independently updated online content, never a pinned app asset.
+ const timelinePath=new URL('timeline/',ROOT).pathname;
+ if(u.pathname===timelinePath.slice(0,-1)||u.pathname.startsWith(timelinePath)){
+   e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>new Response('The development timeline requires an internet connection.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}})));return
+ }
  if(u.pathname===new URL('service-announcements.json',ROOT).pathname){e.respondWith(fetch(e.request,{cache:'no-store'}));return}
  const navigation=e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname;
  if(navigation){e.respondWith(serveSelectedNavigation());return}

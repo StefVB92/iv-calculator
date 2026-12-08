@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Development Timeline — IV Calculator</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#20242a;--muted:#69717e;--line:#dce1e8;--panel:#f5f7fa;--blue:#226fce;--soft:#eaf2fe}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17191d;--fg:#edf0f4;--muted:#aeb6c3;--line:#363d47;--panel:#22262c;--blue:#76adf4;--soft:#24374f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17191d;--fg:#edf0f4;--muted:#aeb6c3;--line:#363d47;--panel:#22262c;--blue:#76adf4;--soft:#24374f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,sans-serif}button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:7px 11px;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button[aria-pressed=true]{border-color:var(--blue);background:var(--soft);font-weight:650}button:disabled{opacity:.5;cursor:default}a{color:var(--blue)}main{max-width:1120px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;color:var(--muted)}h1{font-size:24px;line-height:1.15;margin:6px 0}h2{font-size:16px;margin:0 0 8px}p{margin:7px 0}.muted{color:var(--muted)}.summary{margin:14px 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;background:var(--panel)}.summary div{padding:10px 12px}.summary div+div{border-left:1px solid var(--line)}.summary strong{font-size:21px;display:block}.summary small{color:var(--muted)}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.group{display:flex;gap:5px;align-items:center}.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.filter{display:flex;gap:6px;align-items:center;font-size:12px;min-height:32px;padding:5px 8px}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--cat)}.filter[aria-pressed=false]{opacity:.5}.panel{border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelHead{padding:10px 12px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}#scroller{overflow:auto;height:370px;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-color:var(--muted) var(--panel);background:var(--panel)}#track{display:flex;min-width:100%;width:max-content;align-items:stretch;min-height:100%}.day{flex:0 0 var(--dayWidth);width:var(--dayWidth);border-right:1px solid var(--line);padding:0 9px 16px;position:relative}.dayHead{position:sticky;top:0;background:var(--panel);z-index:2;padding:10px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:650}.axis{height:3px;background:var(--blue);position:relative;margin:0 -9px 9px}.axis::before{content:'';position:absolute;left:13px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--blue)}.events{border-left:2px solid var(--line);margin-left:5px;padding:0 0 0 9px;display:grid;gap:7px}.event{min-width:0;position:relative;display:block;text-align:left;width:100%;height:68px;padding:6px 7px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--cat);border-radius:6px;overflow:hidden}.event::before{content:'';position:absolute;left:-12px;top:19px;background:var(--cat);width:8px;height:8px;border-radius:50%}.event .meta{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.event .name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;font-weight:650;line-height:1.3;margin-top:3px}.event.release{border:2px solid var(--cat);border-left-width:4px}.event[aria-current=true]{outline:2px solid var(--blue);outline-offset:-2px;background:var(--soft)}#details{padding:14px;border:1px solid var(--line);border-radius:10px;margin-top:14px;min-height:100px}#detailMeta{font-size:12px;color:var(--muted)}#list{max-height:420px;overflow:auto;padding:5px 12px}.listItem{width:100%;text-align:left;display:flex;align-items:center;gap:10px;background:var(--bg);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px}.listItem strong,.listItem small{display:block}.listItem small{color:var(--muted);font-size:11px}.listItem[aria-current=true]{background:var(--soft)}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;white-space:nowrap}.notice{padding:12px;border:1px dashed var(--line);border-radius:8px;margin-top:12px}#status{padding:12px 0;color:var(--muted)}[hidden]{display:none!important}@media(max-width:500px){h1{font-size:21px}.summary div{padding:8px}.summary strong{font-size:18px}.summary small{font-size:10px}.panelHead{font-size:11px}#scroller{height:350px}.filters{gap:4px}.filter{font-size:11px;padding:4px 6px}.top select{max-width:100px}}@media(orientation:landscape) and (max-height:500px){#scroller{height:230px}}
+
+/* Native horizontal motion stays independent of each day's vertical event list. */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#zoomGroup{flex-shrink:0;touch-action:manipulation}
+#minus,#plus{width:38px;padding-inline:0;flex:0 0 38px}
+#zoom{width:68px;padding-inline:0;flex:0 0 68px;font-variant-numeric:tabular-nums}
+#scroller{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;overflow-anchor:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+#track{height:100%;min-height:0}
+.day{display:flex;flex-direction:column;min-width:0;height:100%;padding-bottom:8px}
+.dayHead{position:static;flex:0 0 44px;display:flex;flex-direction:column;justify-content:center;white-space:normal;overflow:hidden;padding:5px 0;line-height:1.2}
+.dayHead .rangeEnd{font-size:11px;color:var(--muted);font-weight:500}
+.axis{flex:0 0 3px}
+.events{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start;overscroll-behavior-y:contain;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:thin;padding-right:2px}
+.event{touch-action:manipulation}
+.day.empty .axis{background:var(--line)}
+.day.empty .axis::before{background:var(--muted)}
+.emptyText{color:var(--muted);font-size:11px;line-height:1.4;margin:12px 0;text-align:center;padding:8px 3px;border:1px dashed var(--line);border-radius:6px}
+.themeControl{display:flex;flex-direction:column;gap:3px;flex-shrink:0}.themeControl label{font-size:11px;color:var(--muted);font-weight:600}.themeControl select{width:100%;min-width:92px}
+#releaseMessage{margin:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#releaseMessage summary{min-height:44px;padding:12px 4px;cursor:pointer;font-weight:650;color:var(--blue);touch-action:manipulation}
+#releaseMessage summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#releaseMessageCard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 12px;overflow-wrap:anywhere}
+#releaseMessageTitle{font-size:18px;line-height:1.3;margin:0 0 9px}
+#releaseMessageNote{font-size:12px;margin:0 0 10px}
+#releaseMessageBullets{padding-inline-start:22px;margin:10px 0}
+#releaseMessageBullets li+li{margin-top:5px}
+#releaseMessageOutro{font-weight:700}
+#releaseMessageSource{display:inline-block;font-size:12px;margin-top:8px}
+#developmentStats{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px}
+#developmentStats h2{margin:0 0 4px}
+#developmentStatsIntro{margin:0 0 16px;font-size:12px}
+#developmentStatsBars{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.statsRow{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr) 3ch;align-items:center;gap:8px;font-size:13px;line-height:1.35}
+.statsTrack{height:10px;background:var(--panel);border-radius:999px;overflow:hidden}
+.statsFill{height:100%;border-radius:999px}
+.statsNumber{text-align:right;font-variant-numeric:tabular-nums}
+.statsFootnote{margin:14px 0 0;font-size:11px}
+@media(min-width:650px){.statsRow{grid-template-columns:175px minmax(0,1fr) 4ch}}
+html[data-embedded=true] main{padding-top:12px}
+html[data-embedded=true] .brand,html[data-embedded=true] .top h1{display:none}
+html[data-embedded=true] .top{justify-content:flex-end}
+</style></head><body><main>
+<header class="top"><div><div class="brand">IV Calculator by StefVB</div><h1>Development Timeline</h1></div><div class="themeControl"><label for="theme">Appearance</label><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></header>
+<p class="muted">From the first calculation to the latest release.</p>
+<div class="summary"><div><strong id="eventCount">—</strong><small>Milestones</small></div><div><strong id="releaseCount">—</strong><small>Public releases</small></div><div><strong id="firstDay">—</strong><small>Development started</small></div></div>
+<div class="controls"><div class="group" aria-label="View"><button id="graphBtn" aria-pressed="true">Timeline</button><button id="listBtn" aria-pressed="false">List</button></div><div class="group" id="zoomGroup" aria-label="Timeline zoom"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<div id="filters" class="filters" aria-label="Filter milestones"></div>
+<div id="status" role="status" aria-live="polite">Loading development history…</div>
+<section class="panel" id="graph" hidden><div class="panelHead"><span id="shown"></span><span>Scroll to explore · Tap for details</span></div><div id="scroller" tabindex="0" aria-label="Scrollable timeline"><div id="track"></div></div></section>
+<section class="panel" id="list" hidden aria-label="Chronological milestones"></section>
+<section id="details" aria-live="polite" hidden><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailText"></p><details id="releaseMessage" hidden><summary id="releaseMessageLabel">What's New</summary><article id="releaseMessageCard"><p id="releaseMessageNote" class="muted" hidden></p><h3 id="releaseMessageTitle"></h3><p id="releaseMessageIntro"></p><ul id="releaseMessageBullets" hidden></ul><p id="releaseMessageOutro" hidden></p><a id="releaseMessageSource" target="_blank" rel="noopener noreferrer">Original release message source</a></article></details><a id="detailSource" target="_blank" rel="noopener noreferrer">Source on GitHub</a></section>
+<section id="developmentStats" aria-labelledby="developmentStatsTitle" hidden><h2 id="developmentStatsTitle">Development statistics</h2><p id="developmentStatsIntro" class="muted"></p><ul id="developmentStatsBars" aria-label="Milestones by category"></ul><p class="muted statsFootnote">All recorded milestones, regardless of the selected filters.</p></section>
+<p id="coverage" class="notice muted" hidden></p><button id="retry" hidden>Try again</button>
+</main><script>
+(()=>{'use strict';
+const categories=Object.freeze([['release','Public releases','#219653'],['feature','New features','#4388d6'],['fix','Bug fixes','#e58b2a'],['database','Database updates','#169d9f'],['test-build','Test builds','#9565cf'],['audit','Audits','#c69b31'],['decision','Project decisions','#8b929c']]);
+const lookup=Object.fromEntries(categories.map(([key,label,color])=>[key,{label,color}]));const $=id=>document.getElementById(id);const all=new Set(categories.map(x=>x[0]));let events=[],active=new Set(all),selected=null,mode='graph',scale=1,dayKeys=[];
+// The parent app owns navigation. The embedded view only sends readiness status.
+const embedParams=new URLSearchParams(location.search);
+const embedToken=embedParams.get('session')||'';
+const embedded=window.parent!==window&&embedParams.get('embed')==='1'&&/^[a-z0-9-]{1,100}$/i.test(embedToken);
+function setTimelineTheme(t){
+ if(!['system','light','dark'].includes(t))return;
+ $('theme').value=t;
+ if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t
+}
+function tellParent(state){
+ if(embedded)window.parent.postMessage({type:'iv-timeline-status',session:embedToken,state},location.origin)
+}
+if(embedded){
+ document.documentElement.dataset.embedded='true';
+ setTimelineTheme(embedParams.get('theme')||'system');
+ window.addEventListener('message',e=>{
+  if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='iv-timeline-theme'||e.data.session!==embedToken)return;
+  setTimelineTheme(e.data.theme)
+ })
+}
+const dayFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit'});
+const dateFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',day:'numeric',month:'short',year:'numeric'});
+const timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const minuteFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit',hour12:false});
+const zoneFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',timeZoneName:'short'});
+function dayOf(e){if(/^\d{4}-\d{2}-\d{2}$/.test(e.date))return e.date;const p=Object.fromEntries(dayFmt.formatToParts(new Date(e.date)).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
+function niceDay(d){return dateFmt.format(new Date(d+'T12:00:00Z'))}
+function version(e){return (e.version?'v'+e.version:'')+(e.build?' · Build '+e.build:'')}
+function timeLabel(e){if(!/T/.test(e.date))return niceDay(dayOf(e))+' · time not recorded';const d=new Date(e.date),zone=zoneFmt.formatToParts(d).find(p=>p.type==='timeZoneName')?.value||'Brussels time';return niceDay(dayOf(e))+' · '+(e.dateType==='documented-build-time'?minuteFmt:timeFmt).format(d)+' '+zone}
+function dateLabel(e){return ({'git-commit':'Git commit','documented-pages-deployment':'Pages deployment completed','documented-publication-day':'Publication to main','documented-state-day':'Confirmed database state','documented-build-time':'Documented build time','documented-day':'Documented milestone'})[e.dateType]||'Recorded milestone'}
+function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+function safeURL(s){try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='github.com'&&u.pathname.startsWith('/StefVB92/iv-calculator/')?u.href:null}catch{return null}}
+function validate(data){if(!data||data.schema!==1||!Array.isArray(data.events)||data.events.length>5000)throw Error('Invalid timeline');const ids=new Set();for(const e of data.events){if(!e||typeof e.id!=='string'||ids.has(e.id)||typeof e.title!=='string'||!Object.hasOwn(lookup,e.category)||typeof e.date!=='string'||!Number.isFinite(Date.parse(e.date))||!safeURL(e.source))throw Error('Invalid milestone');ids.add(e.id)}return data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id))}
+function getDevelopmentStats(allEvents){
+ const counts=Object.fromEntries(categories.map(([key])=>[key,0]));
+ for(const e of allEvents)if(Object.hasOwn(counts,e.category))counts[e.category]++;
+ const max=Math.max(1,...Object.values(counts));
+ return categories.map(([key,label,color])=>({key,label,color,count:counts[key],width:100*counts[key]/max}))
+}
+function drawDevelopmentStats(){
+ const rows=getDevelopmentStats(events);
+ $('developmentStatsIntro').textContent=events.length+' recorded milestones across '+categories.length+' categories';
+ const items=rows.map(({label,color,count,width})=>{
+  const row=create('li','statsRow'),name=create('span','statsLabel',label),track=create('div','statsTrack'),fill=create('div','statsFill'),number=create('span','statsNumber',String(count));
+  track.setAttribute('aria-hidden','true');
+  fill.style.backgroundColor=color;fill.style.width=width+'%';
+  track.append(fill);row.append(name,track,number);return row
+ });
+ $('developmentStatsBars').replaceChildren(...items);$('developmentStats').hidden=false
+}
+function drawFilters(){const box=$('filters');box.replaceChildren();for(const [key,label,color] of categories){const b=create('button','filter');b.type='button';b.setAttribute('aria-pressed',String(active.has(key)));b.style.setProperty('--cat',color);b.append(create('span','swatch'),document.createTextNode(label));b.onclick=()=>{active.has(key)?active.delete(key):active.add(key);b.setAttribute('aria-pressed',String(active.has(key)));render()};box.append(b)}const reset=create('button','filter','All');reset.onclick=()=>{active=new Set(all);drawFilters();render()};box.append(reset)}
+function eventButton(e,list){const b=create('button',list?'listItem':'event '+e.category);b.type='button';b.dataset.event=e.id;b.style.setProperty('--cat',lookup[e.category].color);b.setAttribute('aria-current',String(selected===e.id));b.setAttribute('aria-label',e.title+', '+version(e)+', '+timeLabel(e));if(list){const sw=create('span','swatch'),body=create('span');body.append(create('strong','',e.title),create('small','',[version(e),timeLabel(e),lookup[e.category].label].filter(Boolean).join(' · ')));b.append(sw,body)}else{b.append(create('span','meta',[version(e),/T/.test(e.date)?timeFmt.format(new Date(e.date)).slice(0,5):''].filter(Boolean).join(' · ')||lookup[e.category].label),create('span','name',e.title))}b.onclick=()=>select(e);return b}
+function validReleaseMessage(e){
+ const w=e.whatsNew;
+ return e.category==='release'&&w&&['original','retrospective','later-archive'].includes(w.kind)&&typeof w.title==='string'&&typeof w.intro==='string'&&(!w.bullets||(Array.isArray(w.bullets)&&w.bullets.every(x=>typeof x==='string')))&&(!w.outro||typeof w.outro==='string')&&safeURL(w.source)?w:null
+}
+function showReleaseMessage(e,changed){
+ const box=$('releaseMessage'),w=validReleaseMessage(e);
+ if(changed||!w)box.open=false;
+ box.hidden=!w;
+ if(!w){$('releaseMessageTitle').textContent='';$('releaseMessageIntro').textContent='';$('releaseMessageBullets').replaceChildren();$('releaseMessageBullets').hidden=true;$('releaseMessageOutro').textContent='';$('releaseMessageOutro').hidden=true;$('releaseMessageNote').textContent='';$('releaseMessageNote').hidden=true;$('releaseMessageSource').removeAttribute('href');return}
+ const retro=w.kind==='retrospective',later=w.kind==='later-archive';
+ $('releaseMessageLabel').textContent=retro?'Historical release note':"What's New";
+ $('releaseMessageNote').textContent=retro?"This note was added retrospectively when What's New was introduced in v1.4.6.":later?'Archived wording from a later app version.':'';
+ $('releaseMessageNote').hidden=!retro&&!later;
+ $('releaseMessageTitle').textContent=w.title;
+ $('releaseMessageIntro').textContent=w.intro;
+ $('releaseMessageBullets').replaceChildren(...(w.bullets||[]).map(line=>create('li','',line)));
+ $('releaseMessageBullets').hidden=!(w.bullets||[]).length;
+ $('releaseMessageOutro').textContent=w.outro||'';
+ $('releaseMessageOutro').hidden=!w.outro;
+ $('releaseMessageSource').textContent=retro?'Historical note source':'Original release message source';
+ $('releaseMessageSource').href=safeURL(w.source);
+}
+function select(e){const changed=selected!==e.id;selected=e.id;$('details').hidden=false;$('detailTitle').textContent=e.title;$('detailMeta').textContent=[version(e),lookup[e.category].label,timeLabel(e),dateLabel(e)].filter(Boolean).join(' · ');$('detailText').textContent=e.description||'Recorded in Git history. A commit timestamp does not establish a public release.';$('detailSource').href=safeURL(e.source);showReleaseMessage(e,changed);for(const n of document.querySelectorAll('[data-event]'))n.setAttribute('aria-current',String(n.dataset.event===selected))}
+function daysBetween(first,last){let out=[],d=new Date(first+'T00:00:00Z');while(d.toISOString().slice(0,10)<=last&&out.length<5000){out.push(d.toISOString().slice(0,10));d.setUTCDate(d.getUTCDate()+1)}return out}
+// Empty date ranges are based on the complete dataset, not the current filters.
+function groupDays(days,allEvents){
+ const occupied=new Set(allEvents.map(dayOf)),groups=[];
+ for(const day of days){
+  if(occupied.has(day)){groups.push({start:day,end:day,empty:false,count:1});continue}
+  const prev=groups.at(-1);
+  if(prev?.empty){prev.end=day;prev.count++}else groups.push({start:day,end:day,empty:true,count:1})
+ }
+ return groups;
+}
+function render(){
+ const filtered=events.filter(e=>active.has(e.category));$('shown').textContent=filtered.length+' of '+events.length+' milestones';
+ const track=$('track'),list=$('list'),sc=$('scroller'),old=sc.scrollLeft;
+ const oldVertical=new Map(Array.from(track.querySelectorAll('.day'),col=>[col.dataset.day,col.querySelector('.events')?.scrollTop||0]));
+ const graphFragment=document.createDocumentFragment(),listFragment=document.createDocumentFragment();
+ track.style.setProperty('--dayWidth',Math.round(174*scale)+'px');
+ const grouped=new Map(dayKeys.map(day=>[day,[]]));for(const e of filtered)grouped.get(dayOf(e))?.push(e);
+ for(const group of groupDays(dayKeys,events)){
+  const col=create('div','day'+(group.empty?' empty':'')),heading=create('div','dayHead'),axis=create('div','axis');
+  col.dataset.day=group.start;
+  heading.append(create('span','',niceDay(group.start)));
+  if(group.end!==group.start)heading.append(create('span','rangeEnd','– '+niceDay(group.end)));
+  col.append(heading,axis);
+  if(group.empty){col.append(create('p','emptyText','No recorded events · '+group.count+(group.count===1?' day':' days')))}
+  else{
+   const items=create('div','events');items.setAttribute('aria-label','Events on '+niceDay(group.start));
+   for(const e of grouped.get(group.start)||[])items.append(eventButton(e,false));
+   if(!items.childElementCount)items.append(create('p','emptyText','No matching events'));
+   col.append(items)
+  }
+  graphFragment.append(col)
+ }
+ for(const e of filtered.slice().reverse())listFragment.append(eventButton(e,true));
+ if(!filtered.length)listFragment.append(create('p','muted','No milestones match these filters.'));
+ track.replaceChildren(graphFragment);list.replaceChildren(listFragment);
+ for(const col of track.querySelectorAll('.day')){const items=col.querySelector('.events');if(items)items.scrollTop=oldVertical.get(col.dataset.day)||0}
+ if(!filtered.length){$('details').hidden=true;selected=null}
+ else if(!filtered.some(e=>e.id===selected)){select(filtered.at(-1))}
+ else select(filtered.find(e=>e.id===selected));
+ sc.scrollLeft=old;
+}
+function zoomTo(n){
+ const sc=$('scroller'),oldWidth=Math.round(174*scale),center=sc.scrollLeft+sc.clientWidth/2;
+ const next=Math.max(.65,Math.min(2.5,n));if(next===scale)return;
+ scale=next;const newWidth=Math.round(174*scale);
+ $('zoom').textContent=Math.round(scale*100)+'%';$('minus').disabled=scale<=.65;$('plus').disabled=scale>=2.5;
+ $('track').style.setProperty('--dayWidth',newWidth+'px');
+ sc.scrollLeft=Math.max(0,center*newWidth/oldWidth-sc.clientWidth/2)
+}
+function view(m){mode=m;$('graph').hidden=m!=='graph';$('list').hidden=m!=='list';$('zoomGroup').hidden=m!=='graph';$('graphBtn').setAttribute('aria-pressed',String(m==='graph'));$('listBtn').setAttribute('aria-pressed',String(m==='list'))}
+$('graphBtn').onclick=()=>view('graph');$('listBtn').onclick=()=>view('list');$('minus').onclick=()=>zoomTo(scale-.25);$('plus').onclick=()=>zoomTo(scale+.25);$('zoom').onclick=()=>zoomTo(1);$('theme').onchange=()=>setTimelineTheme($('theme').value);$('retry').onclick=load;
+async function load(){$('status').hidden=false;$('status').textContent='Loading development history…';$('retry').hidden=true;try{const res=await fetch('./timeline-data.json',{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Network response');const data=await res.json();events=validate(data);if(!events.length)throw Error('Empty timeline');dayKeys=daysBetween(dayOf(events[0]),dayOf(events.at(-1)));if(dayKeys.length===5000)throw Error('Timeline range');$('eventCount').textContent=events.length;$('releaseCount').textContent=events.filter(e=>e.category==='release').length;$('firstDay').textContent=niceDay(dayKeys[0]).replace(/ \d{4}$/,'');$('coverage').textContent='Preview · Selected development milestones, not an exhaustive Git log. Commit times and documented build times are distinct from public release times. Day-only records have no assumed time. Public releases include published hotfix builds.';$('coverage').hidden=false;drawDevelopmentStats();drawFilters();render();view(mode);$('status').hidden=true;$('scroller').scrollLeft=$('scroller').scrollWidth;tellParent('ready')}catch(e){$('graph').hidden=true;$('list').hidden=true;$('details').hidden=true;$('developmentStats').hidden=true;$('status').textContent='The development timeline is unavailable. An internet connection is required.';$('retry').hidden=false;tellParent('error')}}
+load();
+})();
+</script></body></html>
