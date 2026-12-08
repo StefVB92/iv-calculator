@@ -543,7 +543,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45711751412",
       "description": "Added build dates and times to release notes, making development history easier to follow. The public Pages workflow completed successfully.",
-      "commit": "a53153da54331d7802ad07358efe6ecceb9b4659"
+      "commit": "a53153da54331d7802ad07358efe6ecceb9b4659",
+      "whatsNew": {
+        "title": "Better late than never.",
+        "intro": "Our update log finally knows what time it is. Every release now has a build date and time. Even a Dialga would be impressed.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/a53153da54331d7802ad07358efe6ecceb9b4659/index.html"
+      }
     },
     {
       "id": "commit-2193aeadc14bf647050dabc4cb50a795c443d242",
@@ -564,7 +570,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45713240238",
       "description": "Reduced the space used by Output in landscape to leave more room for IV selection. The public Pages workflow completed successfully.",
-      "commit": "2193aeadc14bf647050dabc4cb50a795c443d242"
+      "commit": "2193aeadc14bf647050dabc4cb50a795c443d242",
+      "whatsNew": {
+        "title": "Big buttons, small changes.",
+        "intro": "Landscape mode went on a little diet. The output takes up less space, giving your fingers some extra room to pick those perfect IVs.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/2193aeadc14bf647050dabc4cb50a795c443d242/index.html"
+      }
     },
     {
       "id": "commit-00f6cb0ddc435e427dce61c0dde22cee36380012",
@@ -585,7 +597,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45713988542",
       "description": "Moved copy confirmation beneath the IV result in landscape for better alignment. The public Pages workflow completed successfully.",
-      "commit": "00f6cb0ddc435e427dce61c0dde22cee36380012"
+      "commit": "00f6cb0ddc435e427dce61c0dde22cee36380012",
+      "whatsNew": {
+        "title": "Copy that!",
+        "intro": "The copied message has found its rightful place beneath your IV result in landscape. Even the little things deserve a perfect alignment.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/00f6cb0ddc435e427dce61c0dde22cee36380012/index.html"
+      }
     },
     {
       "id": "commit-fb694a10684bca865d20bce831bafb934c6d6002",
@@ -606,7 +624,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45715504873",
       "description": "Moved Reset into Output in both orientations so clearing the current calculation is always close at hand. The public Pages workflow completed successfully.",
-      "commit": "fb694a10684bca865d20bce831bafb934c6d6002"
+      "commit": "fb694a10684bca865d20bce831bafb934c6d6002",
+      "whatsNew": {
+        "title": "A fresh start, closer at hand.",
+        "intro": "Reset has moved into the output box in both portrait and landscape. A clean slate is now just a tap away, and the logo gets a little more breathing room.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/fb694a10684bca865d20bce831bafb934c6d6002/index.html"
+      }
     },
     {
       "id": "commit-181408cac5aec5283e65b17c00c3b5acd2c78b1f",
@@ -647,7 +671,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46160274397",
       "description": "Aligned Output and Calculate & Copy in landscape and improved the positioning of Reset and footer controls. The public Pages workflow completed successfully.",
-      "commit": "fb94ad524f69929fa8e651411bf202263a8debdd"
+      "commit": "fb94ad524f69929fa8e651411bf202263a8debdd",
+      "whatsNew": {
+        "title": "A little more elbow room.",
+        "intro": "Landscape mode has straightened up. The output and copy button line up, Reset sits comfortably, and the links no longer cling to the bottom of the screen.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/fb94ad524f69929fa8e651411bf202263a8debdd/index.html"
+      }
     },
     {
       "id": "commit-9c91a59a2da679bacd1ccca365fe12adeb65fbe0",
@@ -678,7 +708,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46162393144",
       "description": "Added a sword for Attack, a shield for Defence and a heart for Health to make the three stats easier to recognize. The public Pages workflow completed successfully.",
-      "commit": "2f9aca4fdc3fc05b8930743f92104ed0eab34922"
+      "commit": "2f9aca4fdc3fc05b8930743f92104ed0eab34922",
+      "whatsNew": {
+        "title": "A little more character.",
+        "intro": "Attack got a sword, Defence got a shield, and Health got a heart. Same numbers, a little more personality. No Rare Candy required.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/2f9aca4fdc3fc05b8930743f92104ed0eab34922/index.html"
+      }
     },
     {
       "id": "commit-76f1d92bf9705e6218049f657dfddf6804450cd8",
@@ -711,7 +747,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46165371713",
       "description": "Improved update reliability, version-specific essential hotfixes and the build-number display in Settings. The public Pages workflow completed successfully.",
-      "commit": "a54ff1aa57d53c75ea606e00e98f63de9b1a4c3e"
+      "commit": "a54ff1aa57d53c75ea606e00e98f63de9b1a4c3e",
+      "whatsNew": {
+        "title": "No more hide and seek.",
+        "intro": "Updates are now more reliable, and essential hotfixes can apply automatically. We've also added a build number in Settings. Even our updates need a little appraisal sometimes.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/a54ff1aa57d53c75ea606e00e98f63de9b1a4c3e/index.html"
+      }
     },
     {
       "id": "commit-ed9c401346098170b094b06c0eb9fb00708ac3e9",
@@ -734,7 +776,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46174198187",
       "description": "Introduced issue reporting and suggestions through Help, giving users a direct way to provide feedback without an account. The public Pages workflow completed successfully.",
-      "commit": "058a12e43ae867b904c581a86b079fe0563a3d01"
+      "commit": "058a12e43ae867b904c581a86b079fe0563a3d01",
+      "whatsNew": {
+        "title": "Not every bug is a Pokémon.",
+        "intro": "Found something that doesn't work quite right? You can now report issues and share suggestions directly from the Help menu. No account, no hassle, just a little teamwork.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/058a12e43ae867b904c581a86b079fe0563a3d01/index.html"
+      }
     },
     {
       "id": "commit-d6357d543a15d269df49a0249872052ce5aefa15",
