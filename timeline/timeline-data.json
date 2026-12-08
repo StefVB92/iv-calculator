@@ -8,7 +8,7 @@
     "mainCommitsExamined": 95,
     "successfulPagesRunsExamined": 74,
     "earliestCommit": "2026-11-24T19:34:08Z",
-    "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log."
+    "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log. Release messages are archived verbatim from matching public sources; pre-1.4.6 versions contain retrospective notes from the first What's New implementation."
   },
   "events": [
     {
@@ -1353,7 +1353,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46423982520",
       "description": "Introduced Reset app to start setup again and clear saved app data while keeping the installed version and downloaded databases. The public Pages workflow completed successfully.",
-      "commit": "dc0879883fa012f4f03aa6dc1f921cfa358d3d53"
+      "commit": "dc0879883fa012f4f03aa6dc1f921cfa358d3d53",
+      "whatsNew": {
+        "title": "A fresh start",
+        "intro": "Use Reset app in Settings to clear your calculation history and start setup again. Your installed version and downloaded databases stay on your device.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/dc0879883fa012f4f03aa6dc1f921cfa358d3d53/index.html"
+      }
     },
     {
       "id": "commit-21b8483b60c986c5221c1aee35d5d67d57e00a7d",
@@ -1385,7 +1391,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46495228275",
       "description": "Added a skippable guided introduction, with replay through Help, resume after interruption and device-specific home screen tips. The public Pages workflow completed successfully.",
-      "commit": "c842ace8b1342fa2ebe35e5a45fba040c44bcfb0"
+      "commit": "c842ace8b1342fa2ebe35e5a45fba040c44bcfb0",
+      "whatsNew": {
+        "title": "Take a quick tour",
+        "intro": "Take a skippable tour on first launch, after a reset or from Help. Explore IV calculation, PvP, raids, XP, history and settings. Choose whether to enable Rank 1 Detection and see home screen tips for your device. The tour remembers your place if interrupted. This update offers the tour to returning users, including those who discover it in a later version. Reset confirmation now uses green for Cancel and red for Reset app. Touch focus rings have been removed and keyboard focus has a neutral indicator.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/c842ace8b1342fa2ebe35e5a45fba040c44bcfb0/index.html"
+      }
     },
     {
       "id": "commit-08487cb62952abb5eba3b876f2d75bfb4a2a5f11",
@@ -1419,7 +1431,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46518071681",
       "description": "Added service announcements independent of automatic app updates, with targeted recommendations and a log in Help. The public Pages workflow completed successfully.",
-      "commit": "9022cb4681b03e8f1c813e83cd965292b66a28e6"
+      "commit": "9022cb4681b03e8f1c813e83cd965292b66a28e6",
+      "whatsNew": {
+        "title": "A little heads-up",
+        "intro": "Added independent service announcements, including important platform- and version-specific update recommendations. Multiple reasons are grouped into a single recommendation. Read the Service Announcement Log in Help. Ignored update recommendations may return after 30 days if still relevant. Reset app clears announcement decisions.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/9022cb4681b03e8f1c813e83cd965292b66a28e6/index.html"
+      }
     },
     {
       "id": "commit-85bbde317154e9ef3026281230bdac85a24c0659",
@@ -1792,7 +1810,21 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47491735931",
       "description": "Completed the audit-driven quality update: safer History and Settings, recovery and database updates, better form search and Raid catch forms, XP validation, layout, accessibility and status messages. The public Pages workflow completed successfully.",
-      "commit": "67b91ac15e305bc7902eb908b122a5ff09bf3ebf"
+      "commit": "67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
+      "whatsNew": {
+        "title": "We did a biggie.",
+        "intro": "We've been under the hood, tightening bolts, tuning the engine and kicking a few gremlins out of the garage.",
+        "bullets": [
+          "Rock-solid History and Settings.",
+          "Smarter Raid and PvP Assistants.",
+          "A tuned-up Level Up Calculator.",
+          "Smoother updates and safer offline recovery.",
+          "A whole lot of little improvements."
+        ],
+        "outro": "Same ride. Bigger engine. Still no ads.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/67b91ac15e305bc7902eb908b122a5ff09bf3ebf/index.html"
+      }
     },
     {
       "id": "commit-8422be8a93d1975df72b1d0511827aae399d6829",
@@ -1815,7 +1847,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47558080473",
       "description": "Moved History onto the calculator, introduced selectable capacity, improved the Rank 1 badge and unified the Output layout. Saved data and older backups remain supported. The public Pages workflow completed successfully.",
-      "commit": "8422be8a93d1975df72b1d0511827aae399d6829"
+      "commit": "8422be8a93d1975df72b1d0511827aae399d6829",
+      "whatsNew": {
+        "title": "Altering History",
+        "intro": "Your calculations are now one tap away, with room for up to 150 entries. Rank 1 matches and copy confirmations have found a better home.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/8422be8a93d1975df72b1d0511827aae399d6829/index.html"
+      }
     },
     {
       "id": "test-1.9.2-1",
@@ -1903,7 +1941,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47681421250",
       "description": "Added independent PvP and Raid favorites, league-specific PvP favorites, consistent cards and improved Pokémon search and navigation. The public Pages workflow completed successfully.",
-      "commit": "3eb55b7869616d14fd852dcb1e6eb5d88efbc91a"
+      "commit": "3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
+      "whatsNew": {
+        "title": "Your favorites, your leagues!",
+        "intro": "Save your favorite Pokémon in the PvP and Raid Assistants, including favorites for individual PvP leagues. Enjoy cleaner Pokémon cards, improved navigation and a smoother search experience.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/3eb55b7869616d14fd852dcb1e6eb5d88efbc91a/index.html"
+      }
     },
     {
       "id": "commit-7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
@@ -1926,7 +1970,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47691825059",
       "description": "Corrected the Android screen-height issue that hid Add and Share after an app refresh or update, without an extra page reload. The public Pages workflow completed successfully.",
-      "commit": "7b0e10bae7b9eca930c9c6055ba569e14b04ef82"
+      "commit": "7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
+      "whatsNew": {
+        "title": "Back in view!",
+        "intro": "Keep your calculator in view after an app update or refresh on Android, without having to restart the app or rotate your phone.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/7b0e10bae7b9eca930c9c6055ba569e14b04ef82/index.html"
+      }
     },
     {
       "id": "commit-05ffad97def64a37a4242a182a9ed869d5e94673",
@@ -1949,7 +1999,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47819488624",
       "description": "Added the Type Effectiveness Tester and improved the Service Announcement Log with active/ended status and unread indicators. Help and the Quick Tour were updated. The public Pages workflow completed successfully.",
-      "commit": "05ffad97def64a37a4242a182a9ed869d5e94673"
+      "commit": "05ffad97def64a37a4242a182a9ed869d5e94673",
+      "whatsNew": {
+        "title": "Make every hit count!",
+        "intro": "Discover your strengths and weaknesses with the new Type Effectiveness Tester, whether you're battling in PvP or taking on raids. Stay in the loop with clearer service announcements and unread indicators.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/05ffad97def64a37a4242a182a9ed869d5e94673/index.html"
+      }
     },
     {
       "id": "commit-28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
