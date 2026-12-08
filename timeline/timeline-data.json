@@ -2072,6 +2072,17 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/c51cc653188035946df467848294b0131f83a085",
       "description": "Extended the normal splash screen by half a second, keeping the animation speed and recovery screen duration unchanged. Targeted practical testing is pending; not a public release."
+    },
+    {
+      "id": "test-1.9.5-6",
+      "category": "test-build",
+      "title": "Beyond the Calculator – Build 6",
+      "version": "1.9.5",
+      "build": 6,
+      "date": "2026-12-08T20:59:51Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/47716f36ee1f0401329d7d6784ec851a9ba72757",
+      "description": "Following successful Build 5 practical tests, refined the image recovery splash timing to give the branding and version more reading time. Animation recovery duration remains unchanged; not a public release."
     }
   ]
 }
