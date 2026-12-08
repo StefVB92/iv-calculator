@@ -5,6 +5,23 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17191d;--fg:#edf0f4;--muted:#aeb6c3;--line:#363d47;--panel:#22262c;--blue:#76adf4;--soft:#24374f}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#17191d;--fg:#edf0f4;--muted:#aeb6c3;--line:#363d47;--panel:#22262c;--blue:#76adf4;--soft:#24374f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,sans-serif}button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:7px 11px;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button[aria-pressed=true]{border-color:var(--blue);background:var(--soft);font-weight:650}button:disabled{opacity:.5;cursor:default}a{color:var(--blue)}main{max-width:1120px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;color:var(--muted)}h1{font-size:24px;line-height:1.15;margin:6px 0}h2{font-size:16px;margin:0 0 8px}p{margin:7px 0}.muted{color:var(--muted)}.summary{margin:14px 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;background:var(--panel)}.summary div{padding:10px 12px}.summary div+div{border-left:1px solid var(--line)}.summary strong{font-size:21px;display:block}.summary small{color:var(--muted)}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.group{display:flex;gap:5px;align-items:center}.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.filter{display:flex;gap:6px;align-items:center;font-size:12px;min-height:32px;padding:5px 8px}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--cat)}.filter[aria-pressed=false]{opacity:.5}.panel{border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelHead{padding:10px 12px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}#scroller{overflow:auto;height:370px;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-color:var(--muted) var(--panel);background:var(--panel)}#track{display:flex;min-width:100%;width:max-content;align-items:stretch;min-height:100%}.day{flex:0 0 var(--dayWidth);width:var(--dayWidth);border-right:1px solid var(--line);padding:0 9px 16px;position:relative}.dayHead{position:sticky;top:0;background:var(--panel);z-index:2;padding:10px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:650}.axis{height:3px;background:var(--blue);position:relative;margin:0 -9px 9px}.axis::before{content:'';position:absolute;left:13px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--blue)}.events{border-left:2px solid var(--line);margin-left:5px;padding:0 0 0 9px;display:grid;gap:7px}.event{min-width:0;position:relative;display:block;text-align:left;width:100%;height:68px;padding:6px 7px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--cat);border-radius:6px;overflow:hidden}.event::before{content:'';position:absolute;left:-12px;top:19px;background:var(--cat);width:8px;height:8px;border-radius:50%}.event .meta{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.event .name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;font-weight:650;line-height:1.3;margin-top:3px}.event.release{border:2px solid var(--cat);border-left-width:4px}.event[aria-current=true]{outline:2px solid var(--blue);outline-offset:-2px;background:var(--soft)}#details{padding:14px;border:1px solid var(--line);border-radius:10px;margin-top:14px;min-height:100px}#detailMeta{font-size:12px;color:var(--muted)}#list{max-height:420px;overflow:auto;padding:5px 12px}.listItem{width:100%;text-align:left;display:flex;align-items:center;gap:10px;background:var(--bg);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px}.listItem strong,.listItem small{display:block}.listItem small{color:var(--muted);font-size:11px}.listItem[aria-current=true]{background:var(--soft)}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;white-space:nowrap}.notice{padding:12px;border:1px dashed var(--line);border-radius:8px;margin-top:12px}#status{padding:12px 0;color:var(--muted)}[hidden]{display:none!important}@media(max-width:500px){h1{font-size:21px}.summary div{padding:8px}.summary strong{font-size:18px}.summary small{font-size:10px}.panelHead{font-size:11px}#scroller{height:350px}.filters{gap:4px}.filter{font-size:11px;padding:4px 6px}.top select{max-width:100px}}@media(orientation:landscape) and (max-height:500px){#scroller{height:230px}}
+
+/* Native horizontal motion stays independent of each day's vertical event list. */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#zoomGroup{flex-shrink:0;touch-action:manipulation}
+#minus,#plus{width:38px;padding-inline:0;flex:0 0 38px}
+#zoom{width:68px;padding-inline:0;flex:0 0 68px;font-variant-numeric:tabular-nums}
+#scroller{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;overflow-anchor:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+#track{height:100%;min-height:0}
+.day{display:flex;flex-direction:column;min-width:0;height:100%;padding-bottom:8px}
+.dayHead{position:static;flex:0 0 44px;display:flex;flex-direction:column;justify-content:center;white-space:normal;overflow:hidden;padding:5px 0;line-height:1.2}
+.dayHead .rangeEnd{font-size:11px;color:var(--muted);font-weight:500}
+.axis{flex:0 0 3px}
+.events{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start;overscroll-behavior-y:contain;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:thin;padding-right:2px}
+.event{touch-action:manipulation}
+.day.empty .axis{background:var(--line)}
+.day.empty .axis::before{background:var(--muted)}
+.emptyText{color:var(--muted);font-size:11px;line-height:1.4;margin:12px 0;text-align:center;padding:8px 3px;border:1px dashed var(--line);border-radius:6px}
 </style></head><body><main>
 <header class="top"><div><div class="brand">IV Calculator by StefVB</div><h1>Development Timeline</h1></div><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></header>
 <p class="muted">From the first calculation to the latest release.</p>
@@ -35,8 +52,55 @@ function drawFilters(){const box=$('filters');box.replaceChildren();for(const [k
 function eventButton(e,list){const b=create('button',list?'listItem':'event '+e.category);b.type='button';b.dataset.event=e.id;b.style.setProperty('--cat',lookup[e.category].color);b.setAttribute('aria-current',String(selected===e.id));b.setAttribute('aria-label',e.title+', '+version(e)+', '+timeLabel(e));if(list){const sw=create('span','swatch'),body=create('span');body.append(create('strong','',e.title),create('small','',[version(e),timeLabel(e),lookup[e.category].label].filter(Boolean).join(' · ')));b.append(sw,body)}else{b.append(create('span','meta',[version(e),/T/.test(e.date)?timeFmt.format(new Date(e.date)).slice(0,5):''].filter(Boolean).join(' · ')||lookup[e.category].label),create('span','name',e.title))}b.onclick=()=>select(e);return b}
 function select(e){selected=e.id;$('details').hidden=false;$('detailTitle').textContent=e.title;$('detailMeta').textContent=[version(e),lookup[e.category].label,timeLabel(e),dateLabel(e)].filter(Boolean).join(' · ');$('detailText').textContent=e.description||'Recorded in Git history. A commit timestamp does not establish a public release.';$('detailSource').href=safeURL(e.source);for(const n of document.querySelectorAll('[data-event]'))n.setAttribute('aria-current',String(n.dataset.event===selected))}
 function daysBetween(first,last){let out=[],d=new Date(first+'T00:00:00Z');while(d.toISOString().slice(0,10)<=last&&out.length<5000){out.push(d.toISOString().slice(0,10));d.setUTCDate(d.getUTCDate()+1)}return out}
-function render(){const filtered=events.filter(e=>active.has(e.category));$('shown').textContent=filtered.length+' of '+events.length+' milestones';const track=$('track'),list=$('list'),old=$('scroller').scrollLeft;track.replaceChildren();list.replaceChildren();track.style.setProperty('--dayWidth',Math.round(174*scale)+'px');const grouped=new Map(dayKeys.map(day=>[day,[]]));for(const e of filtered)grouped.get(dayOf(e))?.push(e);for(const day of dayKeys){const col=create('div','day'),heading=create('div','dayHead',niceDay(day)),axis=create('div','axis'),items=create('div','events');for(const e of grouped.get(day)||[])items.append(eventButton(e,false));col.append(heading,axis,items);track.append(col)}for(const e of filtered.slice().reverse())list.append(eventButton(e,true));if(!filtered.length){list.append(create('p','muted','No milestones match these filters.'));$('details').hidden=true;selected=null}else if(!filtered.some(e=>e.id===selected)){select(filtered.at(-1))}else select(filtered.find(e=>e.id===selected));$('scroller').scrollLeft=old}
-function zoomTo(n){const sc=$('scroller'),center=sc.scrollLeft+sc.clientWidth/2,prior=scale;scale=Math.max(.65,Math.min(2.5,n));$('zoom').textContent=Math.round(scale*100)+'%';$('minus').disabled=scale<=.65;$('plus').disabled=scale>=2.5;$('track').style.setProperty('--dayWidth',Math.round(174*scale)+'px');sc.scrollLeft=center*scale/prior-sc.clientWidth/2}
+// Empty date ranges are based on the complete dataset, not the current filters.
+function groupDays(days,allEvents){
+ const occupied=new Set(allEvents.map(dayOf)),groups=[];
+ for(const day of days){
+  if(occupied.has(day)){groups.push({start:day,end:day,empty:false,count:1});continue}
+  const prev=groups.at(-1);
+  if(prev?.empty){prev.end=day;prev.count++}else groups.push({start:day,end:day,empty:true,count:1})
+ }
+ return groups;
+}
+function render(){
+ const filtered=events.filter(e=>active.has(e.category));$('shown').textContent=filtered.length+' of '+events.length+' milestones';
+ const track=$('track'),list=$('list'),sc=$('scroller'),old=sc.scrollLeft;
+ const oldVertical=new Map(Array.from(track.querySelectorAll('.day'),col=>[col.dataset.day,col.querySelector('.events')?.scrollTop||0]));
+ const graphFragment=document.createDocumentFragment(),listFragment=document.createDocumentFragment();
+ track.style.setProperty('--dayWidth',Math.round(174*scale)+'px');
+ const grouped=new Map(dayKeys.map(day=>[day,[]]));for(const e of filtered)grouped.get(dayOf(e))?.push(e);
+ for(const group of groupDays(dayKeys,events)){
+  const col=create('div','day'+(group.empty?' empty':'')),heading=create('div','dayHead'),axis=create('div','axis');
+  col.dataset.day=group.start;
+  heading.append(create('span','',niceDay(group.start)));
+  if(group.end!==group.start)heading.append(create('span','rangeEnd','– '+niceDay(group.end)));
+  col.append(heading,axis);
+  if(group.empty){col.append(create('p','emptyText','No recorded events · '+group.count+(group.count===1?' day':' days')))}
+  else{
+   const items=create('div','events');items.setAttribute('aria-label','Events on '+niceDay(group.start));
+   for(const e of grouped.get(group.start)||[])items.append(eventButton(e,false));
+   if(!items.childElementCount)items.append(create('p','emptyText','No matching events'));
+   col.append(items)
+  }
+  graphFragment.append(col)
+ }
+ for(const e of filtered.slice().reverse())listFragment.append(eventButton(e,true));
+ if(!filtered.length)listFragment.append(create('p','muted','No milestones match these filters.'));
+ track.replaceChildren(graphFragment);list.replaceChildren(listFragment);
+ for(const col of track.querySelectorAll('.day')){const items=col.querySelector('.events');if(items)items.scrollTop=oldVertical.get(col.dataset.day)||0}
+ if(!filtered.length){$('details').hidden=true;selected=null}
+ else if(!filtered.some(e=>e.id===selected)){select(filtered.at(-1))}
+ else select(filtered.find(e=>e.id===selected));
+ sc.scrollLeft=old;
+}
+function zoomTo(n){
+ const sc=$('scroller'),oldWidth=Math.round(174*scale),center=sc.scrollLeft+sc.clientWidth/2;
+ const next=Math.max(.65,Math.min(2.5,n));if(next===scale)return;
+ scale=next;const newWidth=Math.round(174*scale);
+ $('zoom').textContent=Math.round(scale*100)+'%';$('minus').disabled=scale<=.65;$('plus').disabled=scale>=2.5;
+ $('track').style.setProperty('--dayWidth',newWidth+'px');
+ sc.scrollLeft=Math.max(0,center*newWidth/oldWidth-sc.clientWidth/2)
+}
 function view(m){mode=m;$('graph').hidden=m!=='graph';$('list').hidden=m!=='list';$('zoomGroup').hidden=m!=='graph';$('graphBtn').setAttribute('aria-pressed',String(m==='graph'));$('listBtn').setAttribute('aria-pressed',String(m==='list'))}
 $('graphBtn').onclick=()=>view('graph');$('listBtn').onclick=()=>view('list');$('minus').onclick=()=>zoomTo(scale-.25);$('plus').onclick=()=>zoomTo(scale+.25);$('zoom').onclick=()=>zoomTo(1);$('theme').onchange=()=>{const t=$('theme').value;if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t};$('retry').onclick=load;
 async function load(){$('status').hidden=false;$('status').textContent='Loading development history…';$('retry').hidden=true;try{const res=await fetch('./timeline-data.json',{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Network response');const data=await res.json();events=validate(data);if(!events.length)throw Error('Empty timeline');dayKeys=daysBetween(dayOf(events[0]),dayOf(events.at(-1)));if(dayKeys.length===5000)throw Error('Timeline range');$('eventCount').textContent=events.length;$('releaseCount').textContent=events.filter(e=>e.category==='release').length;$('firstDay').textContent=niceDay(dayKeys[0]).replace(/ \d{4}$/,'');$('coverage').textContent='Preview · Selected project history. Commit times are distinct from public release times. Day-only records have no assumed time. Historical coverage is still being completed.';$('coverage').hidden=false;drawFilters();render();view(mode);$('status').hidden=true;$('scroller').scrollLeft=$('scroller').scrollWidth}catch(e){$('graph').hidden=true;$('list').hidden=true;$('details').hidden=true;$('status').textContent='The development timeline is unavailable. An internet connection is required.';$('retry').hidden=false}}
