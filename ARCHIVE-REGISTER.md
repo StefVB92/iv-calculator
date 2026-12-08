@@ -341,3 +341,13 @@ On 8 December 2026, following the conversation limit, the user explicitly reconf
 | B6 production candidate | Not created | IV-Calculator-v1.9.6-Build-6.zip | Awaiting overview/copy approval and clean candidate preparation; all archive checks pending. |
 
 Direct codeload.github.com access failed DNS in current runtime. No archive bytes retrieved or delivered. Batch user assistance for B3/B5/B6 if required after candidate creation. B1/B2/B4 superseded, preserve Git commits. Historical deferred archives unchanged. No public release authorized or performed; B15 remains 4/10.
+
+## v1.9.6 – Build 6 clean production candidate (9 December 2026)
+
+| Item | Exact commit / source | E13 filename | Evidence / status |
+|---|---|---|---|
+| B3 TEST | [c500e729aa0fa5fd592635976f09b000422d4efe](https://github.com/StefVB92/iv-calculator/archive/c500e729aa0fa5fd592635976f09b000422d4efe.zip) | IV-Calculator-v1.9.6-Build-3-Test.zip | Approved phase A, tree `9e46868d033749465f70b799e12bc455548424fc`; source link only, ZIP verification pending. |
+| B5 TEST | [89450d628f0325cacd58280f624db7b833191f04](https://github.com/StefVB92/iv-calculator/archive/89450d628f0325cacd58280f624db7b833191f04.zip) | IV-Calculator-v1.9.6-Build-5-Test.zip | Approved phase B, tree `7b57beaf2dc29dc5c54f9fc1c6fa1aaf0b0c4da7`; source link only, ZIP verification pending. |
+| B6 candidate | [138784a1045626877820a7e20940b4cac6b1df81](https://github.com/StefVB92/iv-calculator/archive/138784a1045626877820a7e20940b4cac6b1df81.zip) | IV-Calculator-v1.9.6-Build-6.zip | Clean candidate tree `4b3b48a3ca1a626b82af2370b6b75fbc70d8f6c6`, technical checks 116/116; source link only. |
+
+Direct codeload download attempted in runtime; DNS failure (curl exit 6). No ZIP bytes retrieved for any of the three; CRC, full Git tree reconstruction, SHA-256, E13 file delivery and receipt remain open. User to supply the three original ZIPs once. Previous v1.9.5 B8 public archive remains complete; no duplicate download. No public deployment. B15 4/10.
