@@ -351,3 +351,15 @@ Direct codeload.github.com access failed DNS in current runtime. No archive byte
 | B6 candidate | [138784a1045626877820a7e20940b4cac6b1df81](https://github.com/StefVB92/iv-calculator/archive/138784a1045626877820a7e20940b4cac6b1df81.zip) | IV-Calculator-v1.9.6-Build-6.zip | Clean candidate tree `4b3b48a3ca1a626b82af2370b6b75fbc70d8f6c6`, technical checks 116/116; source link only. |
 
 Direct codeload download attempted in runtime; DNS failure (curl exit 6). No ZIP bytes retrieved for any of the three; CRC, full Git tree reconstruction, SHA-256, E13 file delivery and receipt remain open. User to supply the three original ZIPs once. Previous v1.9.5 B8 public archive remains complete; no duplicate download. No public deployment. B15 4/10.
+
+
+## v1.9.6 Build 6 – E14 archive verification (9 December 2026)
+
+User supplied all three original commit-bound GitHub ZIPs. All passed CRC, exact commit comment, unique safe paths, complete recursive Git tree reconstruction against recorded GitHub root tree SHA (36 files each). ZIP external mode attributes absent; reconstructed regular-file mode 100644 and directory mode 40000 produce exact expected Git tree in all three cases, independently confirming file contents/paths/modes. HTML and worker version/build metadata, test isolation in B3/B5, production cleanup in B6, FORCED=false, ten embedded and 35 archive notes, and timeline event counts 172/174/175 verified. Byte-identical copies with E13 filenames created and linked in this conversation. Receipt/local storage of named copies not yet confirmed. Prior public B8 archive already verified/delivered; no duplicate download. Main and candidate branch heads rechecked unchanged. 116/116 prior preparation checks remain accepted; physical Backup & Restore, installed PWA migration and production practical checks remain unconfirmed. No publication or app modification performed; B15 remains 4/10. Separate explicit public approval pending.
+
+| Build | Commit | Git tree | E13 file | Files / bytes | SHA-256 | Storage / delivery |
+|---|---|---|---|---|---|---|
+| 3 | `c500e729aa0fa5fd592635976f09b000422d4efe` | `9e46868d033749465f70b799e12bc455548424fc` | IV-Calculator-v1.9.6-Build-3-Test.zip | 36 / 408729 | `4093d47e8abe40d18aff06eaeb92bf7ba6e83279c9af62476b79f77fdaa0d3ce` | /mnt/data/IV-Calculator-v1.9.6-Build-3-Test.zip; verified, linked in conversation; receipt pending |
+| 5 | `89450d628f0325cacd58280f624db7b833191f04` | `7b57beaf2dc29dc5c54f9fc1c6fa1aaf0b0c4da7` | IV-Calculator-v1.9.6-Build-5-Test.zip | 36 / 422546 | `647afbee83c163603657cf6276bb74b916aeb2832811d4197fab4d5099b80253` | /mnt/data/IV-Calculator-v1.9.6-Build-5-Test.zip; verified, linked in conversation; receipt pending |
+| 6 | `138784a1045626877820a7e20940b4cac6b1df81` | `4b3b48a3ca1a626b82af2370b6b75fbc70d8f6c6` | IV-Calculator-v1.9.6-Build-6.zip | 36 / 422440 | `535a23a349ad2363668bda0dac06e068281ad609a332588c61cafcded6a90b4e` | /mnt/data/IV-Calculator-v1.9.6-Build-6.zip; verified, linked in conversation; receipt pending |
+
