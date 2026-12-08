@@ -1119,7 +1119,7 @@ function playAchievementBomb(){
  const colors=['#ffd541','#f68d27','#e94b35','#b9bec5'];const particles=Array.from({length:32},(_,i)=>{const p=document.createElement('span');p.className='achievementParticle';p.style.backgroundColor=colors[i%4];p.hidden=true;return p});
  stage.replaceChildren(bomb,...particles);const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,epoch=achievementEffectEpoch;let start=null;
  function paint(t){const f=bombFrame(t,reduced);bomb.style.transform='translateY('+f.y+'%)';bomb.style.visibility=f.showBomb?'visible':'hidden';
- for(let i=0;i<particles.length;i++){const p=particles[i],angle=i*2.39996,r=(12+(reduced?.65:f.burst)*120)*(.6+i%5*.12);p.hidden=f.showBomb||f.done;p.style.transform='translate(-50%,-50%) translate('+Math.floor(Math.cos(angle)*r/4)*4+'% , '+Math.floor(Math.sin(angle)*r/4)*4+'%)';p.style.opacity=String(reduced?1:1-f.burst)}
+ for(let i=0;i<particles.length;i++){const p=particles[i],angle=i*2.39996,r=(12+(reduced?.65:f.burst)*120)*(.6+i%5*.12);p.hidden=f.showBomb||f.done;p.style.left=(50+Math.floor(Math.cos(angle)*r/4)*4/3.2)+'%';p.style.top=(50+Math.floor(Math.sin(angle)*r/4)*4/3.2)+'%';p.style.transform='translate(-50%,-50%)';p.style.opacity=String(reduced?1:1-f.burst)}
  return f.done}
  // Render the initial sprite immediately and measure time from its first animation frame.
  paint(0);openAchievementOverlay($('achievementEffect'));
