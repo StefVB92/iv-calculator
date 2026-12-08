@@ -368,3 +368,13 @@ User supplied all three original commit-bound GitHub ZIPs. All passed CRC, exact
 ## v1.9.6 Build 6 – archive receipt and public promotion (9 December 2026)
 
 User explicitly confirmed receipt of the three verified E13 ZIP backups (B3 TEST, B5 TEST, B6 candidate) and definitively approved public publication. All three receipt statuses are now confirmed; no repeat download required. Main fast-forwarded without force to exact approved B6 commit `138784a1045626877820a7e20940b4cac6b1df81`, tree `4b3b48a3ca1a626b82af2370b6b75fbc70d8f6c6`. Existing IV-Calculator-v1.9.6-Build-6.zip (422440 bytes; SHA-256 `535a23a349ad2363668bda0dac06e068281ad609a332588c61cafcded6a90b4e`) is the public release archive; no duplicate public ZIP required. Prior public v1.9.5 B8 archive remains complete. Pages run 48185268266 initiated; build and report jobs successful, deploy in progress at initial verification. Deployment completion recorded separately in PROJECT_STATUS.md once confirmed. No new app changes during promotion.
+
+
+## v1.9.6 – Build 7/8 visual refinement archives (9 December 2026)
+
+| Build | Commit / source ZIP | Git tree | E13 filename | Status |
+|---|---|---|---|---|
+| B7 TEST | [33e5d1cc1d89dd93c0ce8fafa163908d2a0a54fc](https://github.com/StefVB92/iv-calculator/archive/33e5d1cc1d89dd93c0ce8fafa163908d2a0a54fc.zip) | `9816f0d7b870400b27ca68f99dcff6974e6e8c8a` | IV-Calculator-v1.9.6-Build-7-Test.zip | Approved 2/2 practical, 67/67 technical; original ZIP bytes pending. |
+| B8 candidate | [168490fa2a7bb45d407c55f15f79ed9b22f48922](https://github.com/StefVB92/iv-calculator/archive/168490fa2a7bb45d407c55f15f79ed9b22f48922.zip) | `01c4789f59dc3bf2cbf90f7837ce575aab575b7b` | IV-Calculator-v1.9.6-Build-8.zip | Clean hotfix candidate, 63/63 technical; original ZIP bytes pending. |
+
+Attempted direct codeload download; DNS resolution failed (curl exit 6), so no source bytes retrieved, no ZIP CRC/tree/SHA-256 check or delivery/receipt yet. Request both originals once. B6 public archive already complete; no duplicate download. No public deployment, B15 unchanged 5/10.
