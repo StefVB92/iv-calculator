@@ -30,7 +30,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45471881020",
       "description": "The first version of a free, ad-free tool for turning Pokémon GO appraisal values into copyable IV results. The public Pages workflow completed successfully.",
-      "commit": "de43a271405b31b9c7c0c393cefbadde12e1cd29"
+      "commit": "de43a271405b31b9c7c0c393cefbadde12e1cd29",
+      "whatsNew": {
+        "title": "A wild IV Calculator appeared!",
+        "intro": "The beginning of a free tool for calculating and copying Pokémon GO IVs. No ads, no subscriptions, just numbers and good catches.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-251e568bcec829c9dd0817c674f5abe4a5327e60",
@@ -51,7 +57,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45474893080",
       "description": "Added Help, app information, automatic update handling and scrolling improvements. The public Pages workflow completed successfully.",
-      "commit": "251e568bcec829c9dd0817c674f5abe4a5327e60"
+      "commit": "251e568bcec829c9dd0817c674f5abe4a5327e60",
+      "whatsNew": {
+        "title": "Help has arrived.",
+        "intro": "Help and app information make it easier to get started and keep the calculator up to date.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-c31c7c9fd33b109238949df74a890262648b49fd",
@@ -72,7 +84,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45476024295",
       "description": "Refined the mobile viewport and update detection for iOS. The public Pages workflow completed successfully.",
-      "commit": "c31c7c9fd33b109238949df74a890262648b49fd"
+      "commit": "c31c7c9fd33b109238949df74a890262648b49fd",
+      "whatsNew": {
+        "title": "A little room to breathe.",
+        "intro": "We refined the mobile viewport and update handling.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-3d4afe674537c0e71abee0cdca225f70a6aea922",
@@ -93,7 +111,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45476912994",
       "description": "Adjusted top spacing on iOS and tested the update button. The public Pages workflow completed successfully.",
-      "commit": "3d4afe674537c0e71abee0cdca225f70a6aea922"
+      "commit": "3d4afe674537c0e71abee0cdca225f70a6aea922",
+      "whatsNew": {
+        "title": "Give me some space.",
+        "intro": "Extra breathing room at the top of the app on iOS.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-603d8b8a99fab4bba4e8f7f0e4b0375d136e0698",
@@ -114,7 +138,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45478009719",
       "description": "Kept the calculated result available through an app update. The public Pages workflow completed successfully.",
-      "commit": "603d8b8a99fab4bba4e8f7f0e4b0375d136e0698"
+      "commit": "603d8b8a99fab4bba4e8f7f0e4b0375d136e0698",
+      "whatsNew": {
+        "title": "Wait, where were we?",
+        "intro": "Your calculated result now survives an app update too.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-adc19f1f5463f0d5091f716c01e5a29cb6e5e64f",
@@ -135,7 +165,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45479388252",
       "description": "Further improvements to retaining calculations during updates. The public Pages workflow completed successfully.",
-      "commit": "adc19f1f5463f0d5091f716c01e5a29cb6e5e64f"
+      "commit": "adc19f1f5463f0d5091f716c01e5a29cb6e5e64f",
+      "whatsNew": {
+        "title": "Nothing left behind.",
+        "intro": "More improvements to the update experience, keeping your calculations right where you left them.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-4cfaa616e8548cb088e9cc879e0fbfc346a1f1fe",
@@ -156,7 +192,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45480710030",
       "description": "Simplified Help navigation and refined mobile layout for a more comfortable experience. The public Pages workflow completed successfully.",
-      "commit": "4cfaa616e8548cb088e9cc879e0fbfc346a1f1fe"
+      "commit": "4cfaa616e8548cb088e9cc879e0fbfc346a1f1fe",
+      "whatsNew": {
+        "title": "Less scrolling, more catching.",
+        "intro": "Layout improvements for a more comfortable mobile experience.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-40aecdae2d9cc5bafeb9ca07c966818ae273d950",
@@ -177,7 +219,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45484139188",
       "description": "Added saved calculations that can be revisited, copied or deleted. Repeated calculations are grouped with a counter. The public Pages workflow completed successfully.",
-      "commit": "40aecdae2d9cc5bafeb9ca07c966818ae273d950"
+      "commit": "40aecdae2d9cc5bafeb9ca07c966818ae273d950",
+      "whatsNew": {
+        "title": "Never forget a good catch.",
+        "intro": "Calculation history is here! Revisit, copy or delete previous results. Repeated calculations get their own little counter.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-bb23e1397236a035d9929964ae31a87bb6dde3bc",
@@ -198,7 +246,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45485579764",
       "description": "Moved Help and History controls to a more accessible location at the bottom of the calculator. The public Pages workflow completed successfully.",
-      "commit": "bb23e1397236a035d9929964ae31a87bb6dde3bc"
+      "commit": "bb23e1397236a035d9929964ae31a87bb6dde3bc",
+      "whatsNew": {
+        "title": "Everything in its place.",
+        "intro": "Help and History moved downstairs. Your thumbs can thank us later.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-0984441b5c46105fb6f004bab573565586d16ce0",
@@ -219,7 +273,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45489495428",
       "description": "Introduced Settings for reset behavior and whether calculation history is saved. The public Pages workflow completed successfully.",
-      "commit": "0984441b5c46105fb6f004bab573565586d16ce0"
+      "commit": "0984441b5c46105fb6f004bab573565586d16ce0",
+      "whatsNew": {
+        "title": "Have it your way.",
+        "intro": "Introducing Settings! Choose your reset behaviour and whether to save calculation history.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-a44f5eeed5927185928619e753c19e20e0f60c23",
@@ -240,7 +300,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45491304168",
       "description": "Users can choose whether to retain or delete previously saved calculations when disabling History. The public Pages workflow completed successfully.",
-      "commit": "a44f5eeed5927185928619e753c19e20e0f60c23"
+      "commit": "a44f5eeed5927185928619e753c19e20e0f60c23",
+      "whatsNew": {
+        "title": "Memories are precious.",
+        "intro": "Turning off history? Choose whether to keep your previous calculations or give them a permanent farewell.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-a05cb638c55102138ecdcea82941de29e8318fa4",
@@ -261,7 +327,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45492999319",
       "description": "Made the Pokémon GO trainer friend link clearer and easier to find. The public Pages workflow completed successfully.",
-      "commit": "a05cb638c55102138ecdcea82941de29e8318fa4"
+      "commit": "a05cb638c55102138ecdcea82941de29e8318fa4",
+      "whatsNew": {
+        "title": "Friendship level increased.",
+        "intro": "The friend link got a makeover. Adding StefVB in Pokémon GO is now a little more obvious.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-353a2048b90aafa0459f23a5f839e66e046bff90",
@@ -282,7 +354,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45494474821",
       "description": "Introduced automatic update checks, manual updates and control over when a new version is installed. The public Pages workflow completed successfully.",
-      "commit": "353a2048b90aafa0459f23a5f839e66e046bff90"
+      "commit": "353a2048b90aafa0459f23a5f839e66e046bff90",
+      "whatsNew": {
+        "title": "Update? Your call.",
+        "intro": "Automatic update checks, manual updates and more control over when you install a new version.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-fc2432c61bcdcd7444fee23d01a122b4f20dc10c",
@@ -303,7 +381,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45496094001",
       "description": "Updates wait for user approval, including after reopening the app. Added information about privacy and local storage. The public Pages workflow completed successfully.",
-      "commit": "fc2432c61bcdcd7444fee23d01a122b4f20dc10c"
+      "commit": "fc2432c61bcdcd7444fee23d01a122b4f20dc10c",
+      "whatsNew": {
+        "title": "You’re the boss.",
+        "intro": "Updates now wait for your approval, even after restarting the app. We also added privacy and local storage information.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-a3c4475cc45ae741a4b04e2a12fd535592510e26",
@@ -324,7 +408,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45500289196",
       "description": "Refreshed the calculator's visual identity with a new logo, title and app icon. The public Pages workflow completed successfully.",
-      "commit": "a3c4475cc45ae741a4b04e2a12fd535592510e26"
+      "commit": "a3c4475cc45ae741a4b04e2a12fd535592510e26",
+      "whatsNew": {
+        "title": "A fresh coat of paint.",
+        "intro": "A new logo, a refreshed title and a little Pokéball hiding in plain sight.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-5f60f9a116d43918d0083a8e70fb05545806f86e",
@@ -345,7 +435,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45502486744",
       "description": "Added export and import for History and Settings, allowing saved calculations to move between devices. The public Pages workflow completed successfully.",
-      "commit": "5f60f9a116d43918d0083a8e70fb05545806f86e"
+      "commit": "5f60f9a116d43918d0083a8e70fb05545806f86e",
+      "whatsNew": {
+        "title": "Pack your bags!",
+        "intro": "Export and import your settings and history. Moving to a new phone? Your calculations can come with you. The version number also found a new home.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-7ac95c43f4d3f6b2761499da08b8d47bc8e11704",
@@ -366,7 +462,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45506577962",
       "description": "Added the Share app link so trainers can pass the calculator on to friends. The public Pages workflow completed successfully.",
-      "commit": "7ac95c43f4d3f6b2761499da08b8d47bc8e11704"
+      "commit": "7ac95c43f4d3f6b2761499da08b8d47bc8e11704",
+      "whatsNew": {
+        "title": "Sharing is caring.",
+        "intro": "Share the calculator with your fellow Trainers using the new Share app link.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-d667582752ee456aa8b7866449934f5456bcd809",
@@ -387,7 +489,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45705137547",
       "description": "Introduced a responsive landscape layout for using the calculator with the phone turned sideways. The public Pages workflow completed successfully.",
-      "commit": "d667582752ee456aa8b7866449934f5456bcd809"
+      "commit": "d667582752ee456aa8b7866449934f5456bcd809",
+      "whatsNew": {
+        "title": "Plot twist. Literally.",
+        "intro": "Turn your phone sideways and the calculator comes along for the ride. Landscape mode is now supported.",
+        "kind": "retrospective",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-aa61a2b31162ca3e7be266ac33aa4baaa4b662f3",
@@ -408,7 +516,13 @@
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45709861121",
       "description": "Introduced release notes and an Update Log. Refined the portrait logo alignment. The public Pages workflow completed successfully.",
-      "commit": "aa61a2b31162ca3e7be266ac33aa4baaa4b662f3"
+      "commit": "aa61a2b31162ca3e7be266ac33aa4baaa4b662f3",
+      "whatsNew": {
+        "title": "A little polish never hurt anyone.",
+        "intro": "The logo finally learned how to line up in portrait mode. Release notes are here too, so you no longer have to guess what we have been tinkering with.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3/index.html"
+      }
     },
     {
       "id": "commit-a53153da54331d7802ad07358efe6ecceb9b4659",
