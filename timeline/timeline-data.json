@@ -2212,6 +2212,28 @@
         "kind": "original",
         "source": "https://github.com/StefVB92/iv-calculator/blob/138784a1045626877820a7e20940b4cac6b1df81/index.html"
       }
+    },
+    {
+      "id": "test-1.9.6-7",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 7",
+      "version": "1.9.6",
+      "build": 7,
+      "date": "2026-12-08T23:30:14Z",
+      "dateType": "documented-build-preparation",
+      "source": "https://github.com/StefVB92/iv-calculator/tree/test-v1.9.6-art-refinement",
+      "description": "Prepared a small visual refinement on an isolated test branch. Targeted practical confirmation pending; not a public release."
+    },
+    {
+      "id": "candidate-1.9.6-8",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 8 production candidate",
+      "version": "1.9.6",
+      "build": 8,
+      "date": "2026-12-08T23:35:15Z",
+      "dateType": "documented-build-preparation",
+      "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.6-b8-production",
+      "description": "Prepared the accepted minor visual refinement as a clean same-version hotfix candidate. Public release remains subject to archive verification and explicit approval."
     }
   ]
 }
