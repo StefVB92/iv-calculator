@@ -296,3 +296,13 @@ User explicitly confirmed receipt of the verified ZIP backups and authorized pub
 | B8 proposed production | Not created | IV-Calculator-v1.9.5-Build-8.zip | Pending release overview approval and clean candidate creation; all ZIP verification pending. |
 
 B3 and B5 practical passes carried forward to final B7; neither separately finalized for release. No claim of retrieved or delivered new archive. Publication remains prohibited pending separate approval.
+
+### v1.9.5 – Build 8 clean production candidate (8 December 2026)
+
+| Item | Exact commit / source | Intended E13 ZIP | Evidence / status |
+|---|---|---|---|
+| Previous v1.9.4 B2 PUBLIC | `05ffad97def64a37a4242a182a9ed869d5e94673` | IV-Calculator-v1.9.4-Build-2.zip | Prior CRC/full tree/SHA-256 verification and delivery confirmed; SHA-256 `83cfb1653d8b22d76cfed66d10647c463eeb232c91ec3b17b1d0d4904a06f131`. Main `28bdaffb558fc35fb3ce648bd5d510e3dd37732c` has no final file differences from archived commit. No duplicate download required. |
+| v1.9.5 B7 TEST | [`b6f2b1c4a7c0a7491fbfe3830aace3e45f043df7`](https://github.com/StefVB92/iv-calculator/archive/b6f2b1c4a7c0a7491fbfe3830aace3e45f043df7.zip) | IV-Calculator-v1.9.5-Build-7-Test.zip | Final accepted test; direct binary retrieval failed (codeload.github.com DNS). CRC/tree/SHA-256/named copy/delivery/local storage pending. |
+| v1.9.5 B8 candidate | [`e945bab539d4e3b09b1c1c90e38d5c39ca719c59`](https://github.com/StefVB92/iv-calculator/archive/e945bab539d4e3b09b1c1c90e38d5c39ca719c59.zip) | IV-Calculator-v1.9.5-Build-8.zip | Tree `e896052bff61f2e361df58ff9229aa5d09c45c1f`; direct binary retrieval failed (codeload.github.com DNS). CRC/tree/SHA-256/named copy/delivery/local storage pending. |
+
+No archive bytes retrieved or new named ZIP delivered. User to supply the two commit-bound source ZIPs once; then verify archives and deliver E13 named copies. No publication before E14 completion and separate explicit approval.
