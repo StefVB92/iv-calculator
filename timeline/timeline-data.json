@@ -2105,6 +2105,24 @@
       "dateType": "documented-build-preparation",
       "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.5-production",
       "description": "Prepared the clean production candidate from the accepted Build 7. The public release remains subject to archive verification and explicit publication approval."
+    },
+    {
+      "id": "release-1.9.5",
+      "category": "release",
+      "title": "Beyond the Calculator",
+      "version": "1.9.5",
+      "build": 8,
+      "date": "2026-12-08T21:25:49Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/48164959541",
+      "description": "Introduced a new animated splash screen with improved logo recovery and reduced-motion support. Added an interactive Development Timeline, accessible from the Update Log, featuring historical milestones, release notes, filters and development statistics. Improved the Quick Tour to display your current History capacity whenever the tour is opened. The public Pages workflow completed successfully.",
+      "commit": "e945bab539d4e3b09b1c1c90e38d5c39ca719c59",
+      "whatsNew": {
+        "title": "Beyond the Calculator",
+        "intro": "There's more to IV Calculator than meets the eye! Enjoy a brand-new animated welcome screen, explore the story behind the app with the Development Timeline and revisit your History preferences in the improved Quick Tour. And remember, there’s more to the IV Calculator than meets the eye…",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/e945bab539d4e3b09b1c1c90e38d5c39ca719c59/index.html"
+      }
     }
   ]
 }
