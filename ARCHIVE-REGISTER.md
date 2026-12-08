@@ -391,3 +391,8 @@ Both original commit-bound GitHub ZIPs supplied by user and verified. CRC, exact
 
 Main, B7 and B8 branch heads verified unchanged. B6 prior public archive complete; no duplicate download. 67/67 B7 technical, 2/2 practical and 63/63 candidate controls accepted. Actual installed-device forced hotfix installation remains untested. Backup & Restore practical status unchanged. No publication or app changes. B15 remains 5/10. Separate explicit public approval and ZIP receipt pending.
 
+
+
+## v1.9.6 Build 8 – archive receipt and public promotion (9 December 2026)
+
+User explicitly confirms receipt of both verified E13 ZIP backups (B7 TEST and B8 production candidate) and definitively approves public publication. Main fast-forwarded without force to exact approved B8 commit `168490fa2a7bb45d407c55f15f79ed9b22f48922`, tree `01c4789f59dc3bf2cbf90f7837ce575aab575b7b`. Both archive receipt statuses confirmed. Existing IV-Calculator-v1.9.6-Build-8.zip (423052 bytes, SHA-256 `45daf377cc7a842fc8ab032740af4796b523f3c2ea6cc3ec5a1cfeb53df1869a`) is the public release archive; no duplicate download required. B6 archive remains complete. Pages run 48188869640 initiated; deployment status tracked in PROJECT_STATUS.md. No source modifications during promotion.
