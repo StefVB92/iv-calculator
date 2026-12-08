@@ -2123,6 +2123,18 @@
         "kind": "original",
         "source": "https://github.com/StefVB92/iv-calculator/blob/e945bab539d4e3b09b1c1c90e38d5c39ca719c59/index.html"
       }
+    },
+    {
+      "id": "test-1.9.6-1",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 1",
+      "version": "1.9.6",
+      "build": 1,
+      "date": "2026-12-08T22:21:03Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/27fea2460cd4998691864c357d444bfb331290f5",
+      "commit": "27fea2460cd4998691864c357d444bfb331290f5",
+      "description": "Prepared phase A of the refinements on a separate test branch. Simplified the Development Timeline to one repository link and limited the offline Update Log to the ten most recent entries, with older notes loaded online on demand. Public release and practical acceptance are pending."
     }
   ]
 }
