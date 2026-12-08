@@ -43,6 +43,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .statsNumber{text-align:right;font-variant-numeric:tabular-nums}
 .statsFootnote{margin:14px 0 0;font-size:11px}
 @media(min-width:650px){.statsRow{grid-template-columns:175px minmax(0,1fr) 4ch}}
+html[data-embedded=true] main{padding-top:12px}
+html[data-embedded=true] .brand,html[data-embedded=true] .top h1{display:none}
+html[data-embedded=true] .top{justify-content:flex-end}
 </style></head><body><main>
 <header class="top"><div><div class="brand">IV Calculator by StefVB</div><h1>Development Timeline</h1></div><div class="themeControl"><label for="theme">Appearance</label><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></header>
 <p class="muted">From the first calculation to the latest release.</p>
@@ -59,6 +62,26 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 (()=>{'use strict';
 const categories=Object.freeze([['release','Public releases','#219653'],['feature','New features','#4388d6'],['fix','Bug fixes','#e58b2a'],['database','Database updates','#169d9f'],['test-build','Test builds','#9565cf'],['audit','Audits','#c69b31'],['decision','Project decisions','#8b929c']]);
 const lookup=Object.fromEntries(categories.map(([key,label,color])=>[key,{label,color}]));const $=id=>document.getElementById(id);const all=new Set(categories.map(x=>x[0]));let events=[],active=new Set(all),selected=null,mode='graph',scale=1,dayKeys=[];
+// The parent app owns navigation. The embedded view only sends readiness status.
+const embedParams=new URLSearchParams(location.search);
+const embedToken=embedParams.get('session')||'';
+const embedded=window.parent!==window&&embedParams.get('embed')==='1'&&/^[a-z0-9-]{1,100}$/i.test(embedToken);
+function setTimelineTheme(t){
+ if(!['system','light','dark'].includes(t))return;
+ $('theme').value=t;
+ if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t
+}
+function tellParent(state){
+ if(embedded)window.parent.postMessage({type:'iv-timeline-status',session:embedToken,state},location.origin)
+}
+if(embedded){
+ document.documentElement.dataset.embedded='true';
+ setTimelineTheme(embedParams.get('theme')||'system');
+ window.addEventListener('message',e=>{
+  if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='iv-timeline-theme'||e.data.session!==embedToken)return;
+  setTimelineTheme(e.data.theme)
+ })
+}
 const dayFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit'});
 const dateFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',day:'numeric',month:'short',year:'numeric'});
 const timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
@@ -165,8 +188,8 @@ function zoomTo(n){
  sc.scrollLeft=Math.max(0,center*newWidth/oldWidth-sc.clientWidth/2)
 }
 function view(m){mode=m;$('graph').hidden=m!=='graph';$('list').hidden=m!=='list';$('zoomGroup').hidden=m!=='graph';$('graphBtn').setAttribute('aria-pressed',String(m==='graph'));$('listBtn').setAttribute('aria-pressed',String(m==='list'))}
-$('graphBtn').onclick=()=>view('graph');$('listBtn').onclick=()=>view('list');$('minus').onclick=()=>zoomTo(scale-.25);$('plus').onclick=()=>zoomTo(scale+.25);$('zoom').onclick=()=>zoomTo(1);$('theme').onchange=()=>{const t=$('theme').value;if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t};$('retry').onclick=load;
-async function load(){$('status').hidden=false;$('status').textContent='Loading development history…';$('retry').hidden=true;try{const res=await fetch('./timeline-data.json',{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Network response');const data=await res.json();events=validate(data);if(!events.length)throw Error('Empty timeline');dayKeys=daysBetween(dayOf(events[0]),dayOf(events.at(-1)));if(dayKeys.length===5000)throw Error('Timeline range');$('eventCount').textContent=events.length;$('releaseCount').textContent=events.filter(e=>e.category==='release').length;$('firstDay').textContent=niceDay(dayKeys[0]).replace(/ \d{4}$/,'');$('coverage').textContent='Preview · Selected development milestones, not an exhaustive Git log. Commit times and documented build times are distinct from public release times. Day-only records have no assumed time. Public releases include published hotfix builds.';$('coverage').hidden=false;drawDevelopmentStats();drawFilters();render();view(mode);$('status').hidden=true;$('scroller').scrollLeft=$('scroller').scrollWidth}catch(e){$('graph').hidden=true;$('list').hidden=true;$('details').hidden=true;$('developmentStats').hidden=true;$('status').textContent='The development timeline is unavailable. An internet connection is required.';$('retry').hidden=false}}
+$('graphBtn').onclick=()=>view('graph');$('listBtn').onclick=()=>view('list');$('minus').onclick=()=>zoomTo(scale-.25);$('plus').onclick=()=>zoomTo(scale+.25);$('zoom').onclick=()=>zoomTo(1);$('theme').onchange=()=>setTimelineTheme($('theme').value);$('retry').onclick=load;
+async function load(){$('status').hidden=false;$('status').textContent='Loading development history…';$('retry').hidden=true;try{const res=await fetch('./timeline-data.json',{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Network response');const data=await res.json();events=validate(data);if(!events.length)throw Error('Empty timeline');dayKeys=daysBetween(dayOf(events[0]),dayOf(events.at(-1)));if(dayKeys.length===5000)throw Error('Timeline range');$('eventCount').textContent=events.length;$('releaseCount').textContent=events.filter(e=>e.category==='release').length;$('firstDay').textContent=niceDay(dayKeys[0]).replace(/ \d{4}$/,'');$('coverage').textContent='Preview · Selected development milestones, not an exhaustive Git log. Commit times and documented build times are distinct from public release times. Day-only records have no assumed time. Public releases include published hotfix builds.';$('coverage').hidden=false;drawDevelopmentStats();drawFilters();render();view(mode);$('status').hidden=true;$('scroller').scrollLeft=$('scroller').scrollWidth;tellParent('ready')}catch(e){$('graph').hidden=true;$('list').hidden=true;$('details').hidden=true;$('developmentStats').hidden=true;$('status').textContent='The development timeline is unavailable. An internet connection is required.';$('retry').hidden=false;tellParent('error')}}
 load();
 })();
 </script></body></html>
