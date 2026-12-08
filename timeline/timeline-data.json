@@ -2135,6 +2135,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/27fea2460cd4998691864c357d444bfb331290f5",
       "commit": "27fea2460cd4998691864c357d444bfb331290f5",
       "description": "Prepared phase A of the refinements on a separate test branch. Simplified the Development Timeline to one repository link and limited the offline Update Log to the ten most recent entries, with older notes loaded online on demand. Public release and practical acceptance are pending."
+    },
+    {
+      "id": "test-1.9.6-2",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 2",
+      "version": "1.9.6",
+      "build": 2,
+      "date": "2026-12-08T22:34:07Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/3ac9352acde4c379e4b7df73dbe0752607f16ace",
+      "commit": "3ac9352acde4c379e4b7df73dbe0752607f16ace",
+      "description": "Phase A practical tests passed 5/5 on Build 1. Removed the redundant lower divider and spacing beneath the timeline release message card. Visual confirmation pending."
     }
   ]
 }
