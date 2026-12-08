@@ -33,6 +33,16 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #releaseMessageBullets li+li{margin-top:5px}
 #releaseMessageOutro{font-weight:700}
 #releaseMessageSource{display:inline-block;font-size:12px;margin-top:8px}
+#developmentStats{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px}
+#developmentStats h2{margin:0 0 4px}
+#developmentStatsIntro{margin:0 0 16px;font-size:12px}
+#developmentStatsBars{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.statsRow{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr) 3ch;align-items:center;gap:8px;font-size:13px;line-height:1.35}
+.statsTrack{height:10px;background:var(--panel);border-radius:999px;overflow:hidden}
+.statsFill{height:100%;border-radius:999px}
+.statsNumber{text-align:right;font-variant-numeric:tabular-nums}
+.statsFootnote{margin:14px 0 0;font-size:11px}
+@media(min-width:650px){.statsRow{grid-template-columns:175px minmax(0,1fr) 4ch}}
 </style></head><body><main>
 <header class="top"><div><div class="brand">IV Calculator by StefVB</div><h1>Development Timeline</h1></div><div class="themeControl"><label for="theme">Appearance</label><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></header>
 <p class="muted">From the first calculation to the latest release.</p>
@@ -43,6 +53,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <section class="panel" id="graph" hidden><div class="panelHead"><span id="shown"></span><span>Scroll to explore · Tap for details</span></div><div id="scroller" tabindex="0" aria-label="Scrollable timeline"><div id="track"></div></div></section>
 <section class="panel" id="list" hidden aria-label="Chronological milestones"></section>
 <section id="details" aria-live="polite" hidden><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailText"></p><details id="releaseMessage" hidden><summary id="releaseMessageLabel">What's New</summary><article id="releaseMessageCard"><p id="releaseMessageNote" class="muted" hidden></p><h3 id="releaseMessageTitle"></h3><p id="releaseMessageIntro"></p><ul id="releaseMessageBullets" hidden></ul><p id="releaseMessageOutro" hidden></p><a id="releaseMessageSource" target="_blank" rel="noopener noreferrer">Original release message source</a></article></details><a id="detailSource" target="_blank" rel="noopener noreferrer">Source on GitHub</a></section>
+<section id="developmentStats" aria-labelledby="developmentStatsTitle" hidden><h2 id="developmentStatsTitle">Development statistics</h2><p id="developmentStatsIntro" class="muted"></p><ul id="developmentStatsBars" aria-label="Milestones by category"></ul><p class="muted statsFootnote">All recorded milestones, regardless of the selected filters.</p></section>
 <p id="coverage" class="notice muted" hidden></p><button id="retry" hidden>Try again</button>
 </main><script>
 (()=>{'use strict';
@@ -61,6 +72,23 @@ function dateLabel(e){return ({'git-commit':'Git commit','documented-pages-deplo
 function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function safeURL(s){try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='github.com'&&u.pathname.startsWith('/StefVB92/iv-calculator/')?u.href:null}catch{return null}}
 function validate(data){if(!data||data.schema!==1||!Array.isArray(data.events)||data.events.length>5000)throw Error('Invalid timeline');const ids=new Set();for(const e of data.events){if(!e||typeof e.id!=='string'||ids.has(e.id)||typeof e.title!=='string'||!Object.hasOwn(lookup,e.category)||typeof e.date!=='string'||!Number.isFinite(Date.parse(e.date))||!safeURL(e.source))throw Error('Invalid milestone');ids.add(e.id)}return data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id))}
+function getDevelopmentStats(allEvents){
+ const counts=Object.fromEntries(categories.map(([key])=>[key,0]));
+ for(const e of allEvents)if(Object.hasOwn(counts,e.category))counts[e.category]++;
+ const max=Math.max(1,...Object.values(counts));
+ return categories.map(([key,label,color])=>({key,label,color,count:counts[key],width:100*counts[key]/max}))
+}
+function drawDevelopmentStats(){
+ const rows=getDevelopmentStats(events);
+ $('developmentStatsIntro').textContent=events.length+' recorded milestones across '+categories.length+' categories';
+ const items=rows.map(({label,color,count,width})=>{
+  const row=create('li','statsRow'),name=create('span','statsLabel',label),track=create('div','statsTrack'),fill=create('div','statsFill'),number=create('span','statsNumber',String(count));
+  track.setAttribute('aria-hidden','true');
+  fill.style.backgroundColor=color;fill.style.width=width+'%';
+  track.append(fill);row.append(name,track,number);return row
+ });
+ $('developmentStatsBars').replaceChildren(...items);$('developmentStats').hidden=false
+}
 function drawFilters(){const box=$('filters');box.replaceChildren();for(const [key,label,color] of categories){const b=create('button','filter');b.type='button';b.setAttribute('aria-pressed',String(active.has(key)));b.style.setProperty('--cat',color);b.append(create('span','swatch'),document.createTextNode(label));b.onclick=()=>{active.has(key)?active.delete(key):active.add(key);b.setAttribute('aria-pressed',String(active.has(key)));render()};box.append(b)}const reset=create('button','filter','All');reset.onclick=()=>{active=new Set(all);drawFilters();render()};box.append(reset)}
 function eventButton(e,list){const b=create('button',list?'listItem':'event '+e.category);b.type='button';b.dataset.event=e.id;b.style.setProperty('--cat',lookup[e.category].color);b.setAttribute('aria-current',String(selected===e.id));b.setAttribute('aria-label',e.title+', '+version(e)+', '+timeLabel(e));if(list){const sw=create('span','swatch'),body=create('span');body.append(create('strong','',e.title),create('small','',[version(e),timeLabel(e),lookup[e.category].label].filter(Boolean).join(' · ')));b.append(sw,body)}else{b.append(create('span','meta',[version(e),/T/.test(e.date)?timeFmt.format(new Date(e.date)).slice(0,5):''].filter(Boolean).join(' · ')||lookup[e.category].label),create('span','name',e.title))}b.onclick=()=>select(e);return b}
 function validReleaseMessage(e){
@@ -138,7 +166,7 @@ function zoomTo(n){
 }
 function view(m){mode=m;$('graph').hidden=m!=='graph';$('list').hidden=m!=='list';$('zoomGroup').hidden=m!=='graph';$('graphBtn').setAttribute('aria-pressed',String(m==='graph'));$('listBtn').setAttribute('aria-pressed',String(m==='list'))}
 $('graphBtn').onclick=()=>view('graph');$('listBtn').onclick=()=>view('list');$('minus').onclick=()=>zoomTo(scale-.25);$('plus').onclick=()=>zoomTo(scale+.25);$('zoom').onclick=()=>zoomTo(1);$('theme').onchange=()=>{const t=$('theme').value;if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t};$('retry').onclick=load;
-async function load(){$('status').hidden=false;$('status').textContent='Loading development history…';$('retry').hidden=true;try{const res=await fetch('./timeline-data.json',{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Network response');const data=await res.json();events=validate(data);if(!events.length)throw Error('Empty timeline');dayKeys=daysBetween(dayOf(events[0]),dayOf(events.at(-1)));if(dayKeys.length===5000)throw Error('Timeline range');$('eventCount').textContent=events.length;$('releaseCount').textContent=events.filter(e=>e.category==='release').length;$('firstDay').textContent=niceDay(dayKeys[0]).replace(/ \d{4}$/,'');$('coverage').textContent='Preview · Selected development milestones, not an exhaustive Git log. Commit times and documented build times are distinct from public release times. Day-only records have no assumed time. Public releases include published hotfix builds.';$('coverage').hidden=false;drawFilters();render();view(mode);$('status').hidden=true;$('scroller').scrollLeft=$('scroller').scrollWidth}catch(e){$('graph').hidden=true;$('list').hidden=true;$('details').hidden=true;$('status').textContent='The development timeline is unavailable. An internet connection is required.';$('retry').hidden=false}}
+async function load(){$('status').hidden=false;$('status').textContent='Loading development history…';$('retry').hidden=true;try{const res=await fetch('./timeline-data.json',{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Network response');const data=await res.json();events=validate(data);if(!events.length)throw Error('Empty timeline');dayKeys=daysBetween(dayOf(events[0]),dayOf(events.at(-1)));if(dayKeys.length===5000)throw Error('Timeline range');$('eventCount').textContent=events.length;$('releaseCount').textContent=events.filter(e=>e.category==='release').length;$('firstDay').textContent=niceDay(dayKeys[0]).replace(/ \d{4}$/,'');$('coverage').textContent='Preview · Selected development milestones, not an exhaustive Git log. Commit times and documented build times are distinct from public release times. Day-only records have no assumed time. Public releases include published hotfix builds.';$('coverage').hidden=false;drawDevelopmentStats();drawFilters();render();view(mode);$('status').hidden=true;$('scroller').scrollLeft=$('scroller').scrollWidth}catch(e){$('graph').hidden=true;$('list').hidden=true;$('details').hidden=true;$('developmentStats').hidden=true;$('status').textContent='The development timeline is unavailable. An internet connection is required.';$('retry').hidden=false}}
 load();
 })();
 </script></body></html>
