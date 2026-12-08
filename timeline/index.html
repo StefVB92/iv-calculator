@@ -22,8 +22,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .day.empty .axis{background:var(--line)}
 .day.empty .axis::before{background:var(--muted)}
 .emptyText{color:var(--muted);font-size:11px;line-height:1.4;margin:12px 0;text-align:center;padding:8px 3px;border:1px dashed var(--line);border-radius:6px}
+.themeControl{display:flex;flex-direction:column;gap:3px;flex-shrink:0}.themeControl label{font-size:11px;color:var(--muted);font-weight:600}.themeControl select{width:100%;min-width:92px}
 </style></head><body><main>
-<header class="top"><div><div class="brand">IV Calculator by StefVB</div><h1>Development Timeline</h1></div><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></header>
+<header class="top"><div><div class="brand">IV Calculator by StefVB</div><h1>Development Timeline</h1></div><div class="themeControl"><label for="theme">Appearance</label><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></header>
 <p class="muted">From the first calculation to the latest release.</p>
 <div class="summary"><div><strong id="eventCount">—</strong><small>Milestones</small></div><div><strong id="releaseCount">—</strong><small>Public releases</small></div><div><strong id="firstDay">—</strong><small>Development started</small></div></div>
 <div class="controls"><div class="group" aria-label="View"><button id="graphBtn" aria-pressed="true">Timeline</button><button id="listBtn" aria-pressed="false">List</button></div><div class="group" id="zoomGroup" aria-label="Timeline zoom"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button></div></div>
