@@ -2028,6 +2028,17 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/e8034a7eb0e80e77de90d0b0cd7902714b3c4342",
       "description": "Prepared an isolated preview with an animated splash screen, refined History capacity controls in the Quick Tour and the Development Timeline. Practical testing is pending; not a public release."
+    },
+    {
+      "id": "test-1.9.5-2",
+      "category": "test-build",
+      "title": "Beyond the Calculator – Build 2",
+      "version": "1.9.5",
+      "build": 2,
+      "date": "2026-12-08T19:30:41Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/4a4d2e59b2751102381ebbeb60026d7a8f10ab43",
+      "description": "Prepared a follow-up test build with improvements to the animated splash screen and visual presentation. Targeted practical retesting is pending; not a public release."
     }
   ]
 }
