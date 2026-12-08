@@ -2083,6 +2083,17 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/47716f36ee1f0401329d7d6784ec851a9ba72757",
       "description": "Following successful Build 5 practical tests, refined the image recovery splash timing to give the branding and version more reading time. Animation recovery duration remains unchanged; not a public release."
+    },
+    {
+      "id": "test-1.9.5-7",
+      "category": "test-build",
+      "title": "Beyond the Calculator – Build 7",
+      "version": "1.9.5",
+      "build": 7,
+      "date": "2026-12-08T21:01:10Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/6219e082f50325405c047c34ad9698d1c8836517",
+      "description": "Unified the splash and recovery screen display durations at 2.5 seconds, retaining the existing animation speed. Targeted practical confirmation is pending; not a public release."
     }
   ]
 }
