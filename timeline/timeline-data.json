@@ -1,34 +1,162 @@
 {
   "schema": 1,
-  "status": "draft",
+  "status": "review",
   "language": "en",
   "timeZone": "Europe/Brussels",
   "sourceBase": "28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
   "coverage": {
     "mainCommitsExamined": 95,
+    "successfulPagesRunsExamined": 74,
     "earliestCommit": "2026-11-24T19:34:08Z",
-    "notes": "Selected history, not exhaustive. Commit times are not release times. Day-only records carry no invented time. Dates of database state are confirmation dates. Recent deployments confirmed in project documentation. Additional early releases, test builds and database history require review."
+    "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log."
   },
   "events": [
     {
       "id": "commit-de43a271405b31b9c7c0c393cefbadde12e1cd29",
       "category": "feature",
       "title": "Initial IV Calculator",
-      "version": "1.0",
+      "version": "1.0.0",
       "date": "2026-11-24T19:34:08Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/de43a271405b31b9c7c0c393cefbadde12e1cd29",
-      "publicationStatus": "not inferred from commit"
+      "description": "The first version of a free, ad-free tool for turning Pokémon GO appraisal values into copyable IV results."
+    },
+    {
+      "id": "release-1.0.0",
+      "category": "release",
+      "title": "Initial IV Calculator",
+      "version": "1.0.0",
+      "date": "2026-11-24T19:36:30Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45471881020",
+      "description": "The first version of a free, ad-free tool for turning Pokémon GO appraisal values into copyable IV results. The public Pages workflow completed successfully.",
+      "commit": "de43a271405b31b9c7c0c393cefbadde12e1cd29"
     },
     {
       "id": "commit-251e568bcec829c9dd0817c674f5abe4a5327e60",
       "category": "feature",
-      "title": "Automatic updates and scrolling",
+      "title": "Help and automatic updates",
       "version": "1.1.0",
       "date": "2026-11-24T19:52:57Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/251e568bcec829c9dd0817c674f5abe4a5327e60",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added Help, app information, automatic update handling and scrolling improvements."
+    },
+    {
+      "id": "release-1.1.0",
+      "category": "release",
+      "title": "Help and automatic updates",
+      "version": "1.1.0",
+      "date": "2026-11-24T19:53:33Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45474893080",
+      "description": "Added Help, app information, automatic update handling and scrolling improvements. The public Pages workflow completed successfully.",
+      "commit": "251e568bcec829c9dd0817c674f5abe4a5327e60"
+    },
+    {
+      "id": "commit-c31c7c9fd33b109238949df74a890262648b49fd",
+      "category": "fix",
+      "title": "iOS layout and update detection",
+      "version": "1.1.1",
+      "date": "2026-11-24T19:59:32Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c31c7c9fd33b109238949df74a890262648b49fd",
+      "description": "Refined the mobile viewport and update detection for iOS."
+    },
+    {
+      "id": "release-1.1.1",
+      "category": "release",
+      "title": "iOS layout and update detection",
+      "version": "1.1.1",
+      "date": "2026-11-24T20:00:13Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45476024295",
+      "description": "Refined the mobile viewport and update detection for iOS. The public Pages workflow completed successfully.",
+      "commit": "c31c7c9fd33b109238949df74a890262648b49fd"
+    },
+    {
+      "id": "commit-3d4afe674537c0e71abee0cdca225f70a6aea922",
+      "category": "fix",
+      "title": "More room on iOS",
+      "version": "1.1.2",
+      "date": "2026-11-24T20:04:28Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/3d4afe674537c0e71abee0cdca225f70a6aea922",
+      "description": "Adjusted top spacing on iOS and tested the update button."
+    },
+    {
+      "id": "release-1.1.2",
+      "category": "release",
+      "title": "More room on iOS",
+      "version": "1.1.2",
+      "date": "2026-11-24T20:05:11Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45476912994",
+      "description": "Adjusted top spacing on iOS and tested the update button. The public Pages workflow completed successfully.",
+      "commit": "3d4afe674537c0e71abee0cdca225f70a6aea922"
+    },
+    {
+      "id": "commit-603d8b8a99fab4bba4e8f7f0e4b0375d136e0698",
+      "category": "fix",
+      "title": "Preserve the calculated result",
+      "version": "1.1.3",
+      "date": "2026-11-24T20:10:35Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/603d8b8a99fab4bba4e8f7f0e4b0375d136e0698",
+      "description": "Kept the calculated result available through an app update."
+    },
+    {
+      "id": "release-1.1.3",
+      "category": "release",
+      "title": "Preserve the calculated result",
+      "version": "1.1.3",
+      "date": "2026-11-24T20:11:15Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45478009719",
+      "description": "Kept the calculated result available through an app update. The public Pages workflow completed successfully.",
+      "commit": "603d8b8a99fab4bba4e8f7f0e4b0375d136e0698"
+    },
+    {
+      "id": "commit-adc19f1f5463f0d5091f716c01e5a29cb6e5e64f",
+      "category": "fix",
+      "title": "Update continuity",
+      "version": "1.1.4",
+      "date": "2026-11-24T20:18:18Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/adc19f1f5463f0d5091f716c01e5a29cb6e5e64f",
+      "description": "Further improvements to retaining calculations during updates."
+    },
+    {
+      "id": "release-1.1.4",
+      "category": "release",
+      "title": "Update continuity",
+      "version": "1.1.4",
+      "date": "2026-11-24T20:19:01Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45479388252",
+      "description": "Further improvements to retaining calculations during updates. The public Pages workflow completed successfully.",
+      "commit": "adc19f1f5463f0d5091f716c01e5a29cb6e5e64f"
+    },
+    {
+      "id": "commit-4cfaa616e8548cb088e9cc879e0fbfc346a1f1fe",
+      "category": "feature",
+      "title": "Simplified Help and mobile layout",
+      "version": "1.1.5",
+      "date": "2026-11-24T20:25:42Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/4cfaa616e8548cb088e9cc879e0fbfc346a1f1fe",
+      "description": "Simplified Help navigation and refined mobile layout for a more comfortable experience."
+    },
+    {
+      "id": "release-1.1.5",
+      "category": "release",
+      "title": "Simplified Help and mobile layout",
+      "version": "1.1.5",
+      "date": "2026-11-24T20:26:20Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45480710030",
+      "description": "Simplified Help navigation and refined mobile layout for a more comfortable experience. The public Pages workflow completed successfully.",
+      "commit": "4cfaa616e8548cb088e9cc879e0fbfc346a1f1fe"
     },
     {
       "id": "commit-40aecdae2d9cc5bafeb9ca07c966818ae273d950",
@@ -38,17 +166,102 @@
       "date": "2026-11-24T20:45:40Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/40aecdae2d9cc5bafeb9ca07c966818ae273d950",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added saved calculations that can be revisited, copied or deleted. Repeated calculations are grouped with a counter."
+    },
+    {
+      "id": "release-1.2.0",
+      "category": "release",
+      "title": "Calculation History",
+      "version": "1.2.0",
+      "date": "2026-11-24T20:46:22Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45484139188",
+      "description": "Added saved calculations that can be revisited, copied or deleted. Repeated calculations are grouped with a counter. The public Pages workflow completed successfully.",
+      "commit": "40aecdae2d9cc5bafeb9ca07c966818ae273d950"
+    },
+    {
+      "id": "commit-bb23e1397236a035d9929964ae31a87bb6dde3bc",
+      "category": "feature",
+      "title": "Improved button layout",
+      "version": "1.2.1",
+      "date": "2026-11-24T20:54:08Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/bb23e1397236a035d9929964ae31a87bb6dde3bc",
+      "description": "Moved Help and History controls to a more accessible location at the bottom of the calculator."
+    },
+    {
+      "id": "release-1.2.1",
+      "category": "release",
+      "title": "Improved button layout",
+      "version": "1.2.1",
+      "date": "2026-11-24T20:54:51Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45485579764",
+      "description": "Moved Help and History controls to a more accessible location at the bottom of the calculator. The public Pages workflow completed successfully.",
+      "commit": "bb23e1397236a035d9929964ae31a87bb6dde3bc"
     },
     {
       "id": "commit-0984441b5c46105fb6f004bab573565586d16ce0",
       "category": "feature",
-      "title": "Customizable settings",
+      "title": "Customizable Settings",
       "version": "1.3.0",
       "date": "2026-11-24T21:16:53Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/0984441b5c46105fb6f004bab573565586d16ce0",
-      "publicationStatus": "not inferred from commit"
+      "description": "Introduced Settings for reset behavior and whether calculation history is saved."
+    },
+    {
+      "id": "release-1.3.0",
+      "category": "release",
+      "title": "Customizable Settings",
+      "version": "1.3.0",
+      "date": "2026-11-24T21:17:35Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45489495428",
+      "description": "Introduced Settings for reset behavior and whether calculation history is saved. The public Pages workflow completed successfully.",
+      "commit": "0984441b5c46105fb6f004bab573565586d16ce0"
+    },
+    {
+      "id": "commit-a44f5eeed5927185928619e753c19e20e0f60c23",
+      "category": "feature",
+      "title": "History disable confirmation",
+      "version": "1.3.1",
+      "date": "2026-11-24T21:27:32Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a44f5eeed5927185928619e753c19e20e0f60c23",
+      "description": "Users can choose whether to retain or delete previously saved calculations when disabling History."
+    },
+    {
+      "id": "release-1.3.1",
+      "category": "release",
+      "title": "History disable confirmation",
+      "version": "1.3.1",
+      "date": "2026-11-24T21:28:16Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45491304168",
+      "description": "Users can choose whether to retain or delete previously saved calculations when disabling History. The public Pages workflow completed successfully.",
+      "commit": "a44f5eeed5927185928619e753c19e20e0f60c23"
+    },
+    {
+      "id": "commit-a05cb638c55102138ecdcea82941de29e8318fa4",
+      "category": "feature",
+      "title": "Improved trainer friend link",
+      "version": "1.3.2",
+      "date": "2026-11-24T21:37:35Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a05cb638c55102138ecdcea82941de29e8318fa4",
+      "description": "Made the Pokémon GO trainer friend link clearer and easier to find."
+    },
+    {
+      "id": "release-1.3.2",
+      "category": "release",
+      "title": "Improved trainer friend link",
+      "version": "1.3.2",
+      "date": "2026-11-24T21:38:20Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45492999319",
+      "description": "Made the Pokémon GO trainer friend link clearer and easier to find. The public Pages workflow completed successfully.",
+      "commit": "a05cb638c55102138ecdcea82941de29e8318fa4"
     },
     {
       "id": "commit-353a2048b90aafa0459f23a5f839e66e046bff90",
@@ -58,7 +271,39 @@
       "date": "2026-11-24T21:46:34Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/353a2048b90aafa0459f23a5f839e66e046bff90",
-      "publicationStatus": "not inferred from commit"
+      "description": "Introduced automatic update checks, manual updates and control over when a new version is installed."
+    },
+    {
+      "id": "release-1.4.0",
+      "category": "release",
+      "title": "Update management",
+      "version": "1.4.0",
+      "date": "2026-11-24T21:47:19Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45494474821",
+      "description": "Introduced automatic update checks, manual updates and control over when a new version is installed. The public Pages workflow completed successfully.",
+      "commit": "353a2048b90aafa0459f23a5f839e66e046bff90"
+    },
+    {
+      "id": "commit-fc2432c61bcdcd7444fee23d01a122b4f20dc10c",
+      "category": "feature",
+      "title": "Update approval and privacy",
+      "version": "1.4.1",
+      "date": "2026-11-24T21:56:36Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/fc2432c61bcdcd7444fee23d01a122b4f20dc10c",
+      "description": "Updates wait for user approval, including after reopening the app. Added information about privacy and local storage."
+    },
+    {
+      "id": "release-1.4.1",
+      "category": "release",
+      "title": "Update approval and privacy",
+      "version": "1.4.1",
+      "date": "2026-11-24T21:57:17Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45496094001",
+      "description": "Updates wait for user approval, including after reopening the app. Added information about privacy and local storage. The public Pages workflow completed successfully.",
+      "commit": "fc2432c61bcdcd7444fee23d01a122b4f20dc10c"
     },
     {
       "id": "commit-a3c4475cc45ae741a4b04e2a12fd535592510e26",
@@ -68,7 +313,18 @@
       "date": "2026-11-24T22:22:13Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/a3c4475cc45ae741a4b04e2a12fd535592510e26",
-      "publicationStatus": "not inferred from commit"
+      "description": "Refreshed the calculator's visual identity with a new logo, title and app icon."
+    },
+    {
+      "id": "release-1.4.2",
+      "category": "release",
+      "title": "New branding and app icon",
+      "version": "1.4.2",
+      "date": "2026-11-24T22:22:57Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45500289196",
+      "description": "Refreshed the calculator's visual identity with a new logo, title and app icon. The public Pages workflow completed successfully.",
+      "commit": "a3c4475cc45ae741a4b04e2a12fd535592510e26"
     },
     {
       "id": "commit-5f60f9a116d43918d0083a8e70fb05545806f86e",
@@ -78,7 +334,18 @@
       "date": "2026-11-24T22:36:16Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/5f60f9a116d43918d0083a8e70fb05545806f86e",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added export and import for History and Settings, allowing saved calculations to move between devices."
+    },
+    {
+      "id": "release-1.4.3",
+      "category": "release",
+      "title": "Backup and Restore",
+      "version": "1.4.3",
+      "date": "2026-11-24T22:36:58Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45502486744",
+      "description": "Added export and import for History and Settings, allowing saved calculations to move between devices. The public Pages workflow completed successfully.",
+      "commit": "5f60f9a116d43918d0083a8e70fb05545806f86e"
     },
     {
       "id": "commit-7ac95c43f4d3f6b2761499da08b8d47bc8e11704",
@@ -88,7 +355,39 @@
       "date": "2026-11-24T23:03:22Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/7ac95c43f4d3f6b2761499da08b8d47bc8e11704",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added the Share app link so trainers can pass the calculator on to friends."
+    },
+    {
+      "id": "release-1.4.4",
+      "category": "release",
+      "title": "Share app",
+      "version": "1.4.4",
+      "date": "2026-11-24T23:04:09Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45506577962",
+      "description": "Added the Share app link so trainers can pass the calculator on to friends. The public Pages workflow completed successfully.",
+      "commit": "7ac95c43f4d3f6b2761499da08b8d47bc8e11704"
+    },
+    {
+      "id": "commit-d667582752ee456aa8b7866449934f5456bcd809",
+      "category": "feature",
+      "title": "Landscape support",
+      "version": "1.4.5",
+      "date": "2026-11-25T21:31:27Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/d667582752ee456aa8b7866449934f5456bcd809",
+      "description": "Introduced a responsive landscape layout for using the calculator with the phone turned sideways."
+    },
+    {
+      "id": "release-1.4.5",
+      "category": "release",
+      "title": "Landscape support",
+      "version": "1.4.5",
+      "date": "2026-11-25T21:32:05Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45705137547",
+      "description": "Introduced a responsive landscape layout for using the calculator with the phone turned sideways. The public Pages workflow completed successfully.",
+      "commit": "d667582752ee456aa8b7866449934f5456bcd809"
     },
     {
       "id": "commit-aa61a2b31162ca3e7be266ac33aa4baaa4b662f3",
@@ -98,7 +397,102 @@
       "date": "2026-11-25T22:03:10Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/aa61a2b31162ca3e7be266ac33aa4baaa4b662f3",
-      "publicationStatus": "not inferred from commit"
+      "description": "Introduced release notes and an Update Log. Refined the portrait logo alignment."
+    },
+    {
+      "id": "release-1.4.6",
+      "category": "release",
+      "title": "What's New and Update Log",
+      "version": "1.4.6",
+      "date": "2026-11-25T22:03:53Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45709861121",
+      "description": "Introduced release notes and an Update Log. Refined the portrait logo alignment. The public Pages workflow completed successfully.",
+      "commit": "aa61a2b31162ca3e7be266ac33aa4baaa4b662f3"
+    },
+    {
+      "id": "commit-a53153da54331d7802ad07358efe6ecceb9b4659",
+      "category": "feature",
+      "title": "Release timestamps",
+      "version": "1.4.7",
+      "date": "2026-11-25T22:16:03Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a53153da54331d7802ad07358efe6ecceb9b4659",
+      "description": "Added build dates and times to release notes, making development history easier to follow."
+    },
+    {
+      "id": "release-1.4.7",
+      "category": "release",
+      "title": "Release timestamps",
+      "version": "1.4.7",
+      "date": "2026-11-25T22:16:43Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45711751412",
+      "description": "Added build dates and times to release notes, making development history easier to follow. The public Pages workflow completed successfully.",
+      "commit": "a53153da54331d7802ad07358efe6ecceb9b4659"
+    },
+    {
+      "id": "commit-2193aeadc14bf647050dabc4cb50a795c443d242",
+      "category": "feature",
+      "title": "More room in landscape",
+      "version": "1.4.8",
+      "date": "2026-11-25T22:26:23Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/2193aeadc14bf647050dabc4cb50a795c443d242",
+      "description": "Reduced the space used by Output in landscape to leave more room for IV selection."
+    },
+    {
+      "id": "release-1.4.8",
+      "category": "release",
+      "title": "More room in landscape",
+      "version": "1.4.8",
+      "date": "2026-11-25T22:27:02Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45713240238",
+      "description": "Reduced the space used by Output in landscape to leave more room for IV selection. The public Pages workflow completed successfully.",
+      "commit": "2193aeadc14bf647050dabc4cb50a795c443d242"
+    },
+    {
+      "id": "commit-00f6cb0ddc435e427dce61c0dde22cee36380012",
+      "category": "fix",
+      "title": "Landscape copy feedback",
+      "version": "1.4.9",
+      "date": "2026-11-25T22:31:38Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/00f6cb0ddc435e427dce61c0dde22cee36380012",
+      "description": "Moved copy confirmation beneath the IV result in landscape for better alignment."
+    },
+    {
+      "id": "release-1.4.9",
+      "category": "release",
+      "title": "Landscape copy feedback",
+      "version": "1.4.9",
+      "date": "2026-11-25T22:32:15Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45713988542",
+      "description": "Moved copy confirmation beneath the IV result in landscape for better alignment. The public Pages workflow completed successfully.",
+      "commit": "00f6cb0ddc435e427dce61c0dde22cee36380012"
+    },
+    {
+      "id": "commit-fb694a10684bca865d20bce831bafb934c6d6002",
+      "category": "feature",
+      "title": "Reset in Output",
+      "version": "1.4.10",
+      "date": "2026-11-25T22:42:24Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/fb694a10684bca865d20bce831bafb934c6d6002",
+      "description": "Moved Reset into Output in both orientations so clearing the current calculation is always close at hand."
+    },
+    {
+      "id": "release-1.4.10",
+      "category": "release",
+      "title": "Reset in Output",
+      "version": "1.4.10",
+      "date": "2026-11-25T22:43:06Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/45715504873",
+      "description": "Moved Reset into Output in both orientations so clearing the current calculation is always close at hand. The public Pages workflow completed successfully.",
+      "commit": "fb694a10684bca865d20bce831bafb934c6d6002"
     },
     {
       "id": "commit-181408cac5aec5283e65b17c00c3b5acd2c78b1f",
@@ -108,7 +502,48 @@
       "date": "2026-11-28T14:53:16Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/181408cac5aec5283e65b17c00c3b5acd2c78b1f",
-      "publicationStatus": "not inferred from commit"
+      "description": "Improved search engine metadata to help people discover the calculator online."
+    },
+    {
+      "id": "commit-8e527fc2fe921d27e2a95a450d7455b9431cbc29",
+      "category": "feature",
+      "title": "Search Console verification",
+      "version": null,
+      "date": "2026-11-28T15:13:51Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/8e527fc2fe921d27e2a95a450d7455b9431cbc29",
+      "description": "Added the verification file for Google Search Console."
+    },
+    {
+      "id": "commit-08730a32c899d1cdfa91c2926dcd3efca2cb007e",
+      "category": "feature",
+      "title": "Refined landscape layout",
+      "version": "1.4.11",
+      "date": "2026-11-28T15:30:55Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/08730a32c899d1cdfa91c2926dcd3efca2cb007e",
+      "description": "Aligned Output and Calculate & Copy in landscape and improved the positioning of Reset and footer controls."
+    },
+    {
+      "id": "release-1.4.11",
+      "category": "release",
+      "title": "Refined landscape layout",
+      "version": "1.4.11",
+      "date": "2026-11-28T15:31:42Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46160274397",
+      "description": "Aligned Output and Calculate & Copy in landscape and improved the positioning of Reset and footer controls. The public Pages workflow completed successfully.",
+      "commit": "fb94ad524f69929fa8e651411bf202263a8debdd"
+    },
+    {
+      "id": "commit-9c91a59a2da679bacd1ccca365fe12adeb65fbe0",
+      "category": "fix",
+      "title": "Balanced landscape spacing",
+      "version": "1.4.11",
+      "date": "2026-11-28T15:47:02Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/9c91a59a2da679bacd1ccca365fe12adeb65fbe0",
+      "description": "Refined the spacing of landscape controls and refreshed the same-release cache."
     },
     {
       "id": "commit-1886209fb7d14bb02f6d37822564f68795639b5f",
@@ -118,81 +553,453 @@
       "date": "2026-11-28T15:55:18Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/1886209fb7d14bb02f6d37822564f68795639b5f",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added a sword for Attack, a shield for Defence and a heart for Health to make the three stats easier to recognize."
+    },
+    {
+      "id": "release-1.4.12",
+      "category": "release",
+      "title": "Colored stat icons",
+      "version": "1.4.12",
+      "date": "2026-11-28T15:56:01Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46162393144",
+      "description": "Added a sword for Attack, a shield for Defence and a heart for Health to make the three stats easier to recognize. The public Pages workflow completed successfully.",
+      "commit": "2f9aca4fdc3fc05b8930743f92104ed0eab34922"
     },
     {
       "id": "commit-76f1d92bf9705e6218049f657dfddf6804450cd8",
       "category": "fix",
-      "title": "Update reliability improvements",
+      "title": "Reliable updates",
       "version": "1.4.13",
+      "build": 1,
       "date": "2026-11-28T16:28:50Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/76f1d92bf9705e6218049f657dfddf6804450cd8",
-      "publicationStatus": "not inferred from commit"
+      "description": "Improved update reliability, version-specific essential hotfixes and the build-number display in Settings."
+    },
+    {
+      "id": "commit-a54ff1aa57d53c75ea606e00e98f63de9b1a4c3e",
+      "category": "fix",
+      "title": "Version-bound hotfix protocol",
+      "version": "1.4.13",
+      "date": "2026-11-28T16:28:52Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a54ff1aa57d53c75ea606e00e98f63de9b1a4c3e",
+      "description": "Introduced a version-bound mechanism for applying essential fixes to the appropriate installed app version."
+    },
+    {
+      "id": "release-1.4.13",
+      "category": "release",
+      "title": "Reliable updates",
+      "version": "1.4.13",
+      "build": 1,
+      "date": "2026-11-28T16:29:34Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46165371713",
+      "description": "Improved update reliability, version-specific essential hotfixes and the build-number display in Settings. The public Pages workflow completed successfully.",
+      "commit": "a54ff1aa57d53c75ea606e00e98f63de9b1a4c3e"
     },
     {
       "id": "commit-ed9c401346098170b094b06c0eb9fb00708ac3e9",
       "category": "feature",
       "title": "Issue reporting",
       "version": "1.5.0",
+      "build": 1,
       "date": "2026-11-28T18:08:11Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/ed9c401346098170b094b06c0eb9fb00708ac3e9",
-      "publicationStatus": "not inferred from commit"
+      "description": "Introduced issue reporting and suggestions through Help, giving users a direct way to provide feedback without an account."
+    },
+    {
+      "id": "release-1.5.0",
+      "category": "release",
+      "title": "Issue reporting",
+      "version": "1.5.0",
+      "build": 1,
+      "date": "2026-11-28T18:08:54Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46174198187",
+      "description": "Introduced issue reporting and suggestions through Help, giving users a direct way to provide feedback without an account. The public Pages workflow completed successfully.",
+      "commit": "058a12e43ae867b904c581a86b079fe0563a3d01"
+    },
+    {
+      "id": "commit-d6357d543a15d269df49a0249872052ce5aefa15",
+      "category": "fix",
+      "title": "Required issue category",
+      "version": "1.5.0",
+      "build": 2,
+      "date": "2026-11-28T18:24:31Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/d6357d543a15d269df49a0249872052ce5aefa15",
+      "description": "Required a category for issue reports."
+    },
+    {
+      "id": "release-1.5.0-b2",
+      "category": "release",
+      "title": "Issue category refinement",
+      "version": "1.5.0",
+      "build": 2,
+      "date": "2026-11-28T18:25:13Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46175699042",
+      "description": "Made the issue category required. The public Pages workflow completed successfully.",
+      "commit": "9d55535b169c074552b874378eb8eade4f8fece4"
+    },
+    {
+      "id": "commit-f90bc4dd0416b75c1e8d3e8ed223819cfbfd01c5",
+      "category": "fix",
+      "title": "Link contrast",
+      "version": "1.5.0",
+      "build": 3,
+      "date": "2026-11-28T18:47:46Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/f90bc4dd0416b75c1e8d3e8ed223819cfbfd01c5",
+      "description": "Improved hyperlink readability."
+    },
+    {
+      "id": "release-1.5.0-b3",
+      "category": "release",
+      "title": "Hyperlink contrast fix",
+      "version": "1.5.0",
+      "build": 3,
+      "date": "2026-11-28T18:48:32Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46177784441",
+      "description": "Improved hyperlink contrast. The public Pages workflow completed successfully.",
+      "commit": "093747a92910964ed9f96204758fd2d6f84fead5"
     },
     {
       "id": "commit-c15d81a3bf9b9b37ac54d279afa2d51072c6dc7e",
       "category": "feature",
       "title": "Appearance settings",
       "version": "1.5.1",
+      "build": 1,
       "date": "2026-11-28T19:05:13Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/c15d81a3bf9b9b37ac54d279afa2d51072c6dc7e",
-      "publicationStatus": "not inferred from commit"
+      "description": "Introduced System, Light and Dark appearance choices in Settings."
+    },
+    {
+      "id": "release-1.5.1",
+      "category": "release",
+      "title": "Appearance settings",
+      "version": "1.5.1",
+      "build": 1,
+      "date": "2026-11-28T19:05:57Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46179313970",
+      "description": "Introduced System, Light and Dark appearance choices in Settings. The public Pages workflow completed successfully.",
+      "commit": "3894e35668f4c7ea3202620c5cf31139253ed598"
+    },
+    {
+      "id": "commit-c0ae85d1d3da4f10ce19003b055a7453a5eda06d",
+      "category": "fix",
+      "title": "Help text overflow",
+      "version": "1.5.1",
+      "build": 2,
+      "date": "2026-11-28T19:11:49Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c0ae85d1d3da4f10ce19003b055a7453a5eda06d",
+      "description": "Corrected overflowing text in Help."
+    },
+    {
+      "id": "release-1.5.1-b2",
+      "category": "release",
+      "title": "Help overflow fix",
+      "version": "1.5.1",
+      "build": 2,
+      "date": "2026-11-28T19:12:33Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46179907387",
+      "description": "Corrected Help text overflow. The public Pages workflow completed successfully.",
+      "commit": "ec4490fb7c450d6864ffea38183819b0bad48c58"
     },
     {
       "id": "commit-81d98433d046f84d9fc7b3f43844f0c450a91bdf",
       "category": "feature",
       "title": "PvP Assistant",
       "version": "1.6.0",
+      "build": 1,
       "date": "2026-11-28T22:50:02Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/81d98433d046f84d9fc7b3f43844f0c450a91bdf",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added Pokémon and form search, PvP IV rankings, checking your own IVs and optional Rank 1 Detection directly from the calculator."
     },
     {
-      "id": "decision-retire-tests",
+      "id": "release-1.6.0",
+      "category": "release",
+      "title": "PvP Assistant",
+      "version": "1.6.0",
+      "build": 1,
+      "date": "2026-11-28T22:51:45Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46198704266",
+      "description": "Added Pokémon and form search, PvP IV rankings, checking your own IVs and optional Rank 1 Detection directly from the calculator. The public Pages workflow completed successfully.",
+      "commit": "81d98433d046f84d9fc7b3f43844f0c450a91bdf"
+    },
+    {
+      "id": "release-1.6.0-b2",
+      "category": "release",
+      "title": "PvP Assistant — forced Build 2",
+      "version": "1.6.0",
+      "build": 2,
+      "date": "2026-11-28T23:14:57Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46200615062",
+      "description": "Enabled forced delivery of the second build; no additional feature inferred. The public Pages workflow completed successfully.",
+      "commit": "b0eef48f0bc040da31ed3d12e69e22a1caeec8cd"
+    },
+    {
+      "id": "decision-project-docs",
       "category": "decision",
-      "title": "Retire temporary update-verification releases",
-      "version": "1.8.3",
+      "title": "Permanent project documentation",
+      "version": null,
       "date": "2026-11-29",
       "dateType": "documented-day",
       "source": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md",
-      "description": "Restore the significant release after testing update paths; retain Git history."
+      "description": "Created a separate project-documentation branch with a development log, status and handover conventions."
+    },
+    {
+      "id": "test-1.8.0-15",
+      "category": "test-build",
+      "title": "XP beta feedback",
+      "version": "1.8.0",
+      "build": 15,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/133bb22eca29ffae192b71469932fbb8ecd326c4",
+      "description": "Added beta feedback guidance and provisional reward corrections. Not a public release."
+    },
+    {
+      "id": "test-1.8.0-19",
+      "category": "test-build",
+      "title": "Raid CP and search refinements",
+      "version": "1.8.0",
+      "build": 19,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/1d3b99e1def75b2dd5c9a8e69265311d3d57de04",
+      "description": "Added minimum raid catch CP, collapsed multi-result Rank 1 categories by default and improved landscape search. Not a public release."
+    },
+    {
+      "id": "test-1.8.0-20",
+      "category": "test-build",
+      "title": "Appearance layout refinement",
+      "version": "1.8.0",
+      "build": 20,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/56e8bc04f38f634da5dcdfba12f05f96df18835c",
+      "description": "Moved the Appearance description outside the selection frame to match other Settings descriptions. Not a public release."
+    },
+    {
+      "id": "test-1.8.0-7",
+      "category": "test-build",
+      "title": "One automatic-update setting",
+      "version": "1.8.0",
+      "build": 7,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/f2e2a53ad0b8b1e016e4ae28263e14dfb4a3adea",
+      "description": "Unified the automatic-update setting and retained manual app and database update actions. Not a public release."
+    },
+    {
+      "id": "test-1.8.0-8",
+      "category": "test-build",
+      "title": "Independent XP feed integration",
+      "version": "1.8.0",
+      "build": 8,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/98fd2b2163892202a89ae1d432296ec7438ecc33",
+      "description": "Added remote XP JSON validation, an isolated cache and independent status messages. Not a public release."
+    },
+    {
+      "id": "test-1.8.1-1",
+      "category": "test-build",
+      "title": "Automatic updates — first test",
+      "version": "1.8.1",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/d0d7e6cd262f9b600f766a80583a6bc40c2861e2",
+      "description": "Tested optional silent installation on return, synchronized version/build labels and preservation of settings. Not a public release."
+    },
+    {
+      "id": "test-1.8.2-1",
+      "category": "test-build",
+      "title": "Update modes and Skip — first test",
+      "version": "1.8.2",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/ad155e08731708d295b4553659d89a21c178bc37",
+      "description": "Tested the three update choices and persistent per-version skip. Not a public release."
+    },
+    {
+      "id": "test-1.8.3-1",
+      "category": "test-build",
+      "title": "Silent updates — first test",
+      "version": "1.8.3",
+      "build": 1,
+      "date": "2026-11-29",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/291b9fb2167d1bfe48fe75838bee3160f4c8488e",
+      "description": "Tested hiding the update offer in silent mode and synchronizing checks on return. Not a public release."
+    },
+    {
+      "id": "iv-initial",
+      "category": "database",
+      "title": "Independent Pokémon database",
+      "version": null,
+      "date": "2026-11-29T00:01:15Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/ce04f11eb4966bf135b8c3c9eb450ffcde018a62",
+      "description": "Initialized the independent Pokémon data branch for updates outside app releases."
+    },
+    {
+      "id": "commit-42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
+      "category": "feature",
+      "title": "Raid Assistant and independent IV updates",
+      "version": "1.7.0",
+      "date": "2026-11-29T00:11:36Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
+      "description": "Added perfect catch CP, weather boost and type effectiveness for raids, including special forms. The assistants can receive Pokémon data updates independently of app releases."
+    },
+    {
+      "id": "release-1.7.0",
+      "category": "release",
+      "title": "Raid Assistant and independent IV updates",
+      "version": "1.7.0",
+      "date": "2026-11-29T00:12:31Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46205216158",
+      "description": "Added perfect catch CP, weather boost and type effectiveness for raids, including special forms. The assistants can receive Pokémon data updates independently of app releases. The public Pages workflow completed successfully.",
+      "commit": "42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45"
+    },
+    {
+      "id": "xp-initial",
+      "category": "database",
+      "title": "Independent XP database",
+      "version": null,
+      "date": "2026-11-29T09:23:47Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/00e53ae2ee6fe15856d1f9577d27b91df33315be",
+      "description": "Initialized a separate XP data feed, allowing reward data updates independently of app releases."
+    },
+    {
+      "id": "xp-rev2",
+      "category": "database",
+      "title": "XP database — revision 2",
+      "version": null,
+      "date": "2026-11-29T10:56:51Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/9a4396bc3bb7d5edb09e01a6e35451aef48cab08",
+      "description": "Adjusted the provisional Super Mega raid reward while retaining its Unconfirmed status."
+    },
+    {
+      "id": "commit-5989459aef218066fd5712f342d34f7fa4e5c24e",
+      "category": "feature",
+      "title": "Level Up Calculator beta",
+      "version": "1.8.0",
+      "build": 1,
+      "date": "2026-11-29T14:11:47Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/5989459aef218066fd5712f342d34f7fa4e5c24e",
+      "description": "Introduced an XP and level-up planning assistant, minimum raid catch CP, simpler navigation and one automatic-update setting."
+    },
+    {
+      "id": "release-1.8.0",
+      "category": "release",
+      "title": "Level Up Calculator beta",
+      "version": "1.8.0",
+      "build": 1,
+      "date": "2026-11-29T14:12:29Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46271485926",
+      "description": "Introduced an XP and level-up planning assistant, minimum raid catch CP, simpler navigation and one automatic-update setting. The public Pages workflow completed successfully.",
+      "commit": "5989459aef218066fd5712f342d34f7fa4e5c24e"
+    },
+    {
+      "id": "commit-21de8d356c13e2b91a4d8c6e2236d1d2c318292c",
+      "category": "fix",
+      "title": "iOS portrait alignment hotfix",
+      "version": "1.8.0",
+      "build": 2,
+      "date": "2026-11-29T14:26:26Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/21de8d356c13e2b91a4d8c6e2236d1d2c318292c",
+      "description": "Corrected the vertical position of the installed iOS calculator in portrait, while preserving landscape behavior."
+    },
+    {
+      "id": "release-1.8.0-b2",
+      "category": "release",
+      "title": "Portrait alignment hotfix",
+      "version": "1.8.0",
+      "build": 2,
+      "date": "2026-11-29T14:27:14Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46272842614",
+      "description": "Corrected the iOS portrait alignment. The public Pages workflow completed successfully.",
+      "commit": "21de8d356c13e2b91a4d8c6e2236d1d2c318292c"
+    },
+    {
+      "id": "commit-0dbf93402de435c9326be18e5a33c37371b160c7",
+      "category": "feature",
+      "title": "Automatic app installation",
+      "version": "1.8.1",
+      "build": 1,
+      "date": "2026-11-29T16:38:24Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/0dbf93402de435c9326be18e5a33c37371b160c7",
+      "description": "Introduced the option to install updates automatically when returning to the app, while preserving manual and prompted choices."
     },
     {
       "id": "release-1.8.1",
       "category": "release",
-      "title": "Automatic update preferences",
+      "title": "Automatic app installation",
       "version": "1.8.1",
       "build": 1,
-      "date": "2026-11-29",
-      "dateType": "documented-publication-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/0dbf93402de435c9326be18e5a33c37371b160c7",
-      "description": "Publication to main recorded; exact Pages completion time not established.",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md"
+      "date": "2026-11-29T16:39:07Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46285151595",
+      "description": "Introduced the option to install updates automatically when returning to the app, while preserving manual and prompted choices. The public Pages workflow completed successfully.",
+      "commit": "0dbf93402de435c9326be18e5a33c37371b160c7"
+    },
+    {
+      "id": "commit-da31b55c80c76d34906534520b9b71e6800f6735",
+      "category": "feature",
+      "title": "Update preferences and Skip",
+      "version": "1.8.2",
+      "build": 1,
+      "date": "2026-11-29T17:15:44Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/da31b55c80c76d34906534520b9b71e6800f6735",
+      "description": "Introduced automatic, prompted and manual update modes and a version-specific Skip option. Users can still update manually."
     },
     {
       "id": "release-1.8.2",
       "category": "release",
-      "title": "Update preferences and skip",
+      "title": "Update preferences and Skip",
       "version": "1.8.2",
       "build": 1,
-      "date": "2026-11-29",
-      "dateType": "documented-publication-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/da31b55c80c76d34906534520b9b71e6800f6735",
-      "description": "Publication to main recorded; exact Pages completion time not established.",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md"
+      "date": "2026-11-29T17:16:22Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46288610829",
+      "description": "Introduced automatic, prompted and manual update modes and a version-specific Skip option. Users can still update manually. The public Pages workflow completed successfully.",
+      "commit": "da31b55c80c76d34906534520b9b71e6800f6735"
+    },
+    {
+      "id": "commit-7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
+      "category": "feature",
+      "title": "Silent automatic updates",
+      "version": "1.8.3",
+      "build": 1,
+      "date": "2026-11-29T18:50:57Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
+      "description": "Kept the update button out of sight in silent mode and improved update checks on return."
     },
     {
       "id": "release-1.8.3",
@@ -200,134 +1007,472 @@
       "title": "Silent automatic updates",
       "version": "1.8.3",
       "build": 1,
-      "date": "2026-11-29",
-      "dateType": "documented-publication-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
-      "description": "Publication to main recorded; exact Pages completion time not established.",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md"
+      "date": "2026-11-29T18:51:35Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46297544629",
+      "description": "Kept the update button out of sight in silent mode and improved update checks on return. The public Pages workflow completed successfully.",
+      "commit": "7e2be1a75ee3935d016b73cf1e384fc589e8f9cf"
     },
     {
-      "id": "test-1.8.1-1",
+      "id": "live-verification-1.8.4",
       "category": "test-build",
-      "title": "Automatic update preferences — test",
-      "version": "1.8.1",
+      "title": "Prompted update verification",
+      "version": "1.8.4",
       "build": 1,
-      "date": "2026-11-29",
-      "dateType": "documented-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/d0d7e6cd262f9b600f766a80583a6bc40c2861e2",
-      "description": "Test build recorded in project documentation. Not a public release."
+      "date": "2026-11-29T19:46:17Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46302684961",
+      "description": "Temporary metadata-only public deployment used to verify prompted updates. Not counted as a functional public release."
     },
     {
-      "id": "test-1.8.2-1",
+      "id": "live-verification-1.8.5",
       "category": "test-build",
-      "title": "Skip update — test",
-      "version": "1.8.2",
+      "title": "Skip update verification",
+      "version": "1.8.5",
       "build": 1,
-      "date": "2026-11-29",
-      "dateType": "documented-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/ad155e08731708d295b4553659d89a21c178bc37",
-      "description": "Test build recorded in project documentation. Not a public release."
+      "date": "2026-11-29T19:51:44Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46303185285",
+      "description": "Temporary public test of skipping an update. Not counted as a functional public release."
     },
     {
-      "id": "test-1.8.3-1",
+      "id": "live-verification-1.8.6",
       "category": "test-build",
-      "title": "Silent updates — test",
+      "title": "Skip persistence verification",
+      "version": "1.8.6",
+      "build": 1,
+      "date": "2026-11-29T19:58:24Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46303782087",
+      "description": "Temporary public test of persistence after skipping an update. Not counted as a functional public release."
+    },
+    {
+      "id": "live-verification-1.8.7",
+      "category": "test-build",
+      "title": "Newer update verification",
+      "version": "1.8.7",
+      "build": 1,
+      "date": "2026-11-29T20:07:39Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46304656895",
+      "description": "Temporary public test of a newer release after a previous skip. These version numbers were subsequently retired and reused for actual feature releases. Not counted as a functional public release."
+    },
+    {
+      "id": "commit-22cb2f3e595594886d19450e78a17582e1a1c1cf",
+      "category": "decision",
+      "title": "Restore the significant release",
       "version": "1.8.3",
-      "build": 1,
-      "date": "2026-11-29",
-      "dateType": "documented-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/291b9fb2167d1bfe48fe75838bee3160f4c8488e",
-      "description": "Test build recorded in project documentation. Not a public release."
-    },
-    {
-      "id": "commit-42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
-      "category": "feature",
-      "title": "Raid Assistant and automatic database updates",
-      "version": "1.7.0",
-      "date": "2026-11-29T00:11:36Z",
+      "build": 2,
+      "date": "2026-11-29T20:47:20Z",
       "dateType": "git-commit",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/42201c5ecb5e2eab70bf9cc41d951ec1a4f2cc45",
-      "publicationStatus": "not inferred from commit"
+      "source": "https://github.com/StefVB92/iv-calculator/commit/22cb2f3e595594886d19450e78a17582e1a1c1cf",
+      "description": "Retired temporary version-number-only update verification releases and restored the last significant version, preserving their Git history."
     },
     {
-      "id": "commit-5989459aef218066fd5712f342d34f7fa4e5c24e",
-      "category": "feature",
-      "title": "Level Up Calculator beta",
-      "version": "1.8.0",
-      "date": "2026-11-29T14:11:47Z",
-      "dateType": "git-commit",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/5989459aef218066fd5712f342d34f7fa4e5c24e",
-      "publicationStatus": "not inferred from commit"
+      "id": "release-1.8.3-b2",
+      "category": "release",
+      "title": "Restore the significant release",
+      "version": "1.8.3",
+      "build": 2,
+      "date": "2026-11-29T20:48:05Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46308477412",
+      "description": "Retired temporary live update-verification releases. The public Pages workflow completed successfully.",
+      "commit": "22cb2f3e595594886d19450e78a17582e1a1c1cf"
     },
     {
-      "id": "commit-21de8d356c13e2b91a4d8c6e2236d1d2c318292c",
+      "id": "commit-c38faf7040c6bc836a601a88901f8f64a4be916a",
       "category": "fix",
-      "title": "Portrait alignment hotfix",
-      "version": "1.8.0",
-      "date": "2026-11-29T14:26:26Z",
-      "dateType": "git-commit",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/21de8d356c13e2b91a4d8c6e2236d1d2c318292c",
-      "publicationStatus": "not inferred from commit"
-    },
-    {
-      "id": "commit-da31b55c80c76d34906534520b9b71e6800f6735",
-      "category": "feature",
-      "title": "Update preferences and skip",
-      "version": "1.8.2",
-      "date": "2026-11-29T17:15:44Z",
-      "dateType": "git-commit",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/da31b55c80c76d34906534520b9b71e6800f6735",
-      "publicationStatus": "not inferred from commit"
-    },
-    {
-      "id": "commit-7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
-      "category": "feature",
-      "title": "Silent automatic updates",
+      "title": "Settings divider refinement",
       "version": "1.8.3",
-      "date": "2026-11-29T18:50:57Z",
+      "build": 3,
+      "date": "2026-11-29T21:04:56Z",
       "dateType": "git-commit",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/7e2be1a75ee3935d016b73cf1e384fc589e8f9cf",
-      "publicationStatus": "not inferred from commit"
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c38faf7040c6bc836a601a88901f8f64a4be916a",
+      "description": "Removed the unnecessary divider above the Update app action in Settings."
+    },
+    {
+      "id": "release-1.8.3-b3",
+      "category": "release",
+      "title": "Settings divider refinement",
+      "version": "1.8.3",
+      "build": 3,
+      "date": "2026-11-29T21:05:33Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46310107414",
+      "description": "Removed an unnecessary divider in Settings. The public Pages workflow completed successfully.",
+      "commit": "c38faf7040c6bc836a601a88901f8f64a4be916a"
+    },
+    {
+      "id": "commit-b55d485b926619af2c4916bdc4e71ab3ee29e89e",
+      "category": "feature",
+      "title": "Expanded Help and instructions",
+      "version": "1.8.4",
+      "date": "2026-11-29T22:08:12Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/b55d485b926619af2c4916bdc4e71ab3ee29e89e",
+      "description": "Refined app text and Settings descriptions, with dedicated Help pages for the Raid Assistant and Level Up Calculator."
+    },
+    {
+      "id": "release-1.8.4",
+      "category": "release",
+      "title": "Expanded Help and instructions",
+      "version": "1.8.4",
+      "date": "2026-11-29T22:08:49Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46316062158",
+      "description": "Refined app text and Settings descriptions, with dedicated Help pages for the Raid Assistant and Level Up Calculator. The public Pages workflow completed successfully.",
+      "commit": "b55d485b926619af2c4916bdc4e71ab3ee29e89e"
     },
     {
       "id": "commit-dc0879883fa012f4f03aa6dc1f921cfa358d3d53",
       "category": "feature",
-      "title": "App reset and update notes",
+      "title": "Reset app",
       "version": "1.8.5",
       "date": "2026-11-30T13:00:00Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/dc0879883fa012f4f03aa6dc1f921cfa358d3d53",
-      "publicationStatus": "not inferred from commit"
+      "description": "Introduced Reset app to start setup again and clear saved app data while keeping the installed version and downloaded databases."
+    },
+    {
+      "id": "release-1.8.5",
+      "category": "release",
+      "title": "Reset app",
+      "version": "1.8.5",
+      "date": "2026-11-30T13:00:43Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46423982520",
+      "description": "Introduced Reset app to start setup again and clear saved app data while keeping the installed version and downloaded databases. The public Pages workflow completed successfully.",
+      "commit": "dc0879883fa012f4f03aa6dc1f921cfa358d3d53"
     },
     {
       "id": "commit-21b8483b60c986c5221c1aee35d5d67d57e00a7d",
       "category": "test-build",
-      "title": "Quick Tour Build 1",
+      "title": "Quick Tour — first test",
       "version": "1.8.6",
+      "build": 1,
       "date": "2026-11-30T17:02:23Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/21b8483b60c986c5221c1aee35d5d67d57e00a7d",
-      "publicationStatus": "not inferred from commit"
+      "description": "Introduced the first guided tour test."
+    },
+    {
+      "id": "commit-c842ace8b1342fa2ebe35e5a45fba040c44bcfb0",
+      "category": "feature",
+      "title": "Quick Tour",
+      "version": "1.8.6",
+      "date": "2026-11-30T19:26:23Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c842ace8b1342fa2ebe35e5a45fba040c44bcfb0",
+      "description": "Added a skippable guided introduction, with replay through Help, resume after interruption and device-specific home screen tips."
+    },
+    {
+      "id": "release-1.8.6",
+      "category": "release",
+      "title": "Quick Tour",
+      "version": "1.8.6",
+      "date": "2026-11-30T19:27:07Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46495228275",
+      "description": "Added a skippable guided introduction, with replay through Help, resume after interruption and device-specific home screen tips. The public Pages workflow completed successfully.",
+      "commit": "c842ace8b1342fa2ebe35e5a45fba040c44bcfb0"
+    },
+    {
+      "id": "commit-08487cb62952abb5eba3b876f2d75bfb4a2a5f11",
+      "category": "fix",
+      "title": "Tour actions remain visible",
+      "version": "1.8.6",
+      "build": 11,
+      "date": "2026-11-30T19:46:42Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/08487cb62952abb5eba3b876f2d75bfb4a2a5f11",
+      "description": "Refined the tour layout so its actions stay visible."
     },
     {
       "id": "commit-9022cb4681b03e8f1c813e83cd965292b66a28e6",
       "category": "feature",
       "title": "Service Announcements",
       "version": "1.8.7",
+      "build": 4,
       "date": "2026-11-30T21:33:55Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/9022cb4681b03e8f1c813e83cd965292b66a28e6",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added service announcements independent of automatic app updates, with targeted recommendations and a log in Help."
+    },
+    {
+      "id": "release-1.8.7",
+      "category": "release",
+      "title": "Service Announcements",
+      "version": "1.8.7",
+      "build": 4,
+      "date": "2026-11-30T21:34:41Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46518071681",
+      "description": "Added service announcements independent of automatic app updates, with targeted recommendations and a log in Help. The public Pages workflow completed successfully.",
+      "commit": "9022cb4681b03e8f1c813e83cd965292b66a28e6"
     },
     {
       "id": "commit-85bbde317154e9ef3026281230bdac85a24c0659",
       "category": "fix",
       "title": "Announcement title correction",
       "version": "1.8.7",
+      "build": 5,
       "date": "2026-11-30T22:04:42Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/85bbde317154e9ef3026281230bdac85a24c0659",
-      "publicationStatus": "not inferred from commit"
+      "description": "Used singular or plural announcement titles according to the number of messages."
+    },
+    {
+      "id": "release-1.8.7-b5",
+      "category": "release",
+      "title": "Announcement title hotfix",
+      "version": "1.8.7",
+      "build": 5,
+      "date": "2026-11-30T22:05:31Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/46523367289",
+      "description": "Corrected the singular and plural announcement title. The public Pages workflow completed successfully.",
+      "commit": "85bbde317154e9ef3026281230bdac85a24c0659"
+    },
+    {
+      "id": "audit-start",
+      "category": "audit",
+      "title": "Reliability and quality audit begins",
+      "version": "1.9.0",
+      "date": "2026-12-01",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Started a cumulative quality review against the v1.8.7 Build 5 baseline, covering user data, updates, recovery, assistants, accessibility and usability."
+    },
+    {
+      "id": "audit-test-1",
+      "category": "test-build",
+      "title": "User data and recovery",
+      "version": "1.9.0",
+      "build": 1,
+      "date": "2026-12-01T19:43:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Protected History and Settings across tabs, with coordinated writes and safe recovery of the installed release. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-2",
+      "category": "test-build",
+      "title": "Raid catch forms",
+      "version": "1.9.0",
+      "build": 2,
+      "date": "2026-12-01T20:31:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Separated catch CP and weather calculations from boss type matchups for special raid forms. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-3",
+      "category": "test-build",
+      "title": "Pokémon search and type labels",
+      "version": "1.9.0",
+      "build": 3,
+      "date": "2026-12-01T20:52:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Improved exact-form searching, Light Mode card colors and consistent type labels. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-4",
+      "category": "test-build",
+      "title": "Search result priority",
+      "version": "1.9.0",
+      "build": 4,
+      "date": "2026-12-01T21:05:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Refined partial search to prefer ordinary Pokémon forms while retaining explicit special-form searches. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-5",
+      "category": "test-build",
+      "title": "Landscape update controls",
+      "version": "1.9.0",
+      "build": 5,
+      "date": "2026-12-01T21:28:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Kept Rank 1, Update and Skip controls reachable in short landscape viewports. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-6",
+      "category": "test-build",
+      "title": "Stable landscape footer",
+      "version": "1.9.0",
+      "build": 6,
+      "date": "2026-12-01T21:41:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Prevented the footer links from jumping when the update controls appear. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-7",
+      "category": "test-build",
+      "title": "Update discovery and announcements",
+      "version": "1.9.0",
+      "build": 7,
+      "date": "2026-12-01T21:47:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Refined update discovery and handling of changed service announcement content. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-8",
+      "category": "test-build",
+      "title": "Announcement revisions",
+      "version": "1.9.0",
+      "build": 8,
+      "date": "2026-12-01T22:01:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Distinguished minor content changes from important revisions that should be offered again. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-9",
+      "category": "test-build",
+      "title": "XP validation and reward details",
+      "version": "1.9.0",
+      "build": 9,
+      "date": "2026-12-01T22:38:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Improved whole-number XP validation and formatting; separated Primal and Eternamax rewards and flagged uncertain values. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-14",
+      "category": "test-build",
+      "title": "Conservative app cache management",
+      "version": "1.9.0",
+      "build": 14,
+      "date": "2026-12-02",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Retained selected/current and recent confirmed releases, protecting recovery, unknown caches and user data. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-15",
+      "category": "test-build",
+      "title": "Check IV button",
+      "version": "1.9.0",
+      "build": 15,
+      "date": "2026-12-02",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Aligned enabled and disabled states of Check my IVs with Calculate & Copy. Audit test build, not a public release."
+    },
+    {
+      "id": "iv-rev2",
+      "category": "database",
+      "title": "IV database — revision 2",
+      "version": null,
+      "date": "2026-12-02T06:23:20Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/526e9d642e862cf842bbdf7b03f1dd6485f86443",
+      "description": "Updated Pokémon data, including Pyukumuku and Mega Clefable."
+    },
+    {
+      "id": "audit-test-10",
+      "category": "test-build",
+      "title": "Accessible dialogs and status messages",
+      "version": "1.9.0",
+      "build": 10,
+      "date": "2026-12-02T19:17:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Improved dialog labeling, independent feedback messages and export/import icons. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-11",
+      "category": "test-build",
+      "title": "History and backup refinements",
+      "version": "1.9.0",
+      "build": 11,
+      "date": "2026-12-02T19:34:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Adjusted document icons, History message spacing and Light Mode backgrounds. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-12",
+      "category": "test-build",
+      "title": "Stable copy and share feedback",
+      "version": "1.9.0",
+      "build": 12,
+      "date": "2026-12-02T19:44:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Moved trainer-code and sharing feedback into Output so the footer no longer changes the calculator layout. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-13",
+      "category": "test-build",
+      "title": "Database validation",
+      "version": "1.9.0",
+      "build": 13,
+      "date": "2026-12-02T20:08:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Rejected older and conflicting database revisions and clarified automatic Rank 1 league coverage in Help. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-device-phase",
+      "category": "audit",
+      "title": "Physical validation phase closed",
+      "version": "1.9.0",
+      "build": 19,
+      "date": "2026-12-03",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Completed the agreed physical validation phase. The documented evidence distinguishes passed checks from checks not performed."
+    },
+    {
+      "id": "audit-test-16",
+      "category": "test-build",
+      "title": "Safer app update activation",
+      "version": "1.9.0",
+      "build": 16,
+      "date": "2026-12-03",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Strengthened update activation, exact-version cached navigation and recovery checks. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-17",
+      "category": "test-build",
+      "title": "Independent database synchronization",
+      "version": "1.9.0",
+      "build": 17,
+      "date": "2026-12-03",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Coordinated IV and XP database writes and strengthened version/build consistency checks. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-18",
+      "category": "test-build",
+      "title": "Zoom and empty XP input",
+      "version": "1.9.0",
+      "build": 18,
+      "date": "2026-12-03",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Tested accidental zoom prevention while retaining intentional pinch zoom; allowed an empty main XP input to represent zero. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-19",
+      "category": "test-build",
+      "title": "Targeted double-tap refinement",
+      "version": "1.9.0",
+      "build": 19,
+      "date": "2026-12-03",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Refined main-screen double-tap handling. The subsequent practical checklist passed 12/12 on iPhone 18 Pro. Audit test build, not a public release."
     },
     {
       "id": "audit-1.9.0-b22",
@@ -337,18 +1482,62 @@
       "build": 22,
       "date": "2026-12-04",
       "dateType": "documented-day",
-      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
-      "description": "Targeted technical and physical retests completed. Build 22 accepted as audit baseline."
+      "source": "https://github.com/StefVB92/iv-calculator/blob/project-docs/PROJECT_STATUS.md",
+      "description": "Build 22 accepted as the technical audit baseline after four targeted retest criteria and 1,828 Node checks passed. This closed the agreed audit scope; it does not claim exhaustive testing of every device."
     },
     {
-      "id": "iv-rev2",
+      "id": "audit-test-22",
+      "category": "test-build",
+      "title": "Final audit correction",
+      "version": "1.9.0",
+      "build": 22,
+      "date": "2026-12-04",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Corrected protected IV revision reconciliation and kept XP initialization independent of IV migration. Accepted as the final audit baseline after targeted retests. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-20",
+      "category": "test-build",
+      "title": "Protected IV cache",
+      "version": "1.9.0",
+      "build": 20,
+      "date": "2026-12-04T19:18:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Separated protected IV storage from legacy writers and refined cache fallback and XP error text. Audit test build, not a public release."
+    },
+    {
+      "id": "audit-test-21",
+      "category": "test-build",
+      "title": "XP input placeholder",
+      "version": "1.9.0",
+      "build": 21,
+      "date": "2026-12-04T20:31:00Z",
+      "dateType": "documented-build-time",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/229d29290d55031f26322ad1a4e442e5a857c827/AUDIT-PROGRESS-v1.9.0.md",
+      "description": "Replaced the prefilled zero with a placeholder so typing a new XP amount starts in an empty field. Audit test build, not a public release."
+    },
+    {
+      "id": "xp-schema2-rev3",
       "category": "database",
-      "title": "IV database — revision 2",
+      "title": "XP database — schema 2, revision 3",
       "version": null,
+      "date": "2026-12-04T22:27:47Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce",
+      "description": "Added schema 2 with 73 actions, including seven marked Unconfirmed; kept legacy schema 1 revision 2 available."
+    },
+    {
+      "id": "test-1.9.1-1",
+      "category": "test-build",
+      "title": "History redesign — first test",
+      "version": "1.9.1",
+      "build": 1,
       "date": "2026-12-05",
-      "dateType": "documented-state-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/526e9d642e862cf842bbdf7b03f1dd6485f86443",
-      "description": "Confirmed public by 5 December. Exact publication time not established."
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/765053a43a16470ab3f9322e9820e4b53ec84c81",
+      "description": "Introduced the History changes in a test build; 18/18 device checks passed. Not a public release."
     },
     {
       "id": "test-1.9.1-10",
@@ -359,61 +1548,52 @@
       "date": "2026-12-05",
       "dateType": "documented-day",
       "source": "https://github.com/StefVB92/iv-calculator/commit/2136a674bc6f076e110bf84f1ddef36cac530eda",
-      "description": "Test build recorded in project documentation. Not a public release."
+      "description": "Corrected the tour skip path. The final test recorded 336/336 technical checks and 7/7 practical checks. Not a public release."
     },
     {
       "id": "test-1.9.1-3",
       "category": "test-build",
-      "title": "History refinement — test",
+      "title": "History refinement — approved test",
       "version": "1.9.1",
       "build": 3,
       "date": "2026-12-05",
       "dateType": "documented-day",
       "source": "https://github.com/StefVB92/iv-calculator/commit/34f89aaa6f8ff544d827efc901e29c93d53d128d",
-      "description": "Test build recorded in project documentation. Not a public release."
-    },
-    {
-      "id": "xp-schema2-rev3",
-      "category": "database",
-      "title": "XP database — schema 2, revision 3",
-      "version": null,
-      "date": "2026-12-05",
-      "dateType": "documented-state-day",
-      "source": "https://github.com/StefVB92/iv-calculator/commit/a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce",
-      "description": "Confirmed public by 5 December. Legacy schema 1 retained; exact publication time not established."
+      "description": "Refined the History and Output layout; approved as an intermediate test milestone. Not a public release."
     },
     {
       "id": "commit-67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
       "category": "feature",
       "title": "Reliability and usability improvements",
       "version": "1.9.0",
+      "build": 24,
       "date": "2026-12-05T06:59:09Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
-      "publicationStatus": "not inferred from commit"
+      "description": "Completed the audit-driven quality update: safer History and Settings, recovery and database updates, better form search and Raid catch forms, XP validation, layout, accessibility and status messages."
     },
     {
       "id": "release-1.9.0",
       "category": "release",
-      "title": "Quality and usability improvements",
+      "title": "Reliability and usability improvements",
       "version": "1.9.0",
       "build": 24,
       "date": "2026-12-05T07:00:27Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47491735931",
-      "commit": "67b91ac15e305bc7902eb908b122a5ff09bf3ebf",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/PROJECT_STATUS.md",
-      "description": "GitHub Pages deployment recorded as successful in the project documentation."
+      "description": "Completed the audit-driven quality update: safer History and Settings, recovery and database updates, better form search and Raid catch forms, XP validation, layout, accessibility and status messages. The public Pages workflow completed successfully.",
+      "commit": "67b91ac15e305bc7902eb908b122a5ff09bf3ebf"
     },
     {
       "id": "commit-8422be8a93d1975df72b1d0511827aae399d6829",
       "category": "feature",
       "title": "Altering History",
       "version": "1.9.1",
+      "build": 11,
       "date": "2026-12-05T19:10:50Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/8422be8a93d1975df72b1d0511827aae399d6829",
-      "publicationStatus": "not inferred from commit"
+      "description": "Moved History onto the calculator, introduced selectable capacity, improved the Rank 1 badge and unified the Output layout. Saved data and older backups remain supported."
     },
     {
       "id": "release-1.9.1",
@@ -424,8 +1604,19 @@
       "date": "2026-12-05T19:11:35Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47558080473",
-      "description": "Successful Pages deployment. Configurable history capacity and Rank 1 detection improvements.",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/ARCHIVE-REGISTER.md"
+      "description": "Moved History onto the calculator, introduced selectable capacity, improved the Rank 1 badge and unified the Output layout. Saved data and older backups remain supported. The public Pages workflow completed successfully.",
+      "commit": "8422be8a93d1975df72b1d0511827aae399d6829"
+    },
+    {
+      "id": "test-1.9.2-1",
+      "category": "test-build",
+      "title": "Favorites and card consistency",
+      "version": "1.9.2",
+      "build": 1,
+      "date": "2026-12-06",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/2283261a547359594156330bda4552e405e625a1",
+      "description": "Introduced separate favorites, form-specific selection and consistent cards in the first test build. Not a public release."
     },
     {
       "id": "test-1.9.2-5",
@@ -436,39 +1627,61 @@
       "date": "2026-12-06",
       "dateType": "documented-day",
       "source": "https://github.com/StefVB92/iv-calculator/commit/d1b2f828a8f97b09f2be85cd249bbce32839b00c",
-      "description": "Test build recorded in project documentation. Not a public release."
+      "description": "Restored the native league selector, refined Light Mode league colors and Android keyboard handling. Not a public release."
+    },
+    {
+      "id": "test-1.9.3-1",
+      "category": "test-build",
+      "title": "Android layout refresh — first test",
+      "version": "1.9.3",
+      "build": 1,
+      "date": "2026-12-06",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/486ac60d9733a001068a2bf80adb2eeb46806626",
+      "description": "Compared baseline and corrected layout on Android; the footer returned but a visible resize remained. Not a public release."
     },
     {
       "id": "test-1.9.3-2",
       "category": "test-build",
-      "title": "Android layout — approved test",
+      "title": "Early Android layout correction",
       "version": "1.9.3",
       "build": 2,
       "date": "2026-12-06",
       "dateType": "documented-day",
       "source": "https://github.com/StefVB92/iv-calculator/commit/5b7922ea5f3cc0a0f3c8b5096dda93f3ef46cc32",
-      "description": "Test build recorded in project documentation. Not a public release."
+      "description": "Removed the visible resize effect. Eleven practical checks passed across the OnePlus Nord 5 and iPhone 18 Pro. Not a public release."
     },
     {
       "id": "test-1.9.4-1",
       "category": "test-build",
-      "title": "Type tester and announcement log — test",
+      "title": "Type tester and announcement log",
       "version": "1.9.4",
       "build": 1,
       "date": "2026-12-06",
       "dateType": "documented-day",
       "source": "https://github.com/StefVB92/iv-calculator/commit/f36a1e54fe643a645acd258e1a2a197d37b8eae9",
-      "description": "Test build recorded in project documentation. Not a public release."
+      "description": "Introduced the offline Type Effectiveness Tester and independent unread announcement indicators in the first test build. Not a public release."
+    },
+    {
+      "id": "iv-2026-12-06",
+      "category": "database",
+      "title": "Pokémon database update",
+      "version": null,
+      "date": "2026-12-06T05:21:15Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/702e5af4e5e60c9855b7ad494defdd3b1dcc853d",
+      "description": "Recorded a further update on the independent Pokémon database branch."
     },
     {
       "id": "commit-3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
       "category": "feature",
       "title": "Pokémon List Alteration",
       "version": "1.9.2",
+      "build": 6,
       "date": "2026-12-06T17:32:45Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added independent PvP and Raid favorites, league-specific PvP favorites, consistent cards and improved Pokémon search and navigation."
     },
     {
       "id": "release-1.9.2",
@@ -479,19 +1692,19 @@
       "date": "2026-12-06T17:49:50Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47681421250",
-      "commit": "3eb55b7869616d14fd852dcb1e6eb5d88efbc91a",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/PROJECT_STATUS.md",
-      "description": "GitHub Pages deployment recorded as successful in the project documentation."
+      "description": "Added independent PvP and Raid favorites, league-specific PvP favorites, consistent cards and improved Pokémon search and navigation. The public Pages workflow completed successfully.",
+      "commit": "3eb55b7869616d14fd852dcb1e6eb5d88efbc91a"
     },
     {
       "id": "commit-7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
       "category": "fix",
       "title": "Android Update Fix",
       "version": "1.9.3",
+      "build": 3,
       "date": "2026-12-06T19:25:54Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
-      "publicationStatus": "not inferred from commit"
+      "description": "Corrected the Android screen-height issue that hid Add and Share after an app refresh or update, without an extra page reload."
     },
     {
       "id": "release-1.9.3",
@@ -502,19 +1715,19 @@
       "date": "2026-12-06T19:30:48Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47691825059",
-      "commit": "7b0e10bae7b9eca930c9c6055ba569e14b04ef82",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md",
-      "description": "GitHub Pages deployment recorded as successful in the project documentation."
+      "description": "Corrected the Android screen-height issue that hid Add and Share after an app refresh or update, without an extra page reload. The public Pages workflow completed successfully.",
+      "commit": "7b0e10bae7b9eca930c9c6055ba569e14b04ef82"
     },
     {
       "id": "commit-05ffad97def64a37a4242a182a9ed869d5e94673",
       "category": "feature",
       "title": "Effective Changes",
       "version": "1.9.4",
+      "build": 2,
       "date": "2026-12-07T12:17:41Z",
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/05ffad97def64a37a4242a182a9ed869d5e94673",
-      "publicationStatus": "not inferred from commit"
+      "description": "Added the Type Effectiveness Tester and improved the Service Announcement Log with active/ended status and unread indicators. Help and the Quick Tour were updated."
     },
     {
       "id": "release-1.9.4",
@@ -525,9 +1738,19 @@
       "date": "2026-12-07T12:23:35Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/47819488624",
-      "commit": "05ffad97def64a37a4242a182a9ed869d5e94673",
-      "detailSource": "https://github.com/StefVB92/iv-calculator/blob/project-docs/CHANGELOG.md",
-      "description": "GitHub Pages deployment recorded as successful in the project documentation."
+      "description": "Added the Type Effectiveness Tester and improved the Service Announcement Log with active/ended status and unread indicators. Help and the Quick Tour were updated. The public Pages workflow completed successfully.",
+      "commit": "05ffad97def64a37a4242a182a9ed869d5e94673"
+    },
+    {
+      "id": "commit-28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
+      "category": "test-build",
+      "title": "Live announcement verification complete",
+      "version": "1.9.4",
+      "build": 2,
+      "date": "2026-12-07T13:15:58Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
+      "description": "Live checks covered a new announcement, unread marking, an important revision and the Ended state. Temporary test messages were removed and the approved application tree restored."
     }
   ]
 }
