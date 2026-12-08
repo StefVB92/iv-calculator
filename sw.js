@@ -1,6 +1,6 @@
 // Release protocol: VERSION and BUILD match index.html. Only the explicit retired-test migration can change a selected version without approval.
-const VERSION='1.9.5';
-const BUILD=8;
+const VERSION='1.9.6';
+const BUILD=1;
 const FORCED=false;
 const RETIRED_TEST_RELEASES=new Set(['1.8.4','1.8.5','1.8.6','1.8.7']);
 const RELEASE_GENERATION=1;
@@ -305,6 +305,8 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
  if(u.pathname===timelinePath.slice(0,-1)||u.pathname.startsWith(timelinePath)){
    e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>new Response('The development timeline requires an internet connection.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}})));return
  }
+ // Historical release notes are fetched only on demand; never serve from an app cache.
+ if(u.pathname===new URL('release-notes-archive.json',ROOT).pathname){e.respondWith(fetch(e.request,{cache:'no-store'}));return}
  if(u.pathname===new URL('service-announcements.json',ROOT).pathname){e.respondWith(fetch(e.request,{cache:'no-store'}));return}
  const navigation=e.request.mode==='navigate'||u.pathname===ROOT.pathname||u.pathname===INDEX.pathname;
  if(navigation){e.respondWith(serveSelectedNavigation());return}

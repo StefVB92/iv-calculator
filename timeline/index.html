@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Development Timeline — IV Calculator</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow"><title>Development Timeline — IV Calculator</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--fg:#20242a;--muted:#69717e;--line:#dce1e8;--panel:#f5f7fa;--blue:#226fce;--soft:#eaf2fe}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17191d;--fg:#edf0f4;--muted:#aeb6c3;--line:#363d47;--panel:#22262c;--blue:#76adf4;--soft:#24374f}}
@@ -32,7 +32,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #releaseMessageBullets{padding-inline-start:22px;margin:10px 0}
 #releaseMessageBullets li+li{margin-top:5px}
 #releaseMessageOutro{font-weight:700}
-#releaseMessageSource{display:inline-block;font-size:12px;margin-top:8px}
+#repositoryFooter{text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
 #developmentStats{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px}
 #developmentStats h2{margin:0 0 4px}
 #developmentStatsIntro{margin:0 0 16px;font-size:12px}
@@ -55,9 +55,10 @@ html[data-embedded=true] .top{justify-content:flex-end}
 <div id="status" role="status" aria-live="polite">Loading development history…</div>
 <section class="panel" id="graph" hidden><div class="panelHead"><span id="shown"></span><span>Scroll to explore · Tap for details</span></div><div id="scroller" tabindex="0" aria-label="Scrollable timeline"><div id="track"></div></div></section>
 <section class="panel" id="list" hidden aria-label="Chronological milestones"></section>
-<section id="details" aria-live="polite" hidden><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailText"></p><details id="releaseMessage" hidden><summary id="releaseMessageLabel">What's New</summary><article id="releaseMessageCard"><p id="releaseMessageNote" class="muted" hidden></p><h3 id="releaseMessageTitle"></h3><p id="releaseMessageIntro"></p><ul id="releaseMessageBullets" hidden></ul><p id="releaseMessageOutro" hidden></p><a id="releaseMessageSource" target="_blank" rel="noopener noreferrer">Original release message source</a></article></details><a id="detailSource" target="_blank" rel="noopener noreferrer">Source on GitHub</a></section>
+<section id="details" aria-live="polite" hidden><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailText"></p><details id="releaseMessage" hidden><summary id="releaseMessageLabel">What's New</summary><article id="releaseMessageCard"><p id="releaseMessageNote" class="muted" hidden></p><h3 id="releaseMessageTitle"></h3><p id="releaseMessageIntro"></p><ul id="releaseMessageBullets" hidden></ul><p id="releaseMessageOutro" hidden></p></article></details></section>
 <section id="developmentStats" aria-labelledby="developmentStatsTitle" hidden><h2 id="developmentStatsTitle">Development statistics</h2><p id="developmentStatsIntro" class="muted"></p><ul id="developmentStatsBars" aria-label="Milestones by category"></ul><p class="muted statsFootnote">All recorded milestones, regardless of the selected filters.</p></section>
 <p id="coverage" class="notice muted" hidden></p><button id="retry" hidden>Try again</button>
+<footer id="repositoryFooter"><a href="https://github.com/StefVB92/iv-calculator" target="_blank" rel="noopener noreferrer">View IV Calculator on GitHub</a></footer>
 </main><script>
 (()=>{'use strict';
 const categories=Object.freeze([['release','Public releases','#219653'],['feature','New features','#4388d6'],['fix','Bug fixes','#e58b2a'],['database','Database updates','#169d9f'],['test-build','Test builds','#9565cf'],['audit','Audits','#c69b31'],['decision','Project decisions','#8b929c']]);
@@ -122,7 +123,7 @@ function showReleaseMessage(e,changed){
  const box=$('releaseMessage'),w=validReleaseMessage(e);
  if(changed||!w)box.open=false;
  box.hidden=!w;
- if(!w){$('releaseMessageTitle').textContent='';$('releaseMessageIntro').textContent='';$('releaseMessageBullets').replaceChildren();$('releaseMessageBullets').hidden=true;$('releaseMessageOutro').textContent='';$('releaseMessageOutro').hidden=true;$('releaseMessageNote').textContent='';$('releaseMessageNote').hidden=true;$('releaseMessageSource').removeAttribute('href');return}
+ if(!w){$('releaseMessageTitle').textContent='';$('releaseMessageIntro').textContent='';$('releaseMessageBullets').replaceChildren();$('releaseMessageBullets').hidden=true;$('releaseMessageOutro').textContent='';$('releaseMessageOutro').hidden=true;$('releaseMessageNote').textContent='';$('releaseMessageNote').hidden=true;return}
  const retro=w.kind==='retrospective',later=w.kind==='later-archive';
  $('releaseMessageLabel').textContent=retro?'Historical release note':"What's New";
  $('releaseMessageNote').textContent=retro?"This note was added retrospectively when What's New was introduced in v1.4.6.":later?'Archived wording from a later app version.':'';
@@ -133,10 +134,8 @@ function showReleaseMessage(e,changed){
  $('releaseMessageBullets').hidden=!(w.bullets||[]).length;
  $('releaseMessageOutro').textContent=w.outro||'';
  $('releaseMessageOutro').hidden=!w.outro;
- $('releaseMessageSource').textContent=retro?'Historical note source':'Original release message source';
- $('releaseMessageSource').href=safeURL(w.source);
 }
-function select(e){const changed=selected!==e.id;selected=e.id;$('details').hidden=false;$('detailTitle').textContent=e.title;$('detailMeta').textContent=[version(e),lookup[e.category].label,timeLabel(e),dateLabel(e)].filter(Boolean).join(' · ');$('detailText').textContent=e.description||'Recorded in Git history. A commit timestamp does not establish a public release.';$('detailSource').href=safeURL(e.source);showReleaseMessage(e,changed);for(const n of document.querySelectorAll('[data-event]'))n.setAttribute('aria-current',String(n.dataset.event===selected))}
+function select(e){const changed=selected!==e.id;selected=e.id;$('details').hidden=false;$('detailTitle').textContent=e.title;$('detailMeta').textContent=[version(e),lookup[e.category].label,timeLabel(e),dateLabel(e)].filter(Boolean).join(' · ');$('detailText').textContent=e.description||'Recorded in Git history. A commit timestamp does not establish a public release.';showReleaseMessage(e,changed);for(const n of document.querySelectorAll('[data-event]'))n.setAttribute('aria-current',String(n.dataset.event===selected))}
 function daysBetween(first,last){let out=[],d=new Date(first+'T00:00:00Z');while(d.toISOString().slice(0,10)<=last&&out.length<5000){out.push(d.toISOString().slice(0,10));d.setUTCDate(d.getUTCDate()+1)}return out}
 // Empty date ranges are based on the complete dataset, not the current filters.
 function groupDays(days,allEvents){
