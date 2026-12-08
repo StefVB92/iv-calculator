@@ -2159,6 +2159,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/b0767d0b53f13f3101bdc12bda21e8e645888ab6",
       "commit": "b0767d0b53f13f3101bdc12bda21e8e645888ab6",
       "description": "Reduced bottom spacing in the collapsed timeline release message detail. Existing functional tests remain accepted; visual confirmation pending."
+    },
+    {
+      "id": "test-1.9.6-4",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 4",
+      "version": "1.9.6",
+      "build": 4,
+      "date": "2026-12-08T22:49:36Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/62f41bb716a4842b9c67c899181175f5d5758879",
+      "commit": "62f41bb716a4842b9c67c899181175f5d5758879",
+      "description": "Phase A accepted. Continued the interface refinements in phase B; targeted technical checks completed, practical validation pending."
     }
   ]
 }
