@@ -2280,6 +2280,18 @@
       "dateType": "documented-build-preparation",
       "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.6-b10-visual",
       "description": "Prepared a small visual refinement. No functional changes or new release announcement."
+    },
+    {
+      "id": "fix-1.9.6-10",
+      "category": "fix",
+      "title": "Minor visual refinement – Build 10",
+      "version": "1.9.6",
+      "build": 10,
+      "date": "2026-12-09T20:09:34Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/48394243155",
+      "commit": "8b4aed3b03e2631c5a98f64be01a9d5f3bb7f930",
+      "description": "Build 10 includes a minor visual refinement. The same-version hotfix was deployed successfully; no new What's New announcement."
     }
   ]
 }
