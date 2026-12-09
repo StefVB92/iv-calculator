@@ -419,3 +419,12 @@ User approved the exact combined SVG, confirmed receipt of the verified locally 
 | `8b4aed3b03e2631c5a98f64be01a9d5f3bb7f930` | `09bcf3f96d9126b7d64008004a1abe8bd2601701` | IV-Calculator-v1.9.6-Build-10.zip | 36 / 432361 | `b837f5f41ccd9cc1fe587e665c23b8cf9d33da6a08b964003bd36fd22c7010e3` | /mnt/data/IV-Calculator-v1.9.6-Build-10.zip; original user-supplied GitHub ZIP, CRC and exact commit comment and full Git tree verified; byte-identical renamed copy delivered via conversation link; local receipt not yet confirmed |
 
 Main promoted to the exact approved candidate under B17. No separate test archive or duplicate public ZIP needed. Pages run 48394243155 tracked in PROJECT_STATUS.md.
+
+
+## v1.9.6 Build 11 – verified reconstructed archive and promotion (9 December 2026)
+
+| Commit | Git tree | E13 file | Files / bytes | SHA-256 | Status |
+|---|---|---|---|---|---|
+| `3a345cc7507f0601e251df895e7a50055015860c` | `732c1902369ec197e9582821a5e8f75febd9e244` | IV-Calculator-v1.9.6-Build-11.zip | 36 / 429511 | `214e2b9178d3b6b05397972c7beaba695c9c7052ac48e9ad670359f8dbf30bcd` | /mnt/data/IV-Calculator-v1.9.6-Build-11.zip; reconstructed from verified B10 ZIP and exact source changes, CRC, exact commit comment, full Git tree verified; linked to user; local receipt unconfirmed |
+
+Exact approved correction promoted without force. Pages verification recorded in PROJECT_STATUS.md. No duplicate download required.
