@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const worker=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+const actualHTML=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 async function run(worker,assert,URL,Response){
 let count=0;
 function check(condition,label){assert(condition,label);count++}
@@ -17,6 +18,7 @@ const caches={
  async open(name){if(!maps.has(name))maps.set(name,new Map());const m=maps.get(name);return {
    async match(req){const k=typeof req==='string'?req:req.url;return m.has(k)?new Response(m.get(k)):undefined},
    async put(req,r){const k=typeof req==='string'?req:req.url;writes.push([name,k]);m.set(k,await r.text())},
+   async addAll(reqs){for(const req of reqs){writes.push([name,req.url]);m.set(req.url,'asset')}},
    async keys(){return [...m.keys()].map(url=>({url}))},
    async delete(req){const k=typeof req==='string'?req:req.url;deletions.push([name,k]);return m.delete(k)}
  }}
@@ -76,7 +78,7 @@ reply=await api.approveUpdate({version:current.v,build:current.b+1,generation:cu
 reply=await api.approveUpdate({version:current.v,build:current.b,generation:0});check(!reply.ok&&skipCalls===1,'mismatching generation rejected');
 await api.select('9.9.9',1);reply=await api.approveUpdate({version:current.v});check(!reply.ok&&(await api.selectedTuple()).v==='9.9.9','stale approval cannot roll back');
 await api.select(old1.v,old1.b);reply=await api.approveUpdate({version:current.v});check(reply.ok,'legacy version-only request supported');
-check(!await api.approveUpdate({version:current.v,build:current.b},true).then(x=>x.ok),'unforced hotfix rejected');
+check((await api.approveUpdate({version:current.v,build:current.b},true)).ok===/^const FORCED=true;$/m.test(worker),'hotfix eligibility follows forced flag');
 // N25: both navigation paths validate content/identity; read exact legacy format only.
 const primary=await caches.open(api.CACHE),alias=await caches.open('iv-calculator-release-'+current.v);
 const corrupt='<!doctype html><html><body>Incomplete</body></html>';
@@ -110,6 +112,32 @@ failLocks=false;self.navigator.locks=null;await fill(current,true);response=awai
  failLocks=false;response=await api.serveSelectedNavigation();check(response.ok,'normal lock restores HTML');
  w=writes.length;for(const f of files){response=await assetRequest(f);check(response.ok,'partial primary reads alias '+f)}
  check(writes.length===w,'partial asset reads do not write');
+// Release gate: exercise the real shipped HTML through the install handler, not just fixtures.
+check(api.validBuildHTML(actualHTML,current.v,current.b,current.g),'actual release HTML accepted');
+const badRevision=actualHTML.replace(/^\/\/ Build revision: [^\r\n]+$/m,'// Build revision: invalid');
+check(badRevision!==actualHTML&&!api.validBuildHTML(badRevision,current.v,current.b,current.g),'actual HTML with stale revision rejected');
+const runInstall=()=>{let pending;events.install({waitUntil(p){pending=p}});return pending};
+await api.select(old1.v,old1.b);await fill(old1);maps.delete(api.CACHE);
+live=badRevision;w=writes.length;await assert.rejects(runInstall(),/Release files not synchronized/);count++;
+check(writes.length===w&&!maps.has(api.CACHE),'invalid release never staged');
+check((await api.selectedTuple()).b===old1.b,'invalid release leaves previous pin intact');
+live=actualHTML;await runInstall();
+check(await api.staged(),'actual release stages with assets');
+check(await (await caches.match(rootIndex,{cacheName:api.CACHE})).text()===actualHTML,'staged HTML byte-for-byte identical');
+if(/^const FORCED=true;$/m.test(worker)&&old1.v===current.v){
+ for(const old of [old1,old2].filter(t=>t.v===current.v)){
+  await api.select(old.v,old.b);await fill(old);
+  reply=await api.approveUpdate(msg,true);
+  check(reply.ok&&(await api.selectedTuple()).b===current.b,'forced upgrade from build '+old.b);
+  response=await api.serveSelectedNavigation();check(response.ok&&await response.text()===actualHTML,'upgrade serves actual release from build '+old.b);
+ }
+ await api.select(old1.v,old1.b);const damaged=await fill(old1);await damaged.put(rootIndex,new Response(corrupt));
+ await runInstall();response=await api.serveSelectedNavigation();
+ check(response.status===503&&(await response.text()).includes('Restore app'),'damaged previous build offers verified recovery');
+ reply=await api.approveRecovery({selected:old1,version:current.v,build:current.b});
+ check(reply.ok&&(await api.selectedTuple()).b===current.b,'recovery selects correct build');
+ response=await api.serveSelectedNavigation();check(response.ok&&await response.text()===actualHTML,'recovery serves actual release');
+}
 return {assertions:count};
 
 }
