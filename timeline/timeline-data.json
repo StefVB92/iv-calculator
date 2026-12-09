@@ -2269,6 +2269,17 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/f433011bdbb593f61e635c025ef366fd78bdbebe",
       "commit": "f433011bdbb593f61e635c025ef366fd78bdbebe",
       "description": "Build 9 includes a minor visual refinement. Live operation confirmed by the user on 9 December 2026 at 08:50 CET; exact Pages deployment time unavailable. No new What's New announcement."
+    },
+    {
+      "id": "candidate-1.9.6-10",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 10 visual candidate",
+      "version": "1.9.6",
+      "build": 10,
+      "date": "2026-12-09T19:46:23Z",
+      "dateType": "documented-build-preparation",
+      "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.6-b10-visual",
+      "description": "Prepared a small visual refinement. No functional changes or new release announcement."
     }
   ]
 }
