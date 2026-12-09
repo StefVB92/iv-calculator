@@ -396,3 +396,12 @@ Main, B7 and B8 branch heads verified unchanged. B6 prior public archive complet
 ## v1.9.6 Build 8 – archive receipt and public promotion (9 December 2026)
 
 User explicitly confirms receipt of both verified E13 ZIP backups (B7 TEST and B8 production candidate) and definitively approves public publication. Main fast-forwarded without force to exact approved B8 commit `168490fa2a7bb45d407c55f15f79ed9b22f48922`, tree `01c4789f59dc3bf2cbf90f7837ce575aab575b7b`. Both archive receipt statuses confirmed. Existing IV-Calculator-v1.9.6-Build-8.zip (423052 bytes, SHA-256 `45daf377cc7a842fc8ab032740af4796b523f3c2ea6cc3ec5a1cfeb53df1869a`) is the public release archive; no duplicate download required. B6 archive remains complete. Pages run 48188869640 initiated; deployment status tracked in PROJECT_STATUS.md. No source modifications during promotion.
+
+
+## v1.9.6 Build 9 – locally reconstructed candidate ZIP (9 December 2026)
+
+| Commit | Git tree | E13 file | Files / bytes | SHA-256 | Status |
+|---|---|---|---|---|---|
+| `f433011bdbb593f61e635c025ef366fd78bdbebe` | `c19f02c30f10549b44fe3cd9167c2d2231754954` | IV-Calculator-v1.9.6-Build-9.zip | 36 / 422429 | `1b8aadc66b556cb749040100fb2274ee4638991ff13950b99c89271685325e50` | /mnt/data/IV-Calculator-v1.9.6-Build-9.zip; created, CRC/commit comment/content verified and linked to user; receipt pending |
+
+Locally generated commit-bound archive rather than original GitHub ZIP. Prior B8 archive SHA-256 and CRC checked, known timeline-only event reconstructed and matched public Git blob, all three new blob IDs matched remote, full recursive tree matches remote candidate tree. Verified 36 exact files after ZIP creation; no download from GitHub or repeat request for prior backup. No separate test archive because static SVG preview only under amended B17. No public promotion yet.
