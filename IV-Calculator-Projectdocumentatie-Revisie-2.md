@@ -330,6 +330,14 @@ I06 en I09 zijn samen goedgekeurd voor ontwikkeling als één functionele update
 
 Bij toekomstige modules met veranderlijke Pokémon GO-gegevens eerst bespreken of een afzonderlijk, valideerbaar databestand bruikbaar is, zodat inhoudelijke updates indien haalbaar zonder apprelease kunnen plaatsvinden. Dit is een ontwerpvoorstel, geen vastgelegde implementatiekeuze.
 
+## Openstaande kwaliteitsbevindingen (N-register)
+
+| N-nr. | Onderwerp | Vaststelling | Status |
+|---|---|---|---|
+| N31 | Service Announcements – test harness | `scripts/test-updates-announcements.mjs` faalt op v1.9.6 B10 en B11 doordat `annSetRead` ontbreekt in de geëxtraheerde testomgeving. Geen defect in de productiefunctionaliteit vastgesteld. | Open – testbetrouwbaarheid, geen bevestigde productiebug |
+
+**N31 – acceptatiecriteria (9 december 2026):** herstel de testomgeving op basis van de actuele broncode zonder productiegedrag te wijzigen tenzij een afzonderlijk aangetoond en goedgekeurd defect dit vereist. Voer de volledige relevante SA/update-test uit; verifieer dat de beoogde assertions daadwerkelijk worden uitgevoerd, inclusief gelezen/ genegeerde meldingen en revisies voor zover door de suite gedekt. Rapporteer eventuele ontbrekende dekking, aantallen geslaagde/mislukte controles en beperkingen; sluit N31 uitsluitend bij gecontroleerde resultaten en goedkeuring. Behandel volgens B18 vóór afhankelijke functionele implementatie, tenzij uitstel expliciet wordt overeengekomen; neem een nog openstaande N31 mee in de volgende B15-audit. Registratie verandert de auditteller (5/10) of productieversie (v1.9.6 B11) niet. Zie PROJECT_STATUS.md voor de actuele bewijsstatus. Historische N01–N30-registratie blijft ongewijzigd.
+
 ## Actuele auditcontext – 2 december 2026
 
 - Publiek goedgekeurd: v1.8.7 Build 5; main 654e2b7b2c2371fde521578df4445cfca27454bd; publicatie 85bbde317154e9ef3026281230bdac85a24c0659.
