@@ -410,3 +410,12 @@ Locally generated commit-bound archive rather than original GitHub ZIP. Prior B8
 ## v1.9.6 Build 9 – archive receipt and public promotion (9 December 2026)
 
 User approved the exact combined SVG, confirmed receipt of the verified locally reconstructed E13 ZIP, and authorized completion under expedited B17. Main fast-forwarded without force to exact approved candidate `f433011bdbb593f61e635c025ef366fd78bdbebe`, tree `c19f02c30f10549b44fe3cd9167c2d2231754954`. IV-Calculator-v1.9.6-Build-9.zip (422429 bytes; SHA-256 `1b8aadc66b556cb749040100fb2274ee4638991ff13950b99c89271685325e50`) receipt confirmed; no duplicate download required. No separate test archive because static SVG preview only. Prior B8 archive complete. No application modifications during promotion. Pages deployment verification recorded in PROJECT_STATUS.md.
+
+
+## v1.9.6 Build 10 – verified original archive and promotion (9 December 2026)
+
+| Commit | Git tree | E13 file | Files / bytes | SHA-256 | Status |
+|---|---|---|---|---|---|
+| `8b4aed3b03e2631c5a98f64be01a9d5f3bb7f930` | `09bcf3f96d9126b7d64008004a1abe8bd2601701` | IV-Calculator-v1.9.6-Build-10.zip | 36 / 432361 | `b837f5f41ccd9cc1fe587e665c23b8cf9d33da6a08b964003bd36fd22c7010e3` | /mnt/data/IV-Calculator-v1.9.6-Build-10.zip; original user-supplied GitHub ZIP, CRC and exact commit comment and full Git tree verified; byte-identical renamed copy delivered via conversation link; local receipt not yet confirmed |
+
+Main promoted to the exact approved candidate under B17. No separate test archive or duplicate public ZIP needed. Pages run 48394243155 tracked in PROJECT_STATUS.md.
