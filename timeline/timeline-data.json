@@ -2246,6 +2246,17 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/48188869640",
       "commit": "168490fa2a7bb45d407c55f15f79ed9b22f48922",
       "description": "Build 8 includes a minor visual refinement. The same-version hotfix was deployed successfully; no new What's New announcement."
+    },
+    {
+      "id": "candidate-1.9.6-9",
+      "category": "test-build",
+      "title": "Beyond the Calculator: Refinements – Build 9 visual candidate",
+      "version": "1.9.6",
+      "build": 9,
+      "date": "2026-12-09T00:01:38Z",
+      "dateType": "documented-build-preparation",
+      "source": "https://github.com/StefVB92/iv-calculator/tree/candidate-v1.9.6-b9-visual",
+      "description": "Prepared a small visual refinement for final appearance confirmation. No functional changes or new release announcement."
     }
   ]
 }
