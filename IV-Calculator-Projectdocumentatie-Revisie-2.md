@@ -553,3 +553,7 @@ Branch `test-v1.9.7-rocket-phase-a`, commit `3eb3b6008cea0341e3957786db9eeacd6be
 ### Fase A – automatische bronverificatie (10 december 2026)
 
 Kandidaat `65af8cf59e9dd7a27ab8ce4211602a5eafb34a25`: controle van expliciet succesvolle Rocket-scrape via upstream GitHub Actions run/job/logs, publicatiejob en actualiteit; geen bewijs = vorige geldige DB behouden. 77/77 + 12/12 geïsoleerde V8-assertions; echte bron/manifest/IV DB via connector in geheugen verwerkt, kandidaat Rev. 1, nog niet blijvend opgeslagen of goedgekeurd. Native nieuwe suite/CLI en directe HTTP-test nog open (DNS); eerdere 140 tests horen bij voorgaande kandidaat. Geen actieve planning of publicatie; rechten voor publieke data onopgelost. Main ongewijzigd, B15 5/10, inloop 0/3, I18 on hold. Fase A niet afgesloten. Zie PROJECT_STATUS.md.
+
+### Fase A – native hertest huidige kandidaat (10–11 december 2026)
+
+Exacte kandidaat `65af8cf59e9dd7a27ab8ce4211602a5eafb34a25` opnieuw lokaal uitgevoerd, zeven bestandsblobs geverifieerd; Node v22.16.0 syntax OK; 77/77 database/revisie, 12/12 bronactualiteit, 67/67 CLI/opslag met fictieve HTTP-responsen, samen 156/156. Rechtstreekse online test blijft geblokkeerd door DNS; echte brongegevens eerder via connector gevalideerd maar geen duurzame private basisrevisie, geen actieve planning. Herbeoordeling publieke datarechten vóór release blijft gelden. Fase A nog niet afgesloten, geen fase B-vrijgave. Main en kandidaat ongewijzigd, B15 5/10, inloop 0/3, I18 on hold. Zie PROJECT_STATUS.md voor details.
