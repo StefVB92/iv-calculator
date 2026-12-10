@@ -5,6 +5,7 @@ export const TYPES='normal fire water electric grass ice fighting poison ground 
 const BOSSES=['Giovanni','Arlo','Cliff','Sierra'];
 const fail=msg=>{throw Error(msg)};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const exact=(x,fields)=>object(x)&&Object.keys(x).length===fields.length&&fields.every(k=>Object.hasOwn(x,k));
 const key=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 const by=(a,b)=>a<b?-1:a>b?1:0;
 const sorted=a=>[...a].sort(by);
@@ -22,7 +23,6 @@ export function formIndex(db){
    // Plain name is accepted only if it denotes a unique explicit base/standard form.
    if(f.name===g.name+' (Standard)'||f.name===g.name+' (Normal)')add(g.name,f);
   }
-  if(g.forms.length===1)add(g.name,g.forms[0]);
  }
  return {ids,names};
 }
@@ -42,7 +42,7 @@ export function normalizeLeakDuck(raw,iv){
  for(const [label,rows] of entries){
   const m=member(label);
   if(seen.has(m.id))fail('Duplicate member');seen.add(m.id);if(m.type)covered.add(m.type);
-  if(!Array.isArray(rows)||rows.length!==3||sorted(rows.map(x=>x?.slot)).join(',')!=='1,2,3')fail('Invalid slots: '+m.id);
+  if(!Array.isArray(rows)||rows.length!==3||rows.some(x=>!Number.isInteger(x?.slot))||sorted(rows.map(x=>x?.slot)).join(',')!=='1,2,3')fail('Invalid slots: '+m.id);
   const slots=rows.map(row=>{
    if(typeof row.is_encounter!=='boolean'||!Array.isArray(row.pokemons)||row.pokemons.length<1||row.pokemons.length>20)fail('Invalid slot: '+m.id);
    const seenIds=new Set(),options=row.pokemons.map(p=>{
@@ -59,14 +59,14 @@ export function normalizeLeakDuck(raw,iv){
   members.push({...m,slots});
  }
  if(TYPES.some(t=>!covered.has(t)))fail('Missing grunt type coverage');
- return {schema:SCHEMA,members:members.sort((a,b)=>by(a.id,b.id))};
+ return validateNormalized({schema:SCHEMA,members:members.sort((a,b)=>by(a.id,b.id))},iv);
 }
 export function validateNormalized(data,iv){
- if(!object(data)||data.schema!==SCHEMA||!Array.isArray(data.members))fail('Unsupported Rocket schema');
+ if(!exact(data,['schema','members'])||data.schema!==SCHEMA||!Array.isArray(data.members))fail('Unsupported Rocket schema');
  const index=formIndex(iv),seen=new Set(),types=new Set();
  if(data.members.length<22||data.members.length>80)fail('Incomplete members');
  for(const m of data.members){
-  if(!object(m)||typeof m.id!=='string'||seen.has(m.id))fail('Invalid member id');seen.add(m.id);
+  if(!exact(m,['id','kind','gender','type','slots'])||typeof m.id!=='string'||seen.has(m.id))fail('Invalid member id');seen.add(m.id);
   if(['giovanni','arlo','cliff','sierra'].includes(m.id)){
    if(m.kind!==(m.id==='giovanni'?'giovanni':'leader')||m.gender!==null||m.type!==null)fail('Invalid boss');
   }else{
@@ -77,11 +77,11 @@ export function validateNormalized(data,iv){
   }
   if(!Array.isArray(m.slots)||m.slots.length!==3||m.slots.some((x,i)=>x?.slot!==i+1)||!m.slots.some(x=>x.encounter===true))fail('Invalid normalized slots');
   for(const s of m.slots){
-   if(typeof s.encounter!=='boolean'||!Array.isArray(s.options)||!s.options.length||s.options.length>20)fail('Invalid normalized slot');
+   if(!exact(s,['slot','encounter','options'])||typeof s.encounter!=='boolean'||!Array.isArray(s.options)||!s.options.length||s.options.length>20)fail('Invalid normalized slot');
    const used=new Set();
    for(const p of s.options){
     const f=index.ids.get(p?.id);
-    if(!f||used.has(p.id)||![true,null].includes(p.shiny)||(!s.encounter&&p.shiny!==null)||(s.encounter&&!f.shadow))fail('Invalid normalized option');
+    if(!exact(p,['id','shiny'])||!f||used.has(p.id)||![true,null].includes(p.shiny)||(!s.encounter&&p.shiny!==null)||(s.encounter&&!f.shadow))fail('Invalid normalized option');
     used.add(p.id);
    }
   }

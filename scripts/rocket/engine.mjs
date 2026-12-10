@@ -16,14 +16,14 @@ export function validateState(s,iv){
  if(!object(s)||s.schema!==1||!object(s.control)||typeof s.control.enabled!=='boolean'||!Number.isSafeInteger(s.control.reviewedChanges)||s.control.reviewedChanges<0||s.control.reviewedChanges>3||!Array.isArray(s.history)||!Number.isSafeInteger(s.consecutiveFailures)||s.consecutiveFailures<0)fail('Invalid private state');
  if(![s.lastAttemptAt,s.lastApiCheck,s.sourceChangedAt].every(x=>x===null||iso(x)))fail('Invalid check metadata');
  if(s.lastError!==null&&typeof s.lastError!=='string')fail('Invalid error metadata');
- const rev=x=>{if(!object(x)||!Number.isSafeInteger(x.revision)||x.revision<1||!iso(x.approvedAt))fail('Invalid revision');validateNormalized(x.data,iv)};
+ const rev=x=>{if(!object(x)||!Number.isSafeInteger(x.revision)||x.revision<1||!iso(x.approvedAt)||!iso(x.sourceChangedAt)||typeof x.sourceHash!=='string'||!/^[0-9a-f]{64}$/.test(x.sourceHash)||!Number.isSafeInteger(x.ivRevision)||x.ivRevision<1||!(x.recoveredFrom===null||Number.isSafeInteger(x.recoveredFrom)&&x.recoveredFrom>=1&&x.recoveredFrom<x.revision))fail('Invalid revision');validateNormalized(x.data,iv)};
  if(s.current!==null)rev(s.current);
  if(s.lastReviewedSource!==null)validateNormalized(s.lastReviewedSource,iv);
  if((s.current===null)!==(s.lastReviewedSource===null))fail('Missing reviewed baseline');
  let prev=0;for(const h of s.history){rev(h);if(h.revision<=prev)fail('Invalid history order');prev=h.revision}
  if(s.history.length&&(s.current===null||prev>=s.current.revision))fail('Invalid current revision');
  if(s.pending!==null){
-  if(!object(s.pending)||!['baseline-review','change-review','candidate'].includes(s.pending.action)||!Number.isSafeInteger(s.pending.revision)||s.pending.revision!==(s.current?s.current.revision+1:1)||!iso(s.pending.observedAt)||typeof s.pending.sourceHash!=='string'||!/^[0-9a-f]{64}$/.test(s.pending.sourceHash))fail('Invalid pending revision');
+  if(!object(s.pending)||!['baseline-review','change-review','candidate'].includes(s.pending.action)||!Number.isSafeInteger(s.pending.revision)||s.pending.revision!==(s.current?s.current.revision+1:1)||!iso(s.pending.observedAt)||!iso(s.pending.sourceChangedAt)||typeof s.pending.sourceHash!=='string'||!/^[0-9a-f]{64}$/.test(s.pending.sourceHash))fail('Invalid pending revision');
   validateNormalized(s.pending.data,iv);
  }
  return s;
@@ -47,7 +47,7 @@ export async function check(s,iv,{read,digest,now,force=false}){
   if(s.sourceChangedAt&&Date.parse(result.changedAt)<Date.parse(s.sourceChangedAt))fail('Source timestamp regressed');
   if(s.current&&s.current.data.members.some(m=>!result.data.members.some(n=>n.id===m.id)))fail('Member coverage regressed; investigate manually');
   const p=plan(s.current,result.data,s.control,iv);
-  const pending=p.action==='unchanged'?null:{...p,sourceHash:result.sourceHash,observedAt:now};
+  const pending=p.action==='unchanged'?null:{...p,sourceHash:result.sourceHash,sourceChangedAt:result.changedAt,observedAt:now};
   const next={...s,pending,lastAttemptAt:now,lastApiCheck:now,sourceChangedAt:result.changedAt,lastError:null,consecutiveFailures:0};
   return {state:validateState(next,iv),status:p.action};
  }catch{
@@ -59,12 +59,12 @@ export function approve(s,iv,{revision,sourceHash,now}){
  validateState(s,iv);if(!s.control.enabled||s.lastError||!s.pending||!iso(now)||revision!==s.pending.revision||sourceHash!==s.pending.sourceHash)fail('Approval mismatch or paused');
  if(!s.lastApiCheck||Date.parse(now)-Date.parse(s.lastApiCheck)>86400000||Date.parse(now)<Date.parse(s.lastApiCheck))fail('Approval requires recent source check');
  const p=s.pending;const actual=!!s.lastReviewedSource&&signature(s.lastReviewedSource)!==signature(p.data);
- const next={...s,control:{...s.control,reviewedChanges:Math.min(3,s.control.reviewedChanges+(actual?1:0))},lastReviewedSource:p.data,history:s.current?[...s.history,s.current]:s.history,current:{revision:p.revision,data:p.data,approvedAt:now},pending:null};
+ const next={...s,control:{...s.control,reviewedChanges:Math.min(3,s.control.reviewedChanges+(actual?1:0))},lastReviewedSource:p.data,history:s.current?[...s.history,s.current]:s.history,current:{revision:p.revision,data:p.data,approvedAt:now,sourceHash:p.sourceHash,sourceChangedAt:p.sourceChangedAt,ivRevision:iv.version,recoveredFrom:null},pending:null};
  return validateState(next,iv);
 }
 export function recover(s,iv,{revision,now}){
  validateState(s,iv);if(s.control.enabled||!s.current||!iso(now)||s.current.revision===Number.MAX_SAFE_INTEGER)fail('Pause before recovery');
  const old=s.history.find(x=>x.revision===revision);if(!old)fail('Unknown historical revision');
- const next={...s,history:[...s.history,s.current],current:{revision:s.current.revision+1,data:old.data,approvedAt:now},pending:null};
+ const next={...s,history:[...s.history,s.current],current:{revision:s.current.revision+1,data:old.data,approvedAt:now,sourceHash:old.sourceHash,sourceChangedAt:old.sourceChangedAt,ivRevision:iv.version,recoveredFrom:old.revision},pending:null};
  return validateState(next,iv);
 }
