@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rocket normalized content – schema 1 (private phase A)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "members"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "members": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "gender",
+          "type",
+          "slots"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "leader",
+              "giovanni",
+              "grunt",
+              "decoy"
+            ]
+          },
+          "gender": {
+            "enum": [
+              "male",
+              "female",
+              null
+            ]
+          },
+          "type": {
+            "enum": [
+              "normal",
+              "fire",
+              "water",
+              "electric",
+              "grass",
+              "ice",
+              "fighting",
+              "poison",
+              "ground",
+              "flying",
+              "psychic",
+              "bug",
+              "rock",
+              "ghost",
+              "dragon",
+              "dark",
+              "steel",
+              "fairy",
+              null
+            ]
+          },
+          "slots": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "slot",
+                "encounter",
+                "options"
+              ],
+              "properties": {
+                "slot": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "encounter": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "shiny"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "shiny": {
+                        "enum": [
+                          true,
+                          null
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "Structural schema only. core.mjs additionally enforces member/type coverage, slot order, identities, uniqueness, encounter/shiny semantics and IV database compatibility."
+}
