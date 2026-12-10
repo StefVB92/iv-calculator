@@ -45,7 +45,7 @@ const input=(data,{badHash=false,race=false}={})=>{
  const text=JSON.stringify(data),digest=hash(text);
  const manifest=JSON.stringify({files:{'rocket_lineups.json':{size:size(text),sha256:badHash?'0'.repeat(64):digest,updated_at:now}}});
  let manifests=0;
- return {read:async name=>{reads++;let value=name==='manifest.json'?manifest:text;if(name==='manifest.json'&&++manifests===2&&race){const m=JSON.parse(value);m.files['rocket_lineups.json'].sha256='1'.repeat(64);value=JSON.stringify(m)}return {text:value,size:size(value)}},digest:b=>hash(b.text),now};
+ return {read:async name=>{reads++;let value=name==='manifest.json'?manifest:text;if(name==='manifest.json'&&++manifests===2&&race){const m=JSON.parse(value);m.files['rocket_lineups.json'].sha256='1'.repeat(64);value=JSON.stringify(m)}return {text:value,size:size(value)}},digest:b=>hash(b.text),verify:async()=>({verifiedAt:now,runId:1,jobId:2}),now};
 };
 const initial=initialState();
 eq((await check(initial,iv,input(raw))).status,'paused');eq(reads,0);
@@ -56,6 +56,7 @@ const accept=()=>{s=approve(s,iv,{revision:s.pending.revision,sourceHash:s.pendi
 accept();eq(s.current.revision,1);eq(s.control.reviewedChanges,0);eq(s.current.sourceHash,hash(JSON.stringify(raw)));eq(s.current.ivRevision,1);eq(s.current.recoveredFrom,null);
 eq(validateState(copy(s),iv).current.revision,1);
 eq((await check(s,iv,input(raw))).status,'not-due');
+eq(s.sourceVerification.verifiedAt,now);
 const old=copy(s);now='2026-01-02T12:00:00Z';
 result=await check(s,iv,input(raw));eq(result.status,'unchanged');s=result.state;eq(s.current.revision,1);eq(s.pending,null);
 now='2026-01-03T12:00:00Z';
@@ -71,5 +72,7 @@ const changed=copy(shine);changed.Arlo[0].pokemons[0].name='Epsilon';now='2026-0
 s={...s,control:{...s.control,enabled:false}};rejects(()=>approve(s,iv,{revision:6,sourceHash:s.pending.sourceHash,now}));eq((await check(s,iv,input(changed))).status,'paused');
 s=recover(s,iv,{revision:1,now});eq(s.current.revision,6);eq(canonical(s.current.data),canonical(base));eq(s.control.reviewedChanges,3);eq(s.pending,null);eq(s.history.length,5);eq(s.current.recoveredFrom,1);eq(s.current.sourceHash,s.history[0].sourceHash);
 rejects(()=>recover(s,iv,{revision:999,now}));
+const blocked={...s,control:{...s.control,enabled:true}};now='2026-01-11T12:00:00Z';
+const rejected=await check(blocked,iv,{...input(raw),verify:async()=>{throw Error('missing evidence')}});eq(rejected.status,'rejected');eq(rejected.state.current,s.current);eq(rejected.state.sourceVerification,s.sourceVerification);
 const invalid=copy(s);invalid.current.data.members[0].slots[0].options[0].id='missing';rejects(()=>validateState(invalid,iv));
 console.log(JSON.stringify({assertions:count,scope:'synthetic normalization, validation, integrity, private revisions, recovery'}));

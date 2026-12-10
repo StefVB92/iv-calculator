@@ -44,3 +44,7 @@ Exact GitHub code verified by Git blob hashes and run under Node v22.16.0:
 - N31 accepted repair is inherited from its isolated commit; original 95/95 adapted V8 checks, native full HTML entrypoint still pending.
 
 No approval, publication, workflow activation or phase B release implied by these tests. Actual review count 0/3. 
+
+## Automatic upstream verification (private candidate)
+
+The private runner also queries the public GitHub Actions REST API for the latest successful Update Data run, matching attempt jobs and explicit RocketLineupScraper success in its generate log. Requires successful publish job; no credentials; missing/expired logs, failed checks or evidence older than 7 days block a new candidate and preserve the previous approved revision and prior verified timestamp. API checks do not reset upstream freshness. This is evidence of upstream scrape success, not cryptographic proof that a Pages deployment served a specific run's snapshot; the actual payload is separately bound to its double-read manifest and hash. Anonymous REST/log HTTP access still requires native online verification. No scheduled task or publication is activated.

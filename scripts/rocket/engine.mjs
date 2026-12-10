@@ -1,5 +1,6 @@
 // Private phase A engine. All effects are supplied by the caller.
 import {normalizeLeakDuck,validateNormalized,canonical,plan} from './core.mjs';
+import {validateEvidence,usableEvidence} from './freshness.mjs';
 export const SOURCE='https://pokelitee.github.io/leak-duck/';
 const FILE='rocket_lineups.json';
 const fail=msg=>{throw Error(msg)};
@@ -11,10 +12,11 @@ export function manifestEntry(raw){
  if(!object(x)||!Number.isSafeInteger(x.size)||x.size<1||x.size>2_000_000||typeof x.sha256!=='string'||!/^[0-9a-f]{64}$/.test(x.sha256)||!iso(x.updated_at))fail('Invalid manifest entry');
  return {size:x.size,sha256:x.sha256,changedAt:x.updated_at};
 }
-export function initialState(){return {schema:1,control:{enabled:false,reviewedChanges:0},current:null,pending:null,lastAttemptAt:null,lastApiCheck:null,sourceChangedAt:null,lastError:null,consecutiveFailures:0,lastReviewedSource:null,history:[]}}
+export function initialState(){return {schema:1,control:{enabled:false,reviewedChanges:0},current:null,pending:null,lastAttemptAt:null,lastApiCheck:null,sourceChangedAt:null,sourceVerification:null,lastError:null,consecutiveFailures:0,lastReviewedSource:null,history:[]}}
 export function validateState(s,iv){
  if(!object(s)||s.schema!==1||!object(s.control)||typeof s.control.enabled!=='boolean'||!Number.isSafeInteger(s.control.reviewedChanges)||s.control.reviewedChanges<0||s.control.reviewedChanges>3||!Array.isArray(s.history)||!Number.isSafeInteger(s.consecutiveFailures)||s.consecutiveFailures<0)fail('Invalid private state');
  if(![s.lastAttemptAt,s.lastApiCheck,s.sourceChangedAt].every(x=>x===null||iso(x)))fail('Invalid check metadata');
+ if(s.sourceVerification!==null)validateEvidence(s.sourceVerification);
  if(s.lastError!==null&&typeof s.lastError!=='string')fail('Invalid error metadata');
  const rev=x=>{if(!object(x)||!Number.isSafeInteger(x.revision)||x.revision<1||!iso(x.approvedAt)||!iso(x.sourceChangedAt)||typeof x.sourceHash!=='string'||!/^[0-9a-f]{64}$/.test(x.sourceHash)||!Number.isSafeInteger(x.ivRevision)||x.ivRevision<1||!(x.recoveredFrom===null||Number.isSafeInteger(x.recoveredFrom)&&x.recoveredFrom>=1&&x.recoveredFrom<x.revision))fail('Invalid revision');validateNormalized(x.data,iv)};
  if(s.current!==null)rev(s.current);
@@ -36,7 +38,7 @@ export async function inspectSource(read,digest,iv){
  if(JSON.stringify(first)!==JSON.stringify(second))fail('Source changed during fetch; retry later');
  return {data:normalizeLeakDuck(JSON.parse(body.text),iv),sourceHash:first.sha256,changedAt:first.changedAt};
 }
-export async function check(s,iv,{read,digest,now,force=false}){
+export async function check(s,iv,{read,digest,verify,now,force=false}){
  validateState(s,iv);if(!iso(now))fail('Invalid clock');
  if(!s.control.enabled)return {state:s,status:'paused'};
  if(s.lastAttemptAt&&Date.parse(now)<Date.parse(s.lastAttemptAt))fail('Clock moved backwards');
@@ -46,9 +48,11 @@ export async function check(s,iv,{read,digest,now,force=false}){
   if(Date.parse(result.changedAt)>Date.parse(now)+300000)fail('Source timestamp is in future');
   if(s.sourceChangedAt&&Date.parse(result.changedAt)<Date.parse(s.sourceChangedAt))fail('Source timestamp regressed');
   if(s.current&&s.current.data.members.some(m=>!result.data.members.some(n=>n.id===m.id)))fail('Member coverage regressed; investigate manually');
+  const verification=validateEvidence(await verify(now));
+  if(!usableEvidence(verification,result.changedAt,now)||s.sourceVerification&&Date.parse(verification.verifiedAt)<Date.parse(s.sourceVerification.verifiedAt))fail('Rocket source verification not current');
   const p=plan(s.current,result.data,s.control,iv);
   const pending=p.action==='unchanged'?null:{...p,sourceHash:result.sourceHash,sourceChangedAt:result.changedAt,observedAt:now};
-  const next={...s,pending,lastAttemptAt:now,lastApiCheck:now,sourceChangedAt:result.changedAt,lastError:null,consecutiveFailures:0};
+  const next={...s,pending,lastAttemptAt:now,lastApiCheck:now,sourceChangedAt:result.changedAt,sourceVerification:verification,lastError:null,consecutiveFailures:0};
   return {state:validateState(next,iv),status:p.action};
  }catch{
   // Fail closed: previous validated data and pending review retained; no input is logged.
@@ -58,6 +62,7 @@ export async function check(s,iv,{read,digest,now,force=false}){
 export function approve(s,iv,{revision,sourceHash,now}){
  validateState(s,iv);if(!s.control.enabled||s.lastError||!s.pending||!iso(now)||revision!==s.pending.revision||sourceHash!==s.pending.sourceHash)fail('Approval mismatch or paused');
  if(!s.lastApiCheck||Date.parse(now)-Date.parse(s.lastApiCheck)>86400000||Date.parse(now)<Date.parse(s.lastApiCheck))fail('Approval requires recent source check');
+ if(!usableEvidence(s.sourceVerification,s.pending.sourceChangedAt,now))fail('Source verification expired');
  const p=s.pending;const actual=!!s.lastReviewedSource&&signature(s.lastReviewedSource)!==signature(p.data);
  const next={...s,control:{...s.control,reviewedChanges:Math.min(3,s.control.reviewedChanges+(actual?1:0))},lastReviewedSource:p.data,history:s.current?[...s.history,s.current]:s.history,current:{revision:p.revision,data:p.data,approvedAt:now,sourceHash:p.sourceHash,sourceChangedAt:p.sourceChangedAt,ivRevision:iv.version,recoveredFrom:null},pending:null};
  return validateState(next,iv);
