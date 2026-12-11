@@ -10,7 +10,7 @@ async function runTests(html,worker,json){
  const pvpEl=(tag,cls,txt)=>new E(tag,txt);
  const document={createElement:tag=>new E(tag)};
  function Option(text,value){const e=new E("option",text);e.value=String(value);return e}
- const start=html.indexOf("let LEVEL_XP="),end=html.indexOf("// Run only after all app features are initialized.",start);
+ const start=html.indexOf("let LEVEL_XP="),end=html.indexOf("// Phase B: synthetic-only client Rocket DB.",start);
  const source=html.slice(start,end);
  const storage=new Map();
  const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
@@ -103,11 +103,11 @@ async function runTests(html,worker,json){
 
 
  // Exercise the actual XP check catch path with an incomplete candidate.
- const checkSource=html.slice(html.indexOf("async function xpDatabaseCheck("),html.indexOf("// Run only after all app features are initialized."));
+ const checkSource=html.slice(html.indexOf("async function xpDatabaseCheck("),html.indexOf("// Phase B: synthetic-only client Rocket DB."));
  let errorStatus='';
  const invalid=clone();delete invalid.actions['Primal raid'];
  const xpFailure=new Function('validateXpDatabase','invalid','setDatabaseStatus',
-  "let xpBusy=false,xpLastCheck=0,dbPreferenceGeneration=0;const settings={autoUpdates:true},navigator={onLine:true},XP_DB_URL='test',XP_CACHE_KEY='xp';const xpCurrent=invalid,XP_BASE=invalid,xpChoose=()=>{},xpActivate=()=>{},xpAssistantOpen=()=>false;const AbortController=class{signal={};abort(){}};const setTimeout=()=>1,clearTimeout=()=>{};const fetch=async()=>({ok:true,json:async()=>invalid});const databaseInstall=async()=>validateXpDatabase(invalid);\n"+checkSource+"\nreturn xpDatabaseCheck;")(out.validateXpDatabase,invalid,(id,msg)=>errorStatus=msg);
+  "let xpBusy=false,xpIdle=Promise.resolve(),xpLastCheck=0,xpPreferenceGeneration=0;const settings={autoXpUpdates:true},navigator={onLine:true},XP_DB_URL='test',XP_CACHE_KEY='xp';const xpCurrent=invalid,XP_BASE=invalid,xpChoose=()=>{},xpActivate=()=>{},xpAssistantOpen=()=>false;const AbortController=class{signal={};abort(){}};const setTimeout=()=>1,clearTimeout=()=>{};const fetch=async()=>({ok:true,json:async()=>invalid});const databaseInstall=async()=>validateXpDatabase(invalid);\n"+checkSource+"\nreturn xpDatabaseCheck;")(out.validateXpDatabase,invalid,(id,msg)=>errorStatus=msg);
  await xpFailure(true);
  check(errorStatus==="XP update not applied: Incomplete XP rewards. Last working data retained.","regression","XP error punctuation");
  return stats;
