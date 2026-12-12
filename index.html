@@ -353,7 +353,7 @@ dialog input:not([type]),dialog input:is([type="text"],[type="search"],[type="em
 .raidSection{border-top:1px solid #8885;padding-top:10px;margin-top:12px}.raidSection h3{margin:0 0 8px}
 .raidTypeRow{display:grid;grid-template-columns:63px minmax(0,1fr);align-items:start;gap:5px;margin:6px 0}
 .raidMultiplier{padding-top:5px;font-weight:650;font-size:13px;font-variant-numeric:tabular-nums}.raidWeak .raidMultiplier{color:#7bd49b}.raidResist .raidMultiplier{color:#f08080}
-.raidTypes{display:flex;flex-wrap:wrap;gap:4px}.raidTypes svg{width:13px;height:13px;flex:none}
+.raidTypes{display:flex;flex-wrap:wrap;gap:4px}
 .raidNeutral summary{cursor:pointer;font-size:13px;padding:4px 0}.raidNeutral .raidTypes{margin:8px 0}
 html[data-theme="light"] .raidPerfect,html[data-theme="light"] .raidCPValue,html[data-theme="light"] .raidWeak .raidMultiplier{color:#16803d}
 html[data-theme="light"] .raidBoost .raidCPValue{color:#986014}html[data-theme="light"] .raidResist .raidMultiplier{color:#b33434}
@@ -407,7 +407,7 @@ html[data-theme="light"] #rocketFilters button[aria-pressed=true]{border-color:#
 #rocketList,#rocketSlots{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .rocketMember{display:flex;align-items:center;text-align:left;gap:8px;width:100%;min-height:54px;padding:8px;border:1px solid #8885;border-radius:9px;background:var(--typeBg,transparent);color:inherit}
 .rocketMemberText{flex:1;min-width:0}.rocketMemberText strong,.rocketMemberText small{display:block;overflow-wrap:anywhere}.rocketMemberText small{font-size:12px;opacity:.8;margin-top:3px}.rocketGenderSymbol{display:inline-block;margin-left:4px;white-space:nowrap;font-family:inherit;font-weight:700;font-variant-emoji:text;line-height:1}
-.rocketMember .pvpType{flex:0 0 76px}.rocketMember .pvpType svg{width:13px;height:13px;flex:none}.rocketMemberArrow{opacity:.7;flex:none}
+.rocketMember .pvpType{flex:0 0 76px}.rocketMemberArrow{opacity:.7;flex:none}
 #rocketDetail h3{margin:4px 0 8px}#rocketDetail h4,#rocketList h4{margin:10px 0 6px;font-size:13px}#rocketList>.rocketSlot:first-child h4{margin-top:0}.rocketSlot{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
 #rocketFooter{flex:none}#rocketLastChecked{display:block;font-size:11px}.rocketDetailsToggle{cursor:pointer;white-space:nowrap}.rocketDetailsToggle:focus-visible{outline:2px solid currentColor}
 #rocketDbDetails{padding:5px 16px 8px;font-size:11px;border-top:1px solid #8885;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;max-height:24vh}#rocketDbDetails p{margin:3px 0}.rocketTestNotice{font-size:11px;opacity:.8;margin:0 0 8px}
@@ -553,7 +553,6 @@ main>.output:has(>#outputErrors:not([hidden])){height:auto;grid-template-rows:36
 #typeGrid button[aria-pressed=true]{border-color:#78b7ff}
 #typeGrid button:disabled{opacity:.38;cursor:default}
 #typeGrid .pvpType,.typeField .pvpType{pointer-events:none}
-#typeGrid .pvpType svg{width:13px;height:13px;flex:none}
 #typeTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
 #typeTabs button{min-height:44px;border:1px solid #8888;background:transparent;font-size:14px;font-weight:600}
 #typeTabs button[aria-selected=true]{background:#1766bd;color:#fff;border-color:#1766bd}
@@ -1397,7 +1396,7 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=15;
+const BUILD=16;
 // Build revision: 1.9.7-12
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
@@ -1835,7 +1834,7 @@ function pvpCard(group,form,action,kind=null,chooseForms=false,context=''){
  const labels=pvpCardLabels(group,form,chooseForms),txt=pvpEl('span','pvpCardText');txt.append(pvpEl('strong','',labels.name));
  if(labels.form)txt.append(pvpEl('em','pvpFormName',labels.form));
  const dex='#'+String(group.dex).padStart(4,'0'),dexLine=pvpEl('span','pvpDexLine');dexLine.append(pvpEl('small','',dex+(chooseForms?' · '+group.forms.length+' forms':'')));if(kind==='pvp'){const marks=pvpEl('span','pvpLeagueMarks');marks.dataset.leagueIds=JSON.stringify(chooseForms?group.forms.map(f=>f.id):[form.id]);updateLeagueMarks(marks);dexLine.append(marks)}txt.append(dexLine);
- const types=pvpEl('span','pvpTypes');for(const type of form.types){const x=pvpEl('span','pvpType',type[0].toUpperCase()+type.slice(1));x.style.background=pvpColors[type]||pvpColors.normal;types.append(x)}
+ const types=pvpEl('span','pvpTypes');for(const type of form.types)types.append(raidTypeChip(type));
  el.append(icon,txt,types);
  if(kind)el.append(favoriteStar(kind,form,chooseForms?group:null,context));
  if(kind&&action){const open=pvpEl('button','favoriteSelect');open.type='button';open.setAttribute('aria-label','Open '+(chooseForms?group.name:form.name));open.onclick=action;el.append(open)}
@@ -1925,7 +1924,7 @@ function raidFormLabel(group,f){if(f.kind==='mega'||f.kind==='primal'||f.kind===
 let raidGroups=raidBuildGroups(pvpGroups,RAID_MEGA_FORMS);
 
 let raidGroup=null;
-function raidTypeChip(type){const el=pvpEl('span','pvpType');el.style.background=pvpColors[type]||pvpColors.normal;const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');icon.innerHTML=pvpPaths[type]||pvpPaths.normal;el.append(icon,document.createTextNode(type[0].toUpperCase()+type.slice(1)));return el}
+function raidTypeChip(type){const el=pvpEl('span','pvpType',type[0].toUpperCase()+type.slice(1));el.style.background=pvpColors[type]||pvpColors.normal;return el}
 function raidRenderTypes(id,groups,exponents){const el=$(id);el.replaceChildren();for(const n of exponents){if(!groups[n]?.length)continue;const row=pvpEl('div','raidTypeRow'),chips=pvpEl('div','raidTypes');row.append(pvpEl('span','raidMultiplier','×'+RAID_MULTIPLIERS[n]),chips);chips.append(...groups[n].map(raidTypeChip));el.append(row)}if(!el.childNodes.length)el.append(pvpEl('p','pvpNote','None'))}
 /* I01: standalone type tester; shared Raid chart and chip renderer, no database dependency. */
 const TYPE_OPTIONS=Object.keys(RAID_CHART);
@@ -2701,7 +2700,7 @@ function rocketRenderCoverage(m){
    }else{
     for(const [n,count] of [[2,r.doubles],[1,r.singles],[0,total-r.count]])if(count){const segment=pvpEl('span',rocketCoverageClass(n));segment.style.flex='0 0 '+(100*count/total)+'%';segment.setAttribute('aria-hidden','true');bar.append(segment)}
    }
-   const chip=pvpEl('span','pvpType',rocketCap(r.type));chip.style.background=pvpColors[r.type]||pvpColors.normal;row.append(chip,bar,pvpEl('span','rocketCoverageCount',r.count+'/'+total));rows.append(row);
+   row.append(raidTypeChip(r.type),bar,pvpEl('span','rocketCoverageCount',r.count+'/'+total));rows.append(row);
   }
   if(!data.rows.length)rows.append(pvpEl('p','pvpNote','No super-effective attack types.'));
   const legend=pvpEl('div','rocketCoverageLegend');
