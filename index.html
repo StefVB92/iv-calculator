@@ -418,7 +418,6 @@ html[data-theme="light"] #rocketFilters button[aria-pressed=true]{border-color:#
 .rocketCoverageToggle{font:inherit;font-size:12px;padding:5px 10px;min-height:32px;border:1px solid #8886;border-radius:7px;background:transparent;color:inherit;white-space:nowrap;cursor:pointer}
 .rocketCoverageRows{display:grid;gap:5px;min-width:0}
 .rocketCoverageRow{display:grid;grid-template-columns:76px minmax(0,1fr) 43px;align-items:center;gap:6px;min-width:0}
-.rocketCoverageRow .pvpType svg{width:13px;height:13px;flex:none}
 .rocketCoverageCount{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rocketCoverageTrack,.rocketCoverageTiles{width:100%;max-width:190px;justify-self:center;min-width:0;box-sizing:border-box}
 .rocketCoverageTrack{display:flex;align-items:stretch;height:10px;border-radius:4px;overflow:hidden;background:#8885}
@@ -1398,7 +1397,7 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=14;
+const BUILD=15;
 // Build revision: 1.9.7-12
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
@@ -2702,7 +2701,7 @@ function rocketRenderCoverage(m){
    }else{
     for(const [n,count] of [[2,r.doubles],[1,r.singles],[0,total-r.count]])if(count){const segment=pvpEl('span',rocketCoverageClass(n));segment.style.flex='0 0 '+(100*count/total)+'%';segment.setAttribute('aria-hidden','true');bar.append(segment)}
    }
-   row.append(raidTypeChip(r.type),bar,pvpEl('span','rocketCoverageCount',r.count+'/'+total));rows.append(row);
+   const chip=pvpEl('span','pvpType',rocketCap(r.type));chip.style.background=pvpColors[r.type]||pvpColors.normal;row.append(chip,bar,pvpEl('span','rocketCoverageCount',r.count+'/'+total));rows.append(row);
   }
   if(!data.rows.length)rows.append(pvpEl('p','pvpNote','No super-effective attack types.'));
   const legend=pvpEl('div','rocketCoverageLegend');
