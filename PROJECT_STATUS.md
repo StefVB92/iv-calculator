@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase C – Build 9 Sierra yellow (12 December 2026)
+
+User requested yellow instead of purple for Sierra. Build 9 `bdc93751af1c64e05a8bb8d5d7b4b4edd166ac21`, tree `f570e5ccb59d9524699b8e99fe75c3684bcf8c59`, parent B8 `08d4990426278a0873c65b3ac00da6234b0be6b6`, same phase C branch. Dark golden inactive background, brighter gold selected background, matching borders and dark selected lettering for contrast. Source reversal confirms only Sierra CSS and HTML/SW build metadata changed. Calculated text contrast inactive 11.51:1, active 9.10:1; native device visual test pending. Preview https://rawcdn.githack.com/StefVB92/iv-calculator/bdc93751af1c64e05a8bb8d5d7b4b4edd166ac21/index.html . No functional change, release or phase D; B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
+
 ## Phase C – Build 8 Grunt card refinements (12 December 2026)
 
 User requested gender symbols directly beside Grunt names and type-tinted card backgrounds matching Raid Assistant. Build 8 `08d4990426278a0873c65b3ac00da6234b0be6b6`, tree `b9afaa2213c8bdfac2fc424591a50a492555f4e5`, parent B7 `eee7098f71f6e716fd2bd209ddec3ab0b093b53e`, same phase C branch. Text-presentation male/female glyph with accessible label in list and detail heading; cue remains separate without gender prefix. Typed Grunt cards reuse pvpColors plus exact existing 26 hex alpha. Mixed/Decoy and boss cards neutral by design. Filters/search, selected/inactive tabs, fixtures and database behavior unchanged. 105/105 targeted assertions (source anchors, script and worker syntax, extracted actual list renderer in mock DOM for all 22 Grunts, exact color and symbol checks and label helper for all 26 fictional members). Native browser/device visual checks pending. Preview https://rawcdn.githack.com/StefVB92/iv-calculator/08d4990426278a0873c65b3ac00da6234b0be6b6/index.html . No release or phase D; B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
