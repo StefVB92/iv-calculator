@@ -405,8 +405,8 @@ html[data-theme="light"] #rocketFilters button[aria-pressed=true]{border-color:#
 #rocketFilters{display:flex;gap:6px;margin:8px 0}
 #rocketFilters button{flex:1;min-height:32px;padding:4px 8px;border:1px solid #8886;border-radius:7px;background:transparent;color:inherit;font-size:13px}
 #rocketList,#rocketSlots{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-.rocketMember{display:flex;align-items:center;text-align:left;gap:8px;width:100%;min-height:54px;padding:8px;border:1px solid #8885;border-radius:9px;background:transparent;color:inherit}
-.rocketMemberText{flex:1;min-width:0}.rocketMemberText strong,.rocketMemberText small{display:block;overflow-wrap:anywhere}.rocketMemberText small{font-size:12px;opacity:.8;margin-top:3px}
+.rocketMember{display:flex;align-items:center;text-align:left;gap:8px;width:100%;min-height:54px;padding:8px;border:1px solid #8885;border-radius:9px;background:var(--typeBg,transparent);color:inherit}
+.rocketMemberText{flex:1;min-width:0}.rocketMemberText strong,.rocketMemberText small{display:block;overflow-wrap:anywhere}.rocketMemberText small{font-size:12px;opacity:.8;margin-top:3px}.rocketGenderSymbol{display:inline-block;margin-left:4px;white-space:nowrap;font-family:inherit;font-weight:700;font-variant-emoji:text;line-height:1}
 .rocketMember .pvpType{flex:0 0 76px}.rocketMember .pvpType svg{width:13px;height:13px;flex:none}.rocketMemberArrow{opacity:.7;flex:none}
 #rocketDetail h3{margin:4px 0 8px}#rocketDetail h4{margin:10px 0 6px;font-size:13px}.rocketSlot{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
 #rocketFooter{flex:none}#rocketLastChecked{display:block;font-size:11px}.rocketDetailsToggle{cursor:pointer;white-space:nowrap}.rocketDetailsToggle:focus-visible{outline:2px solid currentColor}
@@ -1374,8 +1374,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=7;
-// Build revision: 1.9.7-7
+const BUILD=8;
+// Build revision: 1.9.7-8
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -2626,6 +2626,7 @@ function rocketChoose(current,d,base=ROCKET_BASE){if(!d||d.schema!==1||d.fiction
 let rocketTab='grunts',rocketGender='all',rocketMember=null,rocketPokemonId=null;
 const rocketCap=s=>s?s[0].toUpperCase()+s.slice(1):'';
 function rocketMemberName(m){return m.kind==='decoy'?'Decoy Grunt':m.kind==='grunt'?(m.type?rocketCap(m.type):'Mixed')+' Grunt':rocketCap(m.id)}
+function rocketMemberLabel(el,m){el.textContent=rocketMemberName(m);if(m.gender==='male'||m.gender==='female'){const symbol=pvpEl('span','rocketGenderSymbol',m.gender==='male'?'♂\uFE0E':'♀\uFE0E');symbol.setAttribute('role','img');symbol.setAttribute('aria-label',rocketCap(m.gender));el.append(symbol)}return el}
 function rocketCue(m){return m.kind==='grunt'||m.kind==='decoy'?'Test cue: '+(m.type?'Ready for a '+m.type+' challenge!':m.kind==='decoy'?'A decoy challenge!':'A mixed challenge!'):''}
 function rocketSorted(members){return members.filter(m=>m.kind==='grunt'||m.kind==='decoy').slice().sort((a,b)=>(a.type===null)-(b.type===null)||(a.kind==='decoy')-(b.kind==='decoy')||rocketMemberName(a).localeCompare(rocketMemberName(b))||a.gender.localeCompare(b.gender))}
 function rocketMatches(m,query,gender,forms){if(gender!=='all'&&m.gender!==gender)return false;const q=pvpSearchText(query).replace(/^#\s*/,'');if(!q)return true;const fields=[rocketMemberName(m),rocketCue(m),m.gender||''];for(const s of m.slots)for(const o of s.options){const found=forms.get(o.id);if(found){fields.push(found.group.name,found.form.name,...pvpFormSearchNames(found.form),String(found.group.dex),String(found.group.dex).padStart(4,'0'))}}return fields.some(x=>pvpSearchText(x).includes(q))}
@@ -2636,10 +2637,10 @@ function rocketRenderList(){
  $('rocketGruntControls').hidden=rocketTab!=='grunts';
  const list=$('rocketList');list.replaceChildren();
  const members=rocketTab==='grunts'?rocketSorted(rocketCurrent.data.members).filter(m=>rocketMatches(m,$('rocketQuery').value,rocketGender,pvpForms)):rocketCurrent.data.members.filter(m=>m.id===rocketTab);
- for(const m of members){const card=pvpEl('button','rocketMember');card.type='button';const label=pvpEl('span','rocketMemberText');label.append(pvpEl('strong','',rocketMemberName(m)));if(m.gender)label.append(pvpEl('small','',rocketCap(m.gender)+' · '+rocketCue(m)));card.append(label);if(m.type)card.append(raidTypeChip(m.type));card.append(pvpEl('span','rocketMemberArrow','›'));card.onclick=()=>rocketShowMember(m.id);list.append(card)}
+ for(const m of members){const card=pvpEl('button','rocketMember');card.type='button';const label=pvpEl('span','rocketMemberText');label.append(rocketMemberLabel(pvpEl('strong',''),m));if(m.gender)label.append(pvpEl('small','',rocketCue(m)));if(m.kind==='grunt'&&m.type)card.style.setProperty('--typeBg',(pvpColors[m.type]||pvpColors.normal)+'26');card.append(label);if(m.type)card.append(raidTypeChip(m.type));card.append(pvpEl('span','rocketMemberArrow','›'));card.onclick=()=>rocketShowMember(m.id);list.append(card)}
  if(!members.length)list.append(pvpEl('p','pvpEmpty','No matching Grunts.'));
 }
-function rocketShowMember(id){const m=rocketCurrent.data.members.find(x=>x.id===id);if(!m)return;rocketMember=id;rocketPokemonId=null;$('rocketQuery').blur();$('rocketDetailTitle').textContent=rocketMemberName(m)+(m.gender?' · '+rocketCap(m.gender):'');const slots=$('rocketSlots');slots.replaceChildren();if(m.gender)slots.append(pvpEl('p','pvpNote',rocketCue(m)));for(const s of m.slots){const section=pvpEl('section','rocketSlot');section.append(pvpEl('h4','','Round '+s.slot));for(const o of s.options){const found=pvpForms.get(o.id);if(found)section.append(pvpCard(found.group,found.form,()=>rocketShowPokemon(o.id)));else section.append(pvpEl('p','pvpNote','Pokémon unavailable: '+o.id))}slots.append(section)}rocketView('member');$('rocketDetailTitle').focus({preventScroll:true})}
+function rocketShowMember(id){const m=rocketCurrent.data.members.find(x=>x.id===id);if(!m)return;rocketMember=id;rocketPokemonId=null;$('rocketQuery').blur();rocketMemberLabel($('rocketDetailTitle'),m);const slots=$('rocketSlots');slots.replaceChildren();if(m.gender)slots.append(pvpEl('p','pvpNote',rocketCue(m)));for(const s of m.slots){const section=pvpEl('section','rocketSlot');section.append(pvpEl('h4','','Round '+s.slot));for(const o of s.options){const found=pvpForms.get(o.id);if(found)section.append(pvpCard(found.group,found.form,()=>rocketShowPokemon(o.id)));else section.append(pvpEl('p','pvpNote','Pokémon unavailable: '+o.id))}slots.append(section)}rocketView('member');$('rocketDetailTitle').focus({preventScroll:true})}
 function rocketShowPokemon(id){const found=pvpForms.get(id);if(!found)return;rocketPokemonId=id;$('rocketPokemonCard').replaceChildren(pvpCard(found.group,found.form));const groups=raidDamage(found.form.types);raidRenderTypes('rocketWeak',groups,[2,1]);raidRenderTypes('rocketResist',groups,[-1,-2,-3]);rocketView('pokemon');$('rocketPokemonTitle').focus({preventScroll:true})}
 function rocketBack(){if(rocketPokemonId){rocketShowMember(rocketMember);return}if(rocketMember){rocketMember=null;rocketView('overview');rocketRenderList();$('rocketTitle').focus({preventScroll:true});return}backFromMenuChild('rocketDialog')}
 function rocketOpen(){rocketSync();rocketTab='grunts';rocketGender='all';rocketMember=null;rocketPokemonId=null;$('rocketQuery').value='';$('rocketDbDetails').hidden=true;$('rocketDbDetailsToggle').setAttribute('aria-expanded','false');rocketRender();rocketRenderList();rocketView('overview');$('rocketDialog').showModal()}
