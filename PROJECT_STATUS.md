@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase C – Build 10 bold Rocket icon (12 December 2026)
+
+User requested thicker R icon like Team Rocket logo. Build 10 `32d3a46bc98255661d483beb3aa2eddec861b218`, tree `d0654dbc73d427fe109bf6bf75dd371017f79962`, parent B9 `bdc93751af1c64e05a8bb8d5d7b4b4edd166ac21`, same phase C branch. Replaced thin stroked R in Rocket menu button with custom bold filled R SVG, retaining currentColor, 24x24 viewbox and existing menu theme colors. Exact source reversal confirms only this SVG and HTML/SW build metadata changed. Native visual approval pending. Preview https://rawcdn.githack.com/StefVB92/iv-calculator/32d3a46bc98255661d483beb3aa2eddec861b218/index.html . No functional change, release or phase D; B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
+
 ## Phase C – Build 9 Sierra yellow (12 December 2026)
 
 User requested yellow instead of purple for Sierra. Build 9 `bdc93751af1c64e05a8bb8d5d7b4b4edd166ac21`, tree `f570e5ccb59d9524699b8e99fe75c3684bcf8c59`, parent B8 `08d4990426278a0873c65b3ac00da6234b0be6b6`, same phase C branch. Dark golden inactive background, brighter gold selected background, matching borders and dark selected lettering for contrast. Source reversal confirms only Sierra CSS and HTML/SW build metadata changed. Calculated text contrast inactive 11.51:1, active 9.10:1; native device visual test pending. Preview https://rawcdn.githack.com/StefVB92/iv-calculator/bdc93751af1c64e05a8bb8d5d7b4b4edd166ac21/index.html . No functional change, release or phase D; B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
