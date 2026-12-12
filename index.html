@@ -418,6 +418,7 @@ html[data-theme="light"] #rocketFilters button[aria-pressed=true]{border-color:#
 .rocketCoverageToggle{font:inherit;font-size:12px;padding:5px 10px;min-height:32px;border:1px solid #8886;border-radius:7px;background:transparent;color:inherit;white-space:nowrap;cursor:pointer}
 .rocketCoverageRows{display:grid;gap:5px;min-width:0}
 .rocketCoverageRow{display:grid;grid-template-columns:76px minmax(0,1fr) 43px;align-items:center;gap:6px;min-width:0}
+.rocketCoverageRow .pvpType svg{width:13px;height:13px;flex:none}
 .rocketCoverageCount{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rocketCoverageTrack,.rocketCoverageTiles{width:100%;max-width:190px;justify-self:center;min-width:0;box-sizing:border-box}
 .rocketCoverageTrack{display:flex;align-items:stretch;height:10px;border-radius:4px;overflow:hidden;background:#8885}
@@ -1397,7 +1398,7 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=13;
+const BUILD=14;
 // Build revision: 1.9.7-12
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
@@ -2691,7 +2692,7 @@ function rocketRenderCoverage(m){
   button.textContent=rocketCoverageExpanded?'Collapse':'Expand';button.setAttribute('aria-expanded',String(rocketCoverageExpanded));
   rows.replaceChildren();
   if(data.unavailable){rows.append(pvpEl('p','pvpNote','Coverage unavailable: missing Pokémon form data.'));return}
-  rows.append(pvpEl('p','pvpNote',total+' unique possible Pokémon forms · not a guaranteed team or recommended counters.'));
+  rows.append(pvpEl('p','pvpNote','How many of the '+total+' possible Pokémon are weak to each attack type? Green = super effective.'));
   for(const r of data.rows){
    const row=pvpEl('div','rocketCoverageRow'),bar=pvpEl('div',rocketCoverageExpanded?'rocketCoverageTiles':'rocketCoverageTrack');
    bar.setAttribute('role','group');bar.setAttribute('aria-label',rocketCap(r.type)+': '+r.count+' of '+total+' super effective, '+r.doubles+' double weaknesses');
@@ -2705,8 +2706,9 @@ function rocketRenderCoverage(m){
   }
   if(!data.rows.length)rows.append(pvpEl('p','pvpNote','No super-effective attack types.'));
   const legend=pvpEl('div','rocketCoverageLegend');
-  for(const [n,label] of [[1,'×1.6'],[2,'×2.56'],[0,'Not super effective']]){const item=pvpEl('span',''),swatch=pvpEl('i',rocketCoverageClass(n));swatch.setAttribute('aria-hidden','true');item.append(swatch,pvpEl('span','',label));legend.append(item)}
+  for(const [n,label] of [[1,'Weak ×1.6'],[2,'Double weak ×2.56'],[0,'Neutral / resisted']]){const item=pvpEl('span',''),swatch=pvpEl('i',rocketCoverageClass(n));swatch.setAttribute('aria-hidden','true');item.append(swatch,pvpEl('span','',label));legend.append(item)}
   rows.append(legend);
+  if(rocketCoverageExpanded)rows.append(pvpEl('p','pvpNote','Each square represents one unique Pokémon form, in line-up order.'));
  }
  button.onclick=()=>{rocketSaveCoveragePreference(!rocketCoverageExpanded);render()};render();return section;
 }
