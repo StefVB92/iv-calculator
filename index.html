@@ -391,7 +391,7 @@ dialog input:not([type]),dialog input:is([type="text"],[type="search"],[type="em
 #rocketDialog{width:min(94vw,460px);max-width:calc(100vw - 12px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #rocketBody{overflow-y:auto;overflow-x:hidden;min-width:0;min-height:0;padding:12px 12px 16px;overscroll-behavior:contain}
 #rocketOverview,#rocketDetail,#rocketPokemon,#rocketGruntControls,#rocketList,#rocketSlots,.rocketSlot,#rocketFooter{min-width:0;max-width:100%}
-#rocketTabs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.82fr) minmax(0,.82fr) minmax(0,1.04fr) minmax(0,1.42fr);gap:3px;margin:0 0 10px}
+#rocketTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr);gap:3px;margin:0 0 10px}
 #rocketTabs button{min-width:0;width:100%;white-space:nowrap;font-size:clamp(11px,3.1vw,14px);font-weight:650;line-height:1;height:36px;padding:0 1px;border:1px solid var(--rocket-border);border-radius:7px;background:var(--rocket-idle);color:#fff;text-align:center}
 #rocketTabs button[data-rocket-tab=grunts]{--rocket-idle:#482038;--rocket-on:#c54a83;--rocket-border:#a13c6e;--rocket-on-border:#f5a3c8}
 #rocketTabs button[data-rocket-tab=arlo]{--rocket-idle:#492019;--rocket-on:#c94c2b;--rocket-border:#a43b25;--rocket-on-border:#ffb08d}
@@ -1374,8 +1374,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=11;
-// Build revision: 1.9.7-11
+const BUILD=12;
+// Build revision: 1.9.7-12
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
