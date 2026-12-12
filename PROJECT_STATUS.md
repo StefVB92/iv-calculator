@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase C – Build 12 visual acceptance
+
+User confirmed “build 12 oke” after the targeted tab-width visual check. B12 `4c531865a5f5fd056a8f22014d3855858f515bda` visual refinement accepted. The full phase C functional device checklist has not yet been explicitly reported as passed; phase C final acceptance and phase D handoff remain pending those results. No release; B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
+
 ## Phase C – Build 12 balanced Rocket tab widths
 
 User approved equal widths for Grunts, Arlo, Cliff and Sierra, with Giovanni 25% wider after comparing interactive design previews. Build 12 `4c531865a5f5fd056a8f22014d3855858f515bda`, tree `81164fa04229c506a7f5ab1ec6584649a951748b`, parent B11 `a872e6f15899ee32ce4f78c0f98ebed36bac61cb`, same phase C branch. CSS grid columns repeat(4,minmax(0,1fr)) minmax(0,1.25fr). Existing font, height, colors, gap and navigation unchanged. Exact source reversal confirms only grid column definition and HTML/SW build metadata changed. Native device visual fit and practical tests pending. Preview https://rawcdn.githack.com/StefVB92/iv-calculator/4c531865a5f5fd056a8f22014d3855858f515bda/index.html . Current phase C candidate B12 supersedes B11; no release or phase D. B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
