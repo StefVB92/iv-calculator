@@ -16,6 +16,7 @@ export function initialState(){return {schema:1,control:{enabled:false,reviewedC
 export function validateState(s,iv){
  if(!object(s)||s.schema!==1||!object(s.control)||typeof s.control.enabled!=='boolean'||!Number.isSafeInteger(s.control.reviewedChanges)||s.control.reviewedChanges<0||s.control.reviewedChanges>3||!Array.isArray(s.history)||!Number.isSafeInteger(s.consecutiveFailures)||s.consecutiveFailures<0)fail('Invalid private state');
  if(![s.lastAttemptAt,s.lastApiCheck,s.sourceChangedAt].every(x=>x===null||iso(x)))fail('Invalid check metadata');
+ if(s.lastDailyAttemptAt!==undefined&&s.lastDailyAttemptAt!==null&&(!iso(s.lastDailyAttemptAt)||!s.lastAttemptAt||Date.parse(s.lastDailyAttemptAt)>Date.parse(s.lastAttemptAt)))fail('Invalid daily metadata');
  if(s.sourceVerification!==null)validateEvidence(s.sourceVerification);
  if(s.lastError!==null&&typeof s.lastError!=='string')fail('Invalid error metadata');
  const rev=x=>{if(!object(x)||!Number.isSafeInteger(x.revision)||x.revision<1||!iso(x.approvedAt)||!iso(x.sourceChangedAt)||typeof x.sourceHash!=='string'||!/^[0-9a-f]{64}$/.test(x.sourceHash)||!Number.isSafeInteger(x.ivRevision)||x.ivRevision<1||!(x.recoveredFrom===null||Number.isSafeInteger(x.recoveredFrom)&&x.recoveredFrom>=1&&x.recoveredFrom<x.revision))fail('Invalid revision');validateNormalized(x.data,iv)};

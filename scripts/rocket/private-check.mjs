@@ -7,13 +7,14 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {SOURCE,initialState,validateState,check,approve,recover} from './engine.mjs';
 import {verifySource} from './source-verification.mjs';
+import {controlCycle} from './control-cycle.mjs';
 const [command,dirArg,ivPath,...args]=process.argv.slice(2);
 const fail=m=>{throw Error(m)};
 const root=await fs.realpath(fileURLToPath(new URL('../../',import.meta.url)));
 const inside=(a,b)=>a===b||a.startsWith(b+path.sep);
 let lock,dir,locked=false;
 try{
- if(!['init','enable','pause','check','check-now','approve','recover','status'].includes(command)||!dirArg||!ivPath)fail('Invalid command');
+ if(!['init','enable','pause','check','check-now','daily-test','approve','recover','status'].includes(command)||!dirArg||!ivPath)fail('Invalid command');
  // Restrict output to an explicitly created private directory under OS temp, not this checkout.
  const temp=await fs.realpath(os.tmpdir());const candidate=path.resolve(dirArg);
  if(!inside(candidate,temp)||candidate===temp||inside(candidate,root))fail('Choose a private subdirectory of OS temp');
@@ -24,7 +25,7 @@ try{
  const statePath=path.join(dir,'state.json');
  const iv=JSON.parse(await fs.readFile(ivPath,'utf8'));
  let s;if(command==='init')s=initialState();else{const file=await fs.lstat(statePath);if(!file.isFile()||file.isSymbolicLink()||(file.mode&0o077)!==0)fail('Invalid state file');s=JSON.parse(await fs.readFile(statePath,'utf8'))}
- validateState(s,iv);let status=command;
+ validateState(s,iv);let status=command,publication='none';
  const now=new Date().toISOString();
  const read=async(name,max)=>{
   if(!['manifest.json','rocket_lineups.json'].includes(name))fail('Invalid endpoint');
@@ -46,6 +47,13 @@ try{
  };
  if(command==='enable'||command==='pause')s={...s,control:{...s.control,enabled:command==='enable'}};
  else if(command==='check'||command==='check-now'){const r=await check(s,iv,{read,digest:b=>crypto.createHash('sha256').update(b.bytes).digest('hex'),verify:clock=>verifySource(upstreamRead,clock),now,force:command==='check-now'});s=r.state;status=r.status}
+ else if(command==='daily-test'){
+  // Explicit local test command only, no automatic approval or publication.
+  const r=await controlCycle(s,iv,{trigger:'daily',automationApproved:true,read,digest:b=>crypto.createHash('sha256').update(b.bytes).digest('hex'),verify:clock=>verifySource(upstreamRead,clock),now});
+  // Do not turn the test command into an approval path for live revisions.
+  if(r.publication==='approved-candidate')fail('Daily test cannot approve a revision');
+  s=r.state;status=r.status;publication=r.publication;
+ }
  else if(command==='approve')s=approve(s,iv,{revision:Number(args[0]),sourceHash:args[1],now});
  else if(command==='recover')s=recover(s,iv,{revision:Number(args[0]),now});
  validateState(s,iv);
@@ -54,7 +62,7 @@ try{
   try{f=await fs.open(tmp,'wx',0o600);await f.writeFile(JSON.stringify(s));await f.sync();await f.close();f=null;await fs.rename(tmp,statePath);const d=await fs.open(dir,'r');try{await d.sync()}finally{await d.close()}}finally{if(f)await f.close();await fs.unlink(tmp).catch(()=>{})}
  }
  // No lineup details, Pokémon names or payloads are emitted.
- console.log(JSON.stringify({status,enabled:s.control.enabled,revision:s.current?.revision??null,pendingRevision:s.pending?.revision??null,pendingHash:s.pending?.sourceHash??null,reviewedChanges:s.control.reviewedChanges,lastApiCheck:s.lastApiCheck,sourceChangedAt:s.sourceChangedAt,sourceLastVerified:s.sourceVerification?.verifiedAt??null,sourceVerificationMethod:s.sourceVerification?.method??null,consecutiveFailures:s.consecutiveFailures}));
+ console.log(JSON.stringify({status,publication,lastDailyAttemptAt:s.lastDailyAttemptAt??null,enabled:s.control.enabled,revision:s.current?.revision??null,pendingRevision:s.pending?.revision??null,pendingHash:s.pending?.sourceHash??null,reviewedChanges:s.control.reviewedChanges,lastApiCheck:s.lastApiCheck,sourceChangedAt:s.sourceChangedAt,sourceLastVerified:s.sourceVerification?.verifiedAt??null,sourceVerificationMethod:s.sourceVerification?.method??null,consecutiveFailures:s.consecutiveFailures}));
  if(status==='rejected')process.exitCode=2;
 }catch{console.error('Private Rocket operation failed; inspect configuration and local state.');process.exitCode=1}
 finally{if(locked)await fs.rmdir(lock).catch(()=>{})}

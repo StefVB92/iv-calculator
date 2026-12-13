@@ -1,0 +1,31 @@
+name: Rocket E2 daily control policy test
+on:
+  push:
+    branches:
+      - test-v1.9.7-rocket-e2-cycle
+    paths:
+      - '.github/workflows/rocket-e2-cycle-test.yml'
+      - 'scripts/rocket/control-cycle.mjs'
+      - 'scripts/test-rocket-cycle.mjs'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node scripts/test-rocket-cycle.mjs
+          node scripts/test-rocket-phase-a.mjs
+          node scripts/test-rocket-freshness.mjs
+          node scripts/test-rocket-freshness-proof.mjs
+          node scripts/test-rocket-publication.mjs
+          node scripts/test-rocket-client.mjs
+          node scripts/test-rocket-writer.mjs
+          python3 scripts/test-rocket-private-cli.py
