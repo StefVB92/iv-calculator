@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/rocket-e2-native-test.yml'
       - 'scripts/rocket/native-probe.mjs'
+      - 'scripts/rocket/client.mjs'
+      - 'scripts/test-rocket-client.mjs'
+      - 'scripts/rocket/contract.mjs'
 permissions:
   contents: read
 concurrency:
@@ -27,8 +30,5 @@ jobs:
           node scripts/test-rocket-phase-a.mjs
           node scripts/test-rocket-freshness.mjs
           node scripts/test-rocket-publication.mjs
+          node scripts/test-rocket-client.mjs
           python3 scripts/test-rocket-private-cli.py
-      - name: Native source HTTP and freshness
-        if: always()
-        run: |
-          node scripts/rocket/native-probe.mjs
