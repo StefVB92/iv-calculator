@@ -1,0 +1,68 @@
+name: Verify approved B34 archive
+on:
+  push:
+    branches:
+      - test-v1.9.7-rocket-b34-archive
+    paths:
+      - '.github/workflows/verify-b34-archive.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e235c1ed2318d1fb3cbd64aaeaea0c9061495475
+          persist-credentials: false
+      - name: Create exact commit-bound archive and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e235c1ed2318d1fb3cbd64aaeaea0c9061495475"
+          test "$(git rev-parse HEAD^{tree})" = "09a7127f7450b55834e54da2b6e15c680b439fb1"
+          mkdir -p "$RUNNER_TEMP/verified"
+          export ZIP="$RUNNER_TEMP/verified/IV-Calculator-v1.9.7-Build-34-Test.zip"
+          git archive --format=zip --prefix=iv-calculator-e235c1ed2318d1fb3cbd64aaeaea0c9061495475/ HEAD > "$ZIP"
+          python3 - <<'PY'
+          import hashlib, os, subprocess, zipfile
+          from pathlib import PurePosixPath
+          commit='e235c1ed2318d1fb3cbd64aaeaea0c9061495475'
+          prefix='iv-calculator-'+commit+'/'
+          records=subprocess.check_output(['git','ls-tree','-rz','HEAD']).split(b'\0')
+          expected={}
+          for line in filter(None,records):
+              meta,name=line.split(b'\t',1)
+              mode,kind,oid=meta.decode().split()
+              assert kind=='blob'
+              expected[name.decode()]=(mode,oid)
+          with zipfile.ZipFile(os.environ['ZIP']) as z:
+              assert z.testzip() is None
+              assert z.comment.decode()==commit
+              seen=set()
+              for i in z.infolist():
+                  assert i.filename.startswith(prefix)
+                  rel=i.filename[len(prefix):]
+                  if i.is_dir(): continue
+                  assert rel and '..' not in PurePosixPath(rel).parts and rel not in seen
+                  seen.add(rel)
+                  mode,oid=expected[rel]
+                  data=z.read(i)
+                  assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==oid
+                  assert mode=='100644' and (i.external_attr>>16)&0o111==0
+              assert seen==set(expected)
+              assert b'const BUILD=34;' in z.read(prefix+'index.html')
+              assert b'const BUILD=34;' in z.read(prefix+'sw.js')
+          p=os.environ['ZIP']
+          data=open(p,'rb').read()
+          report=f'commit={commit}\ntree=09a7127f7450b55834e54da2b6e15c680b439fb1\nfiles={len(expected)}\nbytes={len(data)}\nsha256={hashlib.sha256(data).hexdigest()}\nCRC and all Git blobs verified\n'
+          print(report)
+          open(os.path.join(os.path.dirname(p),'verification.txt'),'w').write(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IV-Calculator-v1.9.7-Build-34-verified
+          path: ${{ runner.temp }}/verified/
+          retention-days: 7
+          if-no-files-found: error
