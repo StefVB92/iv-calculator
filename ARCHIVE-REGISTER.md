@@ -472,3 +472,12 @@ State backup Rocket-baseline-rev1.json, 24548 bytes, SHA-256 `c6c13987ae0578d90c
 - SHA256: `00f55b74266aa7973559b9eb57911d2dbc64ff926d9c15ce27c394ecfac71118`.
 - Runner: 49165489053 / job 151243913865 / artifact 16697048206 (expires 20 Dec). Outer ZIP digest 87c9c833b81401244d60dcd1ffddd3587128d05429be38deb1fbacd2a2c84271. Downloaded, inner ZIP CRC, SHA256, exact reconstructed Git tree, file count and build markers independently verified locally. Delivered through chat; user's local retention not confirmed.
 - B33 archive independently reverified locally this turn, 67 files, exact approved tree and recorded SHA256 matched. No production authorization.
+
+
+## v1.9.7 Build 36 – approved test archive (13 December 2026)
+
+- File: IV-Calculator-v1.9.7-Build-36-Test.zip; 630625 bytes; 113 files.
+- Commit: `20d0ac11b8ec305d69ed2828b81d7a224474ea8e`; tree: `9df0c332bb564dccbe5e0021974e8fc34e32efd5`.
+- SHA256: `7ebd2f36cefc78f3e486fa94109faa2cabbdb24f57f1a8b79239d71f621aeb7e`.
+- Direct codeload unavailable (DNS); read-only isolated archive branch `test-v1.9.7-rocket-b36-archive`, commit `632cb597339dfb0d96512393c1b4fbdefe7903b3`, run 49173138114 / job 151268377437 / artifact 16700847333 (expires 20 Dec). Outer SHA256 `93e079c49509dc0eacc78a640ac6aa970c1e4cb6d45e019572dcbabab231129b`. Downloaded and independently verified inner CRC, SHA256, exact reconstructed full Git tree including file modes, commit comment, 113 files and build markers. Named ZIP at `/mnt/data/IV-Calculator-v1.9.7-Build-36-Test.zip` exported and offered in conversation; user local retention unconfirmed. No app or main change. Older outstanding archives remain open.
+
