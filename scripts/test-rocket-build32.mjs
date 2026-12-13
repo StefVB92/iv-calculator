@@ -11,6 +11,8 @@ eq(html.includes('// Build revision: 1.9.7-32'),true);
 eq(html.includes("if(false&&'serviceWorker'"),true);
 eq(html.includes('Data provided by <a href="https://leekduck.com/rocket-lineups/"'),true);
 eq(html.includes('https://pokelitee.github.io/leak-duck/'),true);
+eq([...html.matchAll(/id="rocketTestNotice"/g)].length,1);
+eq(html.includes("$('rocketTestNoticeText').textContent=rocketFixture?"),true);
 eq(html.includes("const ROCKET_CACHE_KEY='rocket-b32-"),true);
 eq(html.includes("const rocketFixture=['1','2','3','bad'].includes(rocketScenario)"),true);
 const iv=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
