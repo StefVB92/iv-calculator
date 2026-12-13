@@ -1397,7 +1397,7 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=24;
+const BUILD=25;
 // Build revision: 1.9.7-12
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
@@ -2665,7 +2665,8 @@ function rocketRenderList(){
  if(!members.length)list.append(pvpEl('p','pvpEmpty','No matching Grunts.'));
 }
 
-// Expanded coverage is temporary per rendered line-up; navigation starts compact.
+// Expanded coverage is shared for the lifetime of the open Rocket Assistant.
+let rocketCoverageExpanded=false;
 // Unique exact form IDs in first appearance order across all three rounds; not species or slot counts.
 function rocketCoverage(m,forms){
  const ids=[...new Set(m.slots.flatMap(s=>s.options.map(o=>o.id)))];
@@ -2681,7 +2682,6 @@ function rocketCoverage(m,forms){
 }
 function rocketCoverageClass(n){return n===2?'rocketCoverageDouble':n===1?'rocketCoverageSingle':'rocketCoverageNone'}
 function rocketRenderCoverage(m){
- let rocketCoverageExpanded=false;
  const section=pvpEl('section','rocketCoverage'),head=pvpEl('div','rocketCoverageHead'),button=pvpEl('button','rocketCoverageToggle'),rows=pvpEl('div','rocketCoverageRows');
  button.type='button';head.append(pvpEl('h3','','Battle Coverage'),button);section.append(head,rows);
  const data=rocketCoverage(m,pvpForms),total=data.opponents.length;
@@ -2736,8 +2736,9 @@ function rocketRenderSlots(target,m){target.replaceChildren();if(m.gender)target
 function rocketShowMember(id){const m=rocketCurrent.data.members.find(x=>x.id===id);if(!m)return;rocketMember=id;rocketPokemonId=null;$('rocketQuery').blur();rocketMemberLabel($('rocketDetailTitle'),m);rocketRenderSlots($('rocketSlots'),m);rocketView('member');$('rocketDetailTitle').focus({preventScroll:true})}
 function rocketShowPokemon(id){const found=pvpForms.get(id);if(!found)return;rocketPokemonId=id;$('rocketPokemonCard').replaceChildren(pvpCard(found.group,found.form));const groups=raidDamage(found.form.types);raidRenderTypes('rocketWeak',groups,[2,1]);raidRenderTypes('rocketResist',groups,[-1,-2,-3]);rocketView('pokemon');$('rocketPokemonTitle').focus({preventScroll:true})}
 function rocketBack(){if(rocketPokemonId){if(rocketMember){rocketShowMember(rocketMember);return}rocketPokemonId=null;rocketView('overview');rocketRenderList();$('rocketTabs').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}if(rocketMember){rocketMember=null;rocketView('overview');rocketRenderList();$('rocketTitle').focus({preventScroll:true});return}backFromMenuChild('rocketDialog')}
-function rocketOpen(){rocketSync();rocketTab='grunts';rocketGender='all';rocketMember=null;rocketPokemonId=null;$('rocketQuery').value='';$('rocketDbDetails').hidden=true;$('rocketDbDetailsToggle').setAttribute('aria-expanded','false');rocketRender();rocketRenderList();rocketView('overview');$('rocketDialog').showModal()}
+function rocketOpen(){rocketCoverageExpanded=false;rocketSync();rocketTab='grunts';rocketGender='all';rocketMember=null;rocketPokemonId=null;$('rocketQuery').value='';$('rocketDbDetails').hidden=true;$('rocketDbDetailsToggle').setAttribute('aria-expanded','false');rocketRender();rocketRenderList();rocketView('overview');$('rocketDialog').showModal()}
 $('rocketOpen').onclick=rocketOpen;$('rocketClose').onclick=()=>$('rocketDialog').close();$('rocketBack').onclick=rocketBack;
+$('rocketDialog').addEventListener('close',()=>{if(!$('rocketDialog').open)rocketCoverageExpanded=false});
 $('rocketDialog').addEventListener('cancel',e=>{if(rocketMember||rocketPokemonId){e.preventDefault();rocketBack()}});
 $('rocketQuery').oninput=rocketRenderList;
 for(const b of $('rocketTabs').querySelectorAll('button'))b.onclick=()=>{rocketTab=b.dataset.rocketTab;rocketMember=null;rocketPokemonId=null;$('rocketQuery').blur();rocketRenderList();rocketView('overview')};
