@@ -41,7 +41,7 @@ try{
  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const i=++id;pending.set(i,{resolve,reject});ws.send(JSON.stringify({id:i,method,params}))});
  await cdp('Runtime.enable');await cdp('Page.enable');
  const evalJS=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
- const until=async expression=>{for(let i=0;i<150;i++){try{if(await evalJS(expression))return}catch{}await sleep(100)}console.log('PWA diagnostics',JSON.stringify(await evalJS(`(async()=>({url:location.href,title:document.title,ready:document.readyState,version:document.getElementById('buildInfo')?.textContent,controller:navigator.serviceWorker?.controller?.state,registrations:await navigator.serviceWorker?.getRegistrations().then(rs=>rs.map(r=>({scope:r.scope,active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state}))),keys:Object.keys(localStorage),dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),body:document.body?.textContent.slice(0,200)}))()`)));console.log('Browser errors',JSON.stringify(errors.slice(0,10)));throw Error('Timeout: '+expression)};
+ const until=async expression=>{for(let i=0;i<150;i++){try{if(await evalJS(expression))return}catch{}await sleep(100)}console.log('PWA diagnostics',JSON.stringify(await evalJS(`(async()=>({url:location.href,title:document.title,ready:document.readyState,version:document.getElementById('buildInfo')?.textContent,controller:navigator.serviceWorker?.controller?.state,registrations:await navigator.serviceWorker?.getRegistrations().then(rs=>rs.map(r=>({scope:r.scope,active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state}))),keys:Object.keys(localStorage),rocketOpen:{disabled:document.getElementById('rocketOpen')?.disabled,hidden:document.getElementById('rocketOpen')?.hidden,handler:typeof document.getElementById('rocketOpen')?.onclick},dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),body:document.body?.textContent.slice(0,200)}))()`)));console.log('Browser errors',JSON.stringify(errors.slice(0,10)));throw Error('Timeout: '+expression)};
  // Block external non-Rocket requests; pin IV to the validated source to avoid unrelated network changes.
  await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`const originalFetch=window.fetch.bind(window);window.fetch=(u,o)=>String(u).includes('/pokemon-data/pokemon-database-v1.json')?Promise.resolve(new Response(${JSON.stringify(iv)},{status:200,headers:{'Content-Type':'application/json'}})):originalFetch(u,o);`});
  const e=id=>"document.getElementById("+JSON.stringify(id)+")";
@@ -71,9 +71,10 @@ try{
  // Wait for the real post-update dialog, then dismiss via its normal control.
  await until(e('whatsNewDialog')+'.open');eq(await evalJS(e('whatsNewIntro')+'.textContent.includes("v1.9.7")'),true);
  await evalJS(e('dismissWhatsNew')+'.click()');await until('!'+e('whatsNewDialog')+'.open');
+ await sleep(600);
+ if(await evalJS(e('featureDialog')+'.open')){await evalJS(e('featureLater')+'.click()');await until('!'+e('featureDialog')+'.open')}
  await until("typeof document.getElementById('rocketOpen').onclick==='function'");
- await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
- await until("typeof document.getElementById('rocketOpen').onclick==='function'");await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
+ await until("typeof document.getElementById('rocketOpen').onclick==='function'");await evalJS(e('menuOpen')+'.click()');await until(e('menuDialog')+'.open');await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
  await evalJS(e('rocketDialogRefresh')+'.click()');
  await until(e('rocketRefreshStatus')+'.textContent.includes("saved") || '+e('rocketRefreshStatus')+'.textContent.includes("updated") || '+e('rocketRefreshStatus')+'.textContent.includes("up to date")');
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
@@ -86,7 +87,7 @@ try{
  await cdp('Page.reload');await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.7 · Build 34') && !document.getElementById('pvpSearch').disabled");
  eq(await version(),'v1.9.7 · Build 34');eq((await state()).history,before.history);
  await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
- await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
+ await evalJS(e('menuOpen')+'.click()');await until(e('menuDialog')+'.open');await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
  await evalJS("document.querySelector('[data-rocket-tab=arlo]').click()");
  eq(await evalJS("document.querySelector('#rocketList .rocketSlot').textContent.includes('Grimer')"),true);
