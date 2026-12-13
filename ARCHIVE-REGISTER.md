@@ -449,3 +449,12 @@ B31 is the immediate E2 archive blocker. Earlier accepted individual builds must
 | `80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65` | `8ff100c6224368ca9e8c605173b5f427184c8116` | IV-Calculator-v1.9.7-Build-31-Test.zip | 48 / 474423 | `3ff0465ead990702a7e9072968afd1ac537344a0edad084adf7bb6754a52956e` | Original user-supplied commit-bound ZIP; CRC, commit comment, safe unique paths, full Git tree and HTML/SW build verified; byte-identical renamed copy at /mnt/data/IV-Calculator-v1.9.7-Build-31-Test.zip linked in conversation; local storage of named copy not independently confirmed |
 
 Supersedes B31 pending status above only. No repeated download required merely for renaming. Earlier open archives remain open. No production changes.
+
+
+### B33 – verified Git archive via isolated Actions (13 December 2026)
+
+| Commit | Git tree | E13 file | Files / bytes | SHA-256 | Status |
+|---|---|---|---|---|---|
+| `c7136491ef0cc22cc3d9e071d91266205808a75c` | `da6e4fcd0d485e6708bcd6cbd3eb4c83554d6d8f` | IV-Calculator-v1.9.7-Build-33-Test.zip | 67 / 513964 | `669e0ba009458c993147457cae94c3250a1cae61016050a43d4f6f200e319f29` | Runner git archive + CRC/all blobs verified; artifact 16693356780 via connector; inner ZIP independently CRC/tree/commit/build verified locally and delivered in conversation; user local storage unconfirmed |
+
+Run 49155258064 on isolated archive branch; no production changes. Outer artifact expires 20 Dec; named ZIP delivered separately. This establishes automated archive retrieval despite native DNS failure.
