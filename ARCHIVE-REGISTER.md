@@ -428,3 +428,15 @@ Main promoted to the exact approved candidate under B17. No separate test archiv
 | `3a345cc7507f0601e251df895e7a50055015860c` | `732c1902369ec197e9582821a5e8f75febd9e244` | IV-Calculator-v1.9.6-Build-11.zip | 36 / 429511 | `214e2b9178d3b6b05397972c7beaba695c9c7052ac48e9ad670359f8dbf30bcd` | /mnt/data/IV-Calculator-v1.9.6-Build-11.zip; reconstructed from verified B10 ZIP and exact source changes, CRC, exact commit comment, full Git tree verified; linked to user; local receipt unconfirmed |
 
 Exact approved correction promoted without force. Pages verification recorded in PROJECT_STATUS.md. No duplicate download required.
+
+
+## v1.9.7 – Rocket Intelligence accepted phase baselines (E14 open, 13 December 2026)
+
+| Build | Exact commit | Intended E13 file | Status |
+|---|---|---|---|
+| B4 | `f35d810c8ebb6cc5d4b8c807d23b6c5f4e74b31d` | IV-Calculator-v1.9.7-Build-4-Test.zip | Accepted phase B baseline; verified ZIP not recorded |
+| B12 | `4c531865a5f5fd056a8f22014d3855858f515bda` | IV-Calculator-v1.9.7-Build-12-Test.zip | Accepted phase C baseline; verified ZIP not recorded |
+| B25 | `0f8222d8e623bbad42aab509c245416ddb87607e` | IV-Calculator-v1.9.7-Build-25-Test.zip | Accepted phase D baseline; verified ZIP not recorded |
+| B31 | [80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65](https://github.com/StefVB92/iv-calculator/archive/80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65.zip) | IV-Calculator-v1.9.7-Build-31-Test.zip | Accepted E1 baseline; tree 8ff100c6224368ca9e8c605173b5f427184c8116; native ZIP download failed DNS 13 Dec; bytes, CRC, full tree, SHA-256, named delivery and local storage pending |
+
+B31 is the immediate E2 archive blocker. Earlier accepted individual builds must also be reconciled under E14; no waiver or verified ZIP inferred. No new app build in E2 contract-only work. No repeat request for existing v1.9.6 public backup.
