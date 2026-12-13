@@ -1,5 +1,6 @@
 // Shared Rocket manifest/payload contract: browser and server, no I/O.
 import {validateNormalized} from './core.mjs';
+import {validateRocketCatalog} from './catalog.mjs';
 const fail=m=>{throw Error(m)};
 const exact=(x,keys)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const pos=x=>Number.isSafeInteger(x)&&x>0;
@@ -8,9 +9,9 @@ const iso=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3
 const pathFor=(v,h)=>'revisions/'+v+'-'+h+'.json';
 export function validateManifest(manifest,iv){
  if(!exact(manifest,['schema','version','file','sha256','size','minIvSchema','minIvVersion','source','reviewedChanges','recoveredFrom'])||
- manifest.schema!==1||!pos(manifest.version)||!hex(manifest.sha256)||manifest.file!==pathFor(manifest.version,manifest.sha256)||
+ ![1,2].includes(manifest.schema)||!pos(manifest.version)||!hex(manifest.sha256)||manifest.file!==pathFor(manifest.version,manifest.sha256)||
  !pos(manifest.size)||manifest.size>2_000_000||manifest.minIvSchema!==1||!pos(manifest.minIvVersion)||
- iv?.schema!==manifest.minIvSchema||iv.version<manifest.minIvVersion||
+ (manifest.schema===1&&(iv?.schema!==manifest.minIvSchema||iv.version<manifest.minIvVersion))||
  !Number.isSafeInteger(manifest.reviewedChanges)||manifest.reviewedChanges<0||manifest.reviewedChanges>3||
  !(manifest.recoveredFrom===null||pos(manifest.recoveredFrom)&&manifest.recoveredFrom<manifest.version))fail('Invalid manifest');
  const s=manifest.source;
@@ -26,7 +27,8 @@ export function validateManifest(manifest,iv){
 }
 export function validatePayload(manifest,payload,iv){
  const p=JSON.parse(payload);
- if(!exact(p,['schema','version','fictional','data'])||p.schema!==1||p.version!==manifest.version||p.fictional!==false)fail('Invalid payload envelope');
- validateNormalized(p.data,iv);
+ if(!exact(p,manifest.schema===2?['schema','version','fictional','data','catalog']:['schema','version','fictional','data'])||p.schema!==manifest.schema||p.version!==manifest.version||p.fictional!==false)fail('Invalid payload envelope');
+ if(manifest.schema===2)validateRocketCatalog(p.catalog,p.data,manifest.minIvVersion);
+ else validateNormalized(p.data,iv);
  return p;
 }

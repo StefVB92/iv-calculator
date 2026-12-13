@@ -35,9 +35,10 @@ export function chooseClientPackage(current,next,baseline,now){
  if(!current)return next;
  const old=current.manifest,o=old.source;
  if(m.version<old.version)fail('Older revision offered');
+ if(m.schema<old.schema)fail('Rocket package schema regressed');
  if(m.reviewedChanges<old.reviewedChanges)fail('Reviewed count regressed');
  if(m.version===old.version){
-  if(m.sha256!==old.sha256||m.minIvVersion!==old.minIvVersion||m.recoveredFrom!==old.recoveredFrom||
+  if(m.schema!==old.schema||m.sha256!==old.sha256||m.minIvVersion!==old.minIvVersion||m.recoveredFrom!==old.recoveredFrom||
      m.reviewedChanges!==old.reviewedChanges||['snapshotHash','changedAt','approvedAt'].some(k=>s[k]!==o[k]))fail('Immutable revision conflict');
   if(same(m,old))return current;
   if(m.recoveredFrom!==null||Date.parse(s.verifiedAt)<Date.parse(o.verifiedAt)||Date.parse(s.checkedAt)<Date.parse(o.checkedAt))fail('Source verification regressed');
@@ -61,7 +62,7 @@ export async function installClientPackage({lock,storage,key,getCurrent,getIv,ba
  if(typeof lock!=='function')fail('Safe database storage unavailable');
  return lock(key,async()=>{
   if(!allowed())return 'cancelled';
-  const iv=getIv(),clock=now();
+  const iv=candidate.manifest.schema===1?getIv?.():undefined,clock=now();
   const checked=await verifyClientPackage(candidate.manifest,encoder.encode(candidate.payload),iv,digest);
   const current=getCurrent();
   let saved=null;const raw=storage.getItem(key);
@@ -70,7 +71,7 @@ export async function installClientPackage({lock,storage,key,getCurrent,getIv,ba
   if(saved&&(!latest||saved.manifest.version>=latest.manifest.version))latest=chooseClientPackage(latest,saved,baseline,clock);
   const next=chooseClientPackage(latest,checked,baseline,clock);
   if(!allowed())return 'cancelled';
-  if(getIv()!==iv)fail('IV database changed during validation');
+  if(candidate.manifest.schema===1&&getIv()!==iv)fail('IV database changed during validation');
   const write=!saved||!same(saved.manifest,next.manifest);
   if(write)storage.setItem(key,JSON.stringify({manifest:next.manifest,payload:next.payload}));
   if(!isOpen())activate(next);
