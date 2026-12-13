@@ -37,10 +37,11 @@ function match(state,previous,iv){
 function notice(record,id,kind){
  if(!record.notices.some(n=>n.id===id))record.notices.push({id,kind});
 }
-export async function planTransaction({record,previous,iv,head,key,request,effects,activationApproved=false}){
+export async function planTransaction({record,previous,iv,head,key,request,effects,activationApproved=false,readRevision=null}){
  if(activationApproved!==true)fail('System not activated');
  const old=record.state;validateState(old,iv);match(old,previous,iv);
- const next=structuredClone(record);let status=request.kind,publish=false,recoveryApproved=false;
+ const next=structuredClone(record);let status=request.kind,publish=false,recoveryApproved=false,historicalCatalog=null;
+ const independent=previous?.manifest.schema===2;
  const now=effects.now;
  if(request.kind==='enable'||request.kind==='pause')next.state.control.enabled=request.kind==='enable';
  else if(request.kind==='daily'||request.kind==='manual'||request.kind==='event'){
@@ -55,7 +56,15 @@ export async function planTransaction({record,previous,iv,head,key,request,effec
   next.state=approve(old,iv,{revision:request.revision,sourceHash:request.sourceHash,now});publish=true;
  }else if(request.kind==='recover'){
   if(request.recoveryApproved!==true)fail('Recovery not approved');
-  next.state=recover(old,iv,{revision:request.revision,now});publish=true;recoveryApproved=true;
+  next.state=recover(old,iv,{revision:request.revision,now});
+  if(independent){
+   const historical=old.history.find(r=>r.revision===request.revision);
+   const saved=readRevision?.(request.revision);
+   if(!historical||!saved||saved.schema!==2||saved.version!==historical.revision||saved.catalog?.version!==historical.ivRevision||canonical(saved.data)!==canonical(historical.data))fail('Historical package mismatch');
+   historicalCatalog=saved.catalog;
+   next.state.current.ivRevision=historical.ivRevision;
+  }
+  publish=true;recoveryApproved=true;
  }else if(request.kind==='ack'){
   if(!next.notices.some(n=>n.id===request.id))fail('Unknown notice');
   // Retain stable IDs for deduplication. No notification delivery claimed.
@@ -64,7 +73,7 @@ export async function planTransaction({record,previous,iv,head,key,request,effec
  validateState(next.state,iv);
  const files={};
  if(publish){
-  const plan=planPublication({state:next.state,iv,now,previous,expectedHead:head,actualHead:head,target:TARGET,activationApproved:true,revisionApproved:true,recoveryApproved});
+  const plan=planPublication({state:next.state,iv,now,previous,expectedHead:head,actualHead:head,target:TARGET,activationApproved:true,revisionApproved:true,recoveryApproved,independent,historicalCatalog});
   Object.assign(files,plan.files);
  }
  if(JSON.stringify(next)!==JSON.stringify(record))files[STATE_FILE]=sealState(next,key);

@@ -38,8 +38,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Fetch current IV catalog
-        run: curl --fail --silent --show-error --max-time 25 --max-filesize 10000000 https://raw.githubusercontent.com/StefVB92/iv-calculator/pokemon-data/pokemon-database-v1.json -o "$RUNNER_TEMP/iv.json"
+      - name: Fetch pinned Rocket publisher reference
+        run: |
+          curl --fail --silent --show-error --max-time 25 --max-filesize 10000000 https://raw.githubusercontent.com/StefVB92/iv-calculator/1096d2273bc919d7d11f9025c1b4c2946e2b138d/pokemon-database-v1.json -o "$RUNNER_TEMP/rocket-reference.json"
+          test "$(git hash-object "$RUNNER_TEMP/rocket-reference.json")" = "5c99bbd3268ff623fd05a5d9dd5d81d9bafb6dab"
       - name: Database control
         env:
           ROCKET_ACTIVATED: ${{ vars.ROCKET_ACTIVATED }}
@@ -49,5 +51,5 @@ jobs:
           ROCKET_HASH: ${{ inputs.source_hash }}
           ROCKET_RECOVERY_APPROVED: ${{ inputs.recovery_approved }}
           ROCKET_NOTICE_ID: ${{ inputs.notice_id }}
-          ROCKET_IV_FILE: ${{ runner.temp }}/iv.json
+          ROCKET_REFERENCE_FILE: ${{ runner.temp }}/rocket-reference.json
         run: node scripts/rocket/production-entry.mjs

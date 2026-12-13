@@ -18,12 +18,12 @@ try{
  if(request.kind==='approve'){if(!/^[a-f0-9]{64}$/.test(env.ROCKET_HASH??''))throw Error('Invalid approval hash');request.sourceHash=env.ROCKET_HASH}
  if(request.kind==='recover')request.recoveryApproved=env.ROCKET_RECOVERY_APPROVED==='true';
  if(request.kind==='ack')request.id=env.ROCKET_NOTICE_ID;
- const iv=JSON.parse(fs.readFileSync(env.ROCKET_IV_FILE,'utf8'));
+ const iv=JSON.parse(fs.readFileSync(env.ROCKET_REFERENCE_FILE,'utf8'));
  const store=remoteStore({dir:process.cwd(),remote:'https://github.com/'+repo,ref:'refs/heads/rocket-data',iv,key});
- const manifest=JSON.parse(fs.readFileSync('scripts/rocket/approved-baseline/manifest.json','utf8'));
- const payload=fs.readFileSync('scripts/rocket/approved-baseline/'+manifest.file,'utf8');
+ const manifest=JSON.parse(fs.readFileSync('scripts/rocket/independent-baseline/manifest.json','utf8'));
+ const payload=fs.readFileSync('scripts/rocket/independent-baseline/'+manifest.file,'utf8');
  const baseline=JSON.parse(fs.readFileSync('rocket-data-preview.json','utf8'));
- const report=await runOnce({store,iv,key,request,effects:liveEffects(),activationApproved:true,approvedBaseline:{manifest,payload,baseline}});
+ const report=await runOnce({store,iv,key,request,effects:liveEffects(),activationApproved:true,independent:true,approvedBaseline:{manifest,payload,baseline}});
  const output=JSON.stringify(report);console.log(output);
  if(env.GITHUB_STEP_SUMMARY)fs.appendFileSync(env.GITHUB_STEP_SUMMARY,'## Rocket database control\n\n```json\n'+output+'\n```\n');
  // GitHub failed-run notification is an opt-in account setting; no delivery assumed.

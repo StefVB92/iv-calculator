@@ -1,5 +1,7 @@
 // Remote state and public database share one fast-forward commit.
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {validatePayload} from './contract.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -32,7 +34,17 @@ export function remoteStore({dir,remote,ref,iv,key}){
   const manifest=JSON.parse(blob('manifest.json'));
   if(!entries.has(manifest.file))throw Error('Missing payload');
   const payload=blob(manifest.file);verifyPackage(manifest,payload,iv);
-  return {entries,record:openState(blob(STATE_FILE),key,iv),previous:{manifest,payload}};
+  function readRevision(revision){
+   if(!Number.isSafeInteger(revision)||revision<1)throw Error('Invalid historical revision');
+   const names=[...entries.keys()].filter(p=>p.startsWith('revisions/'+revision+'-'));
+   if(names.length!==1)throw Error('Missing or ambiguous historical payload');
+   const text=blob(names[0]),hash=createHash('sha256').update(text).digest('hex');
+   if(Buffer.byteLength(text)>2_000_000||names[0]!=='revisions/'+revision+'-'+hash+'.json')throw Error('Historical integrity mismatch');
+   const p=JSON.parse(text);
+   if(p.schema!==2)throw Error('Historical package is not independent');
+   return validatePayload({schema:2,version:revision,minIvVersion:p.catalog?.version},text);
+  }
+  return {entries,record:openState(blob(STATE_FILE),key,iv),previous:{manifest,payload},readRevision};
  }
  function commit(h,files){
   if(!Object.keys(files).length)return h;

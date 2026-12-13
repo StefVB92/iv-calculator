@@ -4,6 +4,7 @@ import {validateState} from './engine.mjs';
 import {usableEvidence} from './freshness.mjs';
 import {createHash} from 'node:crypto';
 import {validateManifest,validatePayload} from './contract.mjs';
+import {buildRocketCatalog,validateRocketCatalog} from './catalog.mjs';
 export const TARGET='rocket-data';
 const fail=m=>{throw Error(m)};
 const exact=(x,keys)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
@@ -19,7 +20,7 @@ export function verifyPackage(manifest,payload,iv){
  if(typeof payload!=='string'||bytes(payload)!==manifest.size||hash(payload)!==manifest.sha256)fail('Payload integrity mismatch');
  return validatePayload(manifest,payload,iv);
 }
-export function makePackage(state,iv,now){
+export function makePackage(state,iv,now,{schema=1,catalog=null}={}){
  validateState(state,iv);
  if(!iso(now)||!state.current||state.pending)fail('No approved clean revision');
  const r=state.current,recovery=r.recoveredFrom!==null;
@@ -33,17 +34,30 @@ export function makePackage(state,iv,now){
   canonical(state.lastReviewedSource)!==canonical(r.data))fail('Recent approved source required');
   evidence={checkedAt:state.lastApiCheck,verifiedAt:state.sourceVerification.verifiedAt,runId:state.sourceVerification.runId,jobId:state.sourceVerification.jobId};
  }
- const payload=JSON.stringify({schema:1,version:r.revision,fictional:false,data:JSON.parse(canonical(r.data))});
+ if(![1,2].includes(schema))fail('Unsupported publication schema');
+ const data=JSON.parse(canonical(r.data));
+ if(schema===2){
+  if(!catalog){if(iv.version!==r.ivRevision)fail('Exact revision reference required');catalog=buildRocketCatalog(data,iv)}
+  validateRocketCatalog(catalog,data,r.ivRevision);
+ }
+ const payload=JSON.stringify({schema,version:r.revision,fictional:false,data,...(schema===2?{catalog}:{})});
  const sha256=hash(payload);
- const manifest={schema:1,version:r.revision,file:pathFor(r.revision,sha256),sha256,size:bytes(payload),minIvSchema:1,minIvVersion:r.ivRevision,
+ const manifest={schema,version:r.revision,file:pathFor(r.revision,sha256),sha256,size:bytes(payload),minIvSchema:1,minIvVersion:r.ivRevision,
  source:{snapshotHash:r.sourceHash,changedAt:r.sourceChangedAt,approvedAt:r.approvedAt,...evidence},reviewedChanges:state.control.reviewedChanges,recoveredFrom:r.recoveredFrom};
  verifyPackage(manifest,payload,iv);
  return {manifest,payload};
 }
 // Dry-run planning only. A future writer must enforce the same head lease atomically.
-export function planPublication({state,iv,now,previous,expectedHead,actualHead,target,activationApproved=false,revisionApproved=false,recoveryApproved=false}){
+export function planPublication({state,iv,now,previous,expectedHead,actualHead,target,activationApproved=false,revisionApproved=false,recoveryApproved=false,independent=false,historicalCatalog=null}){
  if(target!==TARGET||activationApproved!==true||revisionApproved!==true||!git(expectedHead)||expectedHead!==actualHead)fail('Publication not authorized or head changed');
- const next=makePackage(state,iv,now),m=next.manifest;
+ const schema=independent?2:1;
+ if(previous&&previous.manifest.schema!==schema)fail('Publication schema mismatch');
+ const oldPayload=previous?verifyPackage(previous.manifest,previous.payload,iv):null;
+ const same=previous&&state.current?.revision===previous.manifest.version;
+ const recovered=state.current?.recoveredFrom!==null&&state.current?.recoveredFrom!==undefined;
+ if(independent&&recovered&&!same&&!historicalCatalog)fail('Historical catalog required for recovery');
+ const catalog=independent?(same?oldPayload.catalog:recovered?historicalCatalog:null):null;
+ const next=makePackage(state,iv,now,{schema,catalog}),m=next.manifest;
  let files;
  if(previous===null){
   if(m.version!==1||m.recoveredFrom!==null||m.reviewedChanges!==0)fail('Invalid initial revision');
