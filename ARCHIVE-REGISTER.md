@@ -440,3 +440,12 @@ Exact approved correction promoted without force. Pages verification recorded in
 | B31 | [80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65](https://github.com/StefVB92/iv-calculator/archive/80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65.zip) | IV-Calculator-v1.9.7-Build-31-Test.zip | Accepted E1 baseline; tree 8ff100c6224368ca9e8c605173b5f427184c8116; native ZIP download failed DNS 13 Dec; bytes, CRC, full tree, SHA-256, named delivery and local storage pending |
 
 B31 is the immediate E2 archive blocker. Earlier accepted individual builds must also be reconciled under E14; no waiver or verified ZIP inferred. No new app build in E2 contract-only work. No repeat request for existing v1.9.6 public backup.
+
+
+### B31 – verified original archive (13 December 2026)
+
+| Commit | Git tree | E13 file | Files / bytes | SHA-256 | Status |
+|---|---|---|---|---|---|
+| `80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65` | `8ff100c6224368ca9e8c605173b5f427184c8116` | IV-Calculator-v1.9.7-Build-31-Test.zip | 48 / 474423 | `3ff0465ead990702a7e9072968afd1ac537344a0edad084adf7bb6754a52956e` | Original user-supplied commit-bound ZIP; CRC, commit comment, safe unique paths, full Git tree and HTML/SW build verified; byte-identical renamed copy at /mnt/data/IV-Calculator-v1.9.7-Build-31-Test.zip linked in conversation; local storage of named copy not independently confirmed |
+
+Supersedes B31 pending status above only. No repeated download required merely for renaming. Earlier open archives remain open. No production changes.
