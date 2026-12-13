@@ -1,5 +1,9 @@
 # Current project status
 
+## Conversation continuity – 13 December 2026
+
+User again reached the conversation limit immediately after Build36. Proactively preserve exact commit/branch, test evidence versus pending user acceptance, next steps and release gates in PROJECT_STATUS.md after each meaningful checkpoint. Suggest a fresh conversation with a ready-to-copy handover before long or tool-heavy work, rather than waiting for the limit. No reliable remaining conversation-limit meter is available; use conservative checkpoints, not claimed percentages. Resume from B36; no app or production change authorized by this handover.
+
 ## Phase E2 – Build 36 database settings visual refinement (13 December 2026)
 
 User reported gray background behind Manage individual databases link and excessive spacing above combined Check for updates button on iOS B35. Corrected in app (not a screenshot mockup): transparent link background explicitly in both themes, radius zero, padding 4px 0 instead of 8px 0 14px, button top margin 8px instead of 12px. Build36 commit `20d0ac11b8ec305d69ed2828b81d7a224474ea8e`, tree `9df0c332bb564dccbe5e0021974e8fc34e32efd5`, branch test-v1.9.7-rocket-independent-app, parent B35 `d8c0118c8d8655078c609149ffcfdf43f73e04ed`. Preview https://rawcdn.githack.com/StefVB92/iv-calculator/20d0ac11b8ec305d69ed2828b81d7a224474ea8e/index.html . Diff verified: index.html CSS and build metadata only; sw.js build marker only. Existing B35 cache keys retained. No full regression rerun for minor visual fix; visual confirmation pending, B35 functional practical tests not yet explicitly reported. Main identical to prior public release. No production authorization. B15 5/10, actual inloop 0/3.
