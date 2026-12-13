@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase E2 – Build 36 archive verified and delivered (13 December 2026)
+
+Approved B36 exact ZIP verified and offered in chat under E14; 113 files, 630625 bytes, SHA256 `7ebd2f36cefc78f3e486fa94109faa2cabbdb24f57f1a8b79239d71f621aeb7e`. Independent full tree verification against `9df0c332bb564dccbe5e0021974e8fc34e32efd5` succeeded. Direct download blocked by DNS; read-only isolated Actions archive used, run 49173138114, artifact 16700847333. Local user retention not confirmed. See ARCHIVE-REGISTER.md. No changes to app or main. Next: integrate schema2 in disabled production writer, test independent combined refresh and installed PWA/offline behavior; earlier archive reconciliation remains open. B15 5/10, actual inloop 0/3; no production activation or publication authorized.
+
 ## Phase E2 – Build 36 practical acceptance (13 December 2026)
 
 User explicitly reports Build 36 practical tests 6/6 passed: gray Manage frame removed; Check for updates position correct; Light and Dark Mode layout correct; Rocket Assistant correct line-ups; manual Rocket database check works; offline last valid Rocket data retained. No unconfirmed checklist items. Device/installed PWA context not specified; do not infer. Accepted exact test commit `20d0ac11b8ec305d69ed2828b81d7a224474ea8e`, tree `9df0c332bb564dccbe5e0021974e8fc34e32efd5`, branch `test-v1.9.7-rocket-independent-app`. Acceptance covers B36 only; does not establish physical installed-PWA migration or combined refresh failure injection. Next: E14 exact verified B36 archive (reconcile earlier accepted archives), integrate schema2 into the disabled reusable production writer and targeted independence/PWA tests. Production runner remains disabled; no publication/activation authorization. B15 5/10, actual inloop 0/3. Follow B16/B17 conservative conversation checkpoints.
