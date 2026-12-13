@@ -5,6 +5,7 @@ import {buildRocketCatalog} from './catalog.mjs';
 import {validateReference} from './publisher-reference.mjs';
 import {initialState,validateState} from './engine.mjs';
 import {verifyPackage} from './publication.mjs';
+import {pendingReview,checkReview} from './production-review.mjs';
 import {sealState,planTransaction,STATE_FILE} from './system-transaction.mjs';
 const approvedHash='8dab3bf94417cdc8e0fd92ce2c8b90ee421046d09d0da607aa4f8ae42f866651';
 const approvedSource='8a7c6e87375a7204df8c937d7aaf3de17d9195db1cf70e627da8c3bae5e0a80d';
@@ -26,9 +27,9 @@ export function bootstrap({manifest,payload,iv,key,baseline,independent=false,ma
 }
 export function summarize(record,status,newNotices=[]){
  const s=record.state;
- return {status,enabled:s.control.enabled,revision:s.current?.revision??null,reviewedChanges:s.control.reviewedChanges,pendingRevision:s.pending?.revision??null,pendingHash:s.pending?.sourceHash??null,consecutiveFailures:s.consecutiveFailures,newNotices:newNotices.map(n=>({id:n.id,kind:n.kind}))};
+ return {status,enabled:s.control.enabled,revision:s.current?.revision??null,reviewedChanges:s.control.reviewedChanges,pendingRevision:s.pending?.revision??null,pendingHash:s.pending?.sourceHash??null,pendingPayloadSha256:record.reference?pendingReview(record)?.payloadSha256??null:null,consecutiveFailures:s.consecutiveFailures,newNotices:newNotices.map(n=>({id:n.id,kind:n.kind}))};
 }
-export async function runOnce({store,iv,key,request,effects,activationApproved=false,approvedBaseline,independent=false,managedReference=false}){
+export async function runOnce({store,iv,key,request,effects,activationApproved=false,approvedBaseline,independent=false,managedReference=false,requireReviewDigest=false}){
  if(activationApproved!==true)throw Error('Activation approval missing');
  const h=store.head(),{record,previous,readRevision}=store.read(h);
  if(request.kind==='initialize'){
@@ -39,6 +40,7 @@ export async function runOnce({store,iv,key,request,effects,activationApproved=f
  if(!record||!previous)throw Error('Initialize baseline first');
  if(previous.manifest.schema!==(independent?2:1)||managedReference!==Object.hasOwn(record,'reference'))throw Error('Storage schema mismatch');
  if(request.kind==='status')return summarize(record,'status');
+ if(request.kind==='approve'&&requireReviewDigest)checkReview(record,request);
  const plan=await planTransaction({record,previous,iv,head:h,key,request,effects,activationApproved,readRevision});
  const next=store.commit(h,plan.files),saved=store.read(next).record;
  if(JSON.stringify(saved)!==JSON.stringify(plan.record))throw Error('State readback differs');
