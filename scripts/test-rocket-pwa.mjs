@@ -1,0 +1,93 @@
+// Native headless browser smoke test on isolated local HTTP, no service worker.
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import os from 'node:os';
+import {spawn} from 'node:child_process';
+import assert from 'node:assert/strict';
+// Actual service worker lifecycle, with isolated fresh Chromium profile and loopback origin.
+// Prior public release served unmodified; candidate adapted ONLY in-memory for shared production-style keys and local SW.
+const iv=fs.readFileSync(process.argv[2],'utf8'),oldDir=process.argv[3],root=process.cwd();
+const original=fs.readFileSync('index.html','utf8');
+const candidate=original.replaceAll('rocket-b1-','').replaceAll("if(false&&'serviceWorker'","if(location.hostname==='127.0.0.1'&&'serviceWorker'");
+assert.notEqual(candidate,original);
+let release='old',offline=false;
+const server=http.createServer((req,res)=>{
+ try{
+  if(offline){res.statusCode=503;res.end();return}
+  const pathname=new URL(req.url,'http://127.0.0.1').pathname;
+  const dir=release==='old'?oldDir:root;
+  const file=path.resolve(dir,'.'+(pathname==='/'?'/index.html':pathname));
+  if(!file.startsWith(dir+path.sep))throw Error();
+  const b=release==='new'&&pathname==='/index.html'?Buffer.from(candidate):fs.readFileSync(file);
+  res.setHeader('Cache-Control','no-store');res.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.json')||file.endsWith('.webmanifest')?'application/json':file.endsWith('.js')?'application/javascript':file.endsWith('.png')?'image/png':'application/octet-stream');res.end(b);
+ }catch{res.statusCode=404;res.end()}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'rocket-browser-'));
+const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{stdio:'ignore'});
+let ws;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let count=0;const eq=(a,b)=>{assert.deepEqual(a,b);count++};
+try{
+ let port;for(let i=0;i<100;i++){try{port=fs.readFileSync(path.join(temp,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{await sleep(100)}}
+ if(!port)throw Error('Chromium did not start');
+ const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ ws=new WebSocket(pages.find(x=>x.type==='page').webSocketDebuggerUrl);
+ await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+ let id=0;const pending=new Map(),errors=[];
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text)});
+ const cdp=(method,params={})=>new Promise((resolve,reject)=>{const i=++id;pending.set(i,{resolve,reject});ws.send(JSON.stringify({id:i,method,params}))});
+ await cdp('Runtime.enable');await cdp('Page.enable');
+ const evalJS=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
+ const until=async expression=>{for(let i=0;i<150;i++){try{if(await evalJS(expression))return}catch{}await sleep(100)}throw Error('Timeout: '+expression)};
+ // Block external non-Rocket requests; pin IV to the validated source to avoid unrelated network changes.
+ await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`const originalFetch=window.fetch.bind(window);window.fetch=(u,o)=>String(u).includes('/pokemon-data/pokemon-database-v1.json')?Promise.resolve(new Response(${JSON.stringify(iv)},{status:200,headers:{'Content-Type':'application/json'}})):originalFetch(u,o);`});
+ const e=id=>"document.getElementById("+JSON.stringify(id)+")";
+ const version=()=>evalJS("VERSION+' / '+BUILD");
+ const state=()=>evalJS("JSON.parse(localStorage.getItem('iv-calculator-user-data-v2'))");
+ const key='iv-calculator-user-data-v2';
+ await cdp('Page.navigate',{url:origin+'/index.html'});
+ await until("typeof VERSION!=='undefined' && VERSION==='1.9.6' && navigator.serviceWorker.controller!==null && !!localStorage.getItem('iv-calculator-user-data-v2')");
+ eq(await version(),'1.9.6 / 11');
+ // Seed valid history/settings/favorites into real existing schema using the prior app's own transactional writer.
+ eq(await evalJS(`editUserState(d=>{d.settings={...defaultSettings(),autoUpdates:true,doNotPrompt:false,appearance:'dark',historyCapacity:50,keepHistory:true};d.history=[{id:'pwa-test',value:'PWA test history',time:Date.now(),count:2}];d.favorites={pvp:['bulbasaur'],raid:['bulbasaur'],leagues:[]};d.achievements.calculations=19;d.announcementReads={};})`),true);
+ await cdp('Page.reload');await until("typeof VERSION!=='undefined' && VERSION==='1.9.6' && settings.autoUpdates===true && navigator.serviceWorker.controller!==null");
+ const before=await state();eq(before.schema,8);eq(before.history.length,1);eq(before.settings.historyCapacity,50);eq(before.settings.appearance,'dark');
+ release='new';
+ await evalJS("(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()})()");
+ await until("(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting)()");
+ eq(await version(),'1.9.6 / 11');
+ // Real update protocol, explicit approval message as used by the app.
+ const reply=await evalJS(`(async()=>{const r=await navigator.serviceWorker.getRegistration();return new Promise((resolve,reject)=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);setTimeout(()=>reject(Error('timeout')),15000);r.waiting.postMessage({type:'APPROVE_RELEASE',version:'1.9.7',build:34,generation:1},[c.port2])})})()`);
+ eq(reply.ok,true);
+ await until("(async()=>{const w=navigator.serviceWorker.controller;if(!w)return false;return new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data.version==='1.9.7');w.postMessage({type:'GET_VERSION'},[c.port2]);setTimeout(()=>resolve(false),1000)})})()");
+ await cdp('Page.reload');
+ await until("typeof VERSION!=='undefined' && VERSION==='1.9.7' && !document.getElementById('pvpSearch').disabled");
+ eq(await version(),'1.9.7 / 34');
+ const after=await state();eq(after.schema,9);eq(after.history,before.history);eq(after.favorites,before.favorites);eq(after.achievements,before.achievements);eq(after.logoPreference,before.logoPreference);
+ eq(await evalJS("settings.appearance"),'dark');eq(await evalJS("settings.historyCapacity"),50);eq(await evalJS("settings.autoUpdates"),true);eq(await evalJS("settings.doNotPrompt"),false);eq(await evalJS("settings.autoIvUpdates&&settings.autoXpUpdates&&settings.autoRocketUpdates"),true);
+ // Close any onboarding/What's New dialog via DOM test hook. Check actual remote package persistence.
+ await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
+ await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
+ await evalJS(e('rocketDialogRefresh')+'.click()');
+ await until(e('rocketRefreshStatus')+'.textContent.includes("saved") || '+e('rocketRefreshStatus')+'.textContent.includes("updated") || '+e('rocketRefreshStatus')+'.textContent.includes("up to date")');
+ eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
+ eq(await evalJS("!!localStorage.getItem('rocket-b34-iv-calculator-rocket-remote-cache')"),true);
+ eq(await evalJS("JSON.parse(localStorage.getItem('rocket-b34-iv-calculator-rocket-remote-cache')).manifest.source.runId"),49078786249);
+ await evalJS(e('rocketDialog')+'.close()');
+ // Network outage including local origin; actual SW must serve installed app and Rocket local cache.
+ offline=true;
+ await cdp('Network.enable');await cdp('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+ await cdp('Page.reload');await until("typeof VERSION!=='undefined' && VERSION==='1.9.7' && !document.getElementById('pvpSearch').disabled");
+ eq(await version(),'1.9.7 / 34');eq((await state()).history,before.history);
+ await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
+ await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
+ eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
+ await evalJS("document.querySelector('[data-rocket-tab=arlo]').click()");
+ eq(await evalJS("document.querySelector('#rocketList .rocketSlot').textContent.includes('Grimer')"),true);
+ await evalJS(e('rocketDialogRefresh')+'.click()');
+ eq(await evalJS(e('rocketRefreshStatus')+'.textContent.includes("offline")'),true);
+ eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
+ console.log(count+' native service-worker migration and offline assertions passed');
+}finally{ws?.close();chrome.kill();server.close();await sleep(200);fs.rmSync(temp,{recursive:true,force:true})}
