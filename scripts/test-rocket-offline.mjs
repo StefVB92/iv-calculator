@@ -51,8 +51,13 @@ try{
  await until("!!localStorage.getItem("+JSON.stringify(userKey)+")");
  eq(await evalJS(`(()=>{const k=${JSON.stringify(userKey)},d=JSON.parse(localStorage.getItem(k));d.settings={...d.settings,autoUpdates:false,autoIvUpdates:false,autoXpUpdates:false,autoRocketUpdates:false,featureChoices:{quickTour:'chosen',historyCapacity:'chosen',rank1Detection:'chosen',doNotPrompt:'chosen'}};d.lastRelease='1.9.7';d.history=[{id:'offline-test',value:'Offline retention test',time:Date.now(),count:1}];localStorage.setItem(k,JSON.stringify(d));return true})()`),true);
  await cdp('Page.reload');await until(ready);await sleep(3000);
+ // Rocket packages require IV Rev4. With all automatic toggles off, explicitly refresh IV first.
+ await evalJS('(async()=>{await document.getElementById("pvpDialogRefresh").onclick();return true})()');
+ await until("JSON.parse(localStorage.getItem('rocket-b1-iv-calculator-pokemon-db-v1-protected-cache')||'null')?.version===4");
+ eq(await evalJS("JSON.parse(localStorage.getItem('rocket-b1-iv-calculator-pokemon-db-v1-protected-cache')).version"),4);
  // Invoke the existing async handler directly; actual refresh and HTTPS package fetch are unchanged.
  await evalJS('(async()=>{await document.getElementById("rocketDialogRefresh").onclick();return true})()');
+ console.log('Online Rocket refresh status:',await evalJS(e('rocketRefreshStatus')+'.textContent'));
  await until("!!localStorage.getItem("+JSON.stringify(key)+")");
  const record=await saved();eq(record.manifest.version,1);eq(record.manifest.source.runId,49078786249);
  const history=await evalJS("JSON.parse(localStorage.getItem("+JSON.stringify(userKey)+")).history");
