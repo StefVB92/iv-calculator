@@ -421,8 +421,9 @@ html[data-theme="light"] #rocketFilters button[aria-pressed=true]{border-color:#
 .rocketCoverageCount{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rocketCoverageTrack,.rocketCoverageTiles{width:100%;max-width:190px;justify-self:center;min-width:0;box-sizing:border-box}
 .rocketCoverageTrack{display:flex;align-items:stretch;height:10px;border-radius:4px;overflow:hidden;background:#8885}
-.rocketCoverageTiles{display:grid;gap:2px;max-width:250px}
-.rocketCoverageTile{height:24px;min-width:0;border-radius:3px;box-sizing:border-box}
+.rocketCoverageTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,34px),1fr));gap:2px;max-width:250px}
+.rocketCoverageTile{height:24px;min-width:0;border-radius:3px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rocketCoverageTile.rocketCoverageSingle{color:#163d20}.rocketCoverageTile.rocketCoverageDouble{color:#fff}
 .rocketCoverageSingle{background:#75c894}.rocketCoverageDouble{background:#237548}.rocketCoverageNone{background:#8885}
 html[data-theme="light"] .rocketCoverageSingle{background:#78c995}html[data-theme="light"] .rocketCoverageDouble{background:#206b40}
 .rocketCoverageLegend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-size:11px}
@@ -1396,7 +1397,7 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=22;
+const BUILD=23;
 // Build revision: 1.9.7-12
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
@@ -2695,8 +2696,7 @@ function rocketRenderCoverage(m){
    const row=pvpEl('div','rocketCoverageRow'),bar=pvpEl('div',rocketCoverageExpanded?'rocketCoverageTiles':'rocketCoverageTrack');
    bar.setAttribute('role','group');bar.setAttribute('aria-label',rocketCap(r.type)+': '+r.count+' of '+total+' super effective, '+r.doubles+' double weaknesses');
    if(rocketCoverageExpanded){
-    bar.style.gridTemplateColumns='repeat('+Math.min(total,8)+',minmax(0,1fr))';
-    for(let i=0;i<total;i++){const n=r.factors[i],tile=pvpEl('span','rocketCoverageTile '+rocketCoverageClass(n));const desc=data.opponents[i].found.form.name+' · ×'+RAID_MULTIPLIERS[n];tile.title=desc;tile.setAttribute('role','img');tile.setAttribute('aria-label',desc);bar.append(tile)}
+    for(let i=0;i<total;i++){const n=r.factors[i],tile=pvpEl('span','rocketCoverageTile '+rocketCoverageClass(n),n>0?'×'+RAID_MULTIPLIERS[n]:'');const desc=data.opponents[i].found.form.name+' · ×'+RAID_MULTIPLIERS[n];tile.title=desc;tile.setAttribute('role','img');tile.setAttribute('aria-label',desc);bar.append(tile)}
    }else{
     for(const [n,count] of [[2,r.doubles],[1,r.singles],[0,total-r.count]])if(count){const segment=pvpEl('span',rocketCoverageClass(n));segment.style.flex='0 0 '+(100*count/total)+'%';segment.setAttribute('aria-hidden','true');bar.append(segment)}
    }
