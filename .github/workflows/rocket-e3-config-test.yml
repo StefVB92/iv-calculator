@@ -1,0 +1,23 @@
+name: Rocket E3 configuration tests
+on:
+  push:
+    branches:
+      - test-v1.9.7-rocket-e3-config
+    paths:
+      - '.github/workflows/rocket-e3-config-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/rocket/production-entry.mjs
+          node scripts/test-rocket-e3-config.mjs
