@@ -463,3 +463,12 @@ Run 49155258064 on isolated archive branch; no production changes. Outer artifac
 ### Rocket approved baseline Rev. 1 (13 December 2026)
 
 State backup Rocket-baseline-rev1.json, 24548 bytes, SHA-256 `c6c13987ae0578d90c2b041d1859470691a37dfa84bb17fe4437576ce6bdf5ac`. Native run 49156672105 artifact 16693584283, outer SHA-256 `2e23b7ab79c5bc3efe073ee4509b3c7883b454c443eb7515471ca52d63cd7a16`; connector downloaded and inner CRC/hash/paused state/exact B31 snapshot checked locally. Delivered in conversation, user retention unconfirmed. Approved Rev1 only, paused, no public DB activation; artifact expires 20 Dec, permanent operational host pending.
+
+
+### v1.9.7 Build 34 – approved test archive (13 December 2026)
+
+- File: IV-Calculator-v1.9.7-Build-34-Test.zip; 546851 bytes; 85 files.
+- Commit: `e235c1ed2318d1fb3cbd64aaeaea0c9061495475`; tree: `09a7127f7450b55834e54da2b6e15c680b439fb1`.
+- SHA256: `00f55b74266aa7973559b9eb57911d2dbc64ff926d9c15ce27c394ecfac71118`.
+- Runner: 49165489053 / job 151243913865 / artifact 16697048206 (expires 20 Dec). Outer ZIP digest 87c9c833b81401244d60dcd1ffddd3587128d05429be38deb1fbacd2a2c84271. Downloaded, inner ZIP CRC, SHA256, exact reconstructed Git tree, file count and build markers independently verified locally. Delivered through chat; user's local retention not confirmed.
+- B33 archive independently reverified locally this turn, 67 files, exact approved tree and recorded SHA256 matched. No production authorization.
