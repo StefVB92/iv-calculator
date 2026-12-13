@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase D – Build 22 Giovanni idle white border (13 December 2026)
+
+User clarified that the idle border must match the idle white letters, not the selected red letters. B22 `246db8f3599594bdd4cc7a8a062482b37ec39f8f`, tree `7e2b270fa47eee1e293342dc4f24cafcf7cc88b1`, direct parent B21 `e9836ef12a490c3d397cff8459d63edef47156b0`, same isolated branch. Idle border changed to #fff; selected B19 border #df535d and selected name #ff626b unchanged. All other colors, geometry and functionality unchanged. 17/17 targeted source/reversal/syntax and style checks passed. Only index.html/sw.js changed; main identical. Actual device visual approval pending. B22 replaces B21 for remaining phase D tests. [Preview](https://rawcdn.githack.com/StefVB92/iv-calculator/246db8f3599594bdd4cc7a8a062482b37ec39f8f/index.html). No production release or phase E; B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
+
 ## Phase D – Build 21 Giovanni idle border refinement (13 December 2026)
 
 User explicitly requested the selected Giovanni border to remain exactly as B19 and the idle border to match the selected name's red. B21 `e9836ef12a490c3d397cff8459d63edef47156b0`, tree `42b28956eaf95f070b805ef502fc9d534a2f65cb`, direct parent B20 `2c008da29c0df14175d316e80d1c20d91d5fe16f`, same isolated branch. Selected border restored to B19 #df535d; idle border #ff626b equals selected text color. All other tab colors, geometry and functionality unchanged. 17/17 targeted source/reversal/syntax and style checks passed, including direct comparison against B19 Giovanni rule. Only index.html/sw.js changed; main identical. Actual device visual approval pending. B21 replaces B20 for remaining phase D tests. [Preview](https://rawcdn.githack.com/StefVB92/iv-calculator/e9836ef12a490c3d397cff8459d63edef47156b0/index.html). No production release or phase E; B15 5/10, inloop 0/3, Usage Insights on hold; all E gates retained.
