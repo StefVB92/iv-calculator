@@ -1,0 +1,53 @@
+# DRAFT: keep outside .github/workflows until explicit activation approval.
+name: Rocket database control
+on:
+  schedule:
+    - cron: '27 8 * * *'
+    - cron: '27 9 * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [status, initialize, enable, pause, manual, approve, recover, ack]
+        default: status
+      revision:
+        type: string
+      source_hash:
+        type: string
+      recovery_approved:
+        type: boolean
+        default: false
+      notice_id:
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: rocket-database-control
+  cancel-in-progress: false
+jobs:
+  control:
+    if: github.ref == 'refs/heads/main' && vars.ROCKET_ACTIVATED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch current IV catalog
+        run: curl --fail --silent --show-error --max-time 25 --max-filesize 10000000 https://raw.githubusercontent.com/StefVB92/iv-calculator/pokemon-data/pokemon-database-v1.json -o "$RUNNER_TEMP/iv.json"
+      - name: Database control
+        env:
+          ROCKET_ACTIVATED: ${{ vars.ROCKET_ACTIVATED }}
+          ROCKET_STATE_KEY: ${{ secrets.ROCKET_STATE_KEY }}
+          ROCKET_REQUEST: ${{ inputs.operation }}
+          ROCKET_REVISION: ${{ inputs.revision }}
+          ROCKET_HASH: ${{ inputs.source_hash }}
+          ROCKET_RECOVERY_APPROVED: ${{ inputs.recovery_approved }}
+          ROCKET_NOTICE_ID: ${{ inputs.notice_id }}
+          ROCKET_IV_FILE: ${{ runner.temp }}/iv.json
+        run: node scripts/rocket/production-entry.mjs
