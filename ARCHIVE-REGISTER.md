@@ -458,3 +458,8 @@ Supersedes B31 pending status above only. No repeated download required merely f
 | `c7136491ef0cc22cc3d9e071d91266205808a75c` | `da6e4fcd0d485e6708bcd6cbd3eb4c83554d6d8f` | IV-Calculator-v1.9.7-Build-33-Test.zip | 67 / 513964 | `669e0ba009458c993147457cae94c3250a1cae61016050a43d4f6f200e319f29` | Runner git archive + CRC/all blobs verified; artifact 16693356780 via connector; inner ZIP independently CRC/tree/commit/build verified locally and delivered in conversation; user local storage unconfirmed |
 
 Run 49155258064 on isolated archive branch; no production changes. Outer artifact expires 20 Dec; named ZIP delivered separately. This establishes automated archive retrieval despite native DNS failure.
+
+
+### Rocket approved baseline Rev. 1 (13 December 2026)
+
+State backup Rocket-baseline-rev1.json, 24548 bytes, SHA-256 `c6c13987ae0578d90c2b041d1859470691a37dfa84bb17fe4437576ce6bdf5ac`. Native run 49156672105 artifact 16693584283, outer SHA-256 `2e23b7ab79c5bc3efe073ee4509b3c7883b454c443eb7515471ca52d63cd7a16`; connector downloaded and inner CRC/hash/paused state/exact B31 snapshot checked locally. Delivered in conversation, user retention unconfirmed. Approved Rev1 only, paused, no public DB activation; artifact expires 20 Dec, permanent operational host pending.
