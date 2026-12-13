@@ -1397,8 +1397,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('rocket-b1-iv-update-values')||'null');sessionStorage.removeItem('rocket-b1-iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=32;
-// Build revision: 1.9.7-32
+const BUILD=33;
+// Build revision: 1.9.7-33
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -1434,7 +1434,7 @@ $('confirmAppReset').onclick = async () => {
  const ok=await editUserState(resetUserState,{ownReplacement:true});
  if(!ok){$('confirmAppReset').disabled=false;$('resetAppError').textContent='Could not complete the reset. Please check device storage and try again.';return}
  removeLegacyUserData();
- try{localStorage.removeItem(ANN_CACHE_KEY);localStorage.removeItem('rocket-b1-iv-calculator-xp-db-v1-checked');localStorage.removeItem('rocket-b1-iv-calculator-xp-db-v2-checked');localStorage.removeItem('rocket-b1-iv-calculator-rocket-test-checked');localStorage.removeItem('rocket-b1-iv-calculator-rocket-coverage-expanded');localStorage.removeItem('rocket-b32-iv-calculator-rocket-fixture-cache');localStorage.removeItem('rocket-b32-iv-calculator-rocket-fixture-checked')}catch{}
+ try{localStorage.removeItem(ANN_CACHE_KEY);localStorage.removeItem('rocket-b1-iv-calculator-xp-db-v1-checked');localStorage.removeItem('rocket-b1-iv-calculator-xp-db-v2-checked');localStorage.removeItem('rocket-b1-iv-calculator-rocket-test-checked');localStorage.removeItem('rocket-b1-iv-calculator-rocket-coverage-expanded');localStorage.removeItem('rocket-b33-iv-calculator-rocket-fixture-cache');localStorage.removeItem('rocket-b33-iv-calculator-rocket-fixture-checked')}catch{}
  clearUserSession();
  location.reload();
 };
@@ -2873,9 +2873,9 @@ return {verifyClientPackage,readClientPackage,chooseClientPackage,clientSourceSt
 })();
 const rocketScenario=new URLSearchParams(location.search).get('rocket-test');
 const rocketFixture=['1','2','3','bad'].includes(rocketScenario);
-const ROCKET_CACHE_KEY='rocket-b32-iv-calculator-rocket-fixture-cache',ROCKET_CHECK_KEY='rocket-b32-iv-calculator-rocket-fixture-checked';
+const ROCKET_CACHE_KEY='rocket-b33-iv-calculator-rocket-fixture-cache',ROCKET_CHECK_KEY='rocket-b33-iv-calculator-rocket-fixture-checked';
 let rocketCurrent=ROCKET_BASE,rocketRecord=null,rocketBusy=false,rocketIdle=Promise.resolve(),rocketLastCheck=0,rocketPreferenceGeneration=0,rocketLastSuccess=null,rocketCacheError=false,rocketOpening=false;
-const rocketLock=(key,fn)=>{if(!navigator.locks?.request)throw Error('Safe database storage unavailable');return navigator.locks.request('rocket-b32:'+key,fn)};
+const rocketLock=(key,fn)=>{if(!navigator.locks?.request)throw Error('Safe database storage unavailable');return navigator.locks.request('rocket-b33:'+key,fn)};
 
 
 let rocketTab='grunts',rocketGender='all',rocketMember=null,rocketPokemonId=null;
@@ -3000,7 +3000,22 @@ function rocketRender(){
   $('rocketAutoStatus').textContent='Live updates: paused (fixed test snapshot)';
  }
 }
-function rocketActivate(record){rocketRecord=record;rocketCurrent=record.data;rocketRender()}
+function rocketRefreshActiveView(){
+ if(!rocketAssistantOpen())return;
+ const body=$('rocketBody'),scroll=body.scrollTop;
+ const memberId=rocketMember||(rocketTab==='grunts'?null:rocketTab);
+ const m=rocketCurrent.data.members.find(x=>x.id===memberId);
+ if(rocketMember&&!m){rocketMember=null;rocketPokemonId=null;rocketView('overview');rocketRenderList()}
+ else if(rocketPokemonId&&m?.slots.some(s=>s.options.some(o=>o.id===rocketPokemonId))&&pvpForms.has(rocketPokemonId)){rocketShowPokemon(rocketPokemonId)}
+ else if(rocketMember&&m){rocketShowMember(rocketMember)}
+ else{rocketPokemonId=null;rocketView('overview');rocketRenderList()}
+ body.scrollTop=scroll;
+}
+function rocketActivate(record,refreshView=false){
+ const changed=rocketCurrent.version!==record.data.version;
+ rocketRecord=record;rocketCurrent=record.data;rocketRender();
+ if(refreshView&&changed)rocketRefreshActiveView();
+}
 async function rocketSync(){
  if(!rocketFixture){rocketRender();return}
  if(rocketAssistantOpen())return;
@@ -3048,7 +3063,7 @@ async function rocketDatabaseCheck(manual=false){
   await dbPrepareStorage();
   if(!allowed())return;
   const candidate=await rocketClient.readClientPackage((name,max)=>rocketReadFixture(name,max,controller.signal),dbCurrent);
-  const result=await rocketClient.installClientPackage({lock:rocketLock,storage:localStorage,key:ROCKET_CACHE_KEY,getCurrent:()=>rocketRecord,getIv:()=>dbCurrent,baseline:ROCKET_BASE,candidate,allowed,isOpen:rocketAssistantOpen,activate:rocketActivate,now:Date.now});
+  const result=await rocketClient.installClientPackage({lock:rocketLock,storage:localStorage,key:ROCKET_CACHE_KEY,getCurrent:()=>rocketRecord,getIv:()=>dbCurrent,baseline:ROCKET_BASE,candidate,allowed,isOpen:()=>!manual&&rocketAssistantOpen(),activate:record=>rocketActivate(record,manual),now:Date.now});
   if(result==='cancelled')return;
   rocketLastSuccess=new Date().toISOString();
   try{localStorage.setItem(ROCKET_CHECK_KEY,rocketLastSuccess)}catch{}
