@@ -9,6 +9,8 @@ on:
       - 'scripts/rocket/client.mjs'
       - 'scripts/test-rocket-client.mjs'
       - 'scripts/rocket/contract.mjs'
+      - 'scripts/rocket/freshness-proof.mjs'
+      - 'scripts/test-rocket-freshness-proof.mjs'
       - 'scripts/rocket/isolated-writer.mjs'
       - 'scripts/test-rocket-writer.mjs'
       - 'index.html'
@@ -34,6 +36,7 @@ jobs:
         run: |
           node scripts/test-rocket-phase-a.mjs
           node scripts/test-rocket-freshness.mjs
+          node scripts/test-rocket-freshness-proof.mjs
           node scripts/test-rocket-publication.mjs
           node scripts/test-rocket-client.mjs
           node scripts/test-rocket-writer.mjs
@@ -42,3 +45,5 @@ jobs:
           node scripts/test-rocket-build33.mjs "$RUNNER_TEMP/iv.json"
       - name: Native Chromium integration
         run: node scripts/test-rocket-build33-browser.mjs "$RUNNER_TEMP/iv.json"
+      - name: Native reviewed workflow evidence probe
+        run: node scripts/rocket/native-proof-probe.mjs
