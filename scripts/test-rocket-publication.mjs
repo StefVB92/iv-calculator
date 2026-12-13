@@ -55,12 +55,16 @@ for(const [d,name,review] of [[4,'Gamma',2],[5,'Delta',3],[6,'Epsilon',3]]){
  r=await observed(s,name,at(d));eq(r.status,review===3&&d===6?'candidate':'change-review');s=authorize(r.state,at(d));
  const next=makePackage(s,iv,at(d));eq(next.manifest.reviewedChanges,review);eq(planPublication(args(s,at(d),prev)).status,'planned');prev=next;
 }
-bad(()=>recover(s,iv,{revision:1,now:at(7)}));s.control.enabled=false;
+bad(()=>recover(s,iv,{revision:1,now:at(7)}));
+r=await observed(s,'Epsilon',at(7),{corrupt:true});eq(r.status,'rejected');s=r.state;s.control.enabled=false;
 s=recover(s,iv,{revision:1,now:at(7)});
+eq(s.lastError,'source-or-validation-failure');
 const recovered=makePackage(s,iv,at(7));eq(recovered.manifest.version,6);eq(recovered.manifest.recoveredFrom,1);
 eq(recovered.manifest.reviewedChanges,3);eq(recovered.manifest.source.verifiedAt,null);eq(sourceStale(recovered.manifest,at(7)),true);
 eq(JSON.parse(recovered.payload).data,JSON.parse(p1.payload).data);
 bad(()=>planPublication(args(s,at(7),prev)));
+const falseHistory=clone(s);falseHistory.history.find(r=>r.revision===prev.manifest.version).sourceHash='f'.repeat(64);
+bad(()=>planPublication({...args(falseHistory,at(7),prev),recoveryApproved:true}));
 eq(planPublication({...args(s,at(7),prev),recoveryApproved:true}).status,'planned');
 bad(()=>planPublication({...args(s,at(7),p1),recoveryApproved:true}));
 eq(planPublication({...args(s,at(7),recovered),recoveryApproved:true}).status,'unchanged');

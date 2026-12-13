@@ -37,14 +37,14 @@ export function verifyPackage(manifest,payload,iv){
 }
 export function makePackage(state,iv,now){
  validateState(state,iv);
- if(!iso(now)||!state.current||state.pending||state.lastError)fail('No approved clean revision');
+ if(!iso(now)||!state.current||state.pending)fail('No approved clean revision');
  const r=state.current,recovery=r.recoveredFrom!==null;
  if(Date.parse(r.approvedAt)>Date.parse(now))fail('Approval in future');
  let evidence={checkedAt:null,verifiedAt:null,runId:null,jobId:null};
  if(recovery){
   if(state.control.enabled)fail('Pause before recovery publication');
  }else{
-  if(!state.control.enabled||!state.lastApiCheck||Date.parse(state.lastApiCheck)>Date.parse(now)||
+  if(state.lastError||!state.control.enabled||!state.lastApiCheck||Date.parse(state.lastApiCheck)>Date.parse(now)||
   Date.parse(now)-Date.parse(state.lastApiCheck)>86400000||!usableEvidence(state.sourceVerification,r.sourceChangedAt,now)||
   canonical(state.lastReviewedSource)!==canonical(r.data))fail('Recent approved source required');
   evidence={checkedAt:state.lastApiCheck,verifiedAt:state.sourceVerification.verifiedAt,runId:state.sourceVerification.runId,jobId:state.sourceVerification.jobId};
@@ -75,6 +75,8 @@ export function planPublication({state,iv,now,previous,expectedHead,actualHead,t
    files={'manifest.json':JSON.stringify(m)};
   }else{
    if(m.version!==old.version+1||m.reviewedChanges<old.reviewedChanges||m.reviewedChanges>Math.min(3,old.reviewedChanges+1))fail('Revision sequence violation');
+   const prior=state.history.find(r=>r.revision===old.version);
+   if(!prior||prior.ivRevision!==old.minIvVersion||prior.sourceHash!==old.source.snapshotHash||prior.sourceChangedAt!==old.source.changedAt||prior.approvedAt!==old.source.approvedAt||prior.recoveredFrom!==old.recoveredFrom||canonical(prior.data)!==canonical(JSON.parse(previous.payload).data))fail('Published head does not match approved history');
    if(m.recoveredFrom!==null){
     if(recoveryApproved!==true||m.reviewedChanges!==old.reviewedChanges)fail('Recovery not approved');
     const historical=state.history.find(r=>r.revision===m.recoveredFrom);
