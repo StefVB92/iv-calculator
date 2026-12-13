@@ -20,6 +20,7 @@ const server=http.createServer((req,res)=>{
   const file=path.resolve(dir,'.'+(pathname==='/'?'/index.html':pathname));
   if(!file.startsWith(dir+path.sep))throw Error();
   const b=release==='new'&&pathname==='/index.html'?Buffer.from(candidate):fs.readFileSync(file);
+  if(/(?:index\.html|sw\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png)$/.test(pathname))console.log('HTTP',release,pathname,b.length);
   res.setHeader('Cache-Control','no-store');res.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.json')||file.endsWith('.webmanifest')?'application/json':file.endsWith('.js')?'application/javascript':file.endsWith('.png')?'image/png':'application/octet-stream');res.end(b);
  }catch{res.statusCode=404;res.end()}
 });
@@ -40,7 +41,7 @@ try{
  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const i=++id;pending.set(i,{resolve,reject});ws.send(JSON.stringify({id:i,method,params}))});
  await cdp('Runtime.enable');await cdp('Page.enable');
  const evalJS=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
- const until=async expression=>{for(let i=0;i<150;i++){try{if(await evalJS(expression))return}catch{}await sleep(100)}throw Error('Timeout: '+expression)};
+ const until=async expression=>{for(let i=0;i<150;i++){try{if(await evalJS(expression))return}catch{}await sleep(100)}console.log('PWA diagnostics',JSON.stringify(await evalJS(`(async()=>({url:location.href,title:document.title,ready:document.readyState,version:typeof VERSION==='undefined'?null:VERSION,controller:navigator.serviceWorker?.controller?.state,registrations:await navigator.serviceWorker?.getRegistrations().then(rs=>rs.map(r=>({scope:r.scope,active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state}))),keys:Object.keys(localStorage),dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),body:document.body?.textContent.slice(0,200)}))()`)));console.log('Browser errors',JSON.stringify(errors.slice(0,10)));throw Error('Timeout: '+expression)};
  // Block external non-Rocket requests; pin IV to the validated source to avoid unrelated network changes.
  await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`const originalFetch=window.fetch.bind(window);window.fetch=(u,o)=>String(u).includes('/pokemon-data/pokemon-database-v1.json')?Promise.resolve(new Response(${JSON.stringify(iv)},{status:200,headers:{'Content-Type':'application/json'}})):originalFetch(u,o);`});
  const e=id=>"document.getElementById("+JSON.stringify(id)+")";
