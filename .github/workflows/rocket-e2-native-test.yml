@@ -1,0 +1,34 @@
+name: Rocket E2 isolated native validation
+on:
+  push:
+    branches:
+      - test-v1.9.7-rocket-e2-native
+    paths:
+      - '.github/workflows/rocket-e2-native-test.yml'
+      - 'scripts/rocket/native-probe.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: rocket-e2-native-test
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native synthetic tests
+        run: |
+          node scripts/test-rocket-phase-a.mjs
+          node scripts/test-rocket-freshness.mjs
+          node scripts/test-rocket-publication.mjs
+          python3 scripts/test-rocket-private-cli.py
+      - name: Native source HTTP and freshness
+        if: always()
+        run: |
+          node scripts/rocket/native-probe.mjs
