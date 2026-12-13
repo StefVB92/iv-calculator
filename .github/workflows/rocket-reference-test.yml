@@ -1,0 +1,27 @@
+name: Rocket independent reference tests
+on:
+  push:
+    branches:
+      - test-v1.9.7-rocket-reference
+    paths:
+      - 'scripts/rocket/**'
+      - 'scripts/test-rocket-reference.mjs'
+      - '.github/workflows/rocket-reference-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node scripts/test-rocket-reference.mjs --live
+          node scripts/test-rocket-independent-writer.mjs scripts/rocket/reference-seed.json
+          node scripts/test-rocket-publication.mjs
+          node scripts/test-rocket-cycle.mjs
