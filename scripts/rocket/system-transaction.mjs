@@ -2,7 +2,8 @@
 import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
 import {canonical} from './core.mjs';
 import {initialState,validateState,approve,recover} from './engine.mjs';
-import {controlCycle} from './control-cycle.mjs';
+import {controlCycle,dailyDue} from './control-cycle.mjs';
+import {validateReference,updateReference} from './publisher-reference.mjs';
 import {verifyPackage,planPublication,TARGET} from './publication.mjs';
 const fail=m=>{throw Error(m)};
 const AAD=Buffer.from('iv-calculator/rocket-state/v1');
@@ -23,6 +24,7 @@ export function openState(text,key,iv){
  if(nonce.length!==12||tag.length!==16)fail('Invalid encryption metadata');
  const d=createDecipheriv('aes-256-gcm',key,nonce);d.setAAD(AAD);d.setAuthTag(tag);
  const record=JSON.parse(Buffer.concat([d.update(Buffer.from(e.data,'base64')),d.final()]).toString('utf8'));
+ if(record.reference!==undefined)iv=validateReference(record.reference);
  validateState(record.state,iv);
  if(record.schema!==1||!Array.isArray(record.notices)||record.notices.some(n=>typeof n.id!=='string'||!['review','source-failure','source-recovered'].includes(n.kind)))fail('Invalid control record');
  return record;
@@ -39,13 +41,28 @@ function notice(record,id,kind){
 }
 export async function planTransaction({record,previous,iv,head,key,request,effects,activationApproved=false,readRevision=null}){
  if(activationApproved!==true)fail('System not activated');
- const old=record.state;validateState(old,iv);match(old,previous,iv);
+ const old=record.state;
+ if(record.reference!==undefined)iv=validateReference(record.reference);
+ validateState(old,iv);match(old,previous,iv);
  const next=structuredClone(record);let status=request.kind,publish=false,recoveryApproved=false,historicalCatalog=null;
  const independent=previous?.manifest.schema===2;
  const now=effects.now;
  if(request.kind==='enable'||request.kind==='pause')next.state.control.enabled=request.kind==='enable';
  else if(request.kind==='daily'||request.kind==='manual'||request.kind==='event'){
-  const r=await controlCycle(old,iv,{...effects,trigger:request.kind,automationApproved:true});
+  let reference=iv,sourceEffects=effects;
+  if(record.reference!==undefined&&old.control.enabled&&(request.kind==='manual'||request.kind==='daily'&&dailyDue(old,now))){
+   try{
+    if(typeof effects.referenceSnapshot!=='function')fail('Reference source unavailable');
+    const candidate=updateReference(iv,await effects.referenceSnapshot());
+    validateState(old,candidate);reference=candidate;
+   }catch{
+    sourceEffects={...effects,read:async()=>fail('Rocket reference unavailable')};
+   }
+  }
+  const r=await controlCycle(old,reference,{...sourceEffects,trigger:request.kind,automationApproved:true});
+  if(record.reference!==undefined&&!['rejected','paused','not-due','event-disabled'].includes(r.status)){
+   next.reference=reference;iv=reference;
+  }
   next.state=r.state;status=r.status;publish=['refresh-metadata','approved-candidate'].includes(r.publication);
   if(r.publication==='await-review')notice(next,'review:'+r.state.pending.sourceHash,'review');
   if(r.status==='rejected'&&r.state.consecutiveFailures>=3)notice(next,'failure:'+String(old.lastApiCheck??'initial'),'source-failure');
