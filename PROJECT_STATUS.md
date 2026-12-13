@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase E2 – Build 36 practical acceptance (13 December 2026)
+
+User explicitly reports Build 36 practical tests 6/6 passed: gray Manage frame removed; Check for updates position correct; Light and Dark Mode layout correct; Rocket Assistant correct line-ups; manual Rocket database check works; offline last valid Rocket data retained. No unconfirmed checklist items. Device/installed PWA context not specified; do not infer. Accepted exact test commit `20d0ac11b8ec305d69ed2828b81d7a224474ea8e`, tree `9df0c332bb564dccbe5e0021974e8fc34e32efd5`, branch `test-v1.9.7-rocket-independent-app`. Acceptance covers B36 only; does not establish physical installed-PWA migration or combined refresh failure injection. Next: E14 exact verified B36 archive (reconcile earlier accepted archives), integrate schema2 into the disabled reusable production writer and targeted independence/PWA tests. Production runner remains disabled; no publication/activation authorization. B15 5/10, actual inloop 0/3. Follow B16/B17 conservative conversation checkpoints.
+
 ## Conversation continuity – 13 December 2026
 
 User again reached the conversation limit immediately after Build36. Proactively preserve exact commit/branch, test evidence versus pending user acceptance, next steps and release gates in PROJECT_STATUS.md after each meaningful checkpoint. Suggest a fresh conversation with a ready-to-copy handover before long or tool-heavy work, rather than waiting for the limit. No reliable remaining conversation-limit meter is available; use conservative checkpoints, not claimed percentages. Resume from B36; no app or production change authorized by this handover.
