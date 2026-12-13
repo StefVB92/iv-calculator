@@ -52,7 +52,7 @@ try{
  await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.6 · Build 11') && navigator.serviceWorker.controller!==null && !!localStorage.getItem('iv-calculator-user-data-v2')");
  eq(await version(),'v1.9.6 · Build 11');
  // Seed valid history/settings/favorites into real existing schema using the prior app's own transactional writer.
- eq(await evalJS(`(()=>{const k='iv-calculator-user-data-v2',d=JSON.parse(localStorage.getItem(k));d.settings={...d.settings,autoUpdates:true,doNotPrompt:false,appearance:'dark',historyCapacity:50,keepHistory:true};d.history=[{id:'pwa-test',value:'PWA test history',time:Date.now(),count:2}];d.favorites={pvp:['bulbasaur'],raid:['bulbasaur'],leagues:[]};d.achievements.calculations=19;d.announcementReads={};localStorage.setItem(k,JSON.stringify(d));return true})()`),true);
+ eq(await evalJS(`(()=>{const k='iv-calculator-user-data-v2',d=JSON.parse(localStorage.getItem(k));d.settings={...d.settings,autoUpdates:true,doNotPrompt:false,appearance:'dark',historyCapacity:50,keepHistory:true,featureChoices:{quickTour:'chosen',historyCapacity:'chosen',doNotPrompt:'chosen',rank1Detection:'chosen'}};d.lastRelease='1.9.6';d.history=[{id:'pwa-test',value:'PWA test history',time:Date.now(),count:2}];d.favorites={pvp:['bulbasaur'],raid:['bulbasaur'],leagues:[]};d.achievements.calculations=19;d.announcementReads={};localStorage.setItem(k,JSON.stringify(d));return true})()`),true);
  await cdp('Page.reload');await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.6 · Build 11') && JSON.parse(localStorage.getItem('iv-calculator-user-data-v2')).settings.autoUpdates===true && navigator.serviceWorker.controller!==null");
  const before=await state();eq(before.schema,8);eq(before.history.length,1);eq(before.settings.historyCapacity,50);eq(before.settings.appearance,'dark');
  release='new';
@@ -67,12 +67,13 @@ try{
  await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.7 · Build 34') && !document.getElementById('pvpSearch').disabled");
  eq(await version(),'v1.9.7 · Build 34');
  const after=await state();eq(after.schema,9);eq(after.history,before.history);eq(after.favorites,before.favorites);eq(after.achievements,before.achievements);eq(after.logoPreference,before.logoPreference);
- eq(after.settings.appearance,'dark');eq(after.settings.historyCapacity,50);eq(after.settings.autoUpdates,true);eq(after.settings.doNotPrompt,false);eq(await evalJS("['autoIvUpdates','autoXpUpdates','autoRocketUpdates'].every(id=>document.getElementById(id).checked)"),true);
+ eq(after.settings.appearance,'dark');eq(after.settings.historyCapacity,50);eq(after.settings.autoUpdates,true);eq(after.settings.doNotPrompt,false);eq(after.settings.featureChoices,before.settings.featureChoices);eq(await evalJS("['autoIvUpdates','autoXpUpdates','autoRocketUpdates'].every(id=>document.getElementById(id).checked)"),true);
  // Wait for the real post-update dialog, then dismiss via its normal control.
  await until(e('whatsNewDialog')+'.open');eq(await evalJS(e('whatsNewIntro')+'.textContent.includes("v1.9.7")'),true);
  await evalJS(e('dismissWhatsNew')+'.click()');await until('!'+e('whatsNewDialog')+'.open');
  await sleep(600);
- if(await evalJS(e('featureDialog')+'.open')){await evalJS(e('featureLater')+'.click()');await until('!'+e('featureDialog')+'.open')}
+ for(let i=0;i<4;i++){if(!await evalJS(e('featureDialog')+'.open'))break;await evalJS(e('featureLater')+'.click()');await sleep(600)}
+ await until('!'+e('featureDialog')+'.open');
  await until("typeof document.getElementById('rocketOpen').onclick==='function'");
  await until("typeof document.getElementById('rocketOpen').onclick==='function'");await evalJS(e('menuOpen')+'.click()');await until(e('menuDialog')+'.open');await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
  await evalJS(e('rocketDialogRefresh')+'.click()');
