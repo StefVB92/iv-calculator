@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {SOURCE} from './engine.mjs';
 import {verifySource} from './source-verification.mjs';
 async function bounded(url,max,redirect='error',headers={Accept:'application/json'}){
@@ -13,8 +14,10 @@ export function liveEffects(now=new Date().toISOString()){
  const read=async(name,max)=>{if(!['manifest.json','rocket_lineups.json'].includes(name))throw Error('Unexpected source');return bounded(new URL(name,SOURCE),max)};
  const upstream=async(url,max)=>{const u=new URL(url);if(u.origin!=='https://api.github.com'||!u.pathname.startsWith('/repos/pokelitee/leak-duck/actions/'))throw Error('Unexpected proof source');return (await bounded(u,max,'follow',{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})).text};
  const referenceSnapshot=async()=>{
-  const head=JSON.parse((await bounded('https://api.github.com/repos/pvpoke/pvpoke/commits/master',2_000_000,'error',{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})).text);
-  const commit=head.sha;if(typeof commit!=='string'||!/^[a-f0-9]{40}$/.test(commit))throw Error('Invalid PvPoke commit');
+  const head=spawnSync('git',['ls-remote','--exit-code','https://github.com/pvpoke/pvpoke.git','refs/heads/master'],{encoding:'utf8',timeout:20000,maxBuffer:64000,env:{...process.env,GIT_TERMINAL_PROMPT:'0'}});
+  const match=head.stdout?.trim().match(/^([a-f0-9]{40})\s+refs\/heads\/master$/);
+  if(head.error||head.status!==0||!match)throw Error('Invalid PvPoke commit');
+  const commit=match[1];
   const root='https://raw.githubusercontent.com/pvpoke/pvpoke/'+commit+'/';
   const [gm,js]=await Promise.all([bounded(root+'src/data/gamemaster.min.json',20_000_000),bounded(root+'src/js/pokemon/Pokemon.js',2_000_000)]);
   return {commit,gameMaster:gm.text,pokemonJS:js.text};
