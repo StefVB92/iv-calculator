@@ -41,33 +41,33 @@ try{
  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const i=++id;pending.set(i,{resolve,reject});ws.send(JSON.stringify({id:i,method,params}))});
  await cdp('Runtime.enable');await cdp('Page.enable');
  const evalJS=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
- const until=async expression=>{for(let i=0;i<150;i++){try{if(await evalJS(expression))return}catch{}await sleep(100)}console.log('PWA diagnostics',JSON.stringify(await evalJS(`(async()=>({url:location.href,title:document.title,ready:document.readyState,version:typeof VERSION==='undefined'?null:VERSION,controller:navigator.serviceWorker?.controller?.state,registrations:await navigator.serviceWorker?.getRegistrations().then(rs=>rs.map(r=>({scope:r.scope,active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state}))),keys:Object.keys(localStorage),dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),body:document.body?.textContent.slice(0,200)}))()`)));console.log('Browser errors',JSON.stringify(errors.slice(0,10)));throw Error('Timeout: '+expression)};
+ const until=async expression=>{for(let i=0;i<150;i++){try{if(await evalJS(expression))return}catch{}await sleep(100)}console.log('PWA diagnostics',JSON.stringify(await evalJS(`(async()=>({url:location.href,title:document.title,ready:document.readyState,version:document.getElementById('buildInfo')?.textContent,controller:navigator.serviceWorker?.controller?.state,registrations:await navigator.serviceWorker?.getRegistrations().then(rs=>rs.map(r=>({scope:r.scope,active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state}))),keys:Object.keys(localStorage),dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),body:document.body?.textContent.slice(0,200)}))()`)));console.log('Browser errors',JSON.stringify(errors.slice(0,10)));throw Error('Timeout: '+expression)};
  // Block external non-Rocket requests; pin IV to the validated source to avoid unrelated network changes.
  await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`const originalFetch=window.fetch.bind(window);window.fetch=(u,o)=>String(u).includes('/pokemon-data/pokemon-database-v1.json')?Promise.resolve(new Response(${JSON.stringify(iv)},{status:200,headers:{'Content-Type':'application/json'}})):originalFetch(u,o);`});
  const e=id=>"document.getElementById("+JSON.stringify(id)+")";
- const version=()=>evalJS("VERSION+' / '+BUILD");
+ const version=()=>evalJS("document.getElementById('buildInfo')?.textContent");
  const state=()=>evalJS("JSON.parse(localStorage.getItem('iv-calculator-user-data-v2'))");
  const key='iv-calculator-user-data-v2';
  await cdp('Page.navigate',{url:origin+'/index.html'});
- await until("typeof VERSION!=='undefined' && VERSION==='1.9.6' && navigator.serviceWorker.controller!==null && !!localStorage.getItem('iv-calculator-user-data-v2')");
- eq(await version(),'1.9.6 / 11');
+ await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.6 · Build 11') && navigator.serviceWorker.controller!==null && !!localStorage.getItem('iv-calculator-user-data-v2')");
+ eq(await version(),'v1.9.6 · Build 11');
  // Seed valid history/settings/favorites into real existing schema using the prior app's own transactional writer.
- eq(await evalJS(`editUserState(d=>{d.settings={...defaultSettings(),autoUpdates:true,doNotPrompt:false,appearance:'dark',historyCapacity:50,keepHistory:true};d.history=[{id:'pwa-test',value:'PWA test history',time:Date.now(),count:2}];d.favorites={pvp:['bulbasaur'],raid:['bulbasaur'],leagues:[]};d.achievements.calculations=19;d.announcementReads={};})`),true);
- await cdp('Page.reload');await until("typeof VERSION!=='undefined' && VERSION==='1.9.6' && settings.autoUpdates===true && navigator.serviceWorker.controller!==null");
+ eq(await evalJS(`(()=>{const k='iv-calculator-user-data-v2',d=JSON.parse(localStorage.getItem(k));d.settings={...d.settings,autoUpdates:true,doNotPrompt:false,appearance:'dark',historyCapacity:50,keepHistory:true};d.history=[{id:'pwa-test',value:'PWA test history',time:Date.now(),count:2}];d.favorites={pvp:['bulbasaur'],raid:['bulbasaur'],leagues:[]};d.achievements.calculations=19;d.announcementReads={};localStorage.setItem(k,JSON.stringify(d));return true})()`),true);
+ await cdp('Page.reload');await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.6 · Build 11') && JSON.parse(localStorage.getItem('iv-calculator-user-data-v2')).settings.autoUpdates===true && navigator.serviceWorker.controller!==null");
  const before=await state();eq(before.schema,8);eq(before.history.length,1);eq(before.settings.historyCapacity,50);eq(before.settings.appearance,'dark');
  release='new';
  await evalJS("(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()})()");
  await until("(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting)()");
- eq(await version(),'1.9.6 / 11');
+ eq(await version(),'v1.9.6 · Build 11');
  // Real update protocol, explicit approval message as used by the app.
  const reply=await evalJS(`(async()=>{const r=await navigator.serviceWorker.getRegistration();return new Promise((resolve,reject)=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);setTimeout(()=>reject(Error('timeout')),15000);r.waiting.postMessage({type:'APPROVE_RELEASE',version:'1.9.7',build:34,generation:1},[c.port2])})})()`);
  eq(reply.ok,true);
  await until("(async()=>{const w=navigator.serviceWorker.controller;if(!w)return false;return new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data.version==='1.9.7');w.postMessage({type:'GET_VERSION'},[c.port2]);setTimeout(()=>resolve(false),1000)})})()");
  await cdp('Page.reload');
- await until("typeof VERSION!=='undefined' && VERSION==='1.9.7' && !document.getElementById('pvpSearch').disabled");
- eq(await version(),'1.9.7 / 34');
+ await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.7 · Build 34') && !document.getElementById('pvpSearch').disabled");
+ eq(await version(),'v1.9.7 · Build 34');
  const after=await state();eq(after.schema,9);eq(after.history,before.history);eq(after.favorites,before.favorites);eq(after.achievements,before.achievements);eq(after.logoPreference,before.logoPreference);
- eq(await evalJS("settings.appearance"),'dark');eq(await evalJS("settings.historyCapacity"),50);eq(await evalJS("settings.autoUpdates"),true);eq(await evalJS("settings.doNotPrompt"),false);eq(await evalJS("settings.autoIvUpdates&&settings.autoXpUpdates&&settings.autoRocketUpdates"),true);
+ eq(after.settings.appearance,'dark');eq(after.settings.historyCapacity,50);eq(after.settings.autoUpdates,true);eq(after.settings.doNotPrompt,false);eq(await evalJS("['autoIvUpdates','autoXpUpdates','autoRocketUpdates'].every(id=>document.getElementById(id).checked)"),true);
  // Close any onboarding/What's New dialog via DOM test hook. Check actual remote package persistence.
  await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
  await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
@@ -80,8 +80,8 @@ try{
  // Network outage including local origin; actual SW must serve installed app and Rocket local cache.
  offline=true;
  await cdp('Network.enable');await cdp('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
- await cdp('Page.reload');await until("typeof VERSION!=='undefined' && VERSION==='1.9.7' && !document.getElementById('pvpSearch').disabled");
- eq(await version(),'1.9.7 / 34');eq((await state()).history,before.history);
+ await cdp('Page.reload');await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.7 · Build 34') && !document.getElementById('pvpSearch').disabled");
+ eq(await version(),'v1.9.7 · Build 34');eq((await state()).history,before.history);
  await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
  await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
