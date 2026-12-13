@@ -14,6 +14,9 @@ on:
         type: string
       source_hash:
         type: string
+      review_digest:
+        description: Exact reviewed schema-2 payload SHA-256
+        type: string
       recovery_approved:
         type: boolean
         default: false
@@ -45,6 +48,7 @@ jobs:
           ROCKET_REQUEST: ${{ inputs.operation }}
           ROCKET_REVISION: ${{ inputs.revision }}
           ROCKET_HASH: ${{ inputs.source_hash }}
+          ROCKET_REVIEW_DIGEST: ${{ inputs.review_digest }}
           ROCKET_RECOVERY_APPROVED: ${{ inputs.recovery_approved }}
           ROCKET_NOTICE_ID: ${{ inputs.notice_id }}
         run: node scripts/rocket/production-entry.mjs
