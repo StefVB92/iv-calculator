@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {REVIEWED_HEAD,verifyReviewedWorkflow} from './rocket/freshness-proof.mjs';
+import {verifySource} from './rocket/source-verification.mjs';
 let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};const bad=async f=>{await assert.rejects(f);n++};
 const at=s=>'2026-12-13T06:51:'+String(s).padStart(2,'0')+'Z';
 const run={id:1,run_attempt:1,path:'.github/workflows/update-data.yml',name:'Update Data',head_branch:'main',status:'completed',conclusion:'success',head_sha:REVIEWED_HEAD,repository:{full_name:'pokelitee/leak-duck'},head_repository:{full_name:'pokelitee/leak-duck'},event:'schedule',run_started_at:at(0),updated_at:at(59)};
@@ -20,4 +21,18 @@ for(const modify of [j=>j[0].run_attempt=2,j=>j[1].head_sha='b'.repeat(40),j=>j[
  const j=structuredClone(jobs);modify(j);await bad(()=>verifyReviewedWorkflow(read([run],j),now));
 }
 await bad(()=>verifyReviewedWorkflow(async()=>{throw Error('offline')},now));
-console.log(n+' reviewed workflow proof assertions passed');
+const log=at(10)+' --- Running RocketLineupScraper ---\n'+at(20)+' Successfully ran RocketLineupScraper';
+const api=(status=403,where='log',body=log)=>async u=>{
+ if(where==='run'&&u.includes('/workflows/'))throw Object.assign(Error('blocked'),{httpStatus:status});
+ if(u.includes('/actions/jobs/')){if(status===200)return body;throw Object.assign(Error('blocked'),{httpStatus:status})}
+ return read()(u);
+};
+eq((await verifySource(api(200),now)).method,'rocket-job-log');
+eq((await verifySource(api(),now)).method,'reviewed-workflow');
+await bad(()=>verifySource(api(403,'run'),now));
+await bad(()=>verifySource(api(401),now));
+await bad(()=>verifySource(api(429),now));
+await bad(()=>verifySource(api(500),now));
+await bad(()=>verifySource(api(200,'log','invalid log'),now));
+await bad(()=>verifySource(async()=>{throw Error('offline')},now));
+console.log(n+' reviewed workflow and fallback assertions passed');

@@ -32,7 +32,7 @@ export async function verifyUpstream(read,now){
  return {verifiedAt:parseRocketSuccess(log,run),runId:run.id,jobId:gen.id};
 }
 export function validateEvidence(e){
- if(!e||!time(e.verifiedAt)||!id(e.runId)||!id(e.jobId))fail();
+ if(!e||!time(e.verifiedAt)||!id(e.runId)||!id(e.jobId)||(e.method!==undefined&&!['rocket-job-log','reviewed-workflow'].includes(e.method)))fail();
  return e;
 }
 export function usableEvidence(e,changedAt,now){
