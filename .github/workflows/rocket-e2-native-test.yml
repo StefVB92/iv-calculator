@@ -50,11 +50,3 @@ jobs:
         run: node scripts/test-rocket-build33-browser.mjs "$RUNNER_TEMP/iv.json"
       - name: Native reviewed workflow evidence probe
         run: node scripts/rocket/native-proof-probe.mjs
-      - name: Confirm exact approved baseline in private state
-        run: node scripts/rocket/baseline-once.mjs "$RUNNER_TEMP/iv.json" "$RUNNER_TEMP/baseline"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rocket-approved-baseline-rev1
-          path: ${{ runner.temp }}/baseline/rocket-baseline-rev1.json
-          retention-days: 7
-          if-no-files-found: error
