@@ -68,9 +68,12 @@ try{
  eq(await version(),'v1.9.7 · Build 34');
  const after=await state();eq(after.schema,9);eq(after.history,before.history);eq(after.favorites,before.favorites);eq(after.achievements,before.achievements);eq(after.logoPreference,before.logoPreference);
  eq(after.settings.appearance,'dark');eq(after.settings.historyCapacity,50);eq(after.settings.autoUpdates,true);eq(after.settings.doNotPrompt,false);eq(await evalJS("['autoIvUpdates','autoXpUpdates','autoRocketUpdates'].every(id=>document.getElementById(id).checked)"),true);
- // Close any onboarding/What's New dialog via DOM test hook. Check actual remote package persistence.
+ // Wait for the real post-update dialog, then dismiss via its normal control.
+ await until(e('whatsNewDialog')+'.open');eq(await evalJS(e('whatsNewIntro')+'.textContent.includes("v1.9.7")'),true);
+ await evalJS(e('dismissWhatsNew')+'.click()');await until('!'+e('whatsNewDialog')+'.open');
+ await until("typeof document.getElementById('rocketOpen').onclick==='function'");
  await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
- await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
+ await until("typeof document.getElementById('rocketOpen').onclick==='function'");await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
  await evalJS(e('rocketDialogRefresh')+'.click()');
  await until(e('rocketRefreshStatus')+'.textContent.includes("saved") || '+e('rocketRefreshStatus')+'.textContent.includes("updated") || '+e('rocketRefreshStatus')+'.textContent.includes("up to date")');
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
@@ -88,7 +91,7 @@ try{
  await evalJS("document.querySelector('[data-rocket-tab=arlo]').click()");
  eq(await evalJS("document.querySelector('#rocketList .rocketSlot').textContent.includes('Grimer')"),true);
  await evalJS(e('rocketDialogRefresh')+'.click()');
- eq(await evalJS(e('rocketRefreshStatus')+'.textContent.includes("offline")'),true);
+ await until(e('rocketRefreshStatus')+'.textContent.includes("offline")');eq(await evalJS(e('rocketRefreshStatus')+'.textContent.includes("offline")'),true);
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
  console.log(count+' native service-worker migration and offline assertions passed');
 }finally{ws?.close();chrome.kill();server.close();await sleep(200);fs.rmSync(temp,{recursive:true,force:true})}
