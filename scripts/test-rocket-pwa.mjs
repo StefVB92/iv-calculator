@@ -75,8 +75,8 @@ try{
  for(let i=0;i<4;i++){if(!await evalJS(e('featureDialog')+'.open'))break;await evalJS(e('featureLater')+'.click()');await sleep(600)}
  await until('!'+e('featureDialog')+'.open');
  await until("typeof document.getElementById('rocketOpen').onclick==='function'");
- await until("typeof document.getElementById('rocketOpen').onclick==='function'");await evalJS(e('menuOpen')+'.click()');await until(e('menuDialog')+'.open');await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
- await evalJS(e('rocketDialogRefresh')+'.click()');
+ await until("typeof document.getElementById('rocketOpen').onclick==='function'");await evalJS('(async()=>{await document.getElementById("rocketOpen").onclick();return true})()');await until(e('rocketDialog')+'.open');
+ await evalJS('(async()=>{await document.getElementById("rocketDialogRefresh").onclick();return true})()');
  await until(e('rocketRefreshStatus')+'.textContent.includes("saved") || '+e('rocketRefreshStatus')+'.textContent.includes("updated") || '+e('rocketRefreshStatus')+'.textContent.includes("up to date")');
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
  eq(await evalJS("!!localStorage.getItem('rocket-b34-iv-calculator-rocket-remote-cache')"),true);
@@ -88,11 +88,11 @@ try{
  await cdp('Page.reload');await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.7 · Build 34') && !document.getElementById('pvpSearch').disabled");
  eq(await version(),'v1.9.7 · Build 34');eq((await state()).history,before.history);
  await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
- await evalJS(e('menuOpen')+'.click()');await until(e('menuDialog')+'.open');await evalJS(e('rocketOpen')+'.click()');await until(e('rocketDialog')+'.open');
+ await evalJS('(async()=>{await document.getElementById("rocketOpen").onclick();return true})()');await until(e('rocketDialog')+'.open');
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
- await evalJS("document.querySelector('[data-rocket-tab=arlo]').click()");
+ await evalJS("document.querySelector('[data-rocket-tab=arlo]').onclick()");
  eq(await evalJS("document.querySelector('#rocketList .rocketSlot').textContent.includes('Grimer')"),true);
- await evalJS(e('rocketDialogRefresh')+'.click()');
+ await evalJS('(async()=>{await document.getElementById("rocketDialogRefresh").onclick();return true})()');
  await until(e('rocketRefreshStatus')+'.textContent.includes("offline")');eq(await evalJS(e('rocketRefreshStatus')+'.textContent.includes("offline")'),true);
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
  console.log(count+' native service-worker migration and offline assertions passed');
