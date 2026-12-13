@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase E2 – Daily schedule decision (13 December 2026)
+
+User requests a daily morning check ten minutes after the intermediary Leak Duck API's scheduled hourly update. Set intended schedule 10:27 Europe/Brussels (local time with DST), once per local calendar day, ten minutes after its currently reviewed hourly cron at :17 UTC. This is a target start time, not a guarantee of upstream completion or GitHub Actions punctuality. Retain safe validation/freshness checks and prior good data when source is delayed; manual source check remains possible. 2026 Takeovers checked (Jan 23, Apr 30, Jun 25, Oct 2) began at 00:00 local time; Leek Duck notes full line-ups can take several days (https://leekduck.com/events/flying-taxi-taken-over-2026/). No universal fixed lineup change hour asserted. Implement timezone-aware daily scheduling and test timing/idempotency before activation; resolve 24-hour throttle vs DST transitions (do not skip a local day on spring transition). No extra routine checks, production scheduler activation or app changes authorized by this scheduling choice. Existing activation/release approval gates remain; B15 5/10, actual inloop 0/3.
+
 ## Phase E2 – Actual remote publication and recovery test (13 December 2026)
 
 User clarified concern that waiting for actual line-up changes would block release. Confirmed explicitly: simulated changes suffice for pre-release tests; first three genuine line-up changes reviewed jointly AFTER release/automation activation, not a pre-release condition. User approved proceeding. Keep user-facing updates concise/plain Dutch, focus on outcome and required user action.
