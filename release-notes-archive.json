@@ -2,6 +2,12 @@
   "schema": 1,
   "notes": [
     {
+      "version": "1.8.5",
+      "title": "A fresh start",
+      "text": "Use Reset app in Settings to clear your calculation history and start setup again. Your installed version and downloaded databases stay on your device.",
+      "date": "30 Nov 2026 · 13:21 CET"
+    },
+    {
       "version": "1.8.4",
       "title": "A little less confusion!",
       "text": "We’ve given our instructions, settings descriptions and Help section a little polish. The Raid Assistant and Level Up Calculator now have their own help pages. Even a Psyduck should feel right at home.",
