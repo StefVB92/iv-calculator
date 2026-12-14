@@ -1,5 +1,9 @@
 # Roadmap
 
+## Nieuwe backlog-ideeën – 14 december 2026
+
+I20 – Main Menu Icon Redesign: inhoudelijk herkenbare, consistente menu-iconen; bestaande Team Rocket R behouden. I21 – PvP Assistant Evolution Intelligence: evolutie-alternatieven en vergelijking van ideale en concrete IV per league, met onderscheid tussen IV-rang en gevechtsprestaties. Zie het ideeënbord in Revisie 2 voor de volledige voorlopige scope. Beide op verzoek van de gebruiker toegevoegd voor verdere bespreking; geen versie, prioriteit, definitief ontwerp of implementatie goedgekeurd. Buiten de lopende v1.9.7-scope; B15 ongewijzigd.
+
 ## v1.9.7 – Rocket Intelligence (I03) – scope approved, phase A next (10 December 2026)
 
 Full Rocket Assistant including Grunts approved; I18 Usage Insights on hold (A1 discussed, not approved; preserve prior scope; version reassigned). Leading Revision 2 and PROJECT_STATUS.md contain the complete design and phase boundaries. Baseline v1.9.6 B11, main 9ce143fff660b12f4a10db80988bf0604fd01bd4; B15 5/10. N31 remains open; B18 priority before functional implementation, especially update-system work. A: source rights, Rocket DB and isolated automation (24-hour source check; no live activation). B: independent app/database update settings and migration, silent compatible DB updates. C: Rocket Assistant core, offline and compact footer. D: Battle Coverage and encounters. E: targeted integration, release and archives; explicit public approval. First three actual DB changes reviewed; autonomous Rocket DB-only publication exception effective only after explicit approval of tested system. No implementation or public changes in scope discussion.
