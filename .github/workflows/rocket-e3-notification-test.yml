@@ -1,0 +1,44 @@
+name: Rocket E3 - isolated key and notification test
+on:
+  push:
+    branches:
+      - test-v1.9.7-rocket-e3-notifications
+    paths:
+      - .github/workflows/rocket-e3-notification-test.yml
+permissions: {}
+jobs:
+  isolated-test:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-v1.9.7-rocket-e3-notifications'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Validate key privately and test encryption in memory
+        env:
+          ROCKET_STATE_KEY: ${{ secrets.ROCKET_STATE_KEY }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          const crypto = require('node:crypto');
+          try {
+            const s = process.env.ROCKET_STATE_KEY || '';
+            if (!/^[0-9a-f]{64}$/.test(s)) throw Error();
+            const key = Buffer.from(s, 'hex');
+            const iv = crypto.randomBytes(12);
+            const plain = Buffer.from('Synthetic Rocket E3 test only');
+            const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+            const enc = Buffer.concat([cipher.update(plain), cipher.final()]);
+            const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+            decipher.setAuthTag(cipher.getAuthTag());
+            const decoded = Buffer.concat([decipher.update(enc), decipher.final()]);
+            if (!decoded.equals(plain)) throw Error();
+            console.log('PASS: key format and in-memory encryption/decryption.');
+          } catch {
+            console.error('FAIL: key format or encryption check. No secret output.');
+            process.exitCode = 1;
+          }
+          NODE
+      - name: Intentional failure for notification delivery test
+        shell: bash
+        run: |
+          echo 'EXPECTED TEST FAILURE: notification delivery check only. No production changes.'
+          exit 1
