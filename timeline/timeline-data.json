@@ -2324,7 +2324,7 @@
       "date": "2026-12-10",
       "dateType": "documented-day",
       "source": "https://github.com/StefVB92/iv-calculator/blob/ab9e2b1bae3f3c5b9c19544938fe66429a55836b/PROJECT_STATUS.md",
-      "description": "Scope approved: a Rocket Assistant, separate Rocket database and independent update preferences."
+      "description": "Scope approved: a Rocket Intelligence, separate Rocket database and independent update preferences."
     },
     {
       "id": "n31-harness",
@@ -2362,7 +2362,7 @@
     {
       "id": "rocket-assistant-core",
       "category": "feature",
-      "title": "Rocket Assistant",
+      "title": "Rocket Intelligence",
       "version": "1.9.7",
       "date": "2026-12-12T16:03:26Z",
       "dateType": "git-commit",
@@ -2444,7 +2444,7 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/4c531865a5f5fd056a8f22014d3855858f515bda",
       "commit": "4c531865a5f5fd056a8f22014d3855858f515bda",
-      "description": "Approved test baseline. Rocket Assistant core and balanced navigation tabs."
+      "description": "Approved test baseline. Rocket Intelligence core and balanced navigation tabs."
     },
     {
       "id": "rocket-test-25",
@@ -2516,7 +2516,7 @@
       "dateType": "git-commit",
       "source": "https://github.com/StefVB92/iv-calculator/commit/78352180a877de6e7ee6b03d808756e052329fe4",
       "commit": "78352180a877de6e7ee6b03d808756e052329fe4",
-      "description": "Prepared Help, Quick Tour, release notes and Development Timeline content; practical acceptance pending."
+      "description": "Prepared Help, Quick Tour, release notes and Development Timeline content; practical checks 6/6 passed and approved."
     }
   ]
 }
