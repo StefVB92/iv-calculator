@@ -1,5 +1,9 @@
 # Current project status
 
+## Phase E3.1 – Recovery key copy confirmed (14 December 2026)
+
+User confirms the same ROCKET_STATE_KEY is also saved in LastPass. GitHub secret creation and independent recovery copy are therefore user-confirmed; no key value requested, received or exposed. Exact key format and runtime usability still require a non-disclosing operational check. Disabled candidate remains `f7343636d1c1a4d558a5a4a61c677f50ca5929b9` on `test-v1.9.7-rocket-e3-config`; prior 28/28 scoped checks and approved B36 unchanged. Next: verify GitHub Actions notification settings, prepare dedicated marker-only storage branch and gated workflow, then separate explicit automation approval and initial production verification. No activation or public app release authorized by this confirmation. B15 5/10, actual Rocket inloop 0/3; I19 future idea only, I18 on hold.
+
 ## Phase E3.1 – GitHub secret created (14 December 2026)
 
 User explicitly confirms creation of the GitHub repository Actions secret requested as ROCKET_STATE_KEY. Record as user-confirmed configuration, not independently verified; connector cannot read secret values or settings. No secret value requested, received, recorded or exposed. Exact key format, runtime usability and separate LastPass recovery copy not yet confirmed. Keep the existing disabled production candidate `f7343636d1c1a4d558a5a4a61c677f50ca5929b9` on `test-v1.9.7-rocket-e3-config`; prior 28/28 scoped checks and B36 approval retained. Next: confirm recovery copy, check notification route, plan marker-only target and repository gates; separate explicit approval required before any operational activation or public app release. No production workflow, marker, data, app or build change authorized by secret creation. B15 5/10, actual Rocket inloop 0/3. E14 and release gates unchanged.
