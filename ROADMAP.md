@@ -1,5 +1,9 @@
 # Roadmap
 
+## v1.9.7 – E5 complete (14 December 2026)
+
+Build 37 6/6 accepted; Build 38 definitive Rocket Intelligence naming accepted. Both exact E14 ZIPs verified and offered, nine approved phase archives complete. E6 production preparation next; E7 separate explicit publication approval. Public v1.9.6 B11, B15 5/10, actual Rocket inloop 0/3.
+
 ## v1.9.7 – Definitive feature name (14 December 2026)
 
 Rocket Intelligence is the approved permanent feature name as well as the version title. Build 37 practical checks 6/6 accepted; Build 38 aligns visible terminology only. E5 name confirmation and outstanding E14 archives precede E6/E7. Historical records retain the former working title. B15 5/10; no public app release.

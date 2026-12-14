@@ -498,3 +498,12 @@ Direct codeload failed DNS. Following the recent B33/B34/B36 fallback precedent,
 - Exact approved preview commit: `ff73312ce6cd4abc6057e8e125eeabc5a8ed8b8c`.
 - Intended filename: IV-Calculator-v1.9.7-Build-37-Test.zip.
 - User practical acceptance: 6/6. Direct codeload DNS resolution failed; no ZIP bytes, integrity verification, SHA-256, storage or delivery yet. Bundle with B38 after its acceptance where feasible; remain open under E14.
+
+## v1.9.7 – E5 approved Builds 37 and 38 verified (14 December 2026)
+
+| Build | Approved exact commit | Git tree | E13 filename | Files / bytes | SHA-256 |
+|---|---|---|---|---|---|
+| B37 | `ff73312ce6cd4abc6057e8e125eeabc5a8ed8b8c` | `c6da61dfc01cdd0ca42ad35ccd2e6420f421d713` | IV-Calculator-v1.9.7-Build-37-Test.zip | 113 / 634114 | `07f593d8cc7e7a8d208801ea9e02ec91e605f2ad89058432176e144cc5ddb2de` |
+| B38 | `f3375e42b7d714cd8dc68872491987df2ee627bf` | `9c8be07d83a36130fd9ef9f7e9abe2dfef069b4d` | IV-Calculator-v1.9.7-Build-38-Test.zip | 113 / 634352 | `986be550dcbddfbf81963bc8f06b872bfbf0c8546a4687b899b0623d1705c2e6` |
+
+B37 practical 6/6; B38 accepted after name-only fit check. Direct codeload DNS failed; reused isolated read-only E4 fallback (deviation from original no-extra-workflow method, not general policy change). Archive branch test-v1.9.7-rocket-e5-archives commit f092feb656b61305f17659a61e1837b62bccfbe9, successful run 49412881296, job 152092657153, artifact 16816899198 (expires 21 Dec 2026 22:50:02 UTC). Outer ZIP 1185521 bytes SHA256 e9d9dd5f785e7977897ea778a8b5493231c2154a1d4af2b26538253fae12d95f, retrieved and verified locally; each inner ZIP CRC, exact commit comment, safe unique paths, file modes, full reconstructed Git tree, version and build metadata verified independently. Exact named copies at /mnt/data/IV-Calculator-v1.9.7-Build-37-Test.zip and /mnt/data/IV-Calculator-v1.9.7-Build-38-Test.zip linked for delivery in this conversation; durable local user retention unconfirmed. Supersedes B37 archive-pending entry. Nine approved v1.9.7 baseline test archives now verified and offered. No main/app/database change.
