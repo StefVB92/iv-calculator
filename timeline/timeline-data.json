@@ -2397,8 +2397,8 @@
       "category": "database",
       "title": "Rocket production database initialized",
       "version": "1.9.7",
-      "date": "2026-12-14T20:33:48Z",
-      "dateType": "documented-day",
+      "date": "2026-12-14T21:33:48Z",
+      "dateType": "documented-workflow-time",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49398331851",
       "description": "Revision 1 was initialized and verified independently of the public app; source automation was initially paused."
     },
@@ -2408,7 +2408,7 @@
       "title": "Rocket source control enabled and verified",
       "version": "1.9.7",
       "date": "2026-12-14T22:03:37Z",
-      "dateType": "documented-day",
+      "dateType": "documented-workflow-time",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49404109394",
       "description": "Daily source control enabled; first manual production source check succeeded without changing the line-up revision. Scheduled execution remains to be verified."
     },
@@ -2505,6 +2505,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/20d0ac11b8ec305d69ed2828b81d7a224474ea8e",
       "commit": "20d0ac11b8ec305d69ed2828b81d7a224474ea8e",
       "description": "Approved test baseline. Final database settings spacing; practical checks 6/6."
+    },
+    {
+      "id": "rocket-test-37",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 37",
+      "version": "1.9.7",
+      "build": 37,
+      "date": "2026-12-14T22:34:26Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/78352180a877de6e7ee6b03d808756e052329fe4",
+      "commit": "78352180a877de6e7ee6b03d808756e052329fe4",
+      "description": "Prepared Help, Quick Tour, release notes and Development Timeline content; practical acceptance pending."
     }
   ]
 }
