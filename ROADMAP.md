@@ -1,5 +1,9 @@
 # Roadmap
 
+## v1.9.7 – Definitive feature name (14 December 2026)
+
+Rocket Intelligence is the approved permanent feature name as well as the version title. Build 37 practical checks 6/6 accepted; Build 38 aligns visible terminology only. E5 name confirmation and outstanding E14 archives precede E6/E7. Historical records retain the former working title. B15 5/10; no public app release.
+
 ## Nieuwe backlog-ideeën – 14 december 2026
 
 I20 – Main Menu Icon Redesign: inhoudelijk herkenbare, consistente menu-iconen; bestaande Team Rocket R behouden. I21 – PvP Assistant Evolution Intelligence: evolutie-alternatieven en vergelijking van ideale en concrete IV per league, met onderscheid tussen IV-rang en gevechtsprestaties; Rank 1 Detection krijgt evolutiefiltering (huidige Pokémon, verdere evoluties of beide als voorlopige filteropties), met duidelijke doelsoort/vorm en league. Zie het ideeënbord in Revisie 2 voor de volledige voorlopige scope. Beide op verzoek van de gebruiker toegevoegd voor verdere bespreking; geen versie, prioriteit, definitief ontwerp of implementatie goedgekeurd. Buiten de lopende v1.9.7-scope; B15 ongewijzigd.
