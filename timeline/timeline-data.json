@@ -5,10 +5,10 @@
   "timeZone": "Europe/Brussels",
   "sourceBase": "28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
   "coverage": {
-    "mainCommitsExamined": 95,
-    "successfulPagesRunsExamined": 74,
+    "mainCommitsExamined": 96,
+    "successfulPagesRunsExamined": 75,
     "earliestCommit": "2026-11-24T19:34:08Z",
-    "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log. Release messages are archived verbatim from matching public sources; pre-1.4.6 versions contain retrospective notes from the first What's New implementation. Selected v1.9.7 development milestones are verified against the exact Git commits and project records; the actual public release event will be recorded after deployment."
+    "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log. Release messages are archived verbatim from matching public sources; pre-1.4.6 versions contain retrospective notes from the first What's New implementation. Selected v1.9.7 development milestones are verified against the exact Git commits and project records; the actual public release is recorded from the successful Pages deployment."
   },
   "events": [
     {
@@ -2564,6 +2564,24 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49415355131",
       "commit": "740ec662675390bde1c24c84a6d6ec8afb73f473",
       "description": "Prepared the clean production candidate from approved Build 38 while preserving the active Rocket database automation. Native service-worker migration, production Rocket data retrieval and offline reopening passed. Public release remains subject to archive verification and explicit approval."
+    },
+    {
+      "id": "release-1.9.7",
+      "category": "release",
+      "title": "Rocket Intelligence",
+      "version": "1.9.7",
+      "build": 39,
+      "date": "2026-12-14T23:13:18Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49416938162",
+      "description": "Introduced the Rocket Intelligence, featuring Team GO Rocket Grunts, Leaders and Giovanni, catchphrases, possible battle line-ups, Battle Coverage and Shadow encounter CP ranges. Added an independently maintained Rocket database with automatic updates, manual refresh and offline support. Restructured the update system to allow separate automatic update preferences for the app and each individual database. Improved type label consistency across the app and updated Help and the Quick Tour. The public Pages workflow completed successfully.",
+      "commit": "d03aca27d7e28130ccf100938f44894cbd001781",
+      "whatsNew": {
+        "title": "Prepare for trouble!",
+        "intro": "And make it double! Team GO Rocket has arrived in IV Calculator! Explore possible line-ups, discover their weaknesses with Battle Coverage and check your Shadow encounters.\n\nWith independent app and database updates, you're always in control of how you stay up to date.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/d03aca27d7e28130ccf100938f44894cbd001781/index.html"
+      }
     }
   ]
 }
