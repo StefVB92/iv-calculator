@@ -1,5 +1,9 @@
 # Roadmap
 
+## v1.9.7 – E7 prepublication gate (15 December 2026 CET)
+
+Final overview delivered, B39 exact ZIP independently verified and offered; see ARCHIVE-REGISTER.md and PROJECT_STATUS.md. Await separate explicit publication approval; then fast-forward main, verify Pages deployment and targeted production-device practical tests, update B15 once and timeline after successful release. Public v1.9.6 B11, B15 5/10, Rocket actual inloop 0/3. No app modifications.
+
 ## v1.9.7 – E6 complete (15 December 2026 CET)
 
 Build 39 clean final production candidate d03aca27d7e28130ccf100938f44894cbd001781 on candidate-v1.9.7-production-final, direct parent unchanged main. D07/D08, production Rocket endpoint, B20 207 events, source/regression and native Chromium SW migration/offline checks passed. E7 next: final overview, exact candidate E14 ZIP verification/delivery, explicit public approval, deployment and device practical tests. Public v1.9.6 B11, B15 5/10, Rocket actual inloop 0/3. No public release yet. See PROJECT_STATUS.md.
