@@ -1,0 +1,80 @@
+name: Verify approved E4 archives
+on:
+  push:
+    branches:
+      - test-v1.9.7-rocket-e4-archives
+    paths:
+      - '.github/workflows/verify-e4-archives.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0f8222d8e623bbad42aab509c245416ddb87607e
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Create and verify all three exact Git archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/verified"
+          python3 - <<'PY'
+          import hashlib, os, subprocess, zipfile, stat
+          from pathlib import Path, PurePosixPath
+          root=Path(os.environ['RUNNER_TEMP'])/'verified'
+          builds=[
+              (4,'f35d810c8ebb6cc5d4b8c807d23b6c5f4e74b31d','8b72096d8038ddb187707022241461926512d3ef'),
+              (12,'4c531865a5f5fd056a8f22014d3855858f515bda','81164fa04229c506a7f5ab1ec6584649a951748b'),
+              (25,'0f8222d8e623bbad42aab509c245416ddb87607e','0ef2af066fb28be4332da3a0fedb8a341f52a642'),
+          ]
+          reports=[]
+          for build,commit,tree in builds:
+              assert subprocess.check_output(['git','rev-parse',commit+'^{tree}']).decode().strip()==tree
+              prefix='iv-calculator-'+commit+'/'
+              p=root/f'IV-Calculator-v1.9.7-Build-{build}-Test.zip'
+              with p.open('wb') as out:
+                  subprocess.run(['git','archive','--format=zip','--prefix='+prefix,commit],stdout=out,check=True)
+              expected={}
+              for line in filter(None,subprocess.check_output(['git','ls-tree','-rz',commit]).split(b'\0')):
+                  meta,name=line.split(b'\t',1)
+                  mode,kind,oid=meta.decode().split()
+                  assert kind=='blob' and mode=='100644'
+                  expected[name.decode()]=(mode,oid)
+              assert len(expected)==47
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None and z.comment.decode()==commit
+                  seen=set()
+                  paths=set()
+                  for i in z.infolist():
+                      assert i.filename.startswith(prefix) and i.filename not in paths
+                      paths.add(i.filename)
+                      rel=i.filename[len(prefix):]
+                      assert '..' not in PurePosixPath(rel).parts
+                      if i.is_dir(): continue
+                      assert rel and rel not in seen
+                      seen.add(rel)
+                      mode,oid=expected[rel]
+                      data=z.read(i)
+                      assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==oid
+                      assert stat.S_IFMT(i.external_attr>>16)==stat.S_IFREG
+                      assert not ((i.external_attr>>16)&0o111)
+                  assert seen==set(expected)
+                  for name in ('index.html','sw.js'):
+                      data=z.read(prefix+name)
+                      assert b"const VERSION='1.9.7';" in data
+                      assert f'const BUILD={build};'.encode() in data
+              report=f'build={build} file={p.name} commit={commit} tree={tree} files={len(expected)} bytes={p.stat().st_size} sha256={hashlib.sha256(p.read_bytes()).hexdigest()} CRC, all Git blobs, modes and build markers verified'
+              print(report)
+              reports.append(report)
+          (root/'verification.txt').write_text('\n'.join(reports)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IV-Calculator-v1.9.7-E4-verified-archives
+          path: ${{ runner.temp }}/verified/
+          retention-days: 7
+          if-no-files-found: error
