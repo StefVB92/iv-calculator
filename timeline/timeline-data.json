@@ -2517,6 +2517,29 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/78352180a877de6e7ee6b03d808756e052329fe4",
       "commit": "78352180a877de6e7ee6b03d808756e052329fe4",
       "description": "Prepared Help, Quick Tour, release notes and Development Timeline content; practical checks 6/6 passed and approved."
+    },
+    {
+      "id": "rocket-final-name",
+      "category": "decision",
+      "title": "Rocket Intelligence becomes the feature name",
+      "version": "1.9.7",
+      "date": "2026-12-14T22:47:24Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "commit": "4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "description": "The user approved Rocket Intelligence as both the update title and the permanent feature name, replacing the former working title throughout the app."
+    },
+    {
+      "id": "rocket-test-38",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 38",
+      "version": "1.9.7",
+      "build": 38,
+      "date": "2026-12-14T22:47:24Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "commit": "4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "description": "Aligned all feature names across the menu, module, Help, Quick Tour and Update Log. No functional changes; practical confirmation pending."
     }
   ]
 }
