@@ -1,5 +1,9 @@
 # Roadmap
 
+## v1.9.7 – E6 complete (15 December 2026 CET)
+
+Build 39 clean final production candidate d03aca27d7e28130ccf100938f44894cbd001781 on candidate-v1.9.7-production-final, direct parent unchanged main. D07/D08, production Rocket endpoint, B20 207 events, source/regression and native Chromium SW migration/offline checks passed. E7 next: final overview, exact candidate E14 ZIP verification/delivery, explicit public approval, deployment and device practical tests. Public v1.9.6 B11, B15 5/10, Rocket actual inloop 0/3. No public release yet. See PROJECT_STATUS.md.
+
 ## v1.9.7 – E5 complete (14 December 2026)
 
 Build 37 6/6 accepted; Build 38 definitive Rocket Intelligence naming accepted. Both exact E14 ZIPs verified and offered, nine approved phase archives complete. E6 production preparation next; E7 separate explicit publication approval. Public v1.9.6 B11, B15 5/10, actual Rocket inloop 0/3.
