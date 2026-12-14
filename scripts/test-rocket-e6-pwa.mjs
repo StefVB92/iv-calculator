@@ -86,8 +86,10 @@ try{
  // Network outage including local origin; actual SW must serve installed app and Rocket local cache.
  offline=true;
  await cdp('Network.enable');await cdp('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
- await cdp('Page.reload');await until("document.getElementById('buildInfo')?.textContent.includes('v1.9.7 · Build 39') && !document.getElementById('pvpSearch').disabled");
+ await evalJS('window.__e6BeforeOfflineReload=true');
+ await cdp('Page.reload');await until("!window.__e6BeforeOfflineReload && document.readyState==='complete' && document.getElementById('buildInfo')?.textContent.includes('v1.9.7 · Build 39') && !document.getElementById('pvpSearch').disabled && typeof document.getElementById('rocketOpen').onclick==='function' && typeof document.getElementById('rocketDialogRefresh').onclick==='function'");
  eq(await version(),'v1.9.7 · Build 39');eq((await state()).history,before.history);
+ eq(await evalJS("!!localStorage.getItem('iv-calculator-rocket-db-cache')"),true);
  await evalJS("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
  await evalJS('(async()=>{await document.getElementById("rocketOpen").onclick();return true})()');await until(e('rocketDialog')+'.open');
  eq(await evalJS(e('rocketDbVersion')+'.textContent.endsWith("1")'),true);
