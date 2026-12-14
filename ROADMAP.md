@@ -2,7 +2,7 @@
 
 ## Nieuwe backlog-ideeën – 14 december 2026
 
-I20 – Main Menu Icon Redesign: inhoudelijk herkenbare, consistente menu-iconen; bestaande Team Rocket R behouden. I21 – PvP Assistant Evolution Intelligence: evolutie-alternatieven en vergelijking van ideale en concrete IV per league, met onderscheid tussen IV-rang en gevechtsprestaties. Zie het ideeënbord in Revisie 2 voor de volledige voorlopige scope. Beide op verzoek van de gebruiker toegevoegd voor verdere bespreking; geen versie, prioriteit, definitief ontwerp of implementatie goedgekeurd. Buiten de lopende v1.9.7-scope; B15 ongewijzigd.
+I20 – Main Menu Icon Redesign: inhoudelijk herkenbare, consistente menu-iconen; bestaande Team Rocket R behouden. I21 – PvP Assistant Evolution Intelligence: evolutie-alternatieven en vergelijking van ideale en concrete IV per league, met onderscheid tussen IV-rang en gevechtsprestaties; Rank 1 Detection krijgt evolutiefiltering (huidige Pokémon, verdere evoluties of beide als voorlopige filteropties), met duidelijke doelsoort/vorm en league. Zie het ideeënbord in Revisie 2 voor de volledige voorlopige scope. Beide op verzoek van de gebruiker toegevoegd voor verdere bespreking; geen versie, prioriteit, definitief ontwerp of implementatie goedgekeurd. Buiten de lopende v1.9.7-scope; B15 ongewijzigd.
 
 ## v1.9.7 – Rocket Intelligence (I03) – scope approved, phase A next (10 December 2026)
 
