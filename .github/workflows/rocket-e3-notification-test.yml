@@ -19,9 +19,16 @@ jobs:
         run: |
           node <<'NODE'
           const crypto = require('node:crypto');
+          const s = process.env.ROCKET_STATE_KEY || '';
+          if (!s) {
+            console.error('DIAGNOSTIC: secret missing or unavailable');
+            process.exit(1);
+          }
+          if (!/^[0-9a-f]{64}$/.test(s) || s.length !== 64) {
+            console.error('DIAGNOSTIC: secret present, incorrect format');
+            process.exit(1);
+          }
           try {
-            const s = process.env.ROCKET_STATE_KEY || '';
-            if (!/^[0-9a-f]{64}$/.test(s)) throw Error();
             const key = Buffer.from(s, 'hex');
             const iv = crypto.randomBytes(12);
             const plain = Buffer.from('Synthetic Rocket E3 test only');
@@ -31,14 +38,9 @@ jobs:
             decipher.setAuthTag(cipher.getAuthTag());
             const decoded = Buffer.concat([decipher.update(enc), decipher.final()]);
             if (!decoded.equals(plain)) throw Error();
-            console.log('PASS: key format and in-memory encryption/decryption.');
+            console.log('DIAGNOSTIC: key format and encryption PASS');
           } catch {
-            console.error('FAIL: key format or encryption check. No secret output.');
+            console.error('DIAGNOSTIC: encryption check failed');
             process.exitCode = 1;
           }
           NODE
-      - name: Intentional failure for notification delivery test
-        shell: bash
-        run: |
-          echo 'EXPECTED TEST FAILURE: notification delivery check only. No production changes.'
-          exit 1
