@@ -22,3 +22,5 @@ jobs:
           node --check scripts/rocket/system-transaction.mjs
           node --check scripts/rocket/production-cycle.mjs
           node scripts/test-rocket-retrospective.mjs
+
+# Verify accurate committed-publication reporting.

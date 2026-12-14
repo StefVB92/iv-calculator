@@ -38,12 +38,12 @@ const run=(kind,d,choice,opt={},extra={})=>runOnce({store,iv,key,request:{kind,.
 const manifest=()=>JSON.parse(files['manifest.json']);
 for(let i=1;i<=4;i++){
  const r=await run(i%2?'manual':'daily',i+1,i);
- eq(r.revision,i+1);eq(r.pendingRevision,null);eq(r.retrospectiveReviewedChanges,0);eq(r.reviewedChanges,0);eq(r.newNotices,[{id:'published:'+(i+1),kind:'published'}]);eq(manifest().version,i+1);eq(manifest().reviewedChanges,0);yes(verifyPackage(manifest(),files[manifest().file],iv));
+ eq(r.status,'published');eq(r.revision,i+1);eq(r.pendingRevision,null);eq(r.retrospectiveReviewedChanges,0);eq(r.reviewedChanges,0);eq(r.newNotices,[{id:'published:'+(i+1),kind:'published'}]);eq(manifest().version,i+1);eq(manifest().reviewedChanges,0);yes(verifyPackage(manifest(),files[manifest().file],iv));
  eq(r.retrospectivePending,Array.from({length:Math.min(i,3)},(_,j)=>'published:'+(j+2)));
 }
 const same=manifest().sha256;
 const repeat=await run('manual',6,4);eq(repeat.newNotices,[]);eq(repeat.revision,5);eq(manifest().sha256,same);
-const shiny=await run('manual',7,4,{shiny:true});eq(shiny.revision,6);eq(shiny.newNotices,[{id:'published:6',kind:'published'}]);eq(shiny.retrospectivePending,['published:2','published:3','published:4']);
+const shiny=await run('manual',7,4,{shiny:true});eq(shiny.status,'published');eq(shiny.revision,6);eq(shiny.newNotices,[{id:'published:6',kind:'published'}]);eq(shiny.retrospectivePending,['published:2','published:3','published:4']);
 const beforeAck=files['manifest.json'];let ack=await run('ack',7,4,{}, {id:'published:5'});eq(ack.retrospectiveReviewedChanges,0);
 ack=await run('ack',7,4,{}, {id:'published:2'});eq(ack.retrospectiveReviewedChanges,1);eq(ack.retrospectivePending,['published:3','published:4']);eq(files['manifest.json'],beforeAck);
 ack=await run('ack',7,4,{}, {id:'published:2'});eq(ack.retrospectiveReviewedChanges,1);eq(ack.newNotices,[]);

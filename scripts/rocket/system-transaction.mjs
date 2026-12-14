@@ -66,6 +66,7 @@ export async function planTransaction({record,previous,iv,head,key,request,effec
   next.state=r.state;status=r.status;publish=['refresh-metadata','approved-candidate'].includes(r.publication);
   if(r.publication==='await-review')notice(next,'review:'+r.state.pending.sourceHash,'review');
   if(r.publication==='approved-candidate'&&r.state.current.revision>old.current.revision){
+   status='published';
    const id='published:'+r.state.current.revision;
    if(!next.notices.some(n=>n.id===id))next.notices.push({id,kind:'published',lineupChange:lineupChanged(old.lastReviewedSource,r.state.current.data)});
   }
