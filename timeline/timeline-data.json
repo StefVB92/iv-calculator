@@ -8,7 +8,7 @@
     "mainCommitsExamined": 95,
     "successfulPagesRunsExamined": 74,
     "earliestCommit": "2026-11-24T19:34:08Z",
-    "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log. Release messages are archived verbatim from matching public sources; pre-1.4.6 versions contain retrospective notes from the first What's New implementation."
+    "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log. Release messages are archived verbatim from matching public sources; pre-1.4.6 versions contain retrospective notes from the first What's New implementation. Selected v1.9.7 development milestones are verified against the exact Git commits and project records; the actual public release event will be recorded after deployment."
   },
   "events": [
     {
@@ -2315,6 +2315,255 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/48397777208",
       "commit": "3a345cc7507f0601e251df895e7a50055015860c",
       "description": "Corrected inconsistent build metadata that prevented the previous hotfix from installing. Added release artifact checks. No new What's New announcement."
+    },
+    {
+      "id": "decision-1.9.7",
+      "category": "decision",
+      "title": "Rocket Intelligence approved",
+      "version": "1.9.7",
+      "date": "2026-12-10",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/ab9e2b1bae3f3c5b9c19544938fe66429a55836b/PROJECT_STATUS.md",
+      "description": "Scope approved: a Rocket Intelligence, separate Rocket database and independent update preferences."
+    },
+    {
+      "id": "n31-harness",
+      "category": "fix",
+      "title": "Service Announcement test harness corrected",
+      "version": "1.9.7",
+      "date": "2026-12-10T21:28:52Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/174d0ab3252cb590d7f78f1b80ef8c9dd95b46cc",
+      "commit": "174d0ab3252cb590d7f78f1b80ef8c9dd95b46cc",
+      "description": "Corrected the isolated announcement test harness; no app defect was established."
+    },
+    {
+      "id": "rocket-db-foundation",
+      "category": "database",
+      "title": "Rocket database and automation foundation",
+      "version": "1.9.7",
+      "date": "2026-12-10T22:46:29Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/65af8cf59e9dd7a27ab8ce4211602a5eafb34a25",
+      "commit": "65af8cf59e9dd7a27ab8ce4211602a5eafb34a25",
+      "description": "Established source freshness checks and isolated database automation."
+    },
+    {
+      "id": "rocket-independent-updates",
+      "category": "feature",
+      "title": "Independent app and database update settings",
+      "version": "1.9.7",
+      "date": "2026-12-11T21:15:01Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/54c0d35a312ea1a204a598b9778d1c1ad5b098e5",
+      "commit": "54c0d35a312ea1a204a598b9778d1c1ad5b098e5",
+      "description": "Separated app and individual IV, XP and Rocket update preferences, with independent manual checks."
+    },
+    {
+      "id": "rocket-assistant-core",
+      "category": "feature",
+      "title": "Rocket Intelligence",
+      "version": "1.9.7",
+      "date": "2026-12-12T16:03:26Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/39fb8ad9a7439061517db51ca7e46498b2f1ab90",
+      "commit": "39fb8ad9a7439061517db51ca7e46498b2f1ab90",
+      "description": "Introduced Grunts, Leaders and Giovanni navigation, possible line-ups, filters and Pokémon details."
+    },
+    {
+      "id": "rocket-coverage-encounters",
+      "category": "feature",
+      "title": "Battle Coverage and Shadow Encounters",
+      "version": "1.9.7",
+      "date": "2026-12-12T23:23:15Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/942964f667ddea4b1108594380e005a9f7c6e7ef",
+      "commit": "942964f667ddea4b1108594380e005a9f7c6e7ef",
+      "description": "Introduced compact and expanded type coverage and Shadow encounter CP ranges."
+    },
+    {
+      "id": "rocket-type-labels",
+      "category": "feature",
+      "title": "Consistent type labels",
+      "version": "1.9.7",
+      "date": "2026-12-12T23:35:52Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/391bf18666de90c76869777afa3e9c88d82349ab",
+      "commit": "391bf18666de90c76869777afa3e9c88d82349ab",
+      "description": "Unified Pokémon type labels across the app."
+    },
+    {
+      "id": "rocket-production-rev1",
+      "category": "database",
+      "title": "Rocket production database initialized",
+      "version": "1.9.7",
+      "date": "2026-12-14T21:33:48Z",
+      "dateType": "documented-workflow-time",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49398331851",
+      "description": "Revision 1 was initialized and verified independently of the public app; source automation was initially paused."
+    },
+    {
+      "id": "rocket-source-control",
+      "category": "database",
+      "title": "Rocket source control enabled and verified",
+      "version": "1.9.7",
+      "date": "2026-12-14T22:03:37Z",
+      "dateType": "documented-workflow-time",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49404109394",
+      "description": "Daily source control enabled; first manual production source check succeeded without changing the line-up revision. Scheduled execution remains to be verified."
+    },
+    {
+      "id": "rocket-archive-reconciliation",
+      "category": "decision",
+      "title": "Approved Rocket phase archives verified",
+      "version": "1.9.7",
+      "date": "2026-12-14",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/ab9e2b1bae3f3c5b9c19544938fe66429a55836b/PROJECT_STATUS.md",
+      "description": "All seven approved phase baseline test archives were verified and offered; the public app remained unchanged."
+    },
+    {
+      "id": "rocket-test-4",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 4",
+      "version": "1.9.7",
+      "build": 4,
+      "date": "2026-12-12T15:50:53Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/f35d810c8ebb6cc5d4b8c807d23b6c5f4e74b31d",
+      "commit": "f35d810c8ebb6cc5d4b8c807d23b6c5f4e74b31d",
+      "description": "Approved test baseline. Independent update settings and unified refresh controls."
+    },
+    {
+      "id": "rocket-test-12",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 12",
+      "version": "1.9.7",
+      "build": 12,
+      "date": "2026-12-12T23:13:06Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/4c531865a5f5fd056a8f22014d3855858f515bda",
+      "commit": "4c531865a5f5fd056a8f22014d3855858f515bda",
+      "description": "Approved test baseline. Rocket Intelligence core and balanced navigation tabs."
+    },
+    {
+      "id": "rocket-test-25",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 25",
+      "version": "1.9.7",
+      "build": 25,
+      "date": "2026-12-13T14:44:38Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/0f8222d8e623bbad42aab509c245416ddb87607e",
+      "commit": "0f8222d8e623bbad42aab509c245416ddb87607e",
+      "description": "Approved test baseline. Battle Coverage, encounters and session-specific coverage presentation."
+    },
+    {
+      "id": "rocket-test-31",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 31",
+      "version": "1.9.7",
+      "build": 31,
+      "date": "2026-12-13T16:58:19Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65",
+      "commit": "80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65",
+      "description": "Approved test baseline. Real line-up preview and source attribution."
+    },
+    {
+      "id": "rocket-test-33",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 33",
+      "version": "1.9.7",
+      "build": 33,
+      "date": "2026-12-13T18:51:59Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c7136491ef0cc22cc3d9e071d91266205808a75c",
+      "commit": "c7136491ef0cc22cc3d9e071d91266205808a75c",
+      "description": "Approved test baseline. Immediate manual Rocket database refresh."
+    },
+    {
+      "id": "rocket-test-34",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 34",
+      "version": "1.9.7",
+      "build": 34,
+      "date": "2026-12-13T21:09:48Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/e235c1ed2318d1fb3cbd64aaeaea0c9061495475",
+      "commit": "e235c1ed2318d1fb3cbd64aaeaea0c9061495475",
+      "description": "Approved test baseline. Independent moving test endpoint; practical checks 5/5."
+    },
+    {
+      "id": "rocket-test-36",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 36",
+      "version": "1.9.7",
+      "build": 36,
+      "date": "2026-12-13T22:22:47Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/20d0ac11b8ec305d69ed2828b81d7a224474ea8e",
+      "commit": "20d0ac11b8ec305d69ed2828b81d7a224474ea8e",
+      "description": "Approved test baseline. Final database settings spacing; practical checks 6/6."
+    },
+    {
+      "id": "rocket-test-37",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 37",
+      "version": "1.9.7",
+      "build": 37,
+      "date": "2026-12-14T22:34:26Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/78352180a877de6e7ee6b03d808756e052329fe4",
+      "commit": "78352180a877de6e7ee6b03d808756e052329fe4",
+      "description": "Prepared Help, Quick Tour, release notes and Development Timeline content; practical checks 6/6 passed and approved."
+    },
+    {
+      "id": "rocket-final-name",
+      "category": "decision",
+      "title": "Rocket Intelligence becomes the feature name",
+      "version": "1.9.7",
+      "date": "2026-12-14T22:47:24Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "commit": "4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "description": "The user approved Rocket Intelligence as both the update title and the permanent feature name, replacing the former working title throughout the app."
+    },
+    {
+      "id": "rocket-test-38",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 38",
+      "version": "1.9.7",
+      "build": 38,
+      "date": "2026-12-14T22:47:24Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "commit": "4a2adaf5fe762b4946f9747c3876d9a83d3ca0ba",
+      "description": "Aligned all feature names across the menu, module, Help, Quick Tour and Update Log. No functional changes; practical confirmation pending."
+    },
+    {
+      "id": "rocket-test-38-accepted",
+      "category": "decision",
+      "title": "Rocket Intelligence – Build 38 accepted",
+      "version": "1.9.7",
+      "build": 38,
+      "date": "2026-12-14",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/3365f5434d4991be0a744f1c5c6ecfb3b0e74736/PROJECT_STATUS.md",
+      "commit": "f3375e42b7d714cd8dc68872491987df2ee627bf",
+      "description": "The final naming and fit check was accepted. Earlier Build 37 practical checks passed 6/6; Build 38 changed terminology only. All nine approved test archives were verified."
+    },
+    {
+      "id": "candidate-1.9.7-39",
+      "category": "test-build",
+      "title": "Rocket Intelligence – Build 39 production candidate",
+      "version": "1.9.7",
+      "build": 39,
+      "date": "2026-12-14T23:04:09Z",
+      "dateType": "documented-workflow-time",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49415355131",
+      "commit": "740ec662675390bde1c24c84a6d6ec8afb73f473",
+      "description": "Prepared the clean production candidate from approved Build 38 while preserving the active Rocket database automation. Native service-worker migration, production Rocket data retrieval and offline reopening passed. Public release remains subject to archive verification and explicit approval."
     }
   ]
 }

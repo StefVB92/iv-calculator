@@ -15,8 +15,8 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const net=slice("// N24: compare and commit","// Shared database entry point");
  const restore=slice("function dbRestore()","dbRestore();");
  const runtime=new Function("DB_BASE",core+`
- let dbCurrent=DB_BASE,dbBusy=false,dbLastCheck=0,dbPreferenceGeneration=0,combinedDbBusy=false,dbMigrationReady=true;
- const DB_URL='test',DB_CACHE_KEY='cache',settings={autoUpdates:true},navigator={onLine:true,locks:{request:async(key,fn)=>fn()}};
+ let dbCurrent=DB_BASE,dbBusy=false,dbIdle=Promise.resolve(),dbLastCheck=0,dbPreferenceGeneration=0,combinedDbBusy=false,dbMigrationReady=true;
+ const DB_URL='test',DB_CACHE_KEY='cache',settings={autoIvUpdates:true},navigator={onLine:true,locks:{request:async(key,fn)=>fn()}};
  let status='',temporary=false,raw=JSON.stringify(DB_BASE),stored=0,activated=0,assistant=false,failWrite=false,response=null,fetchCount=0,afterFetch=null;
  const node={disabled:false};const $=()=>node;
  const setDatabaseStatus=(id,msg,temp=false)=>{status=msg;temporary=temp};
@@ -27,7 +27,7 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const AbortController=class{signal={};abort(){}};
  const setTimeout=()=>1,clearTimeout=()=>{};
  `+net+restore+`
- return {chooseDatabase,sameDatabaseContent,validateDatabase,raidBuildGroups,dbRestore,dbCheck,configure(o){if('raw'in o)raw=o.raw;if('response'in o)response=o.response;if('online'in o)navigator.onLine=o.online;if('assistant'in o)assistant=o.assistant;if('failWrite'in o)failWrite=o.failWrite;if('auto'in o)settings.autoUpdates=o.auto;if('afterFetch'in o)afterFetch=o.afterFetch;},state:()=>({version:dbCurrent.version,status,temporary,raw,stored,activated,fetchCount,disabled:node.disabled,busy:dbBusy})};
+ return {chooseDatabase,sameDatabaseContent,validateDatabase,raidBuildGroups,dbRestore,dbCheck,configure(o){if('raw'in o)raw=o.raw;if('response'in o)response=o.response;if('online'in o)navigator.onLine=o.online;if('assistant'in o)assistant=o.assistant;if('failWrite'in o)failWrite=o.failWrite;if('auto'in o)settings.autoIvUpdates=o.auto;if('afterFetch'in o)afterFetch=o.afterFetch;},state:()=>({version:dbCurrent.version,status,temporary,raw,stored,activated,fetchCount,disabled:node.disabled,busy:dbBusy})};
  `)(base);
  const rt=runtime;
  check(rt.chooseDatabase(base,clone(base),base)===base,"identical","revision");
@@ -62,8 +62,8 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  await scenario({response:{}},s=>s.status.includes("Unsupported database format")&&!s.temporary&&s.raw===saved);
  await scenario({response:null},s=>s.status.includes("Database download failed")&&!s.temporary&&s.raw===saved);
  await scenario({online:false},s=>s.status.includes("offline")&&!s.temporary&&s.raw===saved);
- await scenario({online:true,assistant:true},s=>s.status.includes("close the assistant")&&s.raw===saved);
- await scenario({assistant:false,response:{...newer,version:newer.version+1},afterFetch:()=>rt.configure({assistant:true})},s=>s.status.includes("update available")&&s.raw===saved);
+ await scenario({online:true,assistant:true,response:newer},s=>s.status.includes("up to date")&&s.raw===saved);
+ await scenario({assistant:false,response:{...newer,version:newer.version+1},afterFetch:()=>rt.configure({assistant:true})},s=>s.status.includes("Available after closing")&&JSON.parse(s.raw).version===newer.version+1&&s.version===newer.version);
  rt.configure({afterFetch:null,assistant:false,auto:false});const before=rt.state().fetchCount;await rt.dbCheck();check(rt.state().fetchCount===before,"automatic off","network");
  const line=(source,part)=>source.split("\n").find(l=>l.includes(part));
  check(line(html,"pages.pvp=").includes("Little Cup, Great League and Ultra League")&&line(html,"pages.pvp=").includes("Master League is available in PvP IV Search but is not included in automatic detection."),"Help text","help");
