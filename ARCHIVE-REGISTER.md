@@ -523,3 +523,8 @@ Exact final B39 candidate d03aca27d7e28130ccf100938f44894cbd001781, tree 17d2145
 ## v1.9.7 Build 39 – public promotion (15 December 2026 CET)
 
 Exact verified prepublication ZIP IV-Calculator-v1.9.7-Build-39.zip (530407 bytes, SHA-256 31244405d8ed76b268a8c56a9344f515ce6b14f3fb72efe493c6ca8305770431) is the immutable public release archive; exact commit d03aca27d7e28130ccf100938f44894cbd001781 promoted with explicit user approval, Pages run 49416938162 succeeded at 00:13:18 CET. No duplicate download or archive needed for independent timeline-only update. Earlier delivery remains documented; durable local storage unconfirmed.
+
+
+## v1.9.7 Build 39 – definitive production acceptance and closure (15 December 2026 CET)
+
+User confirmed production practical tests 6/6 and definitive approval. Prior verified and delivered immutable B39 ZIP remains the public release archive; nine test archives already verified and offered. Local durable retention unconfirmed; no further archive retrieval, verification or delivery required for this closure. No separate timeline-only archive required. See PROJECT_STATUS.md.
