@@ -1,7 +1,7 @@
 // Transaction planner. One Git commit must contain both sealed state and public files.
 import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
 import {canonical} from './core.mjs';
-import {initialState,validateState,approve,recover} from './engine.mjs';
+import {initialState,validateState,approve,recover,lineupChanged} from './engine.mjs';
 import {controlCycle,dailyDue} from './control-cycle.mjs';
 import {validateReference,updateReference} from './publisher-reference.mjs';
 import {verifyPackage,planPublication,TARGET} from './publication.mjs';
@@ -26,7 +26,7 @@ export function openState(text,key,iv){
  const record=JSON.parse(Buffer.concat([d.update(Buffer.from(e.data,'base64')),d.final()]).toString('utf8'));
  if(record.reference!==undefined)iv=validateReference(record.reference);
  validateState(record.state,iv);
- if(record.schema!==1||!Array.isArray(record.notices)||record.notices.some(n=>typeof n.id!=='string'||!['review','source-failure','source-recovered'].includes(n.kind)))fail('Invalid control record');
+ if(record.schema!==1||!Array.isArray(record.notices)||record.notices.some(n=>typeof n.id!=='string'||!['review','source-failure','source-recovered','published'].includes(n.kind)||(n.kind==='published'&&(!/^published:[1-9]\d*$/.test(n.id)||typeof n.lineupChange!=='boolean'||(n.acknowledged!==undefined&&typeof n.acknowledged!=='boolean')))))fail('Invalid control record');
  return record;
 }
 export function initialRecord(){return {schema:1,state:initialState(),notices:[]}}
@@ -65,6 +65,10 @@ export async function planTransaction({record,previous,iv,head,key,request,effec
   }
   next.state=r.state;status=r.status;publish=['refresh-metadata','approved-candidate'].includes(r.publication);
   if(r.publication==='await-review')notice(next,'review:'+r.state.pending.sourceHash,'review');
+  if(r.publication==='approved-candidate'&&r.state.current.revision>old.current.revision){
+   const id='published:'+r.state.current.revision;
+   if(!next.notices.some(n=>n.id===id))next.notices.push({id,kind:'published',lineupChange:lineupChanged(old.lastReviewedSource,r.state.current.data)});
+  }
   if(r.status==='rejected'&&r.state.consecutiveFailures>=3)notice(next,'failure:'+String(old.lastApiCheck??'initial'),'source-failure');
   if(old.consecutiveFailures>=3&&r.state.consecutiveFailures===0)notice(next,'recovered:'+String(old.lastApiCheck??'initial'),'source-recovered');
   // A recovered revision cannot claim fresh evidence until explicitly re-approved.

@@ -33,10 +33,10 @@ export async function controlCycle(state,iv,{trigger='daily',automationApproved=
  let publication='none';
  if(result.status==='unchanged'&&next.current)publication='refresh-metadata';
  if(['baseline-review','change-review','candidate'].includes(result.status))publication='await-review';
- // First 3 real lineup changes must still be reviewed; baseline/recovery do not count.
- // The automation flag is explicit, never inferred from reaching 3.
- if(result.status==='candidate'&&next.control.reviewedChanges===3&&automationApproved===true){
-  next=approve(next,iv,{revision:next.pending.revision,sourceHash:next.pending.sourceHash,now});
+ // Every validated change after the approved baseline is automatically authorized.
+ // Human review happens after publication; the legacy manifest count stays unchanged.
+ if(['change-review','candidate'].includes(result.status)&&next.current&&automationApproved===true){
+  next=approve(next,iv,{revision:next.pending.revision,sourceHash:next.pending.sourceHash,now,countHumanReview:false});
   publication='approved-candidate';
  }
  validateState(next,iv);

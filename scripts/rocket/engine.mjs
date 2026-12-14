@@ -7,6 +7,7 @@ const fail=msg=>{throw Error(msg)};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const iso=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(x)&&Number.isFinite(Date.parse(x));
 const signature=d=>JSON.stringify(JSON.parse(canonical(d)).members.map(m=>[m.id,m.slots.map(s=>[s.slot,s.options.map(p=>p.id)])]));
+export function lineupChanged(before,after){return !!before&&signature(before)!==signature(after)}
 export function manifestEntry(raw){
  const x=raw?.files?.[FILE];
  if(!object(x)||!Number.isSafeInteger(x.size)||x.size<1||x.size>2_000_000||typeof x.sha256!=='string'||!/^[0-9a-f]{64}$/.test(x.sha256)||!iso(x.updated_at))fail('Invalid manifest entry');
@@ -60,11 +61,11 @@ export async function check(s,iv,{read,digest,verify,now,force=false}){
   return {state:{...s,lastAttemptAt:now,lastError:'source-or-validation-failure',consecutiveFailures:Math.min(Number.MAX_SAFE_INTEGER,s.consecutiveFailures+1)},status:'rejected'};
  }
 }
-export function approve(s,iv,{revision,sourceHash,now}){
+export function approve(s,iv,{revision,sourceHash,now,countHumanReview=true}){
  validateState(s,iv);if(!s.control.enabled||s.lastError||!s.pending||!iso(now)||revision!==s.pending.revision||sourceHash!==s.pending.sourceHash)fail('Approval mismatch or paused');
  if(!s.lastApiCheck||Date.parse(now)-Date.parse(s.lastApiCheck)>86400000||Date.parse(now)<Date.parse(s.lastApiCheck))fail('Approval requires recent source check');
  if(!usableEvidence(s.sourceVerification,s.pending.sourceChangedAt,now))fail('Source verification expired');
- const p=s.pending;const actual=!!s.lastReviewedSource&&signature(s.lastReviewedSource)!==signature(p.data);
+ const p=s.pending;const actual=countHumanReview===true&&lineupChanged(s.lastReviewedSource,p.data);
  const next={...s,control:{...s.control,reviewedChanges:Math.min(3,s.control.reviewedChanges+(actual?1:0))},lastReviewedSource:p.data,history:s.current?[...s.history,s.current]:s.history,current:{revision:p.revision,data:p.data,approvedAt:now,sourceHash:p.sourceHash,sourceChangedAt:p.sourceChangedAt,ivRevision:iv.version,recoveredFrom:null},pending:null};
  return validateState(next,iv);
 }

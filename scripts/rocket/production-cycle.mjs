@@ -27,7 +27,9 @@ export function bootstrap({manifest,payload,iv,key,baseline,independent=false,ma
 }
 export function summarize(record,status,newNotices=[]){
  const s=record.state;
- return {status,enabled:s.control.enabled,revision:s.current?.revision??null,reviewedChanges:s.control.reviewedChanges,pendingRevision:s.pending?.revision??null,pendingHash:s.pending?.sourceHash??null,pendingPayloadSha256:record.reference?pendingReview(record)?.payloadSha256??null:null,consecutiveFailures:s.consecutiveFailures,newNotices:newNotices.map(n=>({id:n.id,kind:n.kind}))};
+ const required=record.notices.filter(n=>n.kind==='published'&&n.lineupChange===true).slice(0,Math.max(0,3-s.control.reviewedChanges));
+ const retrospectiveReviewedChanges=Math.min(3,s.control.reviewedChanges+required.filter(n=>n.acknowledged===true).length);
+ return {status,retrospectiveReviewedChanges,retrospectivePending:required.filter(n=>!n.acknowledged).map(n=>n.id),enabled:s.control.enabled,revision:s.current?.revision??null,reviewedChanges:s.control.reviewedChanges,pendingRevision:s.pending?.revision??null,pendingHash:s.pending?.sourceHash??null,pendingPayloadSha256:record.reference?pendingReview(record)?.payloadSha256??null:null,consecutiveFailures:s.consecutiveFailures,newNotices:newNotices.map(n=>({id:n.id,kind:n.kind}))};
 }
 export async function runOnce({store,iv,key,request,effects,activationApproved=false,approvedBaseline,independent=false,managedReference=false,requireReviewDigest=false}){
  if(activationApproved!==true)throw Error('Activation approval missing');
