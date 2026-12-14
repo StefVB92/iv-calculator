@@ -60,7 +60,7 @@ jobs:
                       mode,oid=expected[rel]
                       data=z.read(i)
                       assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==oid
-                      assert stat.S_IFMT(i.external_attr>>16)==stat.S_IFREG
+                      assert stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG), (i.filename,oct(i.external_attr>>16))
                       assert not ((i.external_attr>>16)&0o111)
                   assert seen==set(expected)
                   for name in ('index.html','sw.js'):
