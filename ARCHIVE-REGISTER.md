@@ -434,9 +434,9 @@ Exact approved correction promoted without force. Pages verification recorded in
 
 | Build | Exact commit | Intended E13 file | Status |
 |---|---|---|---|
-| B4 | `f35d810c8ebb6cc5d4b8c807d23b6c5f4e74b31d` | IV-Calculator-v1.9.7-Build-4-Test.zip | Accepted phase B baseline; verified ZIP not recorded |
-| B12 | `4c531865a5f5fd056a8f22014d3855858f515bda` | IV-Calculator-v1.9.7-Build-12-Test.zip | Accepted phase C baseline; verified ZIP not recorded |
-| B25 | `0f8222d8e623bbad42aab509c245416ddb87607e` | IV-Calculator-v1.9.7-Build-25-Test.zip | Accepted phase D baseline; verified ZIP not recorded |
+| B4 | `f35d810c8ebb6cc5d4b8c807d23b6c5f4e74b31d` | IV-Calculator-v1.9.7-Build-4-Test.zip | Accepted phase B baseline; verified and delivered in E4 addendum (14 Dec) |
+| B12 | `4c531865a5f5fd056a8f22014d3855858f515bda` | IV-Calculator-v1.9.7-Build-12-Test.zip | Accepted phase C baseline; verified and delivered in E4 addendum (14 Dec) |
+| B25 | `0f8222d8e623bbad42aab509c245416ddb87607e` | IV-Calculator-v1.9.7-Build-25-Test.zip | Accepted phase D baseline; verified and delivered in E4 addendum (14 Dec) |
 | B31 | [80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65](https://github.com/StefVB92/iv-calculator/archive/80c00ae4aff0804ce0c9bcb032527ea5b6dfcc65.zip) | IV-Calculator-v1.9.7-Build-31-Test.zip | Accepted E1 baseline; tree 8ff100c6224368ca9e8c605173b5f427184c8116; native ZIP download failed DNS 13 Dec; bytes, CRC, full tree, SHA-256, named delivery and local storage pending |
 
 B31 is the immediate E2 archive blocker. Earlier accepted individual builds must also be reconciled under E14; no waiver or verified ZIP inferred. No new app build in E2 contract-only work. No repeat request for existing v1.9.6 public backup.
@@ -481,3 +481,14 @@ State backup Rocket-baseline-rev1.json, 24548 bytes, SHA-256 `c6c13987ae0578d90c
 - SHA256: `7ebd2f36cefc78f3e486fa94109faa2cabbdb24f57f1a8b79239d71f621aeb7e`.
 - Direct codeload unavailable (DNS); read-only isolated archive branch `test-v1.9.7-rocket-b36-archive`, commit `632cb597339dfb0d96512393c1b4fbdefe7903b3`, run 49173138114 / job 151268377437 / artifact 16700847333 (expires 20 Dec). Outer SHA256 `93e079c49509dc0eacc78a640ac6aa970c1e4cb6d45e019572dcbabab231129b`. Downloaded and independently verified inner CRC, SHA256, exact reconstructed full Git tree including file modes, commit comment, 113 files and build markers. Named ZIP at `/mnt/data/IV-Calculator-v1.9.7-Build-36-Test.zip` exported and offered in conversation; user local retention unconfirmed. No app or main change. Older outstanding archives remain open.
 
+
+
+## v1.9.7 – E4 archive reconciliation (14 December 2026)
+
+| Build | Exact commit | Git tree | E13 file | Files / bytes | SHA-256 |
+|---|---|---|---|---|---|
+| B4 | `f35d810c8ebb6cc5d4b8c807d23b6c5f4e74b31d` | `8b72096d8038ddb187707022241461926512d3ef` | IV-Calculator-v1.9.7-Build-4-Test.zip | 47 / 463990 | `039aedb65a7bdfc35000ee449eb36820070b70b0965d88642200ea2d5b017ea0` |
+| B12 | `4c531865a5f5fd056a8f22014d3855858f515bda` | `81164fa04229c506a7f5ab1ec6584649a951748b` | IV-Calculator-v1.9.7-Build-12-Test.zip | 47 / 467820 | `948d8c325555361effe034e794ef3982b92877bcebb291a8e6b27d9b719e6a7e` |
+| B25 | `0f8222d8e623bbad42aab509c245416ddb87607e` | `0ef2af066fb28be4332da3a0fedb8a341f52a642` | IV-Calculator-v1.9.7-Build-25-Test.zip | 47 / 470166 | `e5a45c9b2d79347312020c62b6665547912896af38adf8d9e9c1a0073d70de9e` |
+
+Direct codeload failed DNS. Following the recent B33/B34/B36 fallback precedent, one isolated read-only archive workflow was created on test-v1.9.7-rocket-e4-archives from exact B25. This differs from the original no-extra-archive-workflow procedure; no new general policy or authorization inferred. First run 49406958109 (commit 3e86261ecb31b02221956841e14b524e2cc92231) failed on an overly strict ZIP mode-encoding assertion; corrected to accept regular file entries without explicit file-type bits while retaining blob, mode/executable, CRC, safe unique paths, file count and version/build checks. Successful run 49407047367 / job 152071907717 / workflow commit fd108184a4aa40f55c9083ed2a096223f83ceaf4 / artifact 16816345578 (expires 21 December 2026 22:18:35 UTC). Outer ZIP 1373711 bytes, SHA-256 e22bf827f17758c449c404bbc6958736c5f10a72ccf0a913e51f9188160d0a5d. Retrieved via GitHub connector, outer CRC/digest verified locally, each inner ZIP independently verified against full reconstructed Git tree, CRC, commit comment, safe unique paths, file modes, SHA-256, 47 files and exact index.html/sw.js build markers. Byte-identical named inner ZIPs stored under /mnt/data/IV-Calculator-v1.9.7-Build-{4,12,25}-Test.zip and linked individually in the E4 conversation; local user retention unconfirmed. Prior B25 delivery mention recovered after archive generation, but earlier exact SHA-256/size/complete register evidence unavailable; no repeat user download requested if already retained. B31/B33/B34/B36 previously verified and delivered; no repeat download. All seven accepted phase baseline archives now have verified and offered ZIP evidence; no separate local-storage acknowledgement required under E14. No app build or production changes. No Work/TinyFish.
