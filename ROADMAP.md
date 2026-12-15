@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – B9 hosted staging checkpoint (15 December 2026 CET)
+
+B9 partial: historical IV revisions recovered; isolated migration, full synthetic CPM recomputation and hosted writer tests passed (87 additional scoped assertions plus 3,207 form/league comparisons; 235 prior assertions retained). Remaining: independent source rights/release confirmation, native scheduling sandbox, interruption-before-attempt-persistence policy, threshold approval, actual personal notification delivery (5/5 task limit), final validation. See [PROJECT_STATUS.md](PROJECT_STATUS.md#i19--b9-hosted-iv-staging-checkpoint-15-december-2026-cet). No B10 transition or production activation; public B46, B15 6/10.
+
 ## I19 – Phase B design approved (15 December 2026 CET)
 
 B0–B8.5 reviewed and approved; isolated B9 implementation next in a separate conversation, then B10 validation and C XP. See [PROJECT_STATUS.md](PROJECT_STATUS.md#i19--phase-b-design-approved-iv-database-maintenance-15-december-2026-cet). No production activation, database writes or app promotion authorized. Source permissions, schedule/stop/retry mechanics, migration, notification delivery and integration tests remain verification gates. Public B46, B15 6/10.
