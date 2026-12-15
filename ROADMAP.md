@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – Phase B design approved (15 December 2026 CET)
+
+B0–B8.5 reviewed and approved; isolated B9 implementation next in a separate conversation, then B10 validation and C XP. See [PROJECT_STATUS.md](PROJECT_STATUS.md#i19--phase-b-design-approved-iv-database-maintenance-15-december-2026-cet). No production activation, database writes or app promotion authorized. Source permissions, schedule/stop/retry mechanics, migration, notification delivery and integration tests remain verification gates. Public B46, B15 6/10.
+
 ## I19 – Phase A approved (15 December 2026 CET)
 
 Inventory & Architecture approved A0–A14; detailed decisions and handover in [PROJECT_STATUS.md](PROJECT_STATUS.md#i19--phase-a-approved-inventory--architecture-15-december-2026-cet). Next B IV, C XP, D integration/validation, E preparation, F explicit activation. Proposed v1.9.8 remains provisional. Daily IV 05:17/Rocket 10:27/XP 11:37 Brussels, independent timeline after publication plus 12:47 daily fallback, future I02 event triggers, independent three-change retrospective review and permanent admin notifications, optional default-off user toast. No implementation or production activation approved. B15 6/10.
