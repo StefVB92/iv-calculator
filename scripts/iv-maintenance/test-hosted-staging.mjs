@@ -1,6 +1,6 @@
 // Run only on the dedicated B9 candidate branch, never from main or a production job.
 import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {execFileSync} from 'node:child_process';
-import {stagingGitStore} from './staging-git-store.mjs';import {verify,plan,sha256,semantic,STATE,STATUS} from './core.mjs';import {pinnedSource,verifyPinnedSnapshot} from './pinned-source.mjs';import {buildDatabase} from '../update-pokemon-data.mjs';
+import {stagingGitStore} from './staging-git-store.mjs';import {verify,plan,sha256,semantic,STATE,STATUS} from './core.mjs';import {runCycle,SourceUnavailable} from './cycle.mjs';import {pinnedSource,verifyPinnedSnapshot} from './pinned-source.mjs';import {buildDatabase} from '../update-pokemon-data.mjs';
 assert.equal(process.env.GITHUB_ACTIONS,'true');assert.equal(process.env.GITHUB_REPOSITORY,'StefVB92/iv-calculator');assert.equal(process.env.GITHUB_REF,'refs/heads/test-i19-iv-b9-core');assert.equal(process.env.GITHUB_EVENT_NAME,'push');
 const token=process.env.IV_STAGING_TEST_TOKEN;if(!token)throw Error('Missing isolated test job token');delete process.env.IV_STAGING_TEST_TOKEN;
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'iv-hosted-stage-')),dir=path.join(root,'stage'),up=path.join(root,'upstream');const key=Buffer.alloc(32,23);let checks=0;
@@ -18,5 +18,15 @@ try{fs.mkdirSync(dir);fs.mkdirSync(up);git(dir,'init','-q');git(up,'init','-q');
  const enabled=request(files,'enable',{enableApproved:true});const active={...files,...enabled.files};const blocked=plan({files:active,key,now,activationApproved:true,globalStop:false,request:{kind:'manual'},sourceResult:{status:'blocked',eventHash}});const paused=request({...active,...blocked.files},'pause');const after={...active,...blocked.files,...paused.files};eq(verify(after,key).record.enabled,false);const status=JSON.parse(after[STATUS]);eq(status.notices.filter(n=>n.id==='blocked:'+eventHash).length,1);
  const writes={[STATE]:after[STATE],[STATUS]:after[STATUS]};const opt={activationApproved:true,gate:()=>true};throws(()=>store.commit(head,writes,{...opt,gate:()=>false}),/stop rejected/);eq(store.head(),head);
  const next=store.commit(head,writes,opt);eq(store.head(),next);const readback=verify(store.read(next),key);eq(readback.record.enabled,false);eq(readback.manifest.version,4);eq(readback.record.notices.filter(n=>n.id==='blocked:'+eventHash).length,1);throws(()=>store.commit(head,writes,opt),/lease/);eq(store.head(),next);
- console.log(JSON.stringify({checks,head:next,sourceCommit,syntheticNoticeId:'blocked:'+eventHash,production:false}));
+ // Exercise durable attempt reservation and exhaustion on the actual hosted staging ref.
+ const stageStart=store.head(),stageFiles=store.read(stageStart);const activate=request(stageFiles,'enable',{enableApproved:true});store.commit(stageStart,activate.files,opt);
+ let simulated=Date.parse('2026-12-16T04:17:00Z'),reads=0;const dayStart=simulated;
+ const cycleArgs={store,key,request:{kind:'daily'},activationApproved:true,readGate:()=>true,clock:()=>simulated,readSource:async()=>{reads++;ok(verify(store.read(),key).record.daily.pending);throw new SourceUnavailable('synthetic interruption follow-up')}};
+ const cut={...store,commit(...args){store.commit(...args);throw Error('Synthetic termination after reservation')}};
+ await assert.rejects(runCycle({...cycleArgs,store:cut,now:simulated}),/Synthetic termination/);checks++;
+ eq(verify(store.read(),key).record.daily.attempts,1);ok(verify(store.read(),key).record.daily.pending);eq((await runCycle({...cycleArgs,now:simulated})).status,'not-due');eq(reads,0);
+ for(let i=1;i<4;i++){simulated=dayStart+i*1800000;eq((await runCycle({...cycleArgs,now:simulated})).status,'temporary-failure');eq(verify(store.read(),key).record.daily.attempts,i+1)}
+ eq(reads,3);const exhausted=verify(store.read(),key);eq(exhausted.record.daily.complete,true);eq(exhausted.record.notices.filter(n=>n.id==='failure:2026-12-16').length,1);eq(exhausted.manifest.version,4);eq(exhausted.raw,initial.raw);
+ const last=store.head();const pausedAgain=request(store.read(last),'pause');const finalHead=store.commit(last,pausedAgain.files,opt);eq(verify(store.read(),key).record.enabled,false);
+ console.log(JSON.stringify({checks,head:finalHead,sourceCommit,syntheticNoticeId:'blocked:'+eventHash,syntheticScheduleDay:'2026-12-16',actualScheduleTrigger:false,production:false}));
 }finally{delete process.env.GIT_CONFIG_COUNT;delete process.env.GIT_CONFIG_KEY_0;delete process.env.GIT_CONFIG_VALUE_0;fs.rmSync(root,{recursive:true,force:true})}

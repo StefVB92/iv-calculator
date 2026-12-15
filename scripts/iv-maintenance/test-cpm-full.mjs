@@ -10,7 +10,7 @@ const cpms=base.data.cpms.map(c=>c*.999);
 const a=Buffer.from(JSON.stringify(gm)),b=Buffer.from('var cpms = '+JSON.stringify(cpms)+';'),now=Date.parse('2026-12-15T12:00:00Z');
 const snapshot={commit:'a'.repeat(40),gm:a,cpms:b,gameMasterBlob:gitBlob(a),cpmsBlob:gitBlob(b),checkedAt:now};
 const start=performance.now();
-const result=candidate(base,snapshot,{now,sourceRightsVerified:true,verifyPinnedSnapshot:()=>true,verifyRelease:()=>false});
+const result=candidate(base,snapshot,{now,sourceRightsVerified:true,verifyPinnedSnapshot:()=>true,verifyRelease:()=>false,verifyCpm:()=>true});
 assert.equal(result.status,'candidate');assert.equal(result.database.version,5);
 assert.deepEqual(result.database.data.cpms,cpms);
 const n=base.data.groups.reduce((n,g)=>n+g.forms.length,0);assert.equal(n,1069);
