@@ -5,8 +5,8 @@
   "timeZone": "Europe/Brussels",
   "sourceBase": "28bdaffb558fc35fb3ce648bd5d510e3dd37732c",
   "coverage": {
-    "mainCommitsExamined": 98,
-    "successfulPagesRunsExamined": 76,
+    "mainCommitsExamined": 99,
+    "successfulPagesRunsExamined": 77,
     "earliestCommit": "2026-11-24T19:34:08Z",
     "notes": "Selected meaningful development milestones, checked against main Git history, successful Pages runs, the public Update Log, database branches and project documentation. Commit dates and documented build times are separate from successful deployment records. Day-only entries do not imply a known time. Temporary test releases remain distinct from functional releases; routine technical synchronization commits and individual test feed changes are grouped or omitted. Historical coverage is not an exhaustive Git log. Release messages are archived verbatim from matching public sources; pre-1.4.6 versions contain retrospective notes from the first What's New implementation. Selected v1.9.7 development milestones are verified against the exact Git commits and project records; the actual public release is recorded from the successful Pages deployment."
   },
@@ -2593,6 +2593,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/16b0edf74e23ffb9b4a40117bdcce4023385c772",
       "commit": "16b0edf74e23ffb9b4a40117bdcce4023385c772",
       "description": "The approved production automation now publishes validated Rocket database changes without waiting for manual review. The first three genuine line-up changes are reviewed retrospectively. Existing validation, pause and recovery safeguards remain; the app build is unchanged."
+    },
+    {
+      "id": "fix-1.9.7-40",
+      "category": "fix",
+      "title": "Battle Coverage layout – Build 40",
+      "version": "1.9.7",
+      "build": 40,
+      "date": "2026-12-15T00:26:19Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49428933042",
+      "commit": "0c2ee4b5ed4256d0fbf5a9971d41d8ba16226724",
+      "description": "Improved expanded Battle Coverage so the individual Pokémon tiles remain on one horizontal row per attack type. Long line-ups remain horizontally scrollable. The same-version visual hotfix was deployed successfully; no new What's New announcement."
     }
   ]
 }
