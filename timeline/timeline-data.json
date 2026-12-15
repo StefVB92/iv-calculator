@@ -2617,6 +2617,30 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/5df9e25b9e6d50701f36cc4c5090ec601cffdead",
       "commit": "5df9e25b9e6d50701f36cc4c5090ec601cffdead",
       "description": "Changed Sierra’s selected tab border to match her purple text accent. Yellow fill and other tab styles remain unchanged. Public Pages deployment verified successful."
+    },
+    {
+      "id": "test-1.9.7-43",
+      "category": "test-build",
+      "title": "Main menu icon redesign – Build 43 accepted",
+      "version": "1.9.7",
+      "build": 43,
+      "date": "2026-12-15",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/blob/4fb19f3f6c10ab79712b851b245bfc96585794b4/PROJECT_STATUS.md",
+      "commit": "acb7cc8d3ab8e8393c3e20bd3f6843f6afc63337",
+      "description": "The revised menu icons, including corrected crossed swords for PvP, passed all five practical checks. The approved test and production candidate archives were verified."
+    },
+    {
+      "id": "fix-1.9.7-43",
+      "category": "fix",
+      "title": "Main menu icon redesign – Build 43",
+      "version": "1.9.7",
+      "build": 43,
+      "date": "2026-12-15",
+      "dateType": "documented-publication-day",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49521105542",
+      "commit": "7e22ad2c126feb3fe86182a41190975e847cb7a7",
+      "description": "Build 43 refreshes the main menu icons for PvP, Raid, Type Effectiveness and Level Up. Navigation and functionality are unchanged. Public Pages deployment verified successful; no new What's New announcement."
     }
   ]
 }
