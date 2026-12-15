@@ -30,3 +30,80 @@ jobs:
           assert not any(e['id'] in ('db-iv-rev-3','db-xp-rev-3','db-rocket-rev-1') for e in events)
           print(json.dumps(result, indent=2))
           PY
+      - name: Verify append-only feed and failure isolation
+        run: |
+          python3 - <<'PY'
+          import copy, importlib.util, json, os
+          from pathlib import Path
+          from unittest.mock import patch
+          from types import SimpleNamespace
+          def module(name,path):
+              spec=importlib.util.spec_from_file_location(name,path)
+              m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+          scanner=module('scanner','scripts/timeline-db-scan.py')
+          feed=module('feed','scripts/timeline-db-feed.py')
+          real=json.loads((Path(os.environ['RUNNER_TEMP'])/'db-events.json').read_text())
+          empty={'schema':1,'events':[],'incompleteSources':[]}
+          merged=feed.merge(empty,real)
+          assert merged['events'] and not merged['incompleteSources']
+          assert feed.merge(merged,real)==merged
+          partial=feed.merge(merged,{'schema':1,'events':[],'errors':{'iv':'unavailable'}})
+          assert partial['events']==merged['events'] and partial['incompleteSources']==['iv']
+          assert feed.merge(partial,real)==merged
+          old={'actions':{},'levels':[0],'tasks':{}}
+          one={'actions':{'A':{'xp':100}},'levels':[0],'tasks':{}}
+          two={'actions':{'A':{'xp':200}},'levels':[0],'tasks':{}}
+          item1=scanner.event('xp','1'*40,'2026-12-15T10:00:00+00:00',old,one,4)
+          item2=scanner.event('xp','2'*40,'2026-12-15T11:00:00+00:00',one,two,5)
+          both=feed.merge(partial,{'schema':1,'events':[item1,item2],'errors':{'iv':'unavailable'}})
+          assert len(both['events'])==len(merged['events'])+2
+          assert both['incompleteSources']==['iv']
+          assert feed.merge(both,{'schema':1,'events':[item1,item2],'errors':{'iv':'unavailable'}})==both
+          bad=copy.deepcopy(item1);bad['description']='Conflicting record'
+          try: feed.merge(both,{'schema':1,'events':[bad],'errors':{}})
+          except ValueError: pass
+          else: raise AssertionError('Conflicting revision accepted')
+          base=scanner.SPECS['xp'][1]
+          states={base:(3,old),'a'*40:(4,one),'b'*40:(4,one),'c'*40:(5,two)}
+          def git(*args):
+              if args[0]=='rev-parse': return b'head'
+              if args[0]=='rev-list': return ('\n'.join(['a'*40,'b'*40,'c'*40])).encode()
+              if args[0]=='show': return b'2026-12-15T10:00:00+00:00'
+              raise AssertionError(args)
+          with patch.object(scanner,'git',git),patch.object(scanner,'load',lambda k,c:states[c]),patch.object(scanner.subprocess,'run',return_value=SimpleNamespace(returncode=0)):
+              events=scanner.scan('xp')
+              assert [e['revision'] for e in events]==[4,5]
+              states['b'*40]=(4,two)
+              try: scanner.scan('xp')
+              except ValueError: pass
+              else: raise AssertionError('Same-revision data change accepted')
+          (Path(os.environ['RUNNER_TEMP'])/'timeline-feed.json').write_text(json.dumps(merged))
+          print('Feed, repeat scan, failure isolation, multiple revisions, metadata-only commits and conflict rejection passed.')
+          PY
+      - name: Verify timeline client merge and fallback
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+          const html=fs.readFileSync('timeline/index.html','utf8'),code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+          new vm.Script(code);
+          const base=JSON.parse(fs.readFileSync('timeline/timeline-data.json','utf8')).events;
+          const feed=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/timeline-feed.json','utf8'));
+          const lookup=Object.fromEntries([...new Set(base.map(e=>e.category))].map(k=>[k,{}]));
+          const safe=code.split('\n').find(x=>x.startsWith('function safeURL('));
+          const validate=code.split('\n').find(x=>x.startsWith('function validate('));
+          const helpers=code.slice(code.indexOf('function mergeDatabaseEvents('),code.indexOf('async function load(){'));
+          const make=new Function('lookup','fetch',safe+'\n'+validate+'\n'+helpers+'\nreturn {mergeDatabaseEvents,loadDatabaseEvents}');
+          const normal=make(lookup,async()=>({ok:true,json:async()=>feed}));
+          const result=normal.mergeDatabaseEvents(base,feed);
+          assert.equal(result.length,base.length+feed.events.length);
+          assert.equal(normal.mergeDatabaseEvents(result,feed).length,result.length);
+          const bad=structuredClone(feed);bad.events[0].category='release';
+          assert.throws(()=>normal.mergeDatabaseEvents(base,bad));
+          (async()=>{
+            const success=await normal.loadDatabaseEvents(base);
+            assert.equal(success.events.length,result.length);assert.equal(success.incomplete,false);
+            const failed=await make(lookup,async()=>{throw Error('offline')}).loadDatabaseEvents(base);
+            assert.deepEqual(failed.events,base);assert.equal(failed.incomplete,true);
+            console.log('Timeline syntax, real feed merge, duplicate protection, invalid event rejection and offline fallback passed.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
