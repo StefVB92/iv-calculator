@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – B9 policy hardening (15 December 2026 CET)
+
+B9.1–B9.3 design approved; retry reservation and thresholds implemented on isolated 7a6b288027d279b92ef788c8153163d107946950. Local new policy 54/54, hosted staging 37/37, impacted regression and CPM passed. See PROJECT_STATUS.md. B9 still open: private scheduling probe repository/access and real schedule/missed-trigger validation, independent release/rights corroboration, notification delivery, remaining activation/security gates. No B10/production approval. B15 6/10.
+
 ## I19 – B9 hosted staging checkpoint (15 December 2026 CET)
 
 B9 partial: historical IV revisions recovered; isolated migration, full synthetic CPM recomputation and hosted writer tests passed (87 additional scoped assertions plus 3,207 form/league comparisons; 235 prior assertions retained). Remaining: independent source rights/release confirmation, native scheduling sandbox, interruption-before-attempt-persistence policy, threshold approval, actual personal notification delivery (5/5 task limit), final validation. See [PROJECT_STATUS.md](PROJECT_STATUS.md#i19--b9-hosted-iv-staging-checkpoint-15-december-2026-cet). No B10 transition or production activation; public B46, B15 6/10.
