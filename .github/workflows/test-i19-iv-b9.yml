@@ -1,0 +1,31 @@
+# TEST ONLY: no schedule or production branch trigger; remove before any promotion.
+name: I19 IV B9 isolated hosted verification
+on:
+  push:
+    branches: [test-i19-iv-b9-core]
+    paths:
+      - '.github/workflows/test-i19-iv-b9.yml'
+      - 'scripts/iv-maintenance/test-hosted-staging.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: i19-iv-b9-hosted-staging
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-iv-b9-core'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify isolated staging and primary source
+        env:
+          IV_STAGING_TEST_TOKEN: ${{ github.token }}
+        run: node scripts/iv-maintenance/test-hosted-staging.mjs
