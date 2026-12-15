@@ -1,0 +1,32 @@
+name: Test database timeline scan
+on:
+  push:
+    branches: [candidate-db-timeline-sync]
+    paths: ['.github/workflows/test-db-timeline-scan.yml', 'scripts/timeline-db-scan.py']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -eu
+          python3 scripts/timeline-db-scan.py --out "$RUNNER_TEMP/db-events.json"
+          python3 scripts/timeline-db-scan.py --out "$RUNNER_TEMP/db-events-repeat.json"
+          cmp "$RUNNER_TEMP/db-events.json" "$RUNNER_TEMP/db-events-repeat.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result=json.loads((Path(os.environ['RUNNER_TEMP'])/'db-events.json').read_text())
+          assert result['schema']==1 and not result['errors']
+          events=result['events']
+          assert len({e['id'] for e in events})==len(events)
+          assert any(e['id']=='db-iv-rev-4' for e in events)
+          assert not any(e['id'] in ('db-iv-rev-3','db-xp-rev-3','db-rocket-rev-1') for e in events)
+          print(json.dumps(result, indent=2))
+          PY
