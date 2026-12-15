@@ -2641,6 +2641,30 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49521105542",
       "commit": "7e22ad2c126feb3fe86182a41190975e847cb7a7",
       "description": "Build 43 refreshes the main menu icons for PvP, Raid, Type Effectiveness and Level Up. Navigation and functionality are unchanged. Public Pages deployment verified successful; no new What's New announcement."
+    },
+    {
+      "id": "test-1.9.7-46",
+      "category": "test-build",
+      "title": "Module and Help icons – Build 46 accepted",
+      "version": "1.9.7",
+      "build": 46,
+      "date": "2026-12-15",
+      "dateType": "documented-day",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/eec2a308b19294d1e2187afcf90d2ccbc83ae357",
+      "commit": "eec2a308b19294d1e2187afcf90d2ccbc83ae357",
+      "description": "The revised module headings and Help icons were accepted, with a final shorter Rocket Intelligence Help description approved for publication. Test and production archives were verified; no separate numerical device-test score was reported for Build 46."
+    },
+    {
+      "id": "fix-1.9.7-46",
+      "category": "fix",
+      "title": "Module and Help icon refinements – Build 46",
+      "version": "1.9.7",
+      "build": 46,
+      "date": "2026-12-15T19:06:18Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49622923964",
+      "commit": "109a56180674794fe92886ded0faa3e5068c03d6",
+      "description": "Build 46 adds matching module header and Help menu icons, improves Help menu consistency and shortens the Rocket Intelligence Help description. Public Pages deployment verified successful; no new What's New announcement."
     }
   ]
 }
