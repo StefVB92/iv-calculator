@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 – B9.1 private scheduling probe installed (15 December 2026 CET)
+
+User created schedule-test repository and corrected visibility to private. GitHub metadata verified private, default main, push access. Initially README only. Approved probe copied exactly from isolated candidate 7a6b288027d279b92ef788c8153163d107946950 to StefVB92/iv-calculator-schedule-test main, commit `f31f0d1a3dd129b57aea04fd36a10d1658ccfe67`; content readback identical; workflow ID 455709524 state active. Four native scheduled probes at 05:17, 05:47, 06:17, 06:47 Europe/Brussels; first eligible scheduled date 16 December 2026, actual triggering/delay not yet verified. Read-only token, no database writes or production credentials copied. Observe actual schedule runs before completing B9.1. Not a production schedule or activation. No B10; remaining B9 gates and B15 6/10 unchanged. No TinyFish.
+
 ## I19 – B9.1–B9.3 policy approval and isolated implementation (15 December 2026 CET)
 
 User answered “Oke” to proposed B9.1 private isolated scheduling, B9.2 durable pre-source attempt reservation and B9.3 thresholds (15-minute retrieval-to-write age, individual base-stat change >25% review, full CPM recomputation and independent corroboration). Approval covers isolated implementation only; no production activation/publication or Rocket changes. B9 remains incomplete; B10 not started.
