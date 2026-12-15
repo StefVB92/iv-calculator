@@ -2605,6 +2605,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49428933042",
       "commit": "0c2ee4b5ed4256d0fbf5a9971d41d8ba16226724",
       "description": "Improved expanded Battle Coverage so the individual Pokémon tiles remain on one horizontal row per attack type. Long line-ups remain horizontally scrollable. The same-version visual hotfix was deployed successfully; no new What's New announcement."
+    },
+    {
+      "id": "fix-1.9.7-41",
+      "category": "fix",
+      "title": "Sierra highlight border – Build 41",
+      "version": "1.9.7",
+      "build": 41,
+      "date": "2026-12-15T00:31:18Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/5df9e25b9e6d50701f36cc4c5090ec601cffdead",
+      "commit": "5df9e25b9e6d50701f36cc4c5090ec601cffdead",
+      "description": "Changed Sierra’s selected tab border to match her purple text accent. Yellow fill and other tab styles remain unchanged. Public Pages deployment verified successful."
     }
   ]
 }
