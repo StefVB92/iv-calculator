@@ -106,6 +106,7 @@ def scan(kind):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--allow-partial",action="store_true")
     args=parser.parse_args()
     events=[]
     errors={}
@@ -114,7 +115,7 @@ def main():
         except Exception as exc: errors[kind]=str(exc)
     args.out.write_text(json.dumps({"schema":1,"events":events,"errors":errors},ensure_ascii=False,indent=2)+"\n")
     print(f"{len(events)} database events; {len(errors)} source errors")
-    if errors: raise SystemExit(1)
+    if errors and not args.allow_partial: raise SystemExit(1)
 
 if __name__=="__main__":
     main()
