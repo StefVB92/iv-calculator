@@ -138,34 +138,38 @@ function showReleaseMessage(e,changed){
 }
 function select(e){const changed=selected!==e.id;selected=e.id;$('details').hidden=false;$('detailTitle').textContent=e.title;$('detailMeta').textContent=[version(e),lookup[e.category].label,timeLabel(e),dateLabel(e)].filter(Boolean).join(' · ');$('detailText').textContent=e.description||'Recorded in Git history. A commit timestamp does not establish a public release.';showReleaseMessage(e,changed);for(const n of document.querySelectorAll('[data-event]'))n.setAttribute('aria-current',String(n.dataset.event===selected))}
 function daysBetween(first,last){let out=[],d=new Date(first+'T00:00:00Z');while(d.toISOString().slice(0,10)<=last&&out.length<5000){out.push(d.toISOString().slice(0,10));d.setUTCDate(d.getUTCDate()+1)}return out}
-// Empty date ranges are based on the complete dataset, not the current filters.
-function groupDays(days,allEvents){
- const occupied=new Set(allEvents.map(dayOf)),groups=[];
+// Collapse consecutive days without visible milestones, including days with filtered-out events.
+function groupDays(days,visibleByDay,allEvents){
+ const recorded=new Set(allEvents.map(dayOf)),groups=[];
  for(const day of days){
-  if(occupied.has(day)){groups.push({start:day,end:day,empty:false,count:1});continue}
-  const prev=groups.at(-1);
-  if(prev?.empty){prev.end=day;prev.count++}else groups.push({start:day,end:day,empty:true,count:1})
+  if(visibleByDay.get(day)?.length){groups.push({start:day,end:day,empty:false,count:1});continue}
+  const prev=groups.at(-1),hasRecorded=recorded.has(day);
+  if(prev?.empty){prev.end=day;prev.count++;prev.hasRecorded ||= hasRecorded}
+  else groups.push({start:day,end:day,empty:true,count:1,hasRecorded})
  }
  return groups;
 }
 function render(){
  const filtered=events.filter(e=>active.has(e.category));$('shown').textContent=filtered.length+' of '+events.length+' milestones';
  const track=$('track'),list=$('list'),sc=$('scroller'),old=sc.scrollLeft;
- const oldVertical=new Map(Array.from(track.querySelectorAll('.day'),col=>[col.dataset.day,col.querySelector('.events')?.scrollTop||0]));
+ const oldColumns=Array.from(track.querySelectorAll('.day')),width=Math.round(174*scale);
+ const oldVertical=new Map(oldColumns.map(col=>[col.dataset.day,col.querySelector('.events')?.scrollTop||0]));
+ const maxScroll=sc.scrollWidth-sc.clientWidth,atEnd=sc.clientWidth>0&&maxScroll>0&&maxScroll-old<=2;
+ const anchorDay=oldColumns[Math.floor(old/width)]?.dataset.day;
  const graphFragment=document.createDocumentFragment(),listFragment=document.createDocumentFragment();
  track.style.setProperty('--dayWidth',Math.round(174*scale)+'px');
  const grouped=new Map(dayKeys.map(day=>[day,[]]));for(const e of filtered)grouped.get(dayOf(e))?.push(e);
- for(const group of groupDays(dayKeys,events)){
+ const groups=groupDays(dayKeys,grouped,events);
+ for(const group of groups){
   const col=create('div','day'+(group.empty?' empty':'')),heading=create('div','dayHead'),axis=create('div','axis');
   col.dataset.day=group.start;
   heading.append(create('span','',niceDay(group.start)));
   if(group.end!==group.start)heading.append(create('span','rangeEnd','– '+niceDay(group.end)));
   col.append(heading,axis);
-  if(group.empty){col.append(create('p','emptyText','No recorded events · '+group.count+(group.count===1?' day':' days')))}
+  if(group.empty){col.append(create('p','emptyText',(group.hasRecorded?'No matching events':'No recorded events')+' · '+group.count+(group.count===1?' day':' days')))}
   else{
    const items=create('div','events');items.setAttribute('aria-label','Events on '+niceDay(group.start));
    for(const e of grouped.get(group.start)||[])items.append(eventButton(e,false));
-   if(!items.childElementCount)items.append(create('p','emptyText','No matching events'));
    col.append(items)
   }
   graphFragment.append(col)
@@ -177,7 +181,9 @@ function render(){
  if(!filtered.length){$('details').hidden=true;selected=null}
  else if(!filtered.some(e=>e.id===selected)){select(filtered.at(-1))}
  else select(filtered.find(e=>e.id===selected));
- sc.scrollLeft=old;
+ // Preserve the visible date (or the latest edge) when filters change the number of columns.
+ const anchorIndex=anchorDay?groups.findIndex(group=>group.start<=anchorDay&&anchorDay<=group.end):-1;
+ sc.scrollLeft=atEnd?sc.scrollWidth:anchorIndex>=0?anchorIndex*width+old%width:old;
 }
 function zoomTo(n){
  const sc=$('scroller'),oldWidth=Math.round(174*scale),center=sc.scrollLeft+sc.clientWidth/2;
