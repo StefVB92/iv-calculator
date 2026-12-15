@@ -21,4 +21,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/iv-maintenance/test-manual-failure.mjs
+      - name: Verify manual failure policy
+        run: node scripts/iv-maintenance/test-manual-failure.mjs
+      - name: Recheck affected core and retry policy
+        run: |
+          git fetch --no-tags --no-recurse-submodules https://github.com/StefVB92/iv-calculator.git c1eb8a121d3ef7cca610a9f521bf703fdd387ea0
+          git show FETCH_HEAD:pokemon-database-v1.json > "$RUNNER_TEMP/iv-b9-rev4.json"
+          node scripts/iv-maintenance/test-b9.mjs "$RUNNER_TEMP/iv-b9-rev4.json"
+          node scripts/iv-maintenance/test-b9-policy.mjs "$RUNNER_TEMP/iv-b9-rev4.json"
