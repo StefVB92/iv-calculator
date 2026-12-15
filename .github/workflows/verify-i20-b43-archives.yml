@@ -1,0 +1,92 @@
+name: Verify I20 Build 43 archives
+on:
+  push:
+    branches:
+      - test-v1.9.7-b43-i20-archives
+    paths:
+      - '.github/workflows/verify-i20-b43-archives.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release scope and create exact archives
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, subprocess, zipfile, stat, re, json, tempfile
+          from pathlib import Path, PurePosixPath
+          root=Path(os.environ['RUNNER_TEMP'])/'verified'
+          root.mkdir()
+          base='cc5eb270b9d855e7b07061d43701b84224d53b9d'
+          prod='7e22ad2c126feb3fe86182a41190975e847cb7a7'
+          preview='acb7cc8d3ab8e8393c3e20bd3f6843f6afc63337'
+          def file(ref,path): return subprocess.check_output(['git','show',ref+':'+path]).decode()
+          old,clean,test=[file(r,'index.html') for r in (base,prod,preview)]
+          def menu(s): return re.search(r'<dialog id="menuDialog"[\s\S]*?</dialog>',s).group()
+          assert menu(clean)==menu(test)
+          assert "i20-b42-iv-calculator-user-data-v2" not in clean and "Test build: reports are disabled." not in clean
+          assert "if(false && 'serviceWorker' in navigator" not in clean and 'content="noindex,nofollow"' not in clean
+          assert subprocess.check_output(['git','diff','--name-only',base,prod]).decode().splitlines()==['index.html','sw.js']
+          assert file(prod,'sw.js').replace('const BUILD=43;','const BUILD=41;',1)==file(base,'sw.js')
+          def notes(s): return json.loads(re.search(r'const releaseNotes=(\[.*?\]);',s).group(1))
+          a,b=notes(old),notes(clean)
+          assert len(a)==len(b) and a[1:]==b[1:]
+          assert all(a[0][k]==b[0][k] for k in a[0] if k!='text')
+          assert b[0]['text']==a[0]['text']+' Build 43 refreshes the main menu icons for PvP, Raid, Type Effectiveness and Level Up.'
+          reports=[]
+          for suffix,commit,tree in [('-Test',preview,'b400e1326a1deaf4d79dcf2ac44850163a5cf2d6'),('',prod,'3e1326c9127e4daccc8efa61595949afb47ccc09')]:
+              assert subprocess.check_output(['git','rev-parse',commit+'^{tree}']).decode().strip()==tree
+              prefix='iv-calculator-'+commit+'/'
+              p=root/f'IV-Calculator-v1.9.7-Build-43{suffix}.zip'
+              with p.open('wb') as out:
+                  subprocess.run(['git','archive','--format=zip','--prefix='+prefix,commit],stdout=out,check=True)
+              expected={}
+              for line in filter(None,subprocess.check_output(['git','ls-tree','-rz',commit]).split(b'\0')):
+                  meta,name=line.split(b'\t',1)
+                  mode,kind,oid=meta.decode().split()
+                  assert kind=='blob' and mode=='100644'
+                  expected[name.decode()]=oid
+              assert len(expected)==59
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None and z.comment.decode()==commit
+                  seen=set()
+                  for i in z.infolist():
+                      assert i.filename.startswith(prefix)
+                      rel=i.filename[len(prefix):]
+                      assert '..' not in PurePosixPath(rel).parts
+                      if i.is_dir(): continue
+                      assert rel not in seen
+                      seen.add(rel)
+                      data=z.read(i)
+                      assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==expected[rel]
+                      assert stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+                      assert not ((i.external_attr>>16)&0o111)
+                  assert seen==set(expected)
+                  for name in ('index.html','sw.js'):
+                      data=z.read(prefix+name)
+                      assert b"const VERSION='1.9.7';" in data and b'const BUILD=43;' in data
+                  with tempfile.TemporaryDirectory() as td:
+                      path=Path(td)/'source.js'
+                      for m in re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script>',z.read(prefix+'index.html').decode()):
+                          attrs,js=m.groups()
+                          if 'application/ld+json' in attrs: json.loads(js)
+                          elif 'src=' not in attrs and js.strip():
+                              path.write_text(js);subprocess.run(['node','--check',str(path)],check=True)
+                      path.write_bytes(z.read(prefix+'sw.js'));subprocess.run(['node','--check',str(path)],check=True)
+              report=f'file={p.name} commit={commit} tree={tree} files={len(expected)} bytes={p.stat().st_size} sha256={hashlib.sha256(p.read_bytes()).hexdigest()} CRC, all Git blobs, modes and build markers verified'
+              print(report);reports.append(report)
+          (root/'verification.txt').write_text('\n'.join(reports)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IV-Calculator-v1.9.7-B43-verified-archives
+          path: ${{ runner.temp }}/verified/
+          retention-days: 7
+          if-no-files-found: error
