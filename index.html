@@ -273,6 +273,14 @@ html[data-theme="light"] .pvpControl option{background:#fff;color:#202124}html[d
 .menuItem>svg.menuArrow{width:18px;height:18px;color:#888}
 .menuText{flex:1;min-width:0}.menuText strong{display:block;font-size:15px}.menuText small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.4;margin-top:3px}
 html[data-theme="light"] .menuItem>svg:not(.menuArrow){color:#2563eb}
+/* I20 refinement: shared module identity, preserving existing title alignment. */
+.helphead>.moduleTitleIcon{width:20px;height:20px;flex:none;color:#78b7ff;pointer-events:none}
+.helpnav button.moduleHelpChoice{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.helpnav button.moduleHelpChoice>span{min-width:0;overflow-wrap:anywhere}
+.helpnav button>.moduleHelpIcon{width:30px;height:30px;flex:none;color:#78b7ff;pointer-events:none}
+html[data-theme="light"] .moduleTitleIcon,html[data-theme="light"] .moduleHelpIcon{color:#2563eb}
+.searchKeyboard .helphead>.moduleTitleIcon,#levelDialog.androidXPKeyboard .helphead>.moduleTitleIcon{width:18px;height:18px}
+
 @media (orientation:portrait){
 main{display:flex;flex-direction:column;align-items:stretch}
 main>header,main>.output,main>.mainActions,main>footer,main>#updateRow{flex:none}
@@ -1076,6 +1084,42 @@ document.addEventListener('keydown', event => {
 document.addEventListener('pointerdown', () => document.documentElement.removeAttribute('data-keyboard'), true);
 
 const vals=[null,null,null], circles=Array.from('⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮');const $=id=>document.getElementById(id);
+/* I20 refinement: clone the original menu SVG, with isolated mask IDs. */
+let moduleIconSerial=0;
+function cloneModuleIcon(menuId,styleClass){
+ const source=$(menuId)?.querySelector('svg');
+ if(!source)return null;
+ const svg=source.cloneNode(true),prefix='moduleIcon'+(++moduleIconSerial)+'-',ids=new Map();
+ for(const node of svg.querySelectorAll('[id]')){const old=node.id;node.id=prefix+old;ids.set(old,node.id)}
+ for(const node of [svg,...svg.querySelectorAll('*')])for(const attr of Array.from(node.attributes)){
+  let value=attr.value;
+  for(const [old,id] of ids){value=value.split('url(#'+old+')').join('url(#'+id+')');if(value==='#'+old)value='#'+id}
+  if(value!==attr.value)node.setAttribute(attr.name,value);
+ }
+ svg.classList.add(styleClass);svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');return svg;
+}
+function setModuleHeadingIcon(titleId,menuId){
+ const title=$(titleId);if(!title)return;
+ title.parentElement.querySelector(':scope > .moduleTitleIcon')?.remove();
+ if(menuId){const svg=cloneModuleIcon(menuId,'moduleTitleIcon');if(svg)title.before(svg)}
+}
+const moduleHeadingIcons=Object.freeze({
+ pvpTitle:'pvpSearch',pvpMatchesTitle:'pvpSearch',favoriteLeagueTitle:'pvpSearch',
+ raidTitle:'raidSearch',rocketTitle:'rocketOpen',typeTitle:'typeOpen',levelTitle:'levelOpen',
+ achievementTitle:'achievementOpen',achievementArtTitle:'achievementOpen',
+ settingsTitle:'settings',databaseSettingsTitle:'settings',helpTitle:'help'
+});
+for(const [titleId,menuId] of Object.entries(moduleHeadingIcons))setModuleHeadingIcon(titleId,menuId);
+const helpChoiceIcons=Object.freeze({pvp:'pvpSearch',raid:'raidSearch',rocket:'rocketOpen',typeTester:'typeOpen',level:'levelOpen',settings:'settings'});
+function decorateHelpChoices(){
+ for(const button of $('helpBody').querySelectorAll('button[data-page]')){
+  const menuId=helpChoiceIcons[button.dataset.page];if(!menuId)continue;
+  const svg=cloneModuleIcon(menuId,'moduleHelpIcon');if(!svg)continue;
+  const label=document.createElement('span');while(button.firstChild)label.append(button.firstChild);
+  button.append(label,svg);button.classList.add('moduleHelpChoice');
+ }
+}
+
 /* Independent status channels. A stale completion or timer cannot clear another action. */
 const noticeSlots=new Map();let noticeSequence=0;
 function noticeSlot(id,channel='action'){const key=id+':'+channel;if(!noticeSlots.has(key))noticeSlots.set(key,{id,channel,text:'',timer:null,token:0});return noticeSlots.get(key)}
@@ -1407,7 +1451,7 @@ pages.privacy[1]+=`<h3>Backup files</h3><p>You may export your settings and hist
 pages.privacy[1]+=`<h3>Issue reports (optional)</h3><p>Issue reports are optional and processed by Forminit. Your category, description and any email address, screenshot or technical information you choose to include are shared with the app creator.</p><p>Forminit may process connection metadata, including IP address, browser information and approximate location. Your calculation history and personal settings are not automatically attached. Screenshots over 5 MB are optimized locally.</p><p>The reporting service requires internet access and loads only when submitting a report. Reports are retained until manually deleted and reviewed for removal when no longer needed. See <a href="https://forminit.com/privacy-policy" target="_blank" rel="noopener noreferrer">Forminit's privacy policy</a>.</p><p>Avoid sharing sensitive personal information. No reply is guaranteed.</p>`;
 let currentHelpPage='menu';
 pages.typeTester=['Type Effectiveness Tester','<h3>Choose types</h3><p>Select one or two different types to explore type effectiveness in Pokémon GO.</p><h3>Defending</h3><p>View the combined weaknesses and resistances of your selected types.</p><h3>Attacking</h3><p>View the effectiveness of each selected attack type separately.</p><h3>Damage multipliers</h3><p>Green indicates favorable damage multipliers, while red indicates unfavorable ones. Neutral damage (×1) is hidden until expanded.</p><p>The tester works offline and applies to both PvP and raids. Tap Reset to clear your selection and return to Defending.</p>'];
-function showHelp(page){if(ACHIEVEMENT_HELP_PAGES.includes(page)&&!sharedState.achievements.helpPages.includes(page))void recordAchievementEvent({kind:'help',page});currentHelpPage=page;$('helpTitle').textContent=pages[page][0];$('helpBody').innerHTML=pages[page][1];if(page==='announcements')renderAnnouncementLog();$('helpBody').querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showHelp(b.dataset.page));$('helpBody').querySelector('[data-start-tour]')?.addEventListener('click', () => openTour(0, 'help'));$('helpBody').querySelector('[data-report]')?.addEventListener('click',openReport);$('helpBody').scrollTop=0;if($('helpDialog').open)$('helpTitle').focus({preventScroll:true});}
+function showHelp(page){if(ACHIEVEMENT_HELP_PAGES.includes(page)&&!sharedState.achievements.helpPages.includes(page))void recordAchievementEvent({kind:'help',page});currentHelpPage=page;$('helpTitle').textContent=pages[page][0];$('helpBody').innerHTML=pages[page][1];if(page==='menu')decorateHelpChoices();if(page==='announcements')renderAnnouncementLog();$('helpBody').querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showHelp(b.dataset.page));$('helpBody').querySelector('[data-start-tour]')?.addEventListener('click', () => openTour(0, 'help'));$('helpBody').querySelector('[data-report]')?.addEventListener('click',openReport);$('helpBody').scrollTop=0;if($('helpDialog').open)$('helpTitle').focus({preventScroll:true});}
 $('help').onclick=()=>{showHelp('menu');$('helpDialog').showModal()};$('back').onclick=()=>{if(currentHelpPage!=='menu')showHelp('menu');else{$('helpDialog').close();returnToMenu()}};$('closeHelp').onclick=()=>$('helpDialog').close();
 // Capture the existing update handoff before restoring and removing it.
 let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.getItem('iv-update-values');incomingUpdate=!!handoff;incomingVersion=JSON.parse(handoff||'null')?.fromVersion||null}catch(e){}
@@ -1415,7 +1459,7 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.7';
-const BUILD=43;
+const BUILD=44;
 // Build revision: 1.9.7-43
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
@@ -1552,7 +1596,7 @@ function reportError(message){R('Status').className='reportError';R('Status').te
 function lockReport(lock){reportSending=lock;for(const id of ['Category','Desc','File','Email','Include','Remove','Back','Close'])R(id).disabled=lock;R('Send').disabled=lock||reportProcessing}
 R('Form').onsubmit=async e=>{e.preventDefault();if(reportSending||reportProcessing)return;R('Status').textContent='';if(!validateReport()){const invalid=R('Form').querySelector('.invalid');if(invalid)invalid.focus();return}if(!navigator.onLine){reportError('No internet connection. Please reconnect and try again.');R('Send').textContent='Try again';return}lockReport(true);R('Send').textContent='Sending…';const fd=new FormData();fd.append('fi-text-description',R('Desc').value.trim());fd.append('fi-select-category',R('Category').value);if(R('Email').value.trim())fd.append('fi-sender-email',R('Email').value.trim());if(R('Include').checked)fd.append('fi-text-technical_info',JSON.stringify(reportInfo()));if(reportAttachment)fd.append('fi-file-screenshot',reportAttachment,reportAttachment.name);fd.append('_gotcha',R('Gotcha').value);try{const client=await reportSDK();const {data,error}=await client.submit('5vsshyunvlw',fd);if(error||!data?.hashId){const err=Error(error?.message||'No submission ID returned');err.code=error?.code||error?.status;throw err}clearReportFile();R('Form').hidden=true;R('Warning').hidden=true;R('Success').hidden=false;R('Body').scrollTop=0;R('Done').focus()}catch(err){const msg=String(err.message||'');if(!navigator.onLine)reportError('No internet connection. Please reconnect and try again.');else if(err.code===429||/rate limit|quota|too many requests/i.test(msg))reportError('Reports are temporarily unavailable. Please try again later. Your information has been kept.');else if(/SDK unavailable|failed to fetch|network error|unavailable/i.test(msg))reportError('The reporting service is temporarily unavailable. Your information has been kept. Please try again later.');else reportError('Report could not be sent. Your information has been kept. Please try again.');R('Send').textContent='Try again'}finally{lockReport(false);if(R('Send').textContent==='Sending…')R('Send').textContent='Send report'}};
 function resetReport(){R('Form').reset();clearReportFile();updateReportTech();for(const id of ['Category','Desc','Email']){R(id).classList.remove('invalid');R(id).removeAttribute('aria-invalid');R(id+'Error').textContent=''}R('Status').textContent='';R('Send').textContent='Send report';R('Form').hidden=false;R('Warning').hidden=false;R('Success').hidden=true;R('Body').scrollTop=0}
-function openReport(parent){const fromLevel=parent==='level';resetReport();reportParent=fromLevel?'level':'help';$(fromLevel?'levelDialog':'helpDialog').close();reportReturnParent=false;if(fromLevel)R('Category').value='XP data correction';reportDialog.showModal()}
+function openReport(parent){const fromLevel=parent==='level';setModuleHeadingIcon('reportTitle',fromLevel?'levelOpen':'help');resetReport();reportParent=fromLevel?'level':'help';$(fromLevel?'levelDialog':'helpDialog').close();reportReturnParent=false;if(fromLevel)R('Category').value='XP data correction';reportDialog.showModal()}
 for(const id of ['levelReportLink'])$(id)?.addEventListener('click',e=>{e.preventDefault();openReport('level')});
 R('Back').onclick=()=>{if(!reportSending){reportReturnParent=true;reportDialog.close()}};
 R('Close').onclick=R('Done').onclick=()=>{if(!reportSending){reportReturnParent=false;reportDialog.close()}};
@@ -1593,6 +1637,7 @@ function startTimelineLoad(){
 }
 function openTimeline(){
  if(timelineDialog.open||!updateLog.open)return;
+ setModuleHeadingIcon('timelineTitle',logOrigin==='settings'?'settings':null);
  timelineSession={token:'',loading:false,counted:false};
  timelineDialog.showModal();startTimelineLoad()
 }
@@ -1654,7 +1699,7 @@ async function readOlderReleases(state){
  }
 }
 function openUpdateLog(origin){
- closeReleaseArchive();logOrigin=origin;const body=$('updateLogBody');body.replaceChildren();
+ closeReleaseArchive();logOrigin=origin;setModuleHeadingIcon('updateLogTitle',origin==='settings'?'settings':null);const body=$('updateLogBody');body.replaceChildren();
  const intro=document.createElement('p');intro.className='releaseIntro';intro.textContent='Small improvements, new features and the occasional bit of magic. All dates and times reflect when each version was built (CET/CEST).';
  const controls=document.createElement('div');controls.id='releaseArchiveControls';
  const button=document.createElement('button');button.type='button';button.className='backupAction';button.textContent='Read more';
@@ -1821,6 +1866,7 @@ function renderFavorites(kind){
  if(!list.childElementCount)list.append(pvpEl('p','pvpNote',favoriteIds(kind).length?'No matching favorites.':'No favorites saved yet. Tap a star to add a Pokémon.'));
 }
 function openFavoritePicker(kind,group){
+ setModuleHeadingIcon('favoritePickerTitle',kind==='pvp'?'pvpSearch':'raidSearch');
  const list=$('favoritePickerList');list.replaceChildren();$('favoritePickerStatus').hidden=true;
  for(const f of group.forms)list.append(pvpCard(group,f,null,kind));
  $(kind+'Query').blur();$('favoritePicker').showModal();$('favoritePickerBody').scrollTop=0;
@@ -2193,6 +2239,7 @@ function renderTour() {
   $('tourTitle').focus();
 }
 function openTour(index, origin = 'setup') {
+  setModuleHeadingIcon('tourTitle',origin==='help'?'help':null);
   tourOrigin = origin;
   if (origin === 'help' && !$('helpDialog').open) {
     showHelp('menu');
