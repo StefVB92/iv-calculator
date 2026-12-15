@@ -1,0 +1,23 @@
+# Isolated read-only historical compatibility verification.
+name: I19 B9.6 historical compatibility
+on:
+  push:
+    branches: [test-i19-iv-b9-core]
+    paths:
+      - '.github/workflows/test-i19-iv-b9-history.yml'
+      - 'scripts/iv-maintenance/test-history-compatibility.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-iv-b9-core'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/iv-maintenance/test-history-compatibility.mjs
