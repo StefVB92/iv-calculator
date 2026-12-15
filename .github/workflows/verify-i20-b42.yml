@@ -1,0 +1,80 @@
+name: Verify I20 menu icons
+on:
+  push:
+    branches:
+      - test-v1.9.7-b42-i20-checks
+    paths:
+      - '.github/workflows/verify-i20-b42.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check exact app sources and SVGs
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, tempfile, pathlib, json, xml.etree.ElementTree as ET
+          base='cc5eb270b9d855e7b07061d43701b84224d53b9d'
+          clean='3b8c399eb973e629df148e32beeb3c792e17852c'
+          preview='efed35f39582eec4dff5db583cb58bdd45f1e8c5'
+          def file(ref,path): return subprocess.check_output(['git','show',ref+':'+path]).decode()
+          old,prod,test=[file(r,'index.html') for r in (base,clean,preview)]
+          ids=['pvpSearch','raidSearch','rocketOpen','typeOpen','levelOpen','achievementOpen','settings','help']
+          changed=['pvpSearch','raidSearch','typeOpen','levelOpen']
+          def menu(s): return re.search(r'<dialog id="menuDialog"[\s\S]*?</dialog>',s).group()
+          def icon(s,id):
+              return re.search(r'<button type="button" id="'+id+r'" class="menuItem"[^>]*>(<svg[\s\S]*?</svg>)',menu(s)).group(1)
+          checks=0
+          def check(v):
+              global checks
+              assert v
+              checks+=1
+          for id in ids:
+              x,y,z=[icon(s,id) for s in (old,prod,test)]
+              check((x!=y)==(id in changed))
+              check(y==z)
+              root=ET.fromstring(y)
+              check(root.tag=='svg' and root.attrib.get('aria-hidden')=='true' and root.attrib.get('viewBox'))
+              check(not any(el.tag in ('script','image','foreignObject','a') for el in root.iter()))
+          reverted=prod
+          for id in changed: reverted=reverted.replace(icon(prod,id),icon(old,id),1)
+          check(reverted.replace('const BUILD=42;\n// Build revision: 1.9.7-42','const BUILD=41;\n// Build revision: 1.9.7-41',1)==old)
+          for ref in (clean,preview):
+              check(subprocess.check_output(['git','diff','--name-only',base,ref]).decode().splitlines()==['index.html','sw.js'])
+              html=file(ref,'index.html')
+              sw=file(ref,'sw.js')
+              check("const VERSION='1.9.7';" in html and "const VERSION='1.9.7';" in sw)
+              check('const BUILD=42;' in html and 'const BUILD=42;' in sw)
+              with tempfile.TemporaryDirectory() as td:
+                  path=pathlib.Path(td)/'source.js'
+                  for m in re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script>',html):
+                      attrs,js=m.groups()
+                      if 'application/ld+json' in attrs: json.loads(js); checks+=1
+                      elif 'src=' not in attrs and js.strip():
+                          path.write_text(js);subprocess.run(['node','--check',str(path)],check=True);checks+=1
+                  path.write_text(sw);subprocess.run(['node','--check',str(path)],check=True);checks+=1
+          check(file(clean,'sw.js').replace('const BUILD=42;','const BUILD=41;',1)==file(base,'sw.js'))
+          check(file(preview,'sw.js').replace('const FORCED=false;','const FORCED=true;',1)==file(clean,'sw.js'))
+          check('content="noindex,nofollow"' in test)
+          check("if(false && 'serviceWorker' in navigator" in test)
+          check('Test build: reports are disabled.' in test)
+          check('i20-b42-iv-calculator-user-data-v2' in test)
+          check("postMessage({type:'CONFIRM_RELEASE'" not in test)
+          for id in ('raidSearch','typeOpen'):
+              root=ET.fromstring(icon(prod,id))
+              masks=[el.attrib['id'] for el in root.iter('mask')]
+              check(len(masks)==1 and ('url(#'+masks[0]+')') in icon(prod,id))
+              check(prod.count('id="'+masks[0]+'"')==1)
+          check(len(list(ET.fromstring(icon(prod,'typeOpen')).iter('circle')))==3)
+          check(ET.fromstring(icon(prod,'levelOpen')).find('text').text=='XP')
+          check(len(list(ET.fromstring(icon(prod,'levelOpen')).iter('rect')))==2)
+          check('.menuItem>svg{width:24px;height:24px;flex:none;color:#78b7ff}' in prod)
+          check('html[data-theme="light"] .menuItem>svg:not(.menuArrow){color:#2563eb}' in prod)
+          print(f'I20 exact source, SVG and isolation checks: {checks}/{checks} passed')
+          PY
