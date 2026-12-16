@@ -56,5 +56,7 @@ at its write gate. The IV store still requires an exact head lease. Separate rep
 refs are not an atomic transaction. No production transport, operator UI or activation.
 
 The first schedule observation replay uses four measured Brussels arrivals and
-simulated immediate failures. Only three attempts were eligible. Extra fallback
-scheduling needs a separate decision and test. No scheduling was changed.
+simulated immediate failures. Only three attempts were eligible. The private probe adds
+07:17 and 08:17 Europe/Brussels as observation-only fallbacks. Replay tests use
+synthetic arrivals for those two slots, preserving the 30-minute minimum and
+four-attempt maximum. The production schedule is unchanged.

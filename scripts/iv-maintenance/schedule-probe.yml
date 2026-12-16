@@ -11,6 +11,10 @@ on:
       timezone: Europe/Brussels
     - cron: '47 6 * * *'
       timezone: Europe/Brussels
+    - cron: '17 7 * * *'
+      timezone: Europe/Brussels
+    - cron: '17 8 * * *'
+      timezone: Europe/Brussels
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,7 +36,7 @@ jobs:
           import assert from 'node:assert/strict';
           const now=new Date();
           const local=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels',dateStyle:'short',timeStyle:'long'}).format(now);
-          const expected=['17 5 * * *','47 5 * * *','17 6 * * *','47 6 * * *'];
+          const expected=['17 5 * * *','47 5 * * *','17 6 * * *','47 6 * * *','17 7 * * *','17 8 * * *'];
           if(process.env.PROBE_EVENT==='schedule')assert.ok(expected.includes(process.env.PROBE_CRON),'Unexpected schedule trigger');
           else assert.equal(process.env.PROBE_EVENT,'workflow_dispatch');
           console.log(JSON.stringify({event:process.env.PROBE_EVENT,cron:process.env.PROBE_CRON||null,utc:now.toISOString(),local,timezone:'Europe/Brussels',production:false,writes:0}));
