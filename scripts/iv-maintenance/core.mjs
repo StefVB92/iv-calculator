@@ -1,6 +1,8 @@
 // Isolated I19 B9 candidate. No production transport or credentials.
 import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
-import {buildDatabase,validateDatabase} from '../update-pokemon-data.mjs';
+import {validateManifest,validatePayload} from '../rocket/contract.mjs';
+import {validateNormalized} from '../rocket/core.mjs';
+import {buildDatabase,validateDatabase,raidCatchMappings} from '../update-pokemon-data.mjs';
 export const LEGACY='pokemon-database-v1.json', STATE='control-state.enc.json', MANIFEST='manifest.json', STATUS='status.json';
 export const sha256=b=>createHash('sha256').update(b).digest('hex');
 export const gitBlob=b=>createHash('sha1').update('blob '+Buffer.byteLength(b)+'\0').update(b).digest('hex');
@@ -37,7 +39,54 @@ export function migrate(raw,key,{expectedBlob,now,activationApproved=false}){req
 export function localClock(now){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));return {day:`${p.year}-${p.month}-${p.day}`,minute:Number(p.hour)*60+Number(p.minute)}}
 export function dailyDue(s,now){const {day,minute}=localClock(now);if(minute<317)return false;return s.daily?.day!==day||!s.daily.complete&&(s.daily.attempts<4||!!s.daily.pending)&&now>=s.daily.nextAt}
 function notice(s,id,kind){if(!s.notices.some(n=>n.id===id))s.notices.push({id,kind,ack:false})}
-export function plan({files,key,request,now,activationApproved=false,globalStop=true,sourceResult}){require(activationApproved===true,'System not activated');const {record:s,manifest:m,database:old}=verify(files,key);const next=structuredClone(s),writes={};const {kind}=request;let status=kind,published=false;
+// Inputs come from the trusted reader, never from operator-supplied request fields.
+function recoveryTarget(files, revision, current, rocket) {
+ const {database:old,manifest:m}=current;
+ require(Number.isSafeInteger(revision)&&revision>0&&revision<m.version,'Recovery not authorized');
+ const paths=Object.keys(files).filter(p=>p.startsWith('revisions/'+revision+'-'));
+ require(paths.length===1,'Historical revision unavailable or ambiguous');
+ const path=paths[0],raw=files[path],hash=sha256(raw),prior=JSON.parse(raw);
+ require(path===name(revision,hash)&&prior.version===revision,'Historical integrity mismatch');
+ const database=validateStrict({...prior,version:m.version+1},old);
+ const rankChecks=verifyRanks(old,database);
+ const delta=diff(old,database);
+ const before=forms(old),after=forms(database);
+ const removed=(a,b)=>[...a.keys()].filter(id=>!b.has(id)).sort();
+ function raidIndex(db){
+  const targets=raidCatchMappings(db.data.groups),result=new Map();
+  function add(id,dex,target){
+   require(!result.has(id),'Duplicate Raid form: '+id);
+   result.set(id,{dex,target});
+  }
+  for(const [id,f] of forms(db)){
+   add(id,f.dex,targets.get(id)??id);
+   if(f.shadow)add(id+'__raid_shadow',f.dex,id+'__raid_shadow');
+  }
+  for(const f of db.megaForms)add(f.id,f.dex,f.catchId);
+  return result;
+ }
+ const raids=raidIndex(old),restored=raidIndex(database);
+ for(const [id,entry] of raids)if(restored.has(id))
+  require(equal(entry,restored.get(id))&&before.has(id)===after.has(id),'Incompatible Raid mapping: '+id);
+ require(typeof rocket?.payload==='string','Missing Rocket snapshot');
+ const rm=validateManifest(rocket.manifest,database);
+ require(sha256(rocket.payload)===rm.sha256&&Buffer.byteLength(rocket.payload)===rm.size,'Rocket integrity mismatch');
+ const payload=validatePayload(rm,rocket.payload,database);
+ // A standalone schema-2 catalog must not hide missing IV references.
+ validateNormalized(payload.data,database);
+ const report={
+  current:{revision:m.version,sha256:m.sha256},historical:{revision,sha256:hash},
+  proposed:{revision:database.version,sha256:sha256(JSON.stringify(database))},
+  rocket:{revision:rm.version,sha256:rm.sha256,manifestHash:sha256(canonical(rm))},
+  delta,rankChecks,possiblyUnavailableFavorites:{pvp:removed(before,after),raid:removed(raids,restored)}
+ };
+ const approval={revision,historicalHash:hash,previewHash:sha256(canonical(report))};
+ return {database,path,preview:{...report,approval}};
+}
+export function previewRecovery({files,key,revision,rocket}){
+ return recoveryTarget(files,revision,verify(files,key),rocket).preview;
+}
+export function plan({files,key,request,rocket,now,activationApproved=false,globalStop=true,sourceResult}){require(activationApproved===true,'System not activated');const {record:s,manifest:m,database:old}=verify(files,key);const next=structuredClone(s),writes={};const {kind}=request;let status=kind,published=false;
  if(kind==='status')return {status,files:writes,record:s};
  if(kind==='pause')next.enabled=false;
  else if(kind==='stop'){next.enabled=false;next.stopped=true}
@@ -57,7 +106,15 @@ export function plan({files,key,request,now,activationApproved=false,globalStop=
   if(kind!=='recover'&&!s.enabled)return {status:'paused',files:writes,record:s};
   if(kind==='daily')require(s.daily?.pending&&request.attemptId===s.daily.pending&&now<s.daily.nextAt&&localClock(now).day===s.daily.day,'Unreserved, expired or superseded daily attempt');
   let db,provenance,recoveredFrom=null;
-  if(kind==='recover'){require(request.recoveryApproved===true&&Number.isSafeInteger(request.revision)&&request.revision<s.revision,'Recovery not authorized');const paths=Object.keys(files).filter(p=>p.startsWith('revisions/'+request.revision+'-'));require(paths.length===1,'Historical revision unavailable');const raw=files[paths[0]],prior=validateStrict(JSON.parse(raw));require(paths[0]===name(prior.version,sha256(raw))&&prior.version===request.revision,'Historical integrity mismatch');next.quarantine.push(sha256(semantic(old)));db={...prior,version:old.version+1};provenance={historicalFile:paths[0],supersedes:m.file};recoveredFrom=prior.version}
+  if(kind==='recover'){
+   require(request.recoveryApproved===true,'Recovery not authorized');
+   const target=recoveryTarget(files,request.revision,{database:old,manifest:m},rocket);
+   require(request.approval&&equal(request.approval,target.preview.approval),'Missing or stale recovery approval');
+   next.quarantine.push(sha256(semantic(old)));
+   db=target.database;
+   provenance={historicalFile:target.path,supersedes:m.file,previewHash:target.preview.approval.previewHash,rocket:target.preview.rocket};
+   recoveredFrom=request.revision;
+  }
   else{require(sourceResult&&['unchanged','candidate','temporary-failure','blocked'].includes(sourceResult.status),'Missing source result');status=sourceResult.status;if(kind==='daily'){const {day,attempts}=s.daily;next.daily={day,attempts,complete:status!=='temporary-failure'||attempts===4,nextAt:Math.max(s.daily.nextAt,now+RETRY_MS)};if(status==='temporary-failure'&&attempts===4)notice(next,'failure:'+day,'source-failure')}
    if(kind==='manual'){
     const prior=s.manual??{failures:0,episode:null};

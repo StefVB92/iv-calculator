@@ -1,3 +1,4 @@
+import {testApproval,fixtureRocket} from './test-recovery-fixture.mjs';
 // Reconstruct exact published bytes from Rev4 and GitHub-confirmed reverse diffs.
 // This is an offline test fixture, never a production migration writer.
 import assert from 'node:assert/strict';
@@ -23,6 +24,6 @@ const now=Date.parse('2026-12-15T12:00:00Z'),key=Buffer.alloc(32,23),files=migra
 for(let v=1;v<4;v++){const bytes=revisions[v];files[`revisions/${v}-${sha256(bytes)}.json`]=bytes;}
 eq(verify(files,key).raw,raw);eq(timelineEvent(verify(files,key).manifest),null);
 // Recover each historical payload independently as Rev5, preserving exact original archive.
-for(let v=1;v<4;v++){const p=plan({files,key,request:{kind:'recover',revision:v,recoveryApproved:true},now,activationApproved:true,globalStop:false});const after={...files,...p.files},result=verify(after,key);eq(result.manifest.version,5);eq(result.manifest.recoveredFrom,v);eq(semantic(result.database),semantic(JSON.parse(revisions[v])));eq(result.record.genuineChanges,0);eq(after[`revisions/${v}-${sha256(revisions[v])}.json`],revisions[v]);eq(timelineEvent(result.manifest).kind,'recovery');}
+for(let v=1;v<4;v++){const p=plan({files,key,request:testApproval(files,key,v),rocket:fixtureRocket,now,activationApproved:true,globalStop:false});const after={...files,...p.files},result=verify(after,key);eq(result.manifest.version,5);eq(result.manifest.recoveredFrom,v);eq(semantic(result.database),semantic(JSON.parse(revisions[v])));eq(result.record.genuineChanges,0);eq(after[`revisions/${v}-${sha256(revisions[v])}.json`],revisions[v]);eq(timelineEvent(result.manifest).kind,'recovery');}
 const dir=process.argv[3];if(dir){fs.mkdirSync(dir,{recursive:true});for(let v=1;v<=4;v++)fs.writeFileSync(path.join(dir,`rev${v}.json`),revisions[v]);}
 console.log(JSON.stringify({checks,revisions:Object.keys(revisions).map(v=>({revision:+v,commit:refs[v][0],gitBlob:gitBlob(revisions[v]),sha256:sha256(revisions[v]),bytes:Buffer.byteLength(revisions[v])}))},null,2));

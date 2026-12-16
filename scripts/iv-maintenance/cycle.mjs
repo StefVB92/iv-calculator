@@ -1,7 +1,7 @@
 // Isolated orchestration; the injected store must enforce an atomic exact lease.
 import {candidate,plan,verify,dailyDue,sha256,sourceFresh} from './core.mjs';
 export class SourceUnavailable extends Error{}
-export async function runCycle({store,key,request,now,clock=Date.now,activationApproved=false,readGate,readSource,policy}){
+export async function runCycle({store,key,request,now,clock=Date.now,activationApproved=false,readGate,readSource,readRocket,policy}){
  if(activationApproved!==true||typeof readGate!=='function')throw Error('Isolated activation not authorized');
  let head=store.head(),files=store.read(head),{record,database}=verify(files,key);
  const initialGate=readGate()===true;let sourceResult;
@@ -15,7 +15,20 @@ export async function runCycle({store,key,request,now,clock=Date.now,activationA
  if(['manual','daily'].includes(request.kind)&&initialGate&&record.enabled&&!record.stopped){
   try{const snapshot=await readSource();sourceResult=candidate(database,snapshot,{...policy,now:clock()})}catch(e){if(e instanceof SourceUnavailable)sourceResult={status:'temporary-failure'};else sourceResult={status:'blocked',eventHash:sha256('iv-blocked:'+String(e?.message??'Unknown error'))}}
  }
- const p=plan({files,key,request,now:['manual','daily'].includes(request.kind)?clock():now,activationApproved,globalStop:!initialGate,sourceResult});
- if(Object.keys(p.files).length){const publication=['manual','daily','recover','enable'].includes(request.kind);store.commit(head,p.files,{activationApproved,gate:()=>!publication||(readGate()===true&&(!p.published||request.kind==='recover'||sourceFresh(Date.parse(sourceResult.provenance.checkedAt),clock())))})}
+ const recovering=request.kind==='recover';
+ const rocket=recovering&&initialGate&&!record.stopped?readRocket?.():undefined;
+ const snapshot=recovering?JSON.stringify(rocket):null;
+ const p=plan({files,key,request,rocket,now:['manual','daily'].includes(request.kind)?clock():now,activationApproved,globalStop:!initialGate,sourceResult});
+ if(Object.keys(p.files).length){
+  const publication=['manual','daily','recover','enable'].includes(request.kind);
+  function gate(){
+   if(!publication)return true;
+   if(readGate()!==true)return false;
+   if(!p.published)return true;
+   if(recovering)return snapshot===JSON.stringify(readRocket());
+   return sourceFresh(Date.parse(sourceResult.provenance.checkedAt),clock());
+  }
+  store.commit(head,p.files,{activationApproved,gate});
+ }
  return {status:p.status,published:p.published===true};
 }

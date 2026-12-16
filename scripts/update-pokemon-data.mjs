@@ -80,7 +80,7 @@ function buildDatabase(old,gm,pokemonJS,source){
  const next={schema:1,version:old.version+1,simulated:false,data:{source:{...old.data.source,timestamp:gm.timestamp,...source},cpms,groups:list,rank1},megaForms};return validateDatabase(next,old)
 }
 
-export {buildDatabase,validateDatabase};
+export {buildDatabase,validateDatabase,raidCatchMappings};
 import {pathToFileURL} from 'node:url';
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const [dbPath,gmPath,cpmsPath]=process.argv.slice(2);if(!dbPath||!gmPath||!cpmsPath)throw Error('Usage: node update-pokemon-data.mjs DATABASE GAME_MASTER POKEMON_JS');

@@ -1,3 +1,4 @@
+import {testApproval,fixtureRocket} from './test-recovery-fixture.mjs';
 // Real git fetch/push/lease against an isolated local bare remote. Not a hosted GitHub run.
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
 import {stagingGitStore,STAGING_REF} from './staging-git-store.mjs';import {migrate,plan,verify,sha256,gitBlob,LEGACY,MANIFEST,STATUS,dailyDue} from './core.mjs';import {runCycle,SourceUnavailable} from './cycle.mjs';
@@ -15,6 +16,6 @@ try{const remote=path.join(root,'remote.git'),seed=path.join(root,'seed'),a=path
  // Interrupted before commit: no fake completed attempt or new revision, retry remains due.
  const beforeStop=store.head(),beforeDue=now+1800000;let gateChecks=0;await assert.rejects(runCycle({store,...args,now:beforeDue,clock:()=>beforeDue,readGate:()=>++gateChecks===1}),/stop rejected/);checks++;eq(store.head(),beforeStop);eq(verify(store.read(),key).record.daily.attempts,1);eq(dailyDue(verify(store.read(),key).record,beforeDue),true);
  // Recovery from archived revision is a single direct-successor transaction.
- p=plan({files:store.read(),key,request:{kind:'recover',revision:3,recoveryApproved:true},now,activationApproved:true,globalStop:false});const recovered=store.commit(beforeStop,p.files,opt);const after=verify(store.read(),key);eq(after.manifest.version,5);eq(after.manifest.recoveredFrom,3);eq(git(remote,'rev-parse',recovered+'^'),beforeStop);eq(git(remote,'show',`${recovered}:index.html`),'UNRELATED');eq(JSON.parse(store.read()[STATUS]).notices[0].kind,'recovery');eq(store.read()[MANIFEST],p.files[MANIFEST]);
+ p=plan({files:store.read(),key,request:testApproval(store.read(),key,3),rocket:fixtureRocket,now,activationApproved:true,globalStop:false});const recovered=store.commit(beforeStop,p.files,opt);const after=verify(store.read(),key);eq(after.manifest.version,5);eq(after.manifest.recoveredFrom,3);eq(git(remote,'rev-parse',recovered+'^'),beforeStop);eq(git(remote,'show',`${recovered}:index.html`),'UNRELATED');eq(JSON.parse(store.read()[STATUS]).notices[0].kind,'recovery');eq(store.read()[MANIFEST],p.files[MANIFEST]);
  console.log(JSON.stringify({checks,transport:'local bare git remote',actualFetchPushLease:true,production:false}));
 }finally{fs.rmSync(root,{recursive:true,force:true})}

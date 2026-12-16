@@ -37,3 +37,24 @@ The above records the initial core checkpoint; the following supersedes its stat
 - Local targeted tests on exact Rev4: existing impacted core 113/113, local bare Git 30/30, full CPM 10/10 + 3,207/3,207 form/league comparisons repeated because of changed gate. New test-b9-policy.mjs 54/54. Repeat results not added to cumulative assertion count. Hosted staging test extended to verify reservation and retry with synthetic clock; actual hosted result pending verification.
 - schedule-probe.yml intentionally outside .github/workflows. Draft for separate private StefVB92/iv-calculator-schedule-test default main, read-only, no secrets, no database writes or production access. Four timezone-aware scheduled probes; not a full production scheduler or missed-trigger catch-up. GitHub connector cannot create repositories; actual trigger/delay observation remains open pending private repository creation/access.
 - Personal notification delivery, independent source rights/release evidence, production credential scoping and global stop remain open. No production authorization. Source transfer Library libfile_6b9c7c55116c8191aad5f1f005c74e39.
+
+### B9.6 recovery preview (16 December 2026, isolated only)
+
+Use previewRecovery with verified IV files, key, revision and a trusted Rocket snapshot
+(manifest object plus raw payload string). Present the entire report to the operator.
+It includes the changes, removals, potentially unavailable PvP and Raid favorite IDs,
+and exact current, archived and proposed revision hashes. Favorites are device-local.
+No user lists are collected. Preserve the approval object from that reviewed report.
+Only after explicit confirmation submit kind recover, revision, recoveryApproved true
+and that approval. Never generate an approval automatically at execution time.
+The synthetic decision helper is restricted to tests.
+
+The planner repeats the checks and rejects missing or stale approvals. Effective Raid
+catch mappings, rank indices, Rocket payload integrity and IV references must validate.
+The cycle needs a synchronous trusted readRocket callback and rechecks the snapshot
+at its write gate. The IV store still requires an exact head lease. Separate repository
+refs are not an atomic transaction. No production transport, operator UI or activation.
+
+The first schedule observation replay uses four measured Brussels arrivals and
+simulated immediate failures. Only three attempts were eligible. Extra fallback
+scheduling needs a separate decision and test. No scheduling was changed.

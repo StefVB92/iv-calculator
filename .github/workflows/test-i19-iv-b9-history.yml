@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/test-i19-iv-b9-history.yml'
       - 'scripts/iv-maintenance/test-history-compatibility.mjs'
+      - 'scripts/iv-maintenance/test-recovery-*.mjs'
+      - 'scripts/iv-maintenance/test-schedule-replay.mjs'
+      - 'scripts/iv-maintenance/core.mjs'
+      - 'scripts/iv-maintenance/cycle.mjs'
 permissions:
   contents: read
 jobs:
@@ -21,3 +25,12 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/iv-maintenance/test-history-compatibility.mjs
+      - name: Check preview, approval and schedule replay in isolation
+        run: |
+          set -eu
+          git fetch --no-tags --no-recurse-submodules https://github.com/StefVB92/iv-calculator.git c1eb8a121d3ef7cca610a9f521bf703fdd387ea0
+          git show FETCH_HEAD:pokemon-database-v1.json > "$RUNNER_TEMP/iv-b9-rev4.json"
+          node scripts/iv-maintenance/test-history.mjs "$RUNNER_TEMP/iv-b9-rev4.json" "$RUNNER_TEMP/history"
+          node scripts/iv-maintenance/test-recovery-preview.mjs "$RUNNER_TEMP/history"
+          node scripts/iv-maintenance/test-schedule-replay.mjs "$RUNNER_TEMP/iv-b9-rev4.json"
+          node scripts/iv-maintenance/test-staging-git.mjs "$RUNNER_TEMP/iv-b9-rev4.json" "$RUNNER_TEMP/history"
