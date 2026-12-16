@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9.4 deletion protection verified (16 December 2026 CET)
+
+Owner attempted deletion of test-i19-b9-delete-probe in GitHub web UI at 22:34 CET. Screenshot shows "You can't delete this protected branch." Follow-up API reads confirm both test-i19-b9-delete-probe and test-i19-b9-rules still protected at be0bddc893825bb2685143be45f9594045f99864. Isolated deletion test passed. Separate writer identity and production enforcement remain open. No production changes.
+
 ## I19 B9.4 force protection confirmed (16 December 2026 CET)
 
 Owner-provided GitHub CLI rule-suite screenshots for test-i19-b9-rules confirm both rewinds rejected by non_fast_forward (Cannot force-push to this branch), 19:37:37 and 21:59:17 CET. Supersedes earlier uncertainty. At 19:41:48 update failed (Cannot update this protected ref), consistent with verified stop and restart. Deletion pass on updates is not a deletion attempt. Deletion enforcement, separate writer and production enforcement remain open. No production changes.
