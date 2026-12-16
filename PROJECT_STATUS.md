@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9.4 isolated restart verified (16 December 2026 CET)
+
+Ruleset 29725586 remains active exclusively on test-i19-b9-rules, bypass empty, deletion and non_fast_forward retained. After operator removed only Restrict updates, the identical create_file request denied by HTTP 409 now succeeded. Commit 948794b313a463e34d6d6beb7628223f53036be8 has a83aa0f037d9682946c1e612fd9a5badc21a4233 as its only parent. Only stop-probe.txt added, exact content verified, all previous blobs and modes preserved. Normal write, stop and restart verified for this connector on the isolated branch. No production changes. Forced rewind reason still needs Rule Insights evidence, branch deletion untested, separate writer identity and production enforcement still open. B9 remains active. Recommend Instant for reviewing a screenshot.
+
 ## I19 B9.4 isolated update denial verified (16 December 2026 CET)
 
 Ruleset 29725586 active on exact refs/heads/test-i19-b9-rules only, bypass list empty. With deletion and non_fast_forward rules the GitHub connector successfully added normal-update.txt, direct successor a83aa0f037d9682946c1e612fd9a5badc21a4233 of 3fd7905a0e560c735fbbcdc26e1fc061f08fc451. Forced rewind failed with generic UNKNOWN and unchanged head, no evidence of exact reason. No branch deletion attempted. After operator added update restriction, ordinary create_file stop-probe.txt rejected by GitHub HTTP 409 Repository rule violations found / Cannot update this protected ref. Identical commit and tree, probe absent. Next remove only Restrict updates on the isolated ruleset, retry the same ordinary write and verify recovery. Production actor isolation, branch deletion enforcement and production cutover remain unverified. No production settings or data changed. Recommend Gemiddeld for the next targeted test.
