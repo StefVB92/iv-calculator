@@ -1,5 +1,9 @@
 # Current project status
 
+## Priority decision — I02 immediately after I19 (16 December 2026 CET)
+
+I19 B9 remains active. After I19 closes, start I02 Pokémon GO Agenda scope and design as the next major update. Future Rocket cadence is relevant Agenda events plus a weekly Tuesday 10:20 Europe/Brussels fallback only. See ROADMAP.md. Existing GitHub source check becomes eligible daily at 10:27 Brussels. Personal ChatGPT manifest monitoring is separate. This decision does not activate I02 or change any production database workflow.
+
 ## I19 – B9.1 private fallback observation enabled (16 December 2026 CET)
 
 User agreed to two additional private IV scheduling tests. Private schedule-test main `49839e75d61f96ec6287570b219e500508cc2cd8`, workflow 455709524 active and read back. Added 07:17 and 08:17 Europe/Brussels to the four existing probes. All six only measure arrival, no database, AI or production calls. First eligible live observation 17 December 2026. No production schedule change. Isolated test-i19-iv-b9-core `e11c4e9d85d9f2bd102f844b3766433df3862baf` mirrors probe plus replay. [Run 49798901555](https://github.com/StefVB92/iv-calculator/actions/runs/49798901555) job 153425576253 success 209/209 scoped (102+30+31+16+30). Replay 16/16 including 10 new synthetic assertions for early/late reservations, maximum four attempts, suppression after success and failure notification. Cumulative B9 697/697 plus 3,207 separate earlier rank comparisons. Actual six-slot observation and missed-trigger coverage remain open. No B10 transition, B15 6/10, no release.

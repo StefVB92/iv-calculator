@@ -1,5 +1,11 @@
 # Roadmap
 
+## Next after I19 — I02 Pokémon GO Agenda (16 December 2026 CET)
+
+Finish I19 first. The next major update is I02 Pokémon GO Agenda. Start with scope and design for raid bosses, events and Community Days, data sources and local timing. No implementation or release approved yet.
+
+Future Rocket monitoring should run only at relevant calendar events such as Team GO Rocket takeovers, plus one weekly fallback on Tuesday at 10:20 Europe/Brussels. This supersedes the earlier long-term daily-plus-event assumption for Rocket. Preserve independent validation, manual checks and deduplication. Keep the GitHub source update distinct from personal revision notifications. Read the result after the corresponding update completes to avoid missing same-day changes. No change to IV or XP schedules or to the current production workflow.
+
 ## I19 – B9.6 recovery and B9.1 timing (16 December 2026 CET)
 
 Recovery safeguard approved and tested on isolated b2647edf09596e6b70498f0c799d3583ad6b545a. First private schedule day 4/4 triggers, only 3 eligible attempts in temporary-failure replay. Fallback schedule proposal pending. See [PROJECT_STATUS.md](PROJECT_STATUS.md). B9 still open, no production approval or build. B15 6/10.
