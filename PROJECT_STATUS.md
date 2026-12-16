@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9.4 isolated update denial verified (16 December 2026 CET)
+
+Ruleset 29725586 active on exact refs/heads/test-i19-b9-rules only, bypass list empty. With deletion and non_fast_forward rules the GitHub connector successfully added normal-update.txt, direct successor a83aa0f037d9682946c1e612fd9a5badc21a4233 of 3fd7905a0e560c735fbbcdc26e1fc061f08fc451. Forced rewind failed with generic UNKNOWN and unchanged head, no evidence of exact reason. No branch deletion attempted. After operator added update restriction, ordinary create_file stop-probe.txt rejected by GitHub HTTP 409 Repository rule violations found / Cannot update this protected ref. Identical commit and tree, probe absent. Next remove only Restrict updates on the isolated ruleset, retry the same ordinary write and verify recovery. Production actor isolation, branch deletion enforcement and production cutover remain unverified. No production settings or data changed. Recommend Gemiddeld for the next targeted test.
+
 ## I19 B9.4 isolated branch prepared (16 December 2026 CET)
 
 User approved isolated GitHub ruleset testing. New test-i19-b9-rules fixture 599aa8fdb48b476b15ea573b829aa33b37bd946d followed by ordinary write 3fd7905a0e560c735fbbcdc26e1fc061f08fc451. Verified direct parent and baseline.txt contents. Only README.md and baseline.txt in test tree. Never merge this branch. Before enforcement no repository rulesets were returned. Next configure active branch ruleset I19 B9.4 Test only on exact test-i19-b9-rules, empty bypass, restrict deletions and block force pushes. Verify permitted forward update before separately testing restrict updates. No enforcement result yet. No production changes. Recommend Instant for configuration discussion, Gemiddeld for targeted verification, Hoog for complex permissions analysis.
