@@ -1,5 +1,11 @@
 # Current project status
 
+## Working preference for handovers and I19 B9.4 (16 December 2026 CET)
+
+Recommend the appropriate reasoning level in Dutch before the next task when switching would help, including in handovers. Prefer Instant for discussion and short decisions, Gemiddeld for routine edits and targeted checks, Hoog for complex implementation, failure analysis or security-sensitive review. Signal when it is useful to step back down. This is advice to the user. Do not imply access to live usage or automatic control of the selector.
+
+I19 B9 remains active. B9.4 read-only recheck found no repository rulesets and test-i19-iv-b9-storage at c1eb8a121d3ef7cca610a9f521bf703fdd387ea0 reported unprotected. Next discuss an isolated GitHub ruleset test on a separate temporary test branch, keeping the staging baseline and production untouched. No settings changed. B9.1 six-trigger observation first eligible 17 December.
+
 ## Clarification — weekly personal monitoring only (16 December 2026 CET)
 
 Supersedes earlier cadence and post-inloop statements below. GitHub keeps its own independent source schedules and retry policies. The user’s weekly limit applies to personal ChatGPT polling only. Existing paused Rocket task repurposed as one read-only IV, XP and Rocket task. Verified enabled Tuesdays at 10:20 Europe/Brussels from 22 December 2026. No active hourly task. Baselines IV schema 1 Rev4, XP schema 2 Rev3, Rocket schema 2 Rev1. Current Rocket daily eligibility 10:27, so the weekly snapshot can precede same-day publication. Report relevant news or actionable discrepancies only. First three genuine updates per DB reviewed separately without blocking publication. Keep the combined weekly check thereafter. I02 should add targeted reviews for relevant calendar changes after the source result, deduplicated against weekly checks. Event link pending. See [weekly schedule](I02-WEEKSCHEMA.md). No production workflow change, I19 B9 remains active, I02 next.
