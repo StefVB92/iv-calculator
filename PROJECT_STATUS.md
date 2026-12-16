@@ -1,5 +1,9 @@
 # Current project status
 
+## I02 weekly schedule and personal Rocket monitoring (16 December 2026 CET)
+
+User ruled out hourly checks. Personal Rocket manifest task paused and no active hourly ChatGPT tasks on verification. Independent production GitHub check unchanged, currently daily from 10:27 Brussels. See [weekly schedule and proposal](I02-WEEKSCHEMA.md). Agreed future I02 Rocket target stays relevant events plus Tuesday 10:20 Brussels. Once a month instead of weekly is an option for later evaluation only. Suggested event offsets and conditional follow-up are proposals. No activation or app changes. I19 B9 remains active, I02 next.
+
 ## I19 notification policy and I02 timing research (16 December 2026 CET)
 
 User agreed to reduce personal polling during the initial retrospective review and discontinue routine ChatGPT monitoring per database after three verified genuine changes. Investigate GitHub-native event notifications for new content and actionable failures. No hourly default for future IV or XP watchers. Keep separate counters and do not gate publication on retrospective acknowledgment. Verify replacement delivery, including a rejected source in a successful workflow. No change to production schedules. [I02 timing research](I02-AGENDA-WISSELMOMENTEN.md) records dated raid, Rocket, nest and other observations. I19 B9 remains active, I02 next. Research only, no build or audit increment.
