@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9.4 force protection confirmed (16 December 2026 CET)
+
+Owner-provided GitHub CLI rule-suite screenshots for test-i19-b9-rules confirm both rewinds rejected by non_fast_forward (Cannot force-push to this branch), 19:37:37 and 21:59:17 CET. Supersedes earlier uncertainty. At 19:41:48 update failed (Cannot update this protected ref), consistent with verified stop and restart. Deletion pass on updates is not a deletion attempt. Deletion enforcement, separate writer and production enforcement remain open. No production changes.
+
 ## I19 B9.4 paired force test (16 December 2026 CET)
 
 Only test-i19-b9-rules. Ruleset 29725586 active, deletion and non_fast_forward, no bypass. Using update_ref with force=true and exact expected SHA in both directions, forward 948794b313a463e34d6d6beb7628223f53036be8 to empty child be0bddc893825bb2685143be45f9594045f99864 succeeded, reverse returned UNKNOWN Action failed. Readback confirmed child retained and identical tree 8cd1621f2c8be7bdfad3a6c1cbd3b60819dde246. Behavior consistent with protection, cause unconfirmed (rule suites 403). No production or rule changes. Deletion untested, separate writer and production enforcement open. B9.1 expanded observation first eligible 17 December.
