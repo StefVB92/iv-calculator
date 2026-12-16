@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 notification policy and I02 timing research (16 December 2026 CET)
+
+User agreed to reduce personal polling during the initial retrospective review and discontinue routine ChatGPT monitoring per database after three verified genuine changes. Investigate GitHub-native event notifications for new content and actionable failures. No hourly default for future IV or XP watchers. Keep separate counters and do not gate publication on retrospective acknowledgment. Verify replacement delivery, including a rejected source in a successful workflow. No change to production schedules. [I02 timing research](I02-AGENDA-WISSELMOMENTEN.md) records dated raid, Rocket, nest and other observations. I19 B9 remains active, I02 next. Research only, no build or audit increment.
+
 ## Priority decision — I02 immediately after I19 (16 December 2026 CET)
 
 I19 B9 remains active. After I19 closes, start I02 Pokémon GO Agenda scope and design as the next major update. Future Rocket cadence is relevant Agenda events plus a weekly Tuesday 10:20 Europe/Brussels fallback only. See ROADMAP.md. Existing GitHub source check becomes eligible daily at 10:27 Brussels. Personal ChatGPT manifest monitoring is separate. This decision does not activate I02 or change any production database workflow.

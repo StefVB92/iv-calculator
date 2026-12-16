@@ -2,7 +2,7 @@
 
 ## Next after I19 — I02 Pokémon GO Agenda (16 December 2026 CET)
 
-Finish I19 first. The next major update is I02 Pokémon GO Agenda. Start with scope and design for raid bosses, events and Community Days, data sources and local timing. No implementation or release approved yet.
+See [I02 timing research, 16 December 2026](I02-AGENDA-WISSELMOMENTEN.md) for observed rotations, timezone rules and exceptions. Finish I19 first. The next major update is I02 Pokémon GO Agenda. Start with scope and design for raid bosses, events and Community Days, data sources and local timing. No implementation or release approved yet.
 
 Future Rocket monitoring should run only at relevant calendar events such as Team GO Rocket takeovers, plus one weekly fallback on Tuesday at 10:20 Europe/Brussels. This supersedes the earlier long-term daily-plus-event assumption for Rocket. Preserve independent validation, manual checks and deduplication. Keep the GitHub source update distinct from personal revision notifications. Read the result after the corresponding update completes to avoid missing same-day changes. No change to IV or XP schedules or to the current production workflow.
 
