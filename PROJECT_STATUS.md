@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9.4 isolated branch prepared (16 December 2026 CET)
+
+User approved isolated GitHub ruleset testing. New test-i19-b9-rules fixture 599aa8fdb48b476b15ea573b829aa33b37bd946d followed by ordinary write 3fd7905a0e560c735fbbcdc26e1fc061f08fc451. Verified direct parent and baseline.txt contents. Only README.md and baseline.txt in test tree. Never merge this branch. Before enforcement no repository rulesets were returned. Next configure active branch ruleset I19 B9.4 Test only on exact test-i19-b9-rules, empty bypass, restrict deletions and block force pushes. Verify permitted forward update before separately testing restrict updates. No enforcement result yet. No production changes. Recommend Instant for configuration discussion, Gemiddeld for targeted verification, Hoog for complex permissions analysis.
+
 ## Working preference for handovers and I19 B9.4 (16 December 2026 CET)
 
 Recommend the appropriate reasoning level in Dutch before the next task when switching would help, including in handovers. Prefer Instant for discussion and short decisions, Gemiddeld for routine edits and targeted checks, Hoog for complex implementation, failure analysis or security-sensitive review. Signal when it is useful to step back down. This is advice to the user. Do not imply access to live usage or automatic control of the selector.
