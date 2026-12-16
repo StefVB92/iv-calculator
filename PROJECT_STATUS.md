@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9.4 paired force test (16 December 2026 CET)
+
+Only test-i19-b9-rules. Ruleset 29725586 active, deletion and non_fast_forward, no bypass. Using update_ref with force=true and exact expected SHA in both directions, forward 948794b313a463e34d6d6beb7628223f53036be8 to empty child be0bddc893825bb2685143be45f9594045f99864 succeeded, reverse returned UNKNOWN Action failed. Readback confirmed child retained and identical tree 8cd1621f2c8be7bdfad3a6c1cbd3b60819dde246. Behavior consistent with protection, cause unconfirmed (rule suites 403). No production or rule changes. Deletion untested, separate writer and production enforcement open. B9.1 expanded observation first eligible 17 December.
+
 ## I19 B9.4 isolated restart verified (16 December 2026 CET)
 
 Ruleset 29725586 remains active exclusively on test-i19-b9-rules, bypass empty, deletion and non_fast_forward retained. After operator removed only Restrict updates, the identical create_file request denied by HTTP 409 now succeeded. Commit 948794b313a463e34d6d6beb7628223f53036be8 has a83aa0f037d9682946c1e612fd9a5badc21a4233 as its only parent. Only stop-probe.txt added, exact content verified, all previous blobs and modes preserved. Normal write, stop and restart verified for this connector on the isolated branch. No production changes. Forced rewind reason still needs Rule Insights evidence, branch deletion untested, separate writer identity and production enforcement still open. B9 remains active. Recommend Instant for reviewing a screenshot.
