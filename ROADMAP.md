@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – B9.6 recovery and B9.1 timing (16 December 2026 CET)
+
+Recovery safeguard approved and tested on isolated b2647edf09596e6b70498f0c799d3583ad6b545a. First private schedule day 4/4 triggers, only 3 eligible attempts in temporary-failure replay. Fallback schedule proposal pending. See [PROJECT_STATUS.md](PROJECT_STATUS.md). B9 still open, no production approval or build. B15 6/10.
+
 ## I19 – B9 policy hardening (15 December 2026 CET)
 
 B9.1–B9.3 design approved; retry reservation and thresholds implemented on isolated 7a6b288027d279b92ef788c8153163d107946950. Local new policy 54/54, hosted staging 37/37, impacted regression and CPM passed. See PROJECT_STATUS.md. B9 still open: private scheduling probe repository/access and real schedule/missed-trigger validation, independent release/rights corroboration, notification delivery, remaining activation/security gates. No B10/production approval. B15 6/10.
