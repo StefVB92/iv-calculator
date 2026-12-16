@@ -1,5 +1,9 @@
 # Current project status
 
+## Clarification — weekly personal monitoring only (16 December 2026 CET)
+
+Supersedes earlier cadence and post-inloop statements below. GitHub keeps its own independent source schedules and retry policies. The user’s weekly limit applies to personal ChatGPT polling only. Existing paused Rocket task repurposed as one read-only IV, XP and Rocket task. Verified enabled Tuesdays at 10:20 Europe/Brussels from 22 December 2026. No active hourly task. Baselines IV schema 1 Rev4, XP schema 2 Rev3, Rocket schema 2 Rev1. Current Rocket daily eligibility 10:27, so the weekly snapshot can precede same-day publication. Report relevant news or actionable discrepancies only. First three genuine updates per DB reviewed separately without blocking publication. Keep the combined weekly check thereafter. I02 should add targeted reviews for relevant calendar changes after the source result, deduplicated against weekly checks. Event link pending. See [weekly schedule](I02-WEEKSCHEMA.md). No production workflow change, I19 B9 remains active, I02 next.
+
 ## I02 weekly schedule and personal Rocket monitoring (16 December 2026 CET)
 
 User ruled out hourly checks. Personal Rocket manifest task paused and no active hourly ChatGPT tasks on verification. Independent production GitHub check unchanged, currently daily from 10:27 Brussels. See [weekly schedule and proposal](I02-WEEKSCHEMA.md). Agreed future I02 Rocket target stays relevant events plus Tuesday 10:20 Brussels. Once a month instead of weekly is an option for later evaluation only. Suggested event offsets and conditional follow-up are proposals. No activation or app changes. I19 B9 remains active, I02 next.

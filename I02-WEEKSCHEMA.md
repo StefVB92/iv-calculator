@@ -1,12 +1,18 @@
 # I02 · Weekschema en databasecontroles
 
-**Voorstel van 16 december 2026 · België · Europe/Brussels**
+**Afspraak van 16 december 2026 · België · Europe/Brussels**
 
-Voor Rocket is de start van een aangekondigde line-upwissel het belangrijkste controlemoment. De wekelijkse controle op dinsdag vangt een ontbrekende aankondiging of een late correctie op. De huidige productieplanning blijft actief tot een afzonderlijk goedgekeurde overgang. Dit schema verandert geen productieworkflow.
+| Wie | Wanneer | Doel |
+|---|---|---|
+| GitHub | Zelfstandige planning per bron, inclusief opvolging van fouten | Brondata controleren, valideren en zo nodig publiceren. De wekelijkse frequentie van ChatGPT legt hier geen beperking op. |
+| ChatGPT | Eén gezamenlijke taak op dinsdag om 10.20 uur, vanaf 22 december 2026 | Vergelijk IV, XP en Rocket met de vorige betrouwbare stand en kijk na welke relevante wijzigingen aangekondigd zijn. Geen dagelijkse of uurlijkse persoonlijke controle. |
+| ChatGPT met I02 | Toekomstige extra controle bij een relevante aangekondigde wijziging | Alleen de getroffen database beoordelen nadat de wijziging ingaat en de bijbehorende broncontrole een resultaat heeft. De koppeling is nog niet actief. |
+
+Een controle om 10.20 uur ziet wat er op dat ogenblik publiek staat. De huidige Rocket-broncontrole wordt pas vanaf 10.27 uur uitgevoerd. Een latere publicatie komt mee bij de volgende controle. Beide processen zijn onafhankelijk.
 
 ## Gewone week
 
-Het schema hieronder toont **welke controles de agenda toevoegt**. De bestaande IV- en XP-planning van I19 blijft afzonderlijk beheerd. Gebruik bij afwijkingen de concrete begin- en eindtijden van het event. De kloktijden in de derde kolom zijn voorstellen voor GitHub. Ze zijn geen beloofde uitvoeringstijden van het spel of de databron.
+De tabel toont spelmomenten en mogelijke acties voor GitHub en de agenda. Alleen de dinsdagregel om 10.20 uur is een vaste ChatGPT-taak. De overige controletijden zijn ontwerpvoorstellen. De huidige GitHub-workflows zijn ongewijzigd.
 
 | Dag en spelmoment | Wat de agenda bijhoudt | Actie voor de databases |
 |---|---|---|
@@ -14,7 +20,7 @@ Het schema hieronder toont **welke controles de agenda toevoegt**. De bestaande 
 | Maandag om 20.00 | Veel [weekevents](https://pokemongo.com/news/winter-holiday-2026) eindigen | Tijdelijke bonussen en uitzonderingen lokaal laten aflopen. De eerstvolgende geldige rotatie tonen. Geen extra netwerkverzoek als die al bekend is. |
 | Dinsdag rond 06.00 | Mogelijke [tussenrotatie van 1★ en 3★](https://www.reddit.com/r/TheSilphRoad/comments/1yl85fm/raid_boss_rotation_following_the_end_of_the/) | Alleen de betreffende raidtiers opvragen als de lijst ontbreekt of de bronnen elkaar tegenspreken. De IV-database blijft intact bij bekende vormen. |
 | Dinsdag om 10.00 | Regelmatig een nieuw event of [tijdelijk onderzoek](https://pokemongo.com/news/choose-your-path-daydream-destinations-2026?hl=en) | Om 10.20 relevante nieuwe vormen of permanente wijzigingen laten verifiëren. Tijdelijke XP-bonus in de agenda met eigen eindtijd. |
-| Dinsdag om 10.20 | Wekelijks Rocket-vangnet na I02 | Eén GitHub-broncontrole. Samenvoegen met een gelijkwaardige controle als dezelfde wissel al na de ingangsdatum werd geverifieerd. |
+| Dinsdag om 10.20 | Wekelijkse ChatGPT-controle | IV, XP en Rocket samen. Alleen relevante nieuwigheden, bevestigde inhoudswijzigingen of afwijkingen die actie vragen melden. |
 | Dinsdag om 22.00 deze winter | [GO Battle League](https://www.pokemongo.com/news/go-battle-league-daydream-destinations) op de aangekondigde data | Cup en actieve leagues uit de planning tonen. Een Cup-wissel alleen verandert de IV-rangschikking in de algemene leagues niet. |
 | Woensdag rond 06.00 | Gewoonlijk wisselen [5★](https://leekduck.com/events/ho-oh-in-5-star-raid-battles-december-2026/) en [Mega](https://leekduck.com/events/mega-skarmory-in-mega-raids-december-2026/) | Om 06.20 alleen ontbrekende of onzekere raiddata opvragen. Extra IV-controle bij een debuut of een gewijzigde vorm. |
 | Woensdag 18.00–19.00 | [Raid Hour](https://leekduck.com/events/raidhour20261216/) | Tijdelijke frequentie of uitzondering tonen. Geen nieuwe databasecontrole voor een bekende baas. |
@@ -43,20 +49,15 @@ Deze vier aankondigingen bevestigen andere Shadow Pokémon bij Grunts en leaders
 4. **Bij bevestiging** — publiceer alleen een echte, gevalideerde wijziging volgens de goedgekeurde procedure. Schrap overbodige vervolgpogingen en meld elke nieuwe revisie eenmaal. De eerste drie echte wijzigingen per database krijgen achteraf een afzonderlijke beoordeling. Bij het einde van een Takeover de vorige line-ups nooit automatisch terugzetten.
 5. **Gemiste wissels** — lees bij de volgende normale uitvoering ook gemiste relevante agendastarts in. Bij ontbrekende of verouderde agenda blijft de onafhankelijke controle beschikbaar. Dezelfde start, dezelfde relevante inhoud en dezelfde doelrevisie mogen geen dubbele melding veroorzaken.
 
-## Wekelijks of maandelijks?
+## Welke aankondiging vraagt een extra persoonlijke controle?
 
-| GitHub-controle naast de events | Vaste controles per jaar | Bij een volledig gemiste aankondiging en verder gezonde bron |
-|---|---:|---|
-| Dagelijks, huidige Rocket-planning | 365–366 | Tot circa een dag later ontdekt |
-| Iedere dinsdag om 10.20, afgesproken doel na I02 | 52–53 | Tot circa zeven dagen later ontdekt |
-| Eerste dinsdag van de maand om 10.20, alternatief | 12 | Tot 35 dagen later ontdekt |
+| Signaal uit I02 | Wat ChatGPT na de broncontrole moet vergelijken |
+|---|---|
+| Nieuw Pokémon-debuut, nieuwe vorm, gewijzigde basisstats, CP-multipliers of maximaal Pokémon-level | IV-beschikbaarheid, relevante CP-berekening en ranggegevens |
+| Wijziging van het maximale trainerlevel, XP-drempels of vaste beloningen | XP-levels, vereisten en vaste waarden. Alleen ook IV controleren als het maximaal Pokémon-level of de berekening mee verandert. |
+| Bevestigde nieuwe Rocket-teams of nieuwe Shadow-vormen | Rocket-line-ups en bij nieuwe vormen ook IV-beschikbaarheid |
+| Bekende raidboss, gewone eventrotatie, nestmigratie, tijdelijk dubbel XP | Geen extra persoonlijke controle voor dit signaal alleen |
 
-De aantallen slaan op geplande broncontroles. Eventchecks, technische herpogingen en vertragingen van GitHub komen daar apart bij. Een tussentijdse wijziging die al is overschreven kan buiten beeld blijven wanneer een bron alleen de laatste stand toont.
-
-**Advies** — begin met wekelijks plus events. Beoordeel na de eerste drie echt gewijzigde Rocket-line-ups hoeveel de agenda tijdig oppikte en of het vangnet iets extra vond. Overweeg maandelijks als de drie wijzigingen tijdig zijn gevonden, gemiste agendastarts worden opgevangen en een eventuele vertraging van vijf weken aanvaardbaar is.
-
-## Plaats van ChatGPT
-
-Geen uurlijkse persoonlijke controle. GitHub controleert de bron en beheert de publicatie. Persoonlijke opvolging tijdens de inloop leest uitsluitend de gepubliceerde revisies. Na drie beoordeelde inhoudelijke wijzigingen per database vervalt de routinematige ChatGPT-opvolging. Controleer eerst of gerichte meldingen vanuit GitHub effectief aankomen, ook als een technisch geslaagde workflow de gegevens inhoudelijk afwijst.
+Bundel gelijktijdige aanleidingen en sla dubbel werk over als de weekcontrole de wijziging al heeft behandeld. Een toekomstige aankondiging en een gepubliceerde revisie zijn aparte feiten. Blijf de eerste drie echte wijzigingen per database achteraf beoordelen. Deze inloop bepaalt de intensiteit van de beoordeling. De gezamenlijke weekcontrole blijft daarna bestaan. Meld geen ongewijzigde stand of loutere metadatawijzigingen.
 
 [Bronnen en gedetailleerde wisselmomenten](I02-AGENDA-WISSELMOMENTEN.md)
