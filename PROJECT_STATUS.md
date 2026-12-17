@@ -1,5 +1,17 @@
 # Current project status
 
+## I19 B9.4 sandbox established and standard writer denied (17 December 2026 CET)
+
+Owner approved isolated test setup. Public sandbox StefVB92/iv-calculator-permissions-test (1501104139) contains synthetic fixtures only. Private StefVB92-IV-Writer-Test app (6272171) installed only there (194203270), Contents write, Metadata read, no webhook. Environment iv-writer-test limited to main, no tags, admin bypass disabled. No private key generated or stored by assistant. No production workflow, refs or rights changed except this documentation checkpoint.
+
+Six active rulesets verified via API in sandbox. 29840480 no delete/force across all branches, 29840680 update pokemon-data exempting only test app, 29840784 XP/Rocket updates locked, 29840837 all other branch creations and updates restricted to repository admin, 29840938 tags restricted to admin, 29840963 three-DB emergency stop ACTIVE without exceptions. Connector writes to all 3 database branches explicitly denied 409 with heads unchanged. Manual-only writer-test.yml 4c9ebc7e9778982e901fa88adab0fd57ec8ae068 verified. [Control run 50136498374](https://github.com/StefVB92/iv-calculator-permissions-test/actions/runs/50136498374) job 154597399744 passed with contents write GITHUB_TOKEN, credential step skipped. Explicit protected-ref 409 and identical before/after for xp-data, rocket-data, gate, main, pokemon-data. Overlapping restrictions mean this does not prove normal-state isolation.
+
+Next owner supplies a dedicated test key directly to environment secret IV_TEST_PRIVATE_KEY. Never transmit private keys through chat or commits. Verify app_stopped first, then controlled test-only release of emergency rule, rerun control plus app_running, restore emergency stop and verify. No database update allowed outside synthetic fixture tests. No production authorization. App checks, force/deletion under app identity, alternate refs, production writer design and rollout remain open. No build or audit increment.
+
+## I19 B9.1 first six-trigger observation (17 December 2026 CET)
+
+Private schedule-test logs verified. Brussels time actual arrivals 05:54:38.655, 06:26:36.131, 06:51:29.034, 07:23:41.608, 08:15:29.997, 09:11:25.150 (runs 49979365522, 49983685674, 49987040278, 49991558495, 49999058561, 50007548664). All six timing probes succeeded. With immediate simulated failures, third arrival too early, fifth provides fourth eligible slot, sixth unused. Observation only, no live retry claim.
+
 ## I19 B9.4 writer isolation review — proposal only (16 December 2026 CET)
 
 Readback on personal public repo. Only ruleset 29725586 covers the two isolated test refs. GitHub reports main, project-docs, pokemon-data, xp-data, rocket-data, test-i19-iv-b9-gate and test-i19-iv-b9-storage unprotected. At main 19c901f3b4aeaedaea421a8b572295be7d17e74c both active IV and Rocket workflow definitions grant contents write using the built-in Actions identity (workflow vs job). Rocket additionally checks main and ROCKET_ACTIVATED. Separate jobs and author names do not enforce separate ref access. Do not turn on update restrictions against live DBs before verified replacement writers are available.
