@@ -1,5 +1,23 @@
 # Current project status
 
+## I19 B9.4 — sandbox ref checks and operator continuity (17 December 2026 CET)
+
+Only StefVB92/iv-calculator-permissions-test with synthetic data. [Final ref checks](https://github.com/StefVB92/iv-calculator-permissions-test/actions/runs/50165456116) job 154699338788 at 241dc4e2a07b529a69c7ad9c960f2ef825ff30e2 passed 6/6 using the dedicated IV test App. No schedule. Server emergency stop remained active throughout these ref tests.
+
+- GitHub rejected the forced rewind and deletion of b94-ref-fixture with specific HTTP 422 messages. The test branch retained 81b32dd257474877e068242dd97448c94ff9ad55, independently retained on pokemon-data. No delete or rewind was attempted on any database branch. The fixture also has update restrictions.
+- Git rejected creation of b94-new-test, b94-test/nested, tag b94-test-tag and b94-reserved-db with GH013 and the explicit creation restriction for each exact ref. Readback confirmed all four absent. The first two runs 50143221956 and 50164599720 are red because the REST creation response only gave a generic 422. Run 50164903253 resolved the first five checks through Git. Repeats are not additional cases.
+- Sandbox rule 04 excludes pokemon-data. Added active rule 07 (29851660), creation only without bypass on the three provisioned DB names and the unused test name b94-reserved-db. Operator creation of that unused name returned generic 422 with no new ref. The App also faces rule 04 on this unused name, so attribution to rule 07 alone is unproven. All seven rules verified active. Existing database heads unchanged.
+- The operator connection created the test fixture, maintained the manual workflow on sandbox main, and advanced sandbox gate by one empty commit to a620a7a40cfc1abc691c98deacdcb03ba3c3c52f. Tree bb7b3e1b5c5626f00c465b86fccec1a6722e0717 remained identical, gate closed and all permits false.
+- Separate simulation of the retrieved rule configuration matched 352/352 expected decisions (four roles, eleven ref names, four operations, two stop states). This models ruleset restrictions only. No extra hosted-test credit or proof of token scopes.
+
+### Next decision before expanding B9.4
+
+Do not copy this configuration directly to production. At main 19c901f3b4aeaedaea421a8b572295be7d17e74c both active workflows update-pokemon-database.yml and rocket-control.yml use the built-in Actions identity with write access. Blocking it now would interrupt publication. Sandbox rules 03 and 04 intentionally keep XP and Rocket closed even with the emergency stop released.
+
+Proposed next isolated phase, subject to owner approval. Add an independent Rocket test App in the synthetic repository only, keep XP closed until its own phase. Give each writer a separately protected credential and an exact update rule. Coordinate rules 03 and 04 to avoid blocking the intended writer while retaining independent history, creation and emergency protection. Verify both directions of cross-writer denial, operator continuity, individual permits, stale gate rejection and post-stop readback before considering a separate production plan. Do not reuse the IV test key. No new identity or production access authorized by this checkpoint.
+
+No changes to live code, production settings, schedules, staging refs or DB data. B9 remains open, B10 not started, B15 6/10, v1.9.7 Build 46. No new build, archive or release.
+
 ## I19 B9.4 sandbox writer and emergency stop verified (17 December 2026 CET)
 
 Owner supplied the dedicated test credential directly to the sandbox environment. Verified 25/25 expected results across five executions of writer-test.yml at 4c9ebc7e9778982e901fa88adab0fd57ec8ae068 in StefVB92/iv-calculator-permissions-test. All 24 refusals returned protected-ref HTTP 409 with identical branch heads before and after.
