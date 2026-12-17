@@ -1,5 +1,15 @@
 # Current project status
 
+## I19 B9.4 sandbox writer and emergency stop verified (17 December 2026 CET)
+
+Owner supplied the dedicated test credential directly to the sandbox environment. Verified 25/25 expected results across five executions of writer-test.yml at 4c9ebc7e9778982e901fa88adab0fd57ec8ae068 in StefVB92/iv-calculator-permissions-test. All 24 refusals returned protected-ref HTTP 409 with identical branch heads before and after.
+
+- Stop active. Standard token denied 5/5 (50136498374 job 154597399744). Test App authenticated and denied 5/5 (50141743119 job 154615691482).
+- Only sandbox rule 29840963 temporarily disabled. [App run 50142083551](https://github.com/StefVB92/iv-calculator-permissions-test/actions/runs/50142083551) job 154616828809 denied on xp-data, rocket-data, gate and main. Only pokemon-data accepted HTTP 201. Verified a single forward commit 81b32dd257474877e068242dd97448c94ff9ad55 by the test bot adding only probes/50142083551-1.txt with synthetic content. Standard token denied 5/5 (50136498374 attempt 2 job 154617756137).
+- Restored and verified all six rules active, no emergency bypass. [App retest 50141743119](https://github.com/StefVB92/iv-calculator-permissions-test/actions/runs/50141743119/attempts/2) job 154618201558 denied 5/5 including the new pokemon-data head.
+
+Next B9.4 work remains isolated. Design safe tests for alternate refs, force pushes and deletion under the App identity using disposable fixtures. No production authorization, app build or audit increment.
+
 ## I19 B9.4 sandbox established and standard writer denied (17 December 2026 CET)
 
 Owner approved isolated test setup. Public sandbox StefVB92/iv-calculator-permissions-test (1501104139) contains synthetic fixtures only. Private StefVB92-IV-Writer-Test app (6272171) installed only there (194203270), Contents write, Metadata read, no webhook. Environment iv-writer-test limited to main, no tags, admin bypass disabled. No private key generated or stored by assistant. No production workflow, refs or rights changed except this documentation checkpoint.
