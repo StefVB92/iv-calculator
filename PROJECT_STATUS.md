@@ -1,5 +1,11 @@
 # Current project status
 
+## I19 B9.4 — Rocket sandbox preparation (19 December 2026 CET)
+
+StefVB92-Rocket-Writer-Test (6291843, installation 194683278) installed only on StefVB92/iv-calculator-permissions-test. Contents read/write, metadata read, no webhook. Environment rocket-writer-test limited to main, no tags or admin bypass. Manual rocket-writer-test.yml added and read back at a2f522c490ac3a710b596a4c638cd1f25782a0f6. No run yet. Emergency stop and XP lock left in place.
+
+Next, owner sets ROCKET_TEST_PRIVATE_KEY in that environment. Verify stopped behavior, configure dedicated Rocket rule before narrowing overlapping locks, then verify both writers in isolation under controlled sandbox conditions. No production authorization.
+
 ## I19 B9.4 — sandbox ref checks and operator continuity (17 December 2026 CET)
 
 Only StefVB92/iv-calculator-permissions-test with synthetic data. [Final ref checks](https://github.com/StefVB92/iv-calculator-permissions-test/actions/runs/50165456116) job 154699338788 at 241dc4e2a07b529a69c7ad9c960f2ef825ff30e2 passed 6/6 using the dedicated IV test App. No schedule. Server emergency stop remained active throughout these ref tests.
