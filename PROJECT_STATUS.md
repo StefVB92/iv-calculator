@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9 — notification receipt confirmed (19 December 2026 CET)
+
+Owner confirmed receipt of the single synthetic private GitHub Actions notification (issue 1, run 50485978355). Exact delivery channel (GitHub inbox/email) not specified. End-to-end receipt confirmed by owner; duplicate reconciliation not live-retested, production transport and independent watcher not activated. No production changes. Owner requests more frequent model recommendations: explicitly advise at changes of task complexity and before substantial work; prefer economical model for routine steps and higher reasoning for complex or high-risk work. Usage balance cannot be read reliably; owner-reported limits guide checkpoints.
+
 ## I19 B9 — private notification delivery probe (19 December 2026 CET)
 
 Owner approved one synthetic private notice. Confirmed schedule-test repository visibility private. Manual-only workflow .github/workflows/notification-probe.yml on its main, commit 2ba359812332e223c556c12ce67200baf218f3a5; ephemeral GITHUB_TOKEN issues:write only, no checkout or additional secrets, serialized, fixed marker, reconciliation across open and closed issues. Existing scheduled probe untouched. Manually triggered run 50485978355, job 155778010424, all three steps successful. Job log confirms issue https://github.com/StefVB92/iv-calculator-schedule-test/issues/1, fetched independently: authored by github-actions[bot], assigned to and mentions StefVB92, explicitly synthetic, no real revision or failure. Exactly one run triggered; no rerun. Receipt in owner's notifications/email still needs owner confirmation; duplicate reconciliation has not been live-retested. No automatic notification delivery or independent watcher activated, no production changes. B9 remains open pending receipt and remaining integration.
