@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – Phase B technical validation complete (19 December 2026 CET)
+
+B9 isolated implementation accepted with strict free-only constraint; B10 final targeted regressions 459/459 (repeat assertions), branch test-i19-iv-b9-core 4fed41d9c352bfab11bd8d92a35916d3cacf13ec and unchanged main verified. Ready to transfer to C (independent XP database design). Phase D security/source rights/runtime integration, authenticated notification feed, watchdog, Timeline and device checks remain mandatory before activation; no paid plan or service, no weakening of safeguards. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for detailed handover and evidence. No app build, production activation or B15 change (6/10).
+
 ## Next after I19 — I02 Pokémon GO Agenda (16 December 2026 CET)
 
 See [weekly schedule and proposed database checks](I02-WEEKSCHEMA.md) and [I02 timing research, 16 December 2026](I02-AGENDA-WISSELMOMENTEN.md) for observed rotations, timezone rules and exceptions. Finish I19 first. The next major update is I02 Pokémon GO Agenda. Start with scope and design for raid bosses, events and Community Days, data sources and local timing. No implementation or release approved yet.
