@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9.4 — stopped checks passed (19 December 2026 CET)
+
+Sandbox only. Rocket secret set by owner. Rocket stopped baseline 50474083273 succeeded. Active 08 (29977739) restricts rocket-data updates to the Rocket test App. Rule 03 now locks XP only, 04 excludes both writer branches, 07 still reserves database names. With 06 active, Rocket 50474897653 and IV 50474909326 passed all ten expected rejections with unchanged heads. Explicit operator approval pending before temporarily disabling sandbox 06 for app_running checks. Stop confirmed active, no running-mode tests submitted. Restore and verify 06 immediately after tests, including on failure.
+
 ## I19 B9.4 — Rocket sandbox preparation (19 December 2026 CET)
 
 StefVB92-Rocket-Writer-Test (6291843, installation 194683278) installed only on StefVB92/iv-calculator-permissions-test. Contents read/write, metadata read, no webhook. Environment rocket-writer-test limited to main, no tags or admin bypass. Manual rocket-writer-test.yml added and read back at a2f522c490ac3a710b596a4c638cd1f25782a0f6. No run yet. Emergency stop and XP lock left in place.
