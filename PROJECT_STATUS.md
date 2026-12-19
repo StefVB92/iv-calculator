@@ -1,5 +1,13 @@
 # Current project status
 
+## I19 B9.4 — two-writer sandbox isolation verified (19 December 2026 CET)
+
+Owner explicitly approved the temporary sandbox-only release of rule 06. Rocket run 50475591908 (job 155746163445) and IV run 50475596311 (job 155746272135) both succeeded. Logs independently read: each writer received HTTP 201 only on its own DB branch, the four other attempts returned HTTP 409 with unchanged heads. Final synthetic heads: rocket-data bb3479ec1cdd5e6a9a6b98f21f6bde7b49c7eefb; pokemon-data 2d7195756807d6ce9352312500d3f4ea6324dcd6. XP, gate and sandbox main unchanged.
+
+Rule 06 was restored immediately following the running tests and independently read back Active after reload. Post-restoration Rocket run 50475705386 (155746506505) and IV run 50475709321 (155746603617) both completed successfully; all ten attempts returned HTTP 409 and all heads stayed unchanged. This session 20/20 expected outcomes (2 allowed + 18 denied); repeated stop checks remain repeat evidence, not new distinct requirements. No production changes, no new schedules.
+
+B9.4 remains open for individual application permits, stale gate rejection and operator continuity review against the final configuration. Do not treat ruleset isolation as proof of application-layer gate semantics. No production migration authorized, B10 not started.
+
 ## I19 B9.4 — stopped checks passed (19 December 2026 CET)
 
 Sandbox only. Rocket secret set by owner. Rocket stopped baseline 50474083273 succeeded. Active 08 (29977739) restricts rocket-data updates to the Rocket test App. Rule 03 now locks XP only, 04 excludes both writer branches, 07 still reserves database names. With 06 active, Rocket 50474897653 and IV 50474909326 passed all ten expected rejections with unchanged heads. Explicit operator approval pending before temporarily disabling sandbox 06 for app_running checks. Stop confirmed active, no running-mode tests submitted. Restore and verify 06 immediately after tests, including on failure.
