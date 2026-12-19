@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {privateWatchProjection,evaluateWatch} from './watchdog.mjs';
+import {migrate,plan,gitBlob,LEGACY,STATE,STATUS} from './core.mjs';
+import {planNotices} from './notification-plan.mjs';
+const raw=fs.readFileSync(process.argv[2],'utf8'),key=Buffer.alloc(32,23),start=Date.parse('2026-12-19T04:49:00Z'),deadline=Date.parse('2026-12-19T09:00:00Z');
+const a='a'.repeat(40),b='b'.repeat(40);
+let checks=0,files=migrate(raw,key,{expectedBlob:gitBlob(raw),now:start,activationApproved:true});
+const eq=(x,y)=>{assert.deepEqual(x,y);checks++},throws=f=>{assert.throws(f);checks++};
+const step=(now,request,sourceResult)=>{const p=plan({files,key,request,sourceResult,now,activationApproved:true,globalStop:false});files={...files,...p.files};return p};
+const projection=()=>privateWatchProjection({files,key,stateCommit:a});
+const read=(params={})=>evaluateWatch({projection:projection(),currentHead:a,gate:'open',now:deadline,...params});
+eq(read().state,'intentionally-stopped');
+step(start,{kind:'enable',enableApproved:true});
+eq(read({now:deadline-1}).state,'before-deadline');
+eq(read().notice.eventId,'iv:incomplete:2026-12-19');
+eq(read({deliveredIds:['iv:incomplete:2026-12-19']}).notice,null);
+eq(read({gate:'closed'}).state,'intentionally-stopped');
+for(const p of [{gate:'unknown'},{currentHead:b},{currentHead:null},{projection:null},{projection:'not JSON'},{projection:'{}'},{projection:JSON.stringify({...JSON.parse(projection()),secret:'no'})},{projection:JSON.stringify({...JSON.parse(projection()),day:'2026-12-20',result:'completed'})}]){
+ eq(read(p).notice.eventId,'iv:monitor-unavailable:2026-12-19');
+}
+eq(read({currentHead:b,deliveredIds:['iv:monitor-unavailable:2026-12-19']}).notice,null);
+const r=step(start,{kind:'begin-daily'});
+const p=JSON.parse(projection());
+eq(Object.keys(p).sort(),['database','day','mode','result','schema','stateCommit']);
+eq(p.result,'incomplete');eq(projection().includes(r.record.daily.pending),false);
+eq(read().notice.message.includes('not completed'),true);
+step(start,{kind:'daily',attemptId:r.record.daily.pending},{status:'unchanged'});
+eq(read().state,'cycle-completed');eq(read().notice,null);
+eq(read({now:deadline+86400000}).notice.eventId,'iv:incomplete:2026-12-20');
+eq(read({now:Date.parse('2026-07-01T07:59:59Z')}).state,'before-deadline');
+eq(read({now:Date.parse('2026-07-01T08:00:00Z'),projection:JSON.stringify({...p,day:null,result:'none'})}).notice.eventId,'iv:incomplete:2026-07-01');
+step(deadline,{kind:'stop'});eq(read().state,'intentionally-stopped');
+eq(files[LEGACY],raw);eq(JSON.parse(files[STATUS]).revision,4);
+eq(Object.hasOwn(JSON.parse(files[STATUS]),'daily'),false);
+throws(()=>privateWatchProjection({files,key:Buffer.alloc(32,24),stateCommit:a}));
+throws(()=>privateWatchProjection({files:{...files,[STATE]:'{}'},key,stateCommit:a}));
+throws(()=>privateWatchProjection({files,key,stateCommit:'bad'}));
+throws(()=>read({deliveredIds:[null]}));
+// Exhaustion is a completed cycle, not a successful source retrieval.
+const nextStart=start+86400000,nextDeadline=deadline+86400000;
+step(nextStart,{kind:'enable',enableApproved:true});
+for(let i=0;i<4;i++){const t=nextStart+i*1800000;const r=step(t,{kind:'begin-daily'});step(t,{kind:'daily',attemptId:r.record.daily.pending},{status:'temporary-failure'});}
+eq(read({now:nextDeadline}).state,'cycle-completed');
+eq(planNotices(files[STATUS]).map(x=>x.eventId),['iv:failure:2026-12-20']);
+const subsequent=nextStart+86400000;
+const blocked=step(subsequent,{kind:'begin-daily'});
+step(subsequent,{kind:'daily',attemptId:blocked.record.daily.pending},{status:'blocked',eventHash:'c'.repeat(64)});
+eq(read({now:nextDeadline+86400000}).state,'cycle-completed');
+eq(planNotices(files[STATUS]).map(x=>x.kind),['source-failure','blocked']);
+eq(files[LEGACY],raw);
+console.log(JSON.stringify({checks,production:false,network:false}));
