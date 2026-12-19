@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 B9 — private notification delivery probe (19 December 2026 CET)
+
+Owner approved one synthetic private notice. Confirmed schedule-test repository visibility private. Manual-only workflow .github/workflows/notification-probe.yml on its main, commit 2ba359812332e223c556c12ce67200baf218f3a5; ephemeral GITHUB_TOKEN issues:write only, no checkout or additional secrets, serialized, fixed marker, reconciliation across open and closed issues. Existing scheduled probe untouched. Manually triggered run 50485978355, job 155778010424, all three steps successful. Job log confirms issue https://github.com/StefVB92/iv-calculator-schedule-test/issues/1, fetched independently: authored by github-actions[bot], assigned to and mentions StefVB92, explicitly synthetic, no real revision or failure. Exactly one run triggered; no rerun. Receipt in owner's notifications/email still needs owner confirmation; duplicate reconciliation has not been live-retested. No automatic notification delivery or independent watcher activated, no production changes. B9 remains open pending receipt and remaining integration.
+
 ## I19 B9 — isolated personal notification planner (19 December 2026 CET)
 
 Owner requested continuation with limited usage. Planner and focused tests committed on test-i19-iv-b9-core: 51e6296766273304208e1558aca40e9cf8e6b4ff and 7fe14f2e457d9329031290ff6b7da81736a2462a. Exact remote blobs bfc987d468eb4c9ecc86305b23ac3c07048afa69 and 84f685e9dcc4c3ae113b56a5757f0439d2e86001 match local files. Executed node scripts/iv-maintenance/test-notification-plan.mjs pokemon-database-v1.json: 36/36 assertions passed using actual IV Rev4 baseline, core-generated notices and synthetic cases. No production, workflow, schedule or database changes.
