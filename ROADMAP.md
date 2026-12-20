@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – D9.1 isolated implementation verified; real-source blockers remain (20 December 2026 CET)
+
+Candidate [`3d045d2693eb64dad3163ed7cbf02bc201f3a7d9`](https://github.com/StefVB92/iv-calculator/commit/3d045d2693eb64dad3163ed7cbf02bc201f3a7d9), exact approved IV/XP trees integrated; 52/52 new local and hosted targeted assertions (run 50632267399); original 459/459 and 179/179 retained, no repeats. Source rights and lineage inventory, synthetic trusted evidence adapters and fail-closed validation; real PvPoke Git metadata same two prior data blobs, official XP eight milestones match existing baseline, derivative reports not independent sources. Actual official terms restrict automated extraction; remaining real source rights/authorized transport/coverage/independent evidence and authenticated trust gates remain open. No D9.1 full acceptance, D9.2 authorization or activation inferred. See PROJECT_STATUS.md checkpoint. Main/data refs unchanged, Build46, B15 6/10, no app build/archive or paid services.
+
 ## I19 – D8 definitively approved, D9.1 underway (20 December 2026 CET)
 
 Owner approved D8 and authorized isolated D9.1 source verification/implementation; all D8 gates remain mandatory, including actual authorized real-source intake and independent evidence. No production activation, paid service or app build. See PROJECT_STATUS.md for exact candidate refs and model-transition clarification (B16/B17). IV 459/459, XP 179/179 retained; Build46, B15 6/10.
