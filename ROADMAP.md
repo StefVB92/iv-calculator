@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – Phase C design approved (20 December 2026 CET)
+
+C0–C8 approved; C9 isolated XP implementation next, C10 targeted validation, then D. XP schema 2 Rev3 (80 levels, 73 actions, seven provisional values), schema 1 Rev2 legacy feed preserved. Proven IV patterns reused independently, official exact evidence or two independent matching permanent sources, safe per-item partial updates, no temporary bonuses, 11:37 Brussels daily GitHub Actions with bounded retries, no paid services or daily AI. Owner requires exact old/new data, source links, approval reason and relevant derived calculations for the first three genuine IV and XP revisions; complete large-change report, retrospective evaluation without publication block. Additional IV report integration in D; no change to original IV candidate in C. See [C0–C8 design and handover](PROJECT_STATUS.md#i19--phase-c-design-approved-xp-database-maintenance-20-december-2026-cet). All phase D/security/source/activation gates remain. No app build, live changes or B15 increase (6/10).
+
 ## I19 – Phase B technical validation complete (19 December 2026 CET)
 
 B9 isolated implementation accepted with strict free-only constraint; B10 final targeted regressions 459/459 (repeat assertions), branch test-i19-iv-b9-core 4fed41d9c352bfab11bd8d92a35916d3cacf13ec and unchanged main verified. Ready to transfer to C (independent XP database design). Phase D security/source rights/runtime integration, authenticated notification feed, watchdog, Timeline and device checks remain mandatory before activation; no paid plan or service, no weakening of safeguards. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for detailed handover and evidence. No app build, production activation or B15 change (6/10).
