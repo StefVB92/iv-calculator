@@ -1,6 +1,6 @@
 // Reviewed, hash-pinned synthetic intake only. Actual authenticated remote intake,
 // licensing, parser coverage and freshness verification remain Phase D gates.
-import {assert,sha256,canonical,equal,hex,exact,values,validateValue,validateStrict,setValue,semantic,baseline,diff,actionKeys,quarantineKeys,coherentRewardTotals} from './contract.mjs';
+import {assert,sha256,canonical,equal,hex,exact,values,validateValue,validateStrict,setValue,semantic,baseline,diff,actionKeys,quarantineKeys,coherentRewardTotals,normalizedValue,sameValue} from './contract.mjs';
 export const MAX_SOURCE_AGE_MS=15*60*1000;
 export const sourceFresh=(t,now)=>Number.isFinite(t)&&Number.isFinite(now)&&t<=now&&now-t<=MAX_SOURCE_AGE_MS;
 const official=new Set(['pokemongo.com','www.pokemongo.com','pokemongolive.com','www.pokemongolive.com','niantic.helpshift.com']);
@@ -8,7 +8,7 @@ const reliable=new Map([['leekduck.com','leekduck'],['www.serebii.net','serebii'
 const sourceType=s=>{let u;try{u=new URL(s)}catch{return null}if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash||u.pathname==='/')return null;return official.has(u.hostname)?'official':reliable.get(u.hostname)||null};
 export function conditions(id){
  const k=id.startsWith('action:')?id.slice(7):'';
- return {subject:id,unit:id==='levels'?'cumulative-xp':id.startsWith('tasks:')?'complete-level-task-set':k.includes('(bonus)')?'bonus-component':k.includes('(total)')||k.includes('(base + bonus)')?'total-xp':'standard-action-xp',
+ return {subject:id,unit:id==='levels'?'cumulative-xp':id.startsWith('tasks:')?'complete-level-task-set':k.includes('(bonus)')?'bonus-component':k.includes('(total)')||k.includes('(base + bonus)')||/catch$/.test(k)?'total-xp':'standard-action-xp',
   scope:'all-applicable-modes',luckyEggApplied:false,eventBonus:false,ticketBonus:false,optionalDoubling:false,permanent:true};
 }
 // Preserve potentially coupled catch/spin/evolution reward totals as groups.
@@ -32,7 +32,7 @@ function decide(id,observations,now){
  const applicable=relevant.filter(r=>sourceType(r.source)&&equal(r.conditions,conditions(id))&&tstamp(r.effectiveAt)<=now&&tstamp(r.effectiveAt)<=tstamp(r.reviewedAt));
  if(!relevant.length)return {status:'missing'};
  // A conflicting applicable reliable source is not ignored merely because its redistribution review is pending.
- const unique=new Set(applicable.map(r=>canonical(r.value)));
+ const unique=new Set(applicable.map(r=>canonical(normalizedValue(id,r.value))));
  if(unique.size>1)return {status:'blocked',reason:'conflicting matching permanent observations'};
  const eligible=applicable.filter(r=>r.rights==='reviewed'&&!(id.startsWith('action:')&&r.value.unconfirmed));
  const officialEvidence=eligible.find(r=>sourceType(r.source)==='official');
@@ -41,7 +41,7 @@ function decide(id,observations,now){
   if(sourceType(a.source)!==sourceType(b.source)&&a.lineage!==b.lineage){support=[a,b];break;}
  }
  if(!support)return {status:'blocked',reason:'insufficient independent rights-reviewed evidence with matching permanent conditions'};
- return {status:'verified',value:structuredClone(support[0].value),approvalReason:officialEvidence?'exact official permanent evidence':'two independently reviewed matching permanent sources',evidence:support.map(r=>({source:r.source,lineage:r.lineage,conditions:r.conditions,effectiveAt:r.effectiveAt,reviewedAt:r.reviewedAt,note:r.note}))};
+ return {status:'verified',value:structuredClone(support[0].value),approvalReason:officialEvidence?'exact official permanent evidence':'two independently reviewed matching permanent sources',evidence:support.map(r=>({source:r.source,lineage:r.lineage,conditions:r.conditions,effectiveAt:r.effectiveAt,reviewedAt:r.reviewedAt,note:r.note,observedValue:r.value,observationSha256:sha256(canonical(r))}))};
 }
 export function candidate(old,policy,{quarantine=[]}={}){
  assert(policies.has(policy),'Unverified policy object');
@@ -54,13 +54,13 @@ export function candidate(old,policy,{quarantine=[]}={}){
  for(const [id,d] of decisions)if(d.status==='blocked')blocked.push({id,reason:d.reason});
  // No partial update of dependent totals: require coherent reviewed values for every member if any member changes.
  for(const group of families.map(g=>g.map(k=>'action:'+k))){
-  if(group.some(id=>decisions.get(id).status==='verified'&&!equal(oldValues[id],decisions.get(id).value))&&group.some(id=>decisions.get(id).status!=='verified')){
-   for(const id of group)if(decisions.get(id).status==='verified'&&!equal(oldValues[id],decisions.get(id).value)){decisions.set(id,{status:'blocked'});blocked.push({id,reason:'coupled reward group not completely verified'});}
+  if(group.some(id=>decisions.get(id).status==='verified'&&!sameValue(id,oldValues[id],decisions.get(id).value))&&group.some(id=>decisions.get(id).status!=='verified')){
+   for(const id of group)if(decisions.get(id).status==='verified'&&!sameValue(id,oldValues[id],decisions.get(id).value)){decisions.set(id,{status:'blocked'});blocked.push({id,reason:'coupled reward group not completely verified'});}
   }
  }
  const next=structuredClone(old),proofs={};
  for(const [id,d] of decisions){
-  if(d.status!=='verified'||equal(oldValues[id],d.value))continue;
+  if(d.status!=='verified'||sameValue(id,oldValues[id],d.value))continue;
   if(quarantineKeys(id,oldValues[id],d.value).some(h=>quarantine.includes(h))){blocked.push({id,reason:'rejected value quarantined after recovery'});continue;}
   proofs[id]={approvalReason:d.approvalReason,evidence:d.evidence};
   setValue(next,id,d.value,{source:d.evidence[0].source,note:'Reviewed permanent XP evidence; '+d.approvalReason+'.'});

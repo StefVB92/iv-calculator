@@ -34,10 +34,12 @@ eq(candidate(old,policy([source(id,confirmed(id),{effectiveAt:new Date(now+10000
 eq(candidate(old,policy([source(id,confirmed(id)),source(id,confirmed(id,12345),{source:other,lineage:'a'})])).status,'blocked');
 const partial=candidate(old,policy([source(id,confirmed(id)),source(id2,confirmed(id2),{source:other,lineage:'a'})]));
 eq(partial.status,'candidate');eq(partial.rows.length,1);eq(partial.blocked.length,1);eq(partial.rows[0].old.unconfirmed,true);eq(partial.rows[0].new.unconfirmed,false);
-eq(partial.rows[0].old.xp,partial.rows[0].new.xp);eq(partial.rows[0].evidence[0].source,official);
+eq(partial.rows[0].old.xp,partial.rows[0].new.xp);eq(partial.rows[0].evidence[0].source,official);eq(partial.rows[0].evidence[0].observedValue,confirmed(id));check(/^[a-f0-9]{64}$/.test(partial.rows[0].evidence[0].observationSha256));
 rejects(()=>candidate(old,policy([source('action:New mechanic',{xp:9,egg:true,unconfirmed:false})])));
 eq(candidate(old,policy([source('action:Regular catch',{xp:101,egg:true,unconfirmed:false})])).status,'blocked');
 eq(candidate(old,policy([])).status,'unchanged');
+eq(candidate(old,policy([source('tasks:71',[...old.tasks['71']].reverse())])).status,'unchanged');
+const changedTasks=[...old.tasks['71']];changedTasks[2]='Synthetic new task';const sameTasks=[...changedTasks].reverse();const taskCandidate=candidate(old,policy([source('tasks:71',changedTasks,{source:other,lineage:'a'}),source('tasks:71',sameTasks,{source:third,lineage:'b'})]));eq(taskCandidate.status,'candidate');eq(taskCandidate.rows.length,1);eq(taskCandidate.rows[0].slot,3);
 const catchKeys=Object.keys(old.actions).filter(k=>/catch$|catch \/ GO Plus catch$/.test(k));
 rejects(()=>candidate(old,policy(catchKeys.map(k=>source('action:'+k,{...old.actions[k],xp:old.actions[k].xp+(k==='Regular catch'?1:0)})))));
 const level1=old.levels.map((n,i)=>n+i*10);

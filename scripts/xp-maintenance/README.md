@@ -24,7 +24,7 @@ test workflow into main; D07 cleanup is mandatory.
  
 - contract.mjs: exact fixed schema, 80 cumulative levels, 40 research tasks,
   73 fixed reward identities; installed-baseline and embedded-baseline evidence,
-  ordering/evidence-only no-op, semantic diff including derived incremental XP
+  task reorder/evidence-only no-op, semantic diff including derived incremental XP
   per level. Confirmation alone is content. Coupled totals: catch/evolution/spin
   groups require complete reviewed group evidence and coherent aggregate; no
   partial group changes or speculative derived values.
@@ -61,7 +61,7 @@ test workflow into main; D07 cleanup is mandatory.
   one-time claims, no repeat after uncertain delivery, report exact SHA binding,
   synthetic receipt readback. Full reports are immutable (not message-length
   limited), include per-row old/new (also Unconfirmed and Lucky Egg behavior),
-  source references, reviewed conditions, approval reason and before/after
+  source references, exact observed values and reviewed-record digests, reviewed conditions, approval reason and before/after
   revision hashes; recovery records exact historical evidence, not a new
   source assertion. First three genuine XP content revisions independently
   counted; migration, recovery and no-op do not count. Inloop review is

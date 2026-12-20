@@ -26,7 +26,9 @@ export function validateValue(id,v){
  return v;
 }
 export function values(d){return Object.fromEntries([['levels',d.levels],...taskKeys.map(k=>['tasks:'+k,d.tasks[k]]),...actionKeys.map(k=>['action:'+k,actionValue(d.actions[k])])])}
-export const semantic=d=>canonical(values(d));
+export const normalizedValue=(id,v)=>id.startsWith('tasks:')?[...v].sort():v;
+export const sameValue=(id,a,b)=>equal(normalizedValue(id,a),normalizedValue(id,b));
+export const semantic=d=>canonical(Object.fromEntries(Object.entries(values(d)).map(([id,v])=>[id,normalizedValue(id,v)])));
 export function validateStrict(d,previous=base,now=Date.now()){
  assert(d&&d.schema===2&&int(d.version,3,Number.MAX_SAFE_INTEGER)&&typeof d.updatedAt==='string'&&Number.isFinite(Date.parse(d.updatedAt))&&Date.parse(d.updatedAt)<=now+86400000,'Invalid schema/revision/time');
  assert(Object.keys(d).every(k=>['schema','version','updatedAt','baseline','sources','levels','tasks','actions','levelEvidence','taskEvidence'].includes(k))&&d.baseline===base.baseline&&Array.isArray(d.sources)&&d.sources.length>0&&d.sources.every(s=>typeof s==='string'&&s.startsWith('https://')),'Invalid metadata');
@@ -46,7 +48,7 @@ export function validateStrict(d,previous=base,now=Date.now()){
 export function setValue(d,id,v,e){
  validateValue(id,v);
  if(id==='levels'){d.levels=structuredClone(v);d.levelEvidence=e;}
- else if(id.startsWith('tasks:')){d.tasks[id.slice(6)]=structuredClone(v);d.taskEvidence=e;}
+ else if(id.startsWith('tasks:')){const k=id.slice(6),prior=d.tasks[k],added=v.filter(t=>!prior.includes(t)).sort();d.tasks[k]=prior.map(t=>v.includes(t)?t:added.shift());d.taskEvidence=e;}
  else d.actions[id.slice(7)]={...v,evidence:e};
  if(!d.sources.includes(e.source))d.sources.push(e.source);
 }
@@ -65,6 +67,7 @@ export function diff(old,next){
 // Quarantine every rejected changed semantic cell, including members of level/task groups.
 // A later unrelated change must not smuggle a rejected value back into a combined array.
 export function quarantineKeys(id,before,after){
+ if(id.startsWith('tasks:'))return after.filter(v=>!before.includes(v)).map(v=>sha256(canonical({id,value:v})));
  if(Array.isArray(after))return after.flatMap((v,i)=>equal(v,before[i])?[]:[sha256(canonical({id,slot:i,value:v}))]);
  return equal(before,after)?[]:[sha256(canonical({id,value:after}))];
 }
