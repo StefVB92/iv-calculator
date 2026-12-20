@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 D8 — definitively approved; D9.1 started (20 December 2026 CET)
+
+Owner explicitly approved D8 in the D9.1 start instruction and authorized isolated source integration only. D0–D8 design approved; D9.1 source rights/intake/evidence, not production activation. Exact project-docs 2abdbe5741441b3740b392e9539fc7db0f541b1e, main 19c901f3b4aeaedaea421a8b572295be7d17e74c, IV 4fed41d9c352bfab11bd8d92a35916d3cacf13ec and XP 4c4683ba75733705b61687646132f71fa0c6abd5 verified identical to target refs. IV 459/459 and XP 179/179 retained; no redundant runs. Model/continuity clarification: every model recommendation specifies exactly when to switch or stay; current-conversation completion/start-prompt model and new-conversation starting model must be distinguished. B16/B17 clarified, 98 numbered agreements unchanged. No paid services, new app build or public activation; Build46, B15 6/10.
+
 ## I19 D0–D7 — integration design accepted; D8 plan proposed (20 December 2026 CET)
 
 Owner approved the stepwise D0–D7 design in conversation, including confirmation of the D7 app-closed notification scenario. Design acceptance only; D8 integrated scope/test plan below is proposed pending explicit owner approval, and no isolated implementation or production activation inferred. Rechecked actual refs: main `19c901f3b4aeaedaea421a8b572295be7d17e74c` (public v1.9.7 Build 46), IV `test-i19-iv-b9-core` `4fed41d9c352bfab11bd8d92a35916d3cacf13ec`, XP `test-i19-xp-c9-core` `4c4683ba75733705b61687646132f71fa0c6abd5`, pokemon-data `1096d2273bc919d7d11f9025c1b4c2946e2b138d`, xp-data `a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce`, rocket-data `8eb423107e358b4a1ba7ea921476734e37513e57`, timeline candidate `9898acc73caeebd0c35f63e0a1d2869aa9bf1d21`. Prior 459/459 IV and 179/179 XP test evidence retained, no repeat tests or integrated pass claimed. B15 6/10, 98 agreements, no new app build or archive requirement.

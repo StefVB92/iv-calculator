@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – D8 definitively approved, D9.1 underway (20 December 2026 CET)
+
+Owner approved D8 and authorized isolated D9.1 source verification/implementation; all D8 gates remain mandatory, including actual authorized real-source intake and independent evidence. No production activation, paid service or app build. See PROJECT_STATUS.md for exact candidate refs and model-transition clarification (B16/B17). IV 459/459, XP 179/179 retained; Build46, B15 6/10.
+
 ## I19 – D0–D7 accepted; D8 implementation plan proposed (20 December 2026 CET)
 
 Stepwise design approved for source trust, independent keys/writers and hard stop, full private IV/XP reports, separate inloop counts, personal GitHub notices and authenticated watchdog (10:00 IV/12:00 Rocket/14:30 XP Brussels), bounded scheduling/retries, independent Timeline trigger and 12:47 fallback, default-OFF in-app database toast including installation after reopening the app. Detailed design, exact refs and proposed D9.1–D9.5/D10 scope in [PROJECT_STATUS.md](PROJECT_STATUS.md#i19-d0d7--integration-design-accepted-d8-plan-proposed-20-december-2026-cet). D8/isolated implementation approval pending; all source rights, private free-only security, real transport/scheduler and physical compatibility gates remain. IV 459/459, XP 179/179 retained; no integrated pass or public activation claimed. Public Build46, B15 6/10, no app build, E14 addition or paid services.
