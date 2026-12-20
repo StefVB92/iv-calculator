@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – Phase C approved; Phase D next (20 December 2026 CET)
+
+Owner approved C10; C0–C10 definitively accepted for isolated scope. Proceed in a separate conversation with D0 integration inventory and phased design, then approved isolated implementation and targeted validation. All C10/C8/B10 gates remain, including additional detailed IV reporting. No production authorization or paid services. Public Build46 and B15 6/10 unchanged.
+
 ## I19 – C10 targeted XP validation complete (20 December 2026 CET)
 
 Exact C9 candidate verified unchanged, two commits ahead of main, 15 additions confined to XP test scope, exact schema 2 Rev3 and schema 1 Rev2 production fixture match; CI run 50616005099 reverified via actual logs (179/179), no repeat tests absent technical grounds; IV 459/459 retained. Technical isolated phase C complete, awaiting owner C10 acceptance before D. All C8/B10 integration/security/real source, report/notice, schedule, watchdog, Timeline, device/offline/legacy and equivalent detailed IV reporting gates remain; see PROJECT_STATUS.md C10. No production activation, new appbuild or paid services; B15 6/10.
