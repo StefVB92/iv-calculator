@@ -1,0 +1,26 @@
+name: I19 XP C9 isolated tests
+on:
+  push:
+    branches:
+      - test-i19-xp-c9-core
+permissions:
+  contents: read
+concurrency:
+  group: test-i19-xp-c9-core
+  cancel-in-progress: false
+jobs:
+  isolated:
+    if: github.ref == 'refs/heads/test-i19-xp-c9-core'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax and isolated XP checks
+        run: |
+          for f in scripts/xp-maintenance/*.mjs; do node --check "$f"; done
+          node scripts/xp-maintenance/test-c9.mjs
