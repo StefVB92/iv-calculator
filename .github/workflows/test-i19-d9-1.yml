@@ -1,0 +1,32 @@
+# TEST ONLY — isolated read-only workflow; no schedule or writer.
+name: I19 D9.1 source evidence verification
+on:
+  push:
+    branches: [test-i19-d9-1-sources]
+    paths:
+      - 'scripts/i19-source/**'
+      - '.github/workflows/test-i19-d9-1.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-sources'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1096d2273bc919d7d11f9025c1b4c2946e2b138d
+          path: iv-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/i19-source/registry.mjs
+          node --check scripts/i19-source/adapters.mjs
+          node --check scripts/i19-source/test-d9-1.mjs
+          node scripts/i19-source/test-d9-1.mjs iv-baseline/pokemon-database-v1.json

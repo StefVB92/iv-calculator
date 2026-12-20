@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "mode": "review-only",
+  "reviewDate": "2026-12-20",
+  "activationApproved": false,
+  "sources": [
+    {"id":"pvpoke","organization":"pvpoke","roles":["iv-numeric"],"url":"https://github.com/pvpoke/pvpoke","rights":"mit-licensed-material-only","lineage":"upstream-game-master","enabled":false},
+    {"id":"official-go","organization":"pokemon-go","roles":["iv-release","iv-cpm","xp"],"url":"https://pokemongo.com/news/pgo-leveling-update-details-2025","rights":"manual-review-only; automated-extraction-restricted","lineage":"official-announcement","enabled":false},
+    {"id":"leekduck","organization":"leekduck","roles":["iv-release","xp"],"url":"https://leekduck.com/references/trainer-levels/","rights":"recorded-scoped-permission; additional coverage and third-party rights pending","lineage":"per-observation-review-required","enabled":false},
+    {"id":"leak-duck-api","organization":"leekduck","roles":["event-context"],"url":"https://pokelitee.github.io/leak-duck/","rights":"code-mit-only; data-scope-pending","lineage":"leekduck","enabled":false},
+    {"id":"serebii","organization":"serebii","roles":["xp","iv-release"],"url":"https://www.serebii.net/pokemongo/trainer.shtml","rights":"not-established","lineage":"per-observation-review-required","enabled":false},
+    {"id":"bulbapedia","organization":"bulbapedia","roles":["xp","iv-release"],"url":"https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights","rights":"BY-NC-SA; scope-and-compatibility-pending","lineage":"per-observation-review-required","enabled":false},
+    {"id":"gohub","organization":"gohub","roles":["xp","iv-release"],"url":"https://pokemongohub.net/post/news/get-ready-for-the-new-leveling-up-journey-level-80-is-here/","rights":"not-established","lineage":"per-observation-review-required","enabled":false},
+    {"id":"pogoapi","organization":"pogoapi","roles":["reserve"],"url":"https://pogoapi.net/Legal/","rights":"not-established","lineage":"per-observation-review-required","enabled":false}
+  ]
+}
