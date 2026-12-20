@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – C9 isolated XP implementation checkpoint (20 December 2026 CET)
+
+C9 isolated test candidate [`4c4683ba7573`](https://github.com/StefVB92/iv-calculator/commit/4c4683ba75733705b61687646132f71fa0c6abd5), branch test-i19-xp-c9-core; 179/179 local and GitHub read-only CI (run 50616005099). C10 targeted final validation next, then D. No new appbuild, no live database/automation change. Original IV candidate preserved. Full XP change-report prototype, independent inloop counter, evidence/compatibility, isolated storage/gate/retry/recovery/notice contracts tested; real source intake/rights, scoped no-cost hard-stop security, report/notice delivery, actual schedule/monitor, Timeline integration, device/offline/legacy and equivalent IV report remain mandatory D gates. See PROJECT_STATUS.md C9 checkpoint. No production activation; B15 6/10.
+
 ## I19 – Phase C design approved (20 December 2026 CET)
 
 C0–C8 approved; C9 isolated XP implementation next, C10 targeted validation, then D. XP schema 2 Rev3 (80 levels, 73 actions, seven provisional values), schema 1 Rev2 legacy feed preserved. Proven IV patterns reused independently, official exact evidence or two independent matching permanent sources, safe per-item partial updates, no temporary bonuses, 11:37 Brussels daily GitHub Actions with bounded retries, no paid services or daily AI. Owner requires exact old/new data, source links, approval reason and relevant derived calculations for the first three genuine IV and XP revisions; complete large-change report, retrospective evaluation without publication block. Additional IV report integration in D; no change to original IV candidate in C. See [C0–C8 design and handover](PROJECT_STATUS.md#i19--phase-c-design-approved-xp-database-maintenance-20-december-2026-cet). All phase D/security/source/activation gates remain. No app build, live changes or B15 increase (6/10).
