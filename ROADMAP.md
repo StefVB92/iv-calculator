@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – C10 targeted XP validation complete (20 December 2026 CET)
+
+Exact C9 candidate verified unchanged, two commits ahead of main, 15 additions confined to XP test scope, exact schema 2 Rev3 and schema 1 Rev2 production fixture match; CI run 50616005099 reverified via actual logs (179/179), no repeat tests absent technical grounds; IV 459/459 retained. Technical isolated phase C complete, awaiting owner C10 acceptance before D. All C8/B10 integration/security/real source, report/notice, schedule, watchdog, Timeline, device/offline/legacy and equivalent detailed IV reporting gates remain; see PROJECT_STATUS.md C10. No production activation, new appbuild or paid services; B15 6/10.
+
 ## I19 – C9 isolated XP implementation checkpoint (20 December 2026 CET)
 
 C9 isolated test candidate [`4c4683ba7573`](https://github.com/StefVB92/iv-calculator/commit/4c4683ba75733705b61687646132f71fa0c6abd5), branch test-i19-xp-c9-core; 179/179 local and GitHub read-only CI (run 50616005099). Owner approved C9; C10 targeted final validation next, then D. No new appbuild, no live database/automation change. Original IV candidate preserved. Full XP change-report prototype, independent inloop counter, evidence/compatibility, isolated storage/gate/retry/recovery/notice contracts tested; real source intake/rights, scoped no-cost hard-stop security, report/notice delivery, actual schedule/monitor, Timeline integration, device/offline/legacy and equivalent IV report remain mandatory D gates. See PROJECT_STATUS.md C9 checkpoint. No production activation; B15 6/10.
