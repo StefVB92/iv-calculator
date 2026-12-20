@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – D0–D7 accepted; D8 implementation plan proposed (20 December 2026 CET)
+
+Stepwise design approved for source trust, independent keys/writers and hard stop, full private IV/XP reports, separate inloop counts, personal GitHub notices and authenticated watchdog (10:00 IV/12:00 Rocket/14:30 XP Brussels), bounded scheduling/retries, independent Timeline trigger and 12:47 fallback, default-OFF in-app database toast including installation after reopening the app. Detailed design, exact refs and proposed D9.1–D9.5/D10 scope in [PROJECT_STATUS.md](PROJECT_STATUS.md#i19-d0d7--integration-design-accepted-d8-plan-proposed-20-december-2026-cet). D8/isolated implementation approval pending; all source rights, private free-only security, real transport/scheduler and physical compatibility gates remain. IV 459/459, XP 179/179 retained; no integrated pass or public activation claimed. Public Build46, B15 6/10, no app build, E14 addition or paid services.
+
 ## I19 – Phase C approved; Phase D next (20 December 2026 CET)
 
 Owner approved C10; C0–C10 definitively accepted for isolated scope. Proceed in a separate conversation with D0 integration inventory and phased design, then approved isolated implementation and targeted validation. All C10/C8/B10 gates remain, including additional detailed IV reporting. No production authorization or paid services. Public Build46 and B15 6/10 unchanged.
