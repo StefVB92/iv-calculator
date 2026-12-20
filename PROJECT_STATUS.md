@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 C9 — owner approval and C10 handover (20 December 2026 CET)
+
+Owner approved isolated C9 implementation ("Oke") at exact XP candidate `4c4683ba75733705b61687646132f71fa0c6abd5`; 179/179 local and GitHub CI evidence retained. C10 is the next separate targeted final validation per B16/B17, not production activation. Verify exact candidate/ref and scoped changes/test evidence, investigate only technical grounds for further tests, and record any remaining limitations and D gates, including the mandatory IV detailed reports. No new appbuild, credential, production database or automation changes authorized. Main Build46, B15 6/10, IV B10 459/459 retained. Suggested GPT-6.2 Sol Medium for C10; High for complex D security/integration.
+
 ## I19 C9 — isolated XP implementation checkpoint (20 December 2026 CET)
 
 C9 implementation candidate `test-i19-xp-c9-core` at `4c4683ba75733705b61687646132f71fa0c6abd5`, tree `f8249de30b280f0689724e8e85615bb9289796c8`, two commits ahead of exact main baseline `19c901f3b4aeaedaea421a8b572295be7d17e74c`. Read-only comparison: 15 new paths exclusively `scripts/xp-maintenance/` and push-only `.github/workflows/test-i19-xp-c9.yml`; no removed/changed baseline file, all new blobs match locally tested files, unchanged Build46 index.html verified. Original B10 IV candidate `4fed41d9c352bfab11bd8d92a35916d3cacf13ec` not modified or retested (459/459 retained); no production build, public Timeline event, E14 archive, credentials, source data change or writer activation. Public v1.9.7 Build46; B15 6/10, 98 agreements.
