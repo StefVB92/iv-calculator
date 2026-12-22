@@ -1,0 +1,25 @@
+name: I19 D9.2 closed expiry fence
+on:
+  push:
+    branches:
+      - test-i19-d9-1-leekduck-xp
+    paths:
+      - scripts/i19-security/expiry-fence.mjs
+      - scripts/i19-security/closed-posture-observation.json
+      - scripts/i19-security/test-expiry-fence.mjs
+      - scripts/i19-security/EXPIRY-FENCE-DESIGN.md
+      - .github/workflows/test-i19-d9-2-expiry-fence.yml
+permissions:
+  contents: read
+jobs:
+  synthetic-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Synthetic closed-expiry tests
+        run: node --test scripts/i19-security/test-expiry-fence.mjs
+      - name: Verify pinned historical closure receipt
+        run: node scripts/i19-security/expiry-fence.mjs

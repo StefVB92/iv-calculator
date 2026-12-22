@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "kind": "connector-observed-closure-only",
+  "observedAt": "2026-12-22T21:53:40.877Z",
+  "repository": "StefVB92/iv-calculator-security-test",
+  "repositoryId": 1504429199,
+  "refs": [
+    {
+      "ref": "refs/heads/main",
+      "sha": "cd69cb0227ae5d4f47b74cd49fc36c658cba0b4a"
+    },
+    {
+      "ref": "refs/heads/test-gate",
+      "sha": "f3068f92edd3a96a5304a8931d24a58629d943f8"
+    },
+    {
+      "ref": "refs/heads/test-iv-data",
+      "sha": "ed66aec30ae76a6cff1dbdf698da28fc08947db7"
+    },
+    {
+      "ref": "refs/heads/test-legacy",
+      "sha": "f36dddf4f89060d653e74a1aefee139ca8a3dc5f"
+    },
+    {
+      "ref": "refs/heads/test-xp-data",
+      "sha": "bf27c5d40d15584a0a20f860501cdc3ebc7e184c"
+    }
+  ],
+  "rules": [
+    {
+      "id": 30142922,
+      "target": "branch",
+      "source": "StefVB92/iv-calculator-security-test",
+      "sourceType": "Repository",
+      "enforcement": "active",
+      "bypass": [
+        {
+          "id": 5,
+          "type": "RepositoryRole",
+          "mode": "always"
+        }
+      ],
+      "include": [
+        "refs/heads/test-iv-data"
+      ],
+      "exclude": [],
+      "rules": [
+        "update"
+      ]
+    },
+    {
+      "id": 30142994,
+      "target": "branch",
+      "source": "StefVB92/iv-calculator-security-test",
+      "sourceType": "Repository",
+      "enforcement": "active",
+      "bypass": [
+        {
+          "id": 5,
+          "type": "RepositoryRole",
+          "mode": "always"
+        }
+      ],
+      "include": [
+        "refs/heads/test-xp-data"
+      ],
+      "exclude": [],
+      "rules": [
+        "update"
+      ]
+    },
+    {
+      "id": 30057306,
+      "target": "branch",
+      "source": "StefVB92/iv-calculator-security-test",
+      "sourceType": "Repository",
+      "enforcement": "active",
+      "bypass": [],
+      "include": [
+        "~ALL"
+      ],
+      "exclude": [],
+      "rules": [
+        "deletion",
+        "non_fast_forward",
+        "creation"
+      ]
+    },
+    {
+      "id": 30048855,
+      "target": "branch",
+      "source": "StefVB92/iv-calculator-security-test",
+      "sourceType": "Repository",
+      "enforcement": "active",
+      "bypass": [],
+      "include": [
+        "refs/heads/test-*-data"
+      ],
+      "exclude": [],
+      "rules": [
+        "deletion",
+        "non_fast_forward",
+        "creation",
+        "update"
+      ]
+    },
+    {
+      "id": 30057367,
+      "target": "branch",
+      "source": "StefVB92/iv-calculator-security-test",
+      "sourceType": "Repository",
+      "enforcement": "active",
+      "bypass": [
+        {
+          "id": 5,
+          "type": "RepositoryRole",
+          "mode": "always"
+        }
+      ],
+      "include": [
+        "~ALL"
+      ],
+      "exclude": [
+        "refs/heads/test-iv-data",
+        "refs/heads/test-xp-data"
+      ],
+      "rules": [
+        "update"
+      ]
+    },
+    {
+      "id": 30057381,
+      "target": "tag",
+      "source": "StefVB92/iv-calculator-security-test",
+      "sourceType": "Repository",
+      "enforcement": "active",
+      "bypass": [],
+      "include": [
+        "~ALL"
+      ],
+      "exclude": [],
+      "rules": [
+        "deletion",
+        "non_fast_forward",
+        "creation",
+        "update"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": 464064817,
+      "path": ".github/workflows/closed-revocation-diagnostic.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 463028321,
+      "path": ".github/workflows/closed-token-renewal-probe.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 461786122,
+      "path": ".github/workflows/hard-stop-write-probe.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 461581040,
+      "path": ".github/workflows/isolated-token-scope.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 463042842,
+      "path": ".github/workflows/maintenance-readmission-probe.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 463643281,
+      "path": ".github/workflows/readmission-continuation-probe.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 462937777,
+      "path": ".github/workflows/ref-boundary-probe.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 464382160,
+      "path": ".github/workflows/revocation-cache-matrix.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 461753042,
+      "path": ".github/workflows/runner-diagnostic.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 462943953,
+      "path": ".github/workflows/stale-lease-probe.yml",
+      "state": "disabled_manually"
+    },
+    {
+      "id": 462842243,
+      "path": ".github/workflows/writer-isolation-probe.yml",
+      "state": "disabled_manually"
+    }
+  ],
+  "tags": 0,
+  "releases": 0,
+  "nonterminalRuns": {
+    "in_progress": 0,
+    "queued": 0,
+    "waiting": 0,
+    "requested": 0,
+    "pending": 0
+  }
+}
