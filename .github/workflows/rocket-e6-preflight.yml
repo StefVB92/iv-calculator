@@ -1,0 +1,80 @@
+name: Rocket E6 read-only source diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-rocket-prod-diagnostic-20261222' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read-only public-source diagnosis
+        run: |
+          node --input-type=module <<'ROCKET_DIAGNOSTIC'
+          import {liveEffects} from './scripts/rocket/live-effects.mjs';
+          import {loadApprovedBaseline} from './scripts/rocket/production-review.mjs';
+          import {updateReference} from './scripts/rocket/publisher-reference.mjs';
+          import {inspectSource,validateState,initialState} from './scripts/rocket/engine.mjs';
+          import {canonical} from './scripts/rocket/core.mjs';
+          import {verifySource} from './scripts/rocket/source-verification.mjs';
+          import {verifyReviewedWorkflow,REVIEWED_HEAD} from './scripts/rocket/freshness-proof.mjs';
+          import {usableEvidence} from './scripts/rocket/freshness.mjs';
+          const effects=liveEffects();
+          const {iv,baseline}=loadApprovedBaseline();
+          let candidate=iv,source=null,proof=null;
+          const safe=e=>({type:e?.name??'Error',httpStatus:Number.isInteger(e?.httpStatus)?e.httpStatus:null,message:['Invalid PvPoke commit','Invalid or regressed snapshot','Existing reference form disappeared','Invalid CP reference','Invalid reference form','Invalid reference group','Invalid reference provenance','Rocket source verification unavailable','Reviewed Rocket workflow proof unavailable','HTTP failure','Invalid response','Response too large','Source integrity mismatch','Source changed during fetch; retry later','Invalid manifest entry'].includes(e?.message)?e.message:'Other validation/network error',networkCode:typeof e?.cause?.code==='string'&&/^[A-Z_0-9]{1,60}$/.test(e.cause.code)?e.cause.code:null});
+          async function stage(name,fn){try{let result=await fn();console.log(JSON.stringify({name,ok:true,...result}));return true;}catch(e){console.log(JSON.stringify({name,ok:false,...safe(e)}));return false;}}
+          const referenceOK=await stage('reference',async()=>{
+           const snapshot=await effects.referenceSnapshot();
+           candidate=updateReference(iv,snapshot);
+           const state=initialState();
+           state.current={revision:1,data:baseline.data,approvedAt:'2026-12-13T20:00:31.962Z',sourceHash:'8a7c6e87375a7204df8c937d7aaf3de17d9195db1cf70e627da8c3bae5e0a80d',sourceChangedAt:'2026-10-12T17:30:07Z',ivRevision:4,recoveredFrom:null};
+           state.lastReviewedSource=baseline.data;
+           validateState(state,candidate);
+           return {commit:snapshot.commit,version:candidate.version,groups:candidate.data.groups.length};
+          });
+          const sourceOK=await stage('source',async()=>{
+           source=await inspectSource(effects.read,effects.digest,candidate);
+           return {sourceHash:source.sourceHash,changedAt:source.changedAt,identical:canonical(source.data)===canonical(baseline.data)};
+          });
+          const memo=new Map();
+          async function upstream(url,max){
+           const u=new URL(url);
+           if(u.origin!=='https://api.github.com'||!u.pathname.startsWith('/repos/pokelitee/leak-duck/actions/'))throw Error('Unexpected proof source');
+           const route=u.pathname.includes('/logs')?'job-log':u.pathname.includes('/attempts/')?'attempt-jobs':'workflow-runs';
+           if(memo.has(url))return memo.get(url);
+           const response=await fetch(url,{redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+           console.log(JSON.stringify({name:'upstream-http',route,status:response.status,rateRemaining:response.headers.get('x-ratelimit-remaining')}));
+           if(!response.ok)throw Object.assign(Error('HTTP failure'),{httpStatus:response.status});
+           if(!response.body||Number(response.headers.get('content-length'))>max)throw Error('Invalid response');
+           const chunks=[];let size=0;
+           for await(const b of response.body){size+=b.length;if(size>max)throw Error('Response too large');chunks.push(b)}
+           const text=new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks));
+           memo.set(url,text);
+           if(route==='workflow-runs'){
+           const v=JSON.parse(text).workflow_runs;
+           const r=v?.find(x=>x.path==='.github/workflows/update-data.yml'&&x.name==='Update Data'&&x.head_branch==='main'&&x.status==='completed'&&x.conclusion==='success');
+           console.log(JSON.stringify({name:'run-shape',found:!!r,reviewedHead:r?.head_sha===REVIEWED_HEAD,id:r?.id,updated:r?.updated_at}));
+           }
+           if(route==='attempt-jobs'){
+           const v=JSON.parse(text);
+           console.log(JSON.stringify({name:'jobs-shape',total:v.total_count,generate:v.jobs?.filter(j=>j.name==='generate'&&j.conclusion==='success').length,publish:v.jobs?.filter(j=>j.name==='publish / publish'&&j.conclusion==='success').length}));
+           }
+           return text;
+          }
+          const proofOK=await stage('proof',async()=>{
+           proof=await verifySource(upstream,effects.now);
+           return {method:proof.method,runId:proof.runId,verifiedAt:proof.verifiedAt,usable:source?usableEvidence(proof,source.changedAt,effects.now):null};
+          });
+          if(!proofOK&&memo.size===2)await stage('reviewed-proof-isolated-check',async()=>{const p=await verifyReviewedWorkflow(upstream,effects.now);return {runId:p.runId,verifiedAt:p.verifiedAt}});
+          console.log(JSON.stringify({name:'diagnostic-result',referenceOK,sourceOK,proofOK}));
+          if(!referenceOK||!sourceOK||!proofOK)process.exitCode=2;
+          
+          ROCKET_DIAGNOSTIC
