@@ -1,0 +1,80 @@
+# TEST ONLY — public metadata probe plus pinned comparison; read-only, no schedule.
+name: I19 D9.1 current source freshness
+on:
+  push:
+    branches: [test-i19-d9-1-leekduck-xp]
+    paths:
+      - 'scripts/i19-source/source-freshness.mjs'
+      - 'scripts/i19-source/fresh-source-checkpoint.mjs'
+      - 'scripts/i19-source/test-source-freshness.mjs'
+      - '.github/workflows/test-i19-d9-1-source-freshness.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-leekduck-xp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: iv_baseline
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1096d2273bc919d7d11f9025c1b4c2946e2b138d
+          path: iv-baseline
+          persist-credentials: false
+      - id: xp_baseline
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce
+          path: xp-baseline
+          persist-credentials: false
+      - id: iv_source
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pvpoke/pvpoke
+          ref: 175bbf4794ca925842c0f65d02f71ffd24e22a1d
+          path: iv-source
+          persist-credentials: false
+      - name: Targeted source freshness and checkpoint tests
+        run: node --test scripts/i19-source/test-source-freshness.mjs
+      - name: Current public metadata and isolated comparisons
+        if: ${{ !cancelled() }}
+        env:
+          IV_BASELINE_OUTCOME: ${{ steps.iv_baseline.outcome }}
+          XP_BASELINE_OUTCOME: ${{ steps.xp_baseline.outcome }}
+          IV_SOURCE_OUTCOME: ${{ steps.iv_source.outcome }}
+        run: |
+          rc=0
+          node scripts/i19-source/fresh-source-checkpoint.mjs iv-baseline/pokemon-database-v1.json xp-baseline/xp-database-v2.json iv-source > "$RUNNER_TEMP/fresh-source-checkpoint.json" || rc=$?
+          node --input-type=module - "$RUNNER_TEMP/fresh-source-checkpoint.json" "$rc" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {summarizeFresh} from './scripts/i19-source/fresh-source-checkpoint.mjs';
+          const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          console.log(JSON.stringify(summarizeFresh(r),null,2));
+          assert.equal(process.env.IV_BASELINE_OUTCOME,'success');
+          assert.equal(process.env.XP_BASELINE_OUTCOME,'success');
+          assert.equal(process.env.IV_SOURCE_OUTCOME,'success');
+          assert.equal(Number(process.argv[3]),0);
+          assert.equal(r.executionComplete,true);
+          assert.equal(r.status,'hold');
+          assert.equal(r.productionWrite,false);
+          assert.equal(r.admittedEvidence,false);
+          assert.equal(r.metadata.metadataComplete,true);
+          assert.equal(r.metadata.state,'same-reviewed-bytes');
+          assert.equal(r.metadata.automaticRepin,false);
+          assert.equal(r.metadata.sourceRightsVerified,false);
+          assert.equal(r.metadata.independentLineageVerified,false);
+          assert.equal(r.currentIV.state,'matches-baseline');
+          assert.equal(r.currentIV.currentComparisonComplete,true);
+          assert.equal(r.currentIV.admission,'hold');
+          assert.equal(r.currentXP.state,'review-required');
+          assert.equal(r.currentXP.admission,'hold');
+          assert.equal(r.currentXP.actionFreshness,'pinned-manual-review-not-live');
+          JS
