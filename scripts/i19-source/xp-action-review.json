@@ -1,0 +1,3092 @@
+{
+  "schema": 1,
+  "kind": "manual-review-only",
+  "reviewDate": "2026-12-22",
+  "reviewCommit": "4b5a758b30b35af247a567c7833125a3e149750a",
+  "baselineBlob": "90da60bac30a2485ddefdf4a8e5d3c42cb576c40",
+  "sources": {
+    "B": {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Trainer_level",
+      "organization": "bulbapedia"
+    },
+    "S": {
+      "url": "https://www.serebii.net/pokemongo/trainer.shtml",
+      "organization": "serebii"
+    },
+    "O": {
+      "url": "https://pokemongo.com/news/gobeyond-level40",
+      "organization": "pokemon-go"
+    },
+    "BG": {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Gym_(GO)",
+      "organization": "bulbapedia"
+    },
+    "BM": {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Master_Ball",
+      "organization": "bulbapedia"
+    },
+    "HM": {
+      "url": "https://db.pokemongohub.net/items/master-ball",
+      "organization": "gohub"
+    },
+    "P": {
+      "url": "https://www.oohneato.com/2025/01/how-to-get-xp-in-pokemon-go-in-2025.html",
+      "organization": "oohneato"
+    },
+    "D": {
+      "url": "https://www.pokemongo.com/news/pgo-leveling-update-details-2025",
+      "organization": "pokemon-go"
+    },
+    "DH": {
+      "url": "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1130-what-is-the-daily-adventure-egg/",
+      "organization": "pokemon-go"
+    },
+    "DG": {
+      "url": "https://db.pokemongohub.net/items/daily-adventure-egg",
+      "organization": "gohub"
+    },
+    "BR": {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Raid_Battle_(GO)",
+      "organization": "bulbapedia"
+    },
+    "H": {
+      "url": "https://pokemongohub.net/post/guide/go-hub-guide-to-raid-battles/",
+      "organization": "gohub"
+    },
+    "SM": {
+      "url": "https://www.serebii.net/pokemongo/maxbattles.shtml",
+      "organization": "serebii"
+    },
+    "BX": {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Max_Battle",
+      "organization": "bulbapedia"
+    },
+    "HE": {
+      "url": "https://pokemongohub.net/post/guide/how-to-beat-eternamax-eternatus-best-counters-guide/",
+      "organization": "gohub"
+    },
+    "G": {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Gift_(GO)",
+      "organization": "bulbapedia"
+    },
+    "F": {
+      "url": "https://www.pokeranks.com/guides/Friendship-Level-Bonuses",
+      "organization": "pokeranks"
+    },
+    "OR": {
+      "url": "https://pokemongo.com/routes",
+      "organization": "pokemon-go"
+    },
+    "R": {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Route_(GO)",
+      "organization": "bulbapedia"
+    },
+    "HR": {
+      "url": "https://db.pokemongohub.net/items/research-breakthrough-reward",
+      "organization": "gohub"
+    }
+  },
+  "rows": [
+    {
+      "action": "Regular catch",
+      "reviewNote": "B/S: 100.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 100,
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 100,
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First-throw catch / GO Plus catch",
+      "reviewNote": "B/S: base +50; B explicitly documents GO Plus.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            50
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "manual-first-throw-and-go-plus",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            50
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "manual-first-throw",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Curveball catch",
+      "reviewNote": "B/S/O: 100+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First-throw curveball catch",
+      "reviewNote": "B/S/O: 100+50+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            50,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            50,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Nice catch",
+      "reviewNote": "B/S/O: 100+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Nice curveball catch",
+      "reviewNote": "B/S/O: 100+20+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            20,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            20,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First-throw Nice curveball catch",
+      "reviewNote": "B/S/O: 100+50+20+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            50,
+            20,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            50,
+            20,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Great catch",
+      "reviewNote": "B/S/O: 100+100.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            100
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            100
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Great curveball catch",
+      "reviewNote": "B/S/O: 100+100+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First-throw Great curveball catch",
+      "reviewNote": "B/S/O: 100+50+100+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            50,
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            50,
+            100,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Excellent catch",
+      "reviewNote": "B/S/O: 100+1000.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            1000
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            1000
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Excellent curveball catch",
+      "reviewNote": "B/S/O: 100+1000+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            1000,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            1000,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First-throw Excellent curveball catch",
+      "reviewNote": "B/S/O: 100+50+1000+20.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            100,
+            50,
+            1000,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            100,
+            50,
+            1000,
+            20
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "New Pokédex entry (bonus)",
+      "reviewNote": "B/S/O: 1000 additional.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Collector (bonus)",
+      "reviewNote": "B: 100 at each 100th catch of species.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 100,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Expert Handler (bonus)",
+      "reviewNote": "B: 300; historical O AR reward is not sufficient to establish identical current condition.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 300,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Master Ball (bonus)",
+      "reviewNote": "BM/HM: 1000 additional.",
+      "observations": [
+        {
+          "source": "BM",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "HM",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Pokémon fled",
+      "reviewNote": "B: 25.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 25,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Evolve a Pokémon",
+      "reviewNote": "B/S/O: 1000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 1000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 1000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 1000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "New Pokédex entry through evolution (total)",
+      "reviewNote": "B/S/O components 1000+1000; derived total.",
+      "observations": [
+        {
+          "source": "B",
+          "components": [
+            1000,
+            1000
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "components": [
+            1000,
+            1000
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "components": [
+            1000,
+            1000
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Spin a PokéStop",
+      "reviewNote": "B/S/O: 100.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 100,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 100,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 100,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "New PokéStop (base + bonus)",
+      "reviewNote": "B base 100 + 200; P 300; S 250 unique stop. Retain.",
+      "observations": [
+        {
+          "source": "P",
+          "amount": 300,
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "B",
+          "components": [
+            100,
+            200
+          ],
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 250,
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Spin with 6+ items (base + bonus)",
+      "reviewNote": "S 200 total; B 100 for 6+ items, unclear total vs extra; cannot normalize.",
+      "observations": [
+        {
+          "source": "S",
+          "amount": 200,
+          "unit": "total-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "B",
+          "amount": 100,
+          "unit": "ambiguous",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — rival/neutral, no badge",
+      "reviewNote": "BG/P:25; B base.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 25,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 25,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — rival/neutral, bronze",
+      "reviewNote": "BG/P:50; B 25×2.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 50,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 50,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — rival/neutral, silver",
+      "reviewNote": "BG/P:75; B 25×3.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 75,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 75,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — rival/neutral, gold",
+      "reviewNote": "BG/P:100; B 25×4.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 100,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 100,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — your team, no badge",
+      "reviewNote": "BG/P:31; friendly badge combination.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 31,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 31,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — your team, bronze",
+      "reviewNote": "BG/P:63; friendly badge combination.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 63,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 63,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — your team, silver",
+      "reviewNote": "BG/P:94; friendly badge combination.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 94,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 94,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Gym spin — your team, gold",
+      "reviewNote": "BG/P:125; friendly badge combination.",
+      "observations": [
+        {
+          "source": "BG",
+          "amount": 125,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 125,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Feed a Gym defender a Berry",
+      "reviewNote": "B/O:50.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 50,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 50,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Defeat one Gym defender",
+      "reviewNote": "B/S/O:300 each.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 300,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 300,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 300,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Clear a Gym (bonus)",
+      "reviewNote": "B/S/O:1000, separate from defenders.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 1000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Daily Adventure Egg (1 km)",
+      "reviewNote": "D/DH/DG:10000; event XP bonus exemption confirmed, ordinary Lucky Egg eligibility not specifically resolved.",
+      "observations": [
+        {
+          "source": "D",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "DH",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": false,
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "DG",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "2 km Egg",
+      "reviewNote": "B/S/O:500.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "5 km Egg",
+      "reviewNote": "B/S/O:1000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 1000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 1000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 1000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "7 km Egg",
+      "reviewNote": "B:1000; weak search-index-only 1500 claim not accepted; review condition if observed.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 1000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "10 km Egg",
+      "reviewNote": "B/S/O:2000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 2000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 2000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 2000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "12 km Egg",
+      "reviewNote": "B/S/O:4000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 4000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 4000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 4000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "1-star raid",
+      "reviewNote": "BR/H/P:3500; BR explicitly documents old tier retirement/reward reassignment, B older table 3000.",
+      "observations": [
+        {
+          "source": "BR",
+          "amount": 3500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "H",
+          "amount": 3500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 3500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "B",
+          "amount": 3000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "historical-superseded",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "3-star raid",
+      "reviewNote": "BR/H/P:5000; BR explains older B 4000.",
+      "observations": [
+        {
+          "source": "BR",
+          "amount": 5000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "H",
+          "amount": 5000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 5000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "B",
+          "amount": 4000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "historical-superseded",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "5-star raid",
+      "reviewNote": "B/BR/H/P:10000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "BR",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "H",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Mega raid",
+      "reviewNote": "H/P:10000.",
+      "observations": [
+        {
+          "source": "H",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Mega Legendary raid",
+      "reviewNote": "H/P:13000, distinct from Primal.",
+      "observations": [
+        {
+          "source": "H",
+          "amount": 13000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 13000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Primal raid",
+      "reviewNote": "H/P:10000; preserve existing provisional flag.",
+      "observations": [
+        {
+          "source": "H",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Elite raid",
+      "reviewNote": "H/P:12000; preserve existing provisional flag.",
+      "observations": [
+        {
+          "source": "H",
+          "amount": 12000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 12000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Super Mega raid",
+      "reviewNote": "Existing Rev3 owner observation 15000 and inaccessible indexed claim; event paid bonus not base proof. No new condition-complete evidence.",
+      "observations": []
+    },
+    {
+      "action": "1-star Max Battle",
+      "reviewNote": "SM/BX/P:5000; local/remote condition unresolved.",
+      "observations": [
+        {
+          "source": "SM",
+          "amount": 5000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "BX",
+          "amount": 5000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 5000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "2-star Max Battle",
+      "reviewNote": "SM 7500; BX/P 6000; local bonus distinction does not establish equivalence.",
+      "observations": [
+        {
+          "source": "SM",
+          "amount": 7500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "BX",
+          "amount": 6000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 6000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "3-star Max Battle",
+      "reviewNote": "SM/BX/P:7500; local/remote condition unresolved.",
+      "observations": [
+        {
+          "source": "SM",
+          "amount": 7500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "BX",
+          "amount": 7500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 7500,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "4-star Max Battle",
+      "reviewNote": "BX/P:10000; no verified independent current base-mode proof; retain provisional.",
+      "observations": [
+        {
+          "source": "BX",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "5-star Max Battle",
+      "reviewNote": "SM 25000; BX 15000; tier/species/mode conditions unresolved.",
+      "observations": [
+        {
+          "source": "SM",
+          "amount": 25000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "BX",
+          "amount": 15000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "6-star Max Battle (Gigantamax)",
+      "reviewNote": "SM/P 25000; BX 75000; tier/mode unresolved.",
+      "observations": [
+        {
+          "source": "SM",
+          "amount": 25000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 25000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "BX",
+          "amount": 75000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Eternamax Max Battle",
+      "reviewNote": "BX/HE:50000 before optional reward doubling; mode unresolved.",
+      "observations": [
+        {
+          "source": "BX",
+          "amount": 50000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "HE",
+          "amount": 50000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "max-local-remote-unresolved",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": false,
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Unlock a Max Move",
+      "reviewNote": "BX/P:4000; unlock distinct from upgrading.",
+      "observations": [
+        {
+          "source": "BX",
+          "amount": 4000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 4000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Upgrade a Max Move to level 2",
+      "reviewNote": "BX/P:6000.",
+      "observations": [
+        {
+          "source": "BX",
+          "amount": 6000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 6000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Upgrade a Max Move to level 3",
+      "reviewNote": "BX/P:8000.",
+      "observations": [
+        {
+          "source": "BX",
+          "amount": 8000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 8000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Send a Gift",
+      "reviewNote": "B/S/G:200; G explicitly states no Lucky Egg effect.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 200,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 200,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "G",
+          "amount": 200,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": false
+        }
+      ]
+    },
+    {
+      "action": "Good Friends",
+      "reviewNote": "B/S/F:3000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 3000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 3000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "F",
+          "amount": 3000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Great Friends",
+      "reviewNote": "B/S/F:10000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "F",
+          "amount": 10000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Ultra Friends",
+      "reviewNote": "B/S/F:50000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 50000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 50000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "F",
+          "amount": 50000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Best Friends",
+      "reviewNote": "B/S/F:100000.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 100000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "S",
+          "amount": 100000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "F",
+          "amount": 100000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Forever Friends",
+      "reviewNote": "F:150000; contemporaneous player report supports amount, not independent controlled proof.",
+      "observations": [
+        {
+          "source": "F",
+          "amount": 150000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First daily catch (bonus)",
+      "reviewNote": "B/O:1500 additional; no P older spin amount inference.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 1500,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 1500,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "7-day catch streak (bonus)",
+      "reviewNote": "B/O:6000 streak.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 6000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 6000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First daily spin (bonus)",
+      "reviewNote": "B/O:1500; P older 500 contradicted by documented O change.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 1500,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 1500,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 500,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "historical-superseded",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "7-day spin streak (bonus)",
+      "reviewNote": "B/O:6000; P older 2000 contradicted by documented O change.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 6000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "O",
+          "amount": 6000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "P",
+          "amount": 2000,
+          "unit": "bonus-component",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "historical-superseded",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "7-day Route streak (bonus)",
+      "reviewNote": "P:12000 replaces first-route 4000 on day 7; Rev3 label bonus, replacement vs additive unresolved. OR/R confirm existence, not amount.",
+      "observations": [
+        {
+          "source": "P",
+          "amount": 12000,
+          "unit": "replacement-total",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "First Route of the day",
+      "reviewNote": "P:4000 for first route; OR/R confirm first-day bonus, no number.",
+      "observations": [
+        {
+          "source": "P",
+          "amount": 4000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Additional Route",
+      "reviewNote": "P:2000 later routes; no strong second numeric source.",
+      "observations": [
+        {
+          "source": "P",
+          "amount": 2000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Research Breakthrough",
+      "reviewNote": "P/HR:3000 on seven research stamps.",
+      "observations": [
+        {
+          "source": "P",
+          "amount": 3000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        },
+        {
+          "source": "HR",
+          "amount": 3000,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    },
+    {
+      "action": "Transfer to Nintendo Switch (GO Park)",
+      "reviewNote": "B:100 per transfer to Switch; no second numeric proof.",
+      "observations": [
+        {
+          "source": "B",
+          "amount": 100,
+          "unit": "standard-action-xp",
+          "context": {
+            "scope": "unknown",
+            "luckyEggApplied": "unknown",
+            "eventBonus": "unknown",
+            "ticketBonus": "unknown",
+            "optionalDoubling": "unknown",
+            "permanent": "unknown"
+          },
+          "state": "current-review",
+          "eggEligibility": "unknown"
+        }
+      ]
+    }
+  ]
+}

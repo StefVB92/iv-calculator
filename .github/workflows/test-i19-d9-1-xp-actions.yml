@@ -1,0 +1,49 @@
+# TEST ONLY — pinned manual evidence and baseline; no source-network intake or writer.
+name: I19 D9.1 XP action comparison
+on:
+  push:
+    branches: [test-i19-d9-1-leekduck-xp]
+    paths:
+      - 'scripts/i19-source/xp-action-compare.mjs'
+      - 'scripts/i19-source/xp-action-review.json'
+      - 'scripts/i19-source/test-xp-action-compare.mjs'
+      - '.github/workflows/test-i19-d9-1-xp-actions.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-leekduck-xp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce
+          path: xp-baseline
+          persist-credentials: false
+      - name: Targeted comparison contract
+        run: node --test scripts/i19-source/test-xp-action-compare.mjs
+      - name: Read-only review against pinned production XP Rev3
+        run: |
+          node scripts/i19-source/xp-action-compare.mjs xp-baseline/xp-database-v2.json > "$RUNNER_TEMP/xp-action-report.json"
+          node --input-type=module - "$RUNNER_TEMP/xp-action-report.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          assert.equal(r.baselineBlob,'90da60bac30a2485ddefdf4a8e5d3c42cb576c40');
+          assert.deepEqual(r.amountComparison,{multipleAmountMatches:58,insufficient:9,conflictOrAmbiguity:6});
+          assert.equal(r.reviewedActions,73);
+          assert.equal(r.heldActions,73);
+          assert.equal(r.provisionalRetained,7);
+          assert.equal(r.completeConditionObservations,0);
+          assert.equal(r.status,'hold');
+          assert.equal(r.productionWrite,false);
+          assert.equal(r.admittedEvidence,false);
+          assert.equal(r.discrepancies.length,7);
+          assert.equal(r.historicalDifferences.length,4);
+          const {rows,...summary}=r;
+          console.log(JSON.stringify(summary,null,2));
+          JS
