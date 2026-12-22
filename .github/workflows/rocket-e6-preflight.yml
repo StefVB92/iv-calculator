@@ -1,11 +1,12 @@
 name: Rocket E6 read-only source diagnostic
 on:
-  workflow_dispatch:
+  push:
+    branches: ['test-rocket-prod-diagnostic-20261222']
 permissions:
   contents: read
 jobs:
   diagnostic:
-    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-rocket-prod-diagnostic-20261222' && github.event_name == 'workflow_dispatch'
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-rocket-prod-diagnostic-20261222' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
