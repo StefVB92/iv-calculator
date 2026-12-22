@@ -1,0 +1,24 @@
+# TEST ONLY — one isolated read-only check, no schedule, no secrets, no writer.
+name: I19 D9.1 Leek Duck XP source verification
+on:
+  push:
+    branches: [test-i19-d9-1-leekduck-xp]
+    paths:
+      - 'scripts/i19-source/leekduck-levels.py'
+      - 'scripts/i19-source/test-leekduck-levels.py'
+      - '.github/workflows/test-i19-d9-1-leekduck-xp.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-leekduck-xp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Isolated parser contract
+        run: python3 scripts/i19-source/test-leekduck-levels.py
+      - name: Read-only HTTPS comparison against pinned XP Rev3
+        run: python3 scripts/i19-source/leekduck-levels.py --live
