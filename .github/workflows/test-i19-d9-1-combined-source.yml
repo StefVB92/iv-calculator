@@ -1,0 +1,78 @@
+# TEST ONLY — isolated read-only coordinator; no writer, secret or schedule.
+name: I19 D9.1 combined source review
+on:
+  push:
+    branches: [test-i19-d9-1-leekduck-xp]
+    paths:
+      - 'scripts/i19-source/combined-source-review.mjs'
+      - 'scripts/i19-source/test-combined-source-review.mjs'
+      - '.github/workflows/test-i19-d9-1-combined-source.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-leekduck-xp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: iv_baseline
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1096d2273bc919d7d11f9025c1b4c2946e2b138d
+          path: iv-baseline
+          persist-credentials: false
+      - id: xp_baseline
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce
+          path: xp-baseline
+          persist-credentials: false
+      - id: iv_source
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pvpoke/pvpoke
+          ref: 175bbf4794ca925842c0f65d02f71ffd24e22a1d
+          path: iv-source
+          persist-credentials: false
+      - name: Targeted coordinator isolation tests
+        run: node --test scripts/i19-source/test-combined-source-review.mjs
+      - name: Combined read-only comparison and exact checkpoint assertions
+        if: ${{ !cancelled() }}
+        env:
+          IV_BASELINE_OUTCOME: ${{ steps.iv_baseline.outcome }}
+          XP_BASELINE_OUTCOME: ${{ steps.xp_baseline.outcome }}
+          IV_SOURCE_OUTCOME: ${{ steps.iv_source.outcome }}
+        run: |
+          rc=0
+          node scripts/i19-source/combined-source-review.mjs --live-pinned iv-baseline/pokemon-database-v1.json xp-baseline/xp-database-v2.json iv-source > "$RUNNER_TEMP/combined-source-review.json" || rc=$?
+          node --input-type=module - "$RUNNER_TEMP/combined-source-review.json" "$rc" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {summarize} from './scripts/i19-source/combined-source-review.mjs';
+          const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          console.log(JSON.stringify(Array.isArray(r.checks)?summarize(r):r,null,2));
+          assert.equal(process.env.IV_BASELINE_OUTCOME,'success');
+          assert.equal(process.env.XP_BASELINE_OUTCOME,'success');
+          assert.equal(process.env.IV_SOURCE_OUTCOME,'success');
+          assert.equal(Number(process.argv[3]),0);
+          assert.equal(r.executionComplete,true);
+          assert.equal(r.status,'hold');
+          assert.equal(r.productionWrite,false);
+          assert.equal(r.admittedEvidence,false);
+          assert.deepEqual(r.checks.map(c=>[c.key,c.state]),[['iv','matches-baseline'],['xp-levels','matches-baseline'],['xp-actions','review-required']]);
+          assert.equal(r.databases.iv.admission,'hold');
+          assert.equal(r.databases.xp.admission,'hold');
+          const [iv,levels,actions]=r.checks.map(c=>c.report);
+          assert.deepEqual([iv.coverage.groups,iv.coverage.forms,iv.coverage.megaForms,iv.coverage.matchingCpmCount],[955,1069,64,99]);
+          assert.deepEqual(levels.matches,{levels:80,increments:80,tasks:40});
+          assert.deepEqual(actions.amountComparison,{multipleAmountMatches:58,insufficient:9,conflictOrAmbiguity:6});
+          assert.equal(actions.heldActions,73);
+          assert.equal(actions.provisionalRetained,7);
+          assert.equal(actions.discrepancies.length,7);
+          JS
