@@ -1,7 +1,7 @@
 // E2 candidate: public workflow evidence when anonymous job logs are forbidden.
 // Fail closed when the exact reviewed upstream source commit changes.
 const API='https://api.github.com/repos/pokelitee/leak-duck';
-export const REVIEWED_HEAD='b8362117f5cddb03aef2e9d27436577c7098a664';
+export const REVIEWED_HEAD='9c4225f564d28301196dfc3b5ad8f9994d26c392';
 const fail=()=>{throw Error('Reviewed Rocket workflow proof unavailable')};
 const id=x=>Number.isSafeInteger(x)&&x>0;
 const time=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
