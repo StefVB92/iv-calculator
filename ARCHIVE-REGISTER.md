@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## Rocket repair promotion — existing verified archive reused (22 December 2026 CET)
+
+Owner expressly approved repair publication. Main fast-forwarded exactly to archived candidate `7c240fcefeea2a398d11ab08eaa3c791178c91ba`; successful Pages deployment [51012886633](https://github.com/StefVB92/iv-calculator/actions/runs/51012886633), all three jobs success. The already delivered `IV-Calculator-v1.9.7-Build-46-Rocket-Repair-Test.zip` (Library `libfile_d6dcbedb29b88191bd3c3557bdbac05d`, 531154 bytes, SHA-256 `ba68a56fdd9085dd95f307498159117921de7523a03f2028e280a86e0f1f278c`) is exact promoted source; no new build/archive duplication. Pre-repair backup retained. See preceding preparation entry for verified 59-file tree/CRC evidence and receipt limitation.
+
 ## Rocket source verification recovery — Build 46 backend-only candidate (22 December 2026 CET)
 
 Before any production change, reconstructed exact commit-bound source snapshot of current main and isolated one-line candidate using the existing verified production Build 46 Library ZIP (input SHA-256 `43cf2564fe03741d508488a2b054db5bc0d40431a85bad20f4c0c0777ca6d1b7`) and exact GitHub timeline/freshness-proof blobs. Both archives CRC checked, 59/59 files and modes verified against respective exact Git trees, commit comments verified; separately durably saved in Library and offered as named downloads. No app build or version change; names distinguish supplemental backend repair archives from prior Build 46 release archive. No live publication yet.
