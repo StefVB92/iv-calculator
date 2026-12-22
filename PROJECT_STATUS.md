@@ -1,5 +1,91 @@
 # Current project status
 
+## I19 D9.1 — manual 73-action XP evidence matrix (22 December 2026 CET)
+
+Pinned live XP schema 2 Revision 3, branch xp-data commit a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce, blob 90da60bac30a2485ddefdf4a8e5d3c42cb576c40. Reviewed all 73 existing action keys and their current amount, Lucky Egg and provisional flags. 58 M (amount correspondence in multiple publications including derived totals; historical table supersession explicitly noted), 9 S (single numeric source or incomplete new evidence), 6 C (unresolved conflicting amounts/semantics). These are manual review categories, not trust admissions, verified independent origins, or live change detections. No baseline mutation, no new flags, no production deployment. Existing seven provisional flags remain exactly as-is. Owner confirmed level 79 Rocket Leaders requirement 30 in game; no screenshot supplied. Leek Duck/Serebii also 30, Bulbapedia 50; retain 30.
+
+All amounts below are before event/ticket/mode/optional doubling effects; Lucky Egg column is baseline, not a fully revalidated eligibility assertion. Gift exception explicitly corroborated; Daily Adventure Egg event bonus exclusion confirmed but does not establish whether ordinary Lucky Egg doubles it. Do not equate rewards for local vs remote Max Battles, or route replacement vs additive bonuses. M on provisional rows does not remove provisional status. S/C HOLD for automatic admission pending compatible evidence; M also HOLD until rights, machine-source eligibility, condition and independent corroboration gates are satisfied. Historical 2020 official change explains some stale values; community publications are not guaranteed independent/current. No full permanent Leek Duck action table established.
+
+| # | Existing action key | XP | Egg | Provisional | Review | Observation |
+|---:|---|---:|---|---|---|---|
+| 1 | Regular catch | 100 | Yes | No | M | B/S: 100. |
+| 2 | First-throw catch / GO Plus catch | 150 | Yes | No | M | B/S: base +50; B explicitly documents GO Plus. |
+| 3 | Curveball catch | 120 | Yes | No | M | B/S/O: 100+20. |
+| 4 | First-throw curveball catch | 170 | Yes | No | M | B/S/O: 100+50+20. |
+| 5 | Nice catch | 120 | Yes | No | M | B/S/O: 100+20. |
+| 6 | Nice curveball catch | 140 | Yes | No | M | B/S/O: 100+20+20. |
+| 7 | First-throw Nice curveball catch | 190 | Yes | No | M | B/S/O: 100+50+20+20. |
+| 8 | Great catch | 200 | Yes | No | M | B/S/O: 100+100. |
+| 9 | Great curveball catch | 220 | Yes | No | M | B/S/O: 100+100+20. |
+| 10 | First-throw Great curveball catch | 270 | Yes | No | M | B/S/O: 100+50+100+20. |
+| 11 | Excellent catch | 1100 | Yes | No | M | B/S/O: 100+1000. |
+| 12 | Excellent curveball catch | 1120 | Yes | No | M | B/S/O: 100+1000+20. |
+| 13 | First-throw Excellent curveball catch | 1170 | Yes | No | M | B/S/O: 100+50+1000+20. |
+| 14 | New Pokédex entry (bonus) | 1000 | Yes | No | M | B/S/O: 1000 additional. |
+| 15 | Collector (bonus) | 100 | Yes | No | S | B: 100 at each 100th catch of species. |
+| 16 | Expert Handler (bonus) | 300 | Yes | No | S | B: 300; historical O AR reward is not sufficient to establish identical current condition. |
+| 17 | Master Ball (bonus) | 1000 | Yes | No | M | BM/HM: 1000 additional. |
+| 18 | Pokémon fled | 25 | Yes | No | S | B: 25. |
+| 19 | Evolve a Pokémon | 1000 | Yes | No | M | B/S/O: 1000. |
+| 20 | New Pokédex entry through evolution (total) | 2000 | Yes | No | M | B/S/O components 1000+1000; derived total. |
+| 21 | Spin a PokéStop | 100 | Yes | No | M | B/S/O: 100. |
+| 22 | New PokéStop (base + bonus) | 300 | Yes | No | C | B base 100 + 200; P 300; S 250 unique stop. Retain. |
+| 23 | Spin with 6+ items (base + bonus) | 200 | Yes | No | C | S 200 total; B 100 for 6+ items, unclear total vs extra; cannot normalize. |
+| 24 | Gym spin — rival/neutral, no badge | 25 | Yes | No | M | BG/P:25; B base. |
+| 25 | Gym spin — rival/neutral, bronze | 50 | Yes | No | M | BG/P:50; B 25×2. |
+| 26 | Gym spin — rival/neutral, silver | 75 | Yes | No | M | BG/P:75; B 25×3. |
+| 27 | Gym spin — rival/neutral, gold | 100 | Yes | No | M | BG/P:100; B 25×4. |
+| 28 | Gym spin — your team, no badge | 31 | Yes | No | M | BG/P:31; friendly badge combination. |
+| 29 | Gym spin — your team, bronze | 63 | Yes | No | M | BG/P:63; friendly badge combination. |
+| 30 | Gym spin — your team, silver | 94 | Yes | No | M | BG/P:94; friendly badge combination. |
+| 31 | Gym spin — your team, gold | 125 | Yes | No | M | BG/P:125; friendly badge combination. |
+| 32 | Feed a Gym defender a Berry | 50 | Yes | No | M | B/O:50. |
+| 33 | Defeat one Gym defender | 300 | Yes | No | M | B/S/O:300 each. |
+| 34 | Clear a Gym (bonus) | 1000 | Yes | No | M | B/S/O:1000, separate from defenders. |
+| 35 | Daily Adventure Egg (1 km) | 10000 | Yes | No | M | D/DH/DG:10000; event XP bonus exemption confirmed, ordinary Lucky Egg eligibility not specifically resolved. |
+| 36 | 2 km Egg | 500 | Yes | No | M | B/S/O:500. |
+| 37 | 5 km Egg | 1000 | Yes | No | M | B/S/O:1000. |
+| 38 | 7 km Egg | 1000 | Yes | No | S | B:1000; weak search-index-only 1500 claim not accepted; review condition if observed. |
+| 39 | 10 km Egg | 2000 | Yes | No | M | B/S/O:2000. |
+| 40 | 12 km Egg | 4000 | Yes | No | M | B/S/O:4000. |
+| 41 | 1-star raid | 3500 | Yes | No | M | BR/H/P:3500; BR explicitly documents old tier retirement/reward reassignment, B older table 3000. |
+| 42 | 3-star raid | 5000 | Yes | No | M | BR/H/P:5000; BR explains older B 4000. |
+| 43 | 5-star raid | 10000 | Yes | No | M | B/BR/H/P:10000. |
+| 44 | Mega raid | 10000 | Yes | No | M | H/P:10000. |
+| 45 | Mega Legendary raid | 13000 | Yes | No | M | H/P:13000, distinct from Primal. |
+| 46 | Primal raid | 10000 | Yes | Yes | M | H/P:10000; preserve existing provisional flag. |
+| 47 | Elite raid | 12000 | Yes | Yes | M | H/P:12000; preserve existing provisional flag. |
+| 48 | Super Mega raid | 15000 | Yes | Yes | S | Existing Rev3 owner observation 15000 and inaccessible indexed claim; event paid bonus not base proof. No new condition-complete evidence. |
+| 49 | 1-star Max Battle | 5000 | Yes | No | M | SM/BX/P:5000; local/remote condition unresolved. |
+| 50 | 2-star Max Battle | 7500 | Yes | Yes | C | SM 7500; BX/P 6000; local bonus distinction does not establish equivalence. |
+| 51 | 3-star Max Battle | 7500 | Yes | No | M | SM/BX/P:7500; local/remote condition unresolved. |
+| 52 | 4-star Max Battle | 10000 | Yes | Yes | M | BX/P:10000; no verified independent current base-mode proof; retain provisional. |
+| 53 | 5-star Max Battle | 25000 | Yes | Yes | C | SM 25000; BX 15000; tier/species/mode conditions unresolved. |
+| 54 | 6-star Max Battle (Gigantamax) | 25000 | Yes | Yes | C | SM/P 25000; BX 75000; tier/mode unresolved. |
+| 55 | Eternamax Max Battle | 50000 | Yes | No | M | BX/HE:50000 before optional reward doubling; mode unresolved. |
+| 56 | Unlock a Max Move | 4000 | Yes | No | M | BX/P:4000; unlock distinct from upgrading. |
+| 57 | Upgrade a Max Move to level 2 | 6000 | Yes | No | M | BX/P:6000. |
+| 58 | Upgrade a Max Move to level 3 | 8000 | Yes | No | M | BX/P:8000. |
+| 59 | Send a Gift | 200 | No | No | M | B/S/G:200; G explicitly states no Lucky Egg effect. |
+| 60 | Good Friends | 3000 | Yes | No | M | B/S/F:3000. |
+| 61 | Great Friends | 10000 | Yes | No | M | B/S/F:10000. |
+| 62 | Ultra Friends | 50000 | Yes | No | M | B/S/F:50000. |
+| 63 | Best Friends | 100000 | Yes | No | M | B/S/F:100000. |
+| 64 | Forever Friends | 150000 | Yes | No | S | F:150000; contemporaneous player report supports amount, not independent controlled proof. |
+| 65 | First daily catch (bonus) | 1500 | Yes | No | M | B/O:1500 additional; no P older spin amount inference. |
+| 66 | 7-day catch streak (bonus) | 6000 | Yes | No | M | B/O:6000 streak. |
+| 67 | First daily spin (bonus) | 1500 | Yes | No | M | B/O:1500; P older 500 contradicted by documented O change. |
+| 68 | 7-day spin streak (bonus) | 6000 | Yes | No | M | B/O:6000; P older 2000 contradicted by documented O change. |
+| 69 | 7-day Route streak (bonus) | 12000 | Yes | No | C | P:12000 replaces first-route 4000 on day 7; Rev3 label bonus, replacement vs additive unresolved. OR/R confirm existence, not amount. |
+| 70 | First Route of the day | 4000 | Yes | No | S | P:4000 for first route; OR/R confirm first-day bonus, no number. |
+| 71 | Additional Route | 2000 | Yes | No | S | P:2000 later routes; no strong second numeric source. |
+| 72 | Research Breakthrough | 3000 | Yes | No | M | P/HR:3000 on seven research stamps. |
+| 73 | Transfer to Nintendo Switch (GO Park) | 100 | Yes | No | S | B:100 per transfer to Switch; no second numeric proof. |
+
+Manual source register (retrieved/reviewed in D9.1, not approved for unattended fetching): [B](https://bulbapedia.bulbagarden.net/wiki/Trainer_level); [S](https://www.serebii.net/pokemongo/trainer.shtml); [O](https://pokemongo.com/news/gobeyond-level40); [BG](https://bulbapedia.bulbagarden.net/wiki/Gym_(GO)); [BM](https://bulbapedia.bulbagarden.net/wiki/Master_Ball); [HM](https://db.pokemongohub.net/items/master-ball); [P](https://www.oohneato.com/2025/01/how-to-get-xp-in-pokemon-go-in-2025.html); [D](https://www.pokemongo.com/news/pgo-leveling-update-details-2025); [DH](https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1130-what-is-the-daily-adventure-egg/); [DG](https://db.pokemongohub.net/items/daily-adventure-egg); [BR](https://bulbapedia.bulbagarden.net/wiki/Raid_Battle_(GO)); [H](https://pokemongohub.net/post/guide/go-hub-guide-to-raid-battles/); [SM](https://www.serebii.net/pokemongo/maxbattles.shtml); [BX](https://bulbapedia.bulbagarden.net/wiki/Max_Battle); [HE](https://pokemongohub.net/post/guide/how-to-beat-eternamax-eternatus-best-counters-guide/); [G](https://bulbapedia.bulbagarden.net/wiki/Gift_(GO)); [F](https://www.pokeranks.com/guides/Friendship-Level-Bonuses); [OR](https://pokemongo.com/routes); [R](https://bulbapedia.bulbagarden.net/wiki/Route_(GO)); [HR](https://db.pokemongohub.net/items/research-breakthrough-reward). P is a 2025 community guide with stale spin-streak entries; used only as corroborating observations, not an authority. Existing Rev3 Super Mega observation is not a new game test. Official current Max Battle local bonus confirmation: https://pokemongo.com/news/shadow-raid-max-battle-update; mode-specific numeric bonus reported by Serebii as 2500, not normalized without additional evidence.
+
+Next: encode read-only reviewed action coverage/condition-aware comparison, fail closed for unmatched, incompatible, event/ticket/optional doubling observations; retain all baseline values and provide exact diffs only, separately from Leek Duck level/task adapter. No need for owner to actively grind or spend; incidentally observed exact conditions/date can refine review. D9.1 source integration and D9.2 security both OPEN; Build 46, IV Rev4, XP Rev3, Rocket Rev1 and B15 6/10 remain production baseline.
+
 ## I19 D9.1 — manual corroboration and remaining XP evidence (22 December 2026 CET)
 
 Manual cross-check of Serebii trainer table (https://www.serebii.net/pokemongo/trainer.shtml) retrieved via public research, not unattended scraping. Extracted all 80 cumulative values and 40 task conditions from the displayed table and compared with pinned Rev3 using the existing semantic comparator (two explicit synonymous wording translations: Route consecutive days and GBL trainer battle terminology). Result 80/80 cumulative thresholds, 80/80 *derived* increments, 40/40 tasks, no differences. This is a separate publication corroboration, not proof of independently originated measurement or a new authorized machine feed. Official eight milestones previously exact. Current Bulbapedia trainer article (https://bulbapedia.bulbagarden.net/wiki/Trainer_level) reports 50 Rocket Leader wins at target level 79 vs Leek Duck/Serebii/Rev3 30; player explicitly reporting current task on Dec 8, 2026 corroborates 30 (https://www.reddit.com/r/pokemongo/comments/1yg4mjh/level_76_requirement/); user/player posts are supporting evidence, not authenticated game receipts. Retain 30 and record conflict; do not infer a recent game change from discrepancy. Bulbapedia also reports 500 XP/task vs Leek Duck 800; individual task reward is not one of the modeled 73 standard action entries and remains out of scope. No rights/lineage or trust gate lowered.
