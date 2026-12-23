@@ -1,9 +1,11 @@
 // Adapted from IV core at 4fed41d9c352bfab11bd8d92a35916d3cacf13ec.
 // All effects are isolated. XP-specific key domain, version, history and reports.
 import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
-import {assert,sha256,canonical,equal,hex,gitBlob,BASE_BLOB,BASE_RAW,LEGACY1_BLOB,baseline,validateStrict,values,semantic,setValue,diff,quarantineKeys,coherentRewardTotals} from './contract.mjs';
+import {assert,sha256,canonical,equal,hex,gitBlob,BASE_BLOB,BASE_RAW,LEGACY1_BLOB,baseline,validateStrict,values,semantic,setValue,diff,quarantineKeys,coherentRewardTotals,normalizedValue} from './contract.mjs';
 import {verifiedCandidate} from './evidence.mjs';
+import {manualProposal,approveManual,verifyManualProof,retainLocks,applyLocks} from '../i19-source/manual-protection.mjs';
 export {sha256,validateStrict} from './contract.mjs';
+const xpValues=d=>Object.fromEntries(Object.entries(values(d)).map(([id,v])=>[id,normalizedValue(id,v)]));
 export const LEGACY='xp-database-v2.json', LEGACY1='xp-database-v1.json', STATE='control-state.enc.json', MANIFEST='manifest.json', STATUS='status.json';
 const aad=Buffer.from('iv-calculator/xp-state/v1'), revPath=(r,h)=>'revisions/'+r+'-'+h+'.json', reportPath=(r,h)=>'reports/'+r+'-'+h+'.json';
 const keyCheck=k=>assert(Buffer.isBuffer(k)&&k.length===32,'XP_STATE_KEY unavailable');
@@ -27,7 +29,7 @@ export function verify(files,key){
  assert(gitBlob(files[LEGACY1])===LEGACY1_BLOB,'Schema 1 legacy changed');
  assert(m.schema===1&&m.database==='xp'&&m.version===s.revision&&m.sha256===s.hash&&m.file===revPath(m.version,m.sha256)&&sha256(files[MANIFEST])===s.manifestHash&&files[m.file]===raw&&sha256(raw)===m.sha256,'Manifest, state or legacy mismatch');
  assert(files[STATUS]===publicStatus(s),'Status mismatch');
- const paths=new Set();let previous=null;
+ const paths=new Set();let previous=null,previousRaw=null,manualLocks=new Map();
  for(const h of s.history){
   const p=revPath(h.revision,h.hash),b=files[p];paths.add(p);
   assert(typeof b==='string'&&sha256(b)===h.hash,'Historical bytes mismatch');
@@ -37,13 +39,22 @@ export function verify(files,key){
    assert(typeof rr==='string'&&sha256(rr)===h.reportHash,'Historical report mismatch');
    const r=JSON.parse(rr);
    assert(r.database==='xp'&&r.before.revision===h.revision-1&&r.before.sha256===s.history[h.revision-4].hash&&r.after.revision===h.revision&&r.after.sha256===h.hash&&equal(r.rows.map(({evidence,approvalReason,...row})=>row),diff(previous,db)),'Report not bound to exact change');
+   if(r.provenance?.origin==='manual'){
+    const proof=r.provenance.manualProof,edits=verifyManualProof(proof,{database:'xp',beforeRaw:previousRaw,afterRaw:b,before:xpValues(previous),after:xpValues(db),now:Date.parse(r.provenance.checkedAt)+15*60*1000});
+    assert(equal(proof.approval.sourceProof,{mode:'reviewed-xp-candidate',registrySha256:r.provenance.registrySha256,checkedAt:r.provenance.checkedAt,rows:r.rows}),'XP manual evidence proof mismatch');
+    manualLocks=applyLocks(manualLocks,edits,xpValues(db));
+   }else{
+    assert(r.provenance?.manualProof===undefined&&(r.provenance?.origin===undefined||r.provenance.origin==='automatic'),'Invalid XP correction origin');
+    retainLocks(manualLocks,xpValues(db));
+   }
+
   }
-  previous=db;
+  previous=db;previousRaw=b;
  }
  assert(Object.keys(files).filter(p=>p.startsWith('revisions/')||p.startsWith('reports/')).every(p=>paths.has(p)),'Unrecognized history artifact');
  assert(m.report=== (s.history.at(-1).reportHash===null?null:reportPath(m.version,s.history.at(-1).reportHash)),'Report manifest mismatch');
  assert(m.kind==='migration'?m.version===3&&m.publishedAt===null&&m.recoveredFrom===null:['content','recovery'].includes(m.kind)&&Number.isFinite(Date.parse(m.publishedAt))&&(m.kind==='recovery'?Number.isSafeInteger(m.recoveredFrom)&&m.recoveredFrom<m.version:m.recoveredFrom===null),'Invalid publication type');
- return {manifest:m,record:s,database:JSON.parse(raw),raw};
+ return {manifest:m,record:s,database:JSON.parse(raw),raw,manualLocks};
 }
 export function migrate(raw,legacy1,key,{activationApproved=false}={}){
  assert(activationApproved===true&&gitBlob(raw)===BASE_BLOB&&gitBlob(legacy1)===LEGACY1_BLOB,'XP migration unauthorized or baseline mismatch');validateStrict(JSON.parse(raw));
@@ -75,10 +86,19 @@ function recoveryTarget(files,current,revision,now){
  return {db,preview:{...preview,approval:{revision,previewHash:sha256(canonical(preview)),preparedAt:now}}};
 }
 export function previewRecovery({files,key,revision,now}){return recoveryTarget(files,verify(files,key),revision,now).preview}
+function manualXPProposal(current,sourceResult,{reason,preparedAt,now,isolated}){
+ assert(isolated===true&&verifiedCandidate(sourceResult,current.database,now),'Reviewed isolated manual XP candidate required');
+ assert(sourceResult.status==='candidate'&&sourceResult.blocked.length===0,'Manual XP corrections require complete uncontested evidence');
+ const db=sourceResult.database,old=current.database;
+ assert(db.version===old.version+1&&semantic(db)!==semantic(old)&&coherentRewardTotals(db),'Invalid manual XP candidate');
+ validateStrict(db,old,now);
+ return manualProposal({database:'xp',beforeRaw:current.raw,afterRaw:JSON.stringify(db),before:xpValues(old),after:xpValues(db),reason,preparedAt,now,sourceProof:{mode:'reviewed-xp-candidate',registrySha256:sourceResult.provenance.registrySha256,checkedAt:sourceResult.provenance.checkedAt,rows:sourceResult.rows}});
+}
+export function previewManualXP({files,key,sourceResult,reason,preparedAt,now,isolated=false}){return manualXPProposal(verify(files,key),sourceResult,{reason,preparedAt,now,isolated});}
 export function plan({files,key,request,now,activationApproved=false,globalStop=true,sourceResult}){
  assert(activationApproved===true&&Number.isFinite(now),'Isolated activation not authorized');
  const current=verify(files,key),{record:s,manifest:m,database:old}=current,next=structuredClone(s),writes={};
- const {kind}=request;let status=kind,published=false,db,rows,provenance,restored=null,blocked=[];
+ const {kind}=request;let status=kind,published=false,db,rows,provenance,restored=null,blocked=[],conflicts=[];
  if(kind==='status')return {status,files:writes,record:s};
  if(kind==='pause')next.enabled=false;
  else if(kind==='stop'){next.enabled=false;next.stopped=true}
@@ -90,6 +110,13 @@ export function plan({files,key,request,now,activationApproved=false,globalStop=
   const day=localClock(now).day;
   if(s.daily?.pending&&s.daily.attempts===4){notice(next,'failure:'+s.daily.day,'source-failure');if(s.daily.day===day){next.daily={day,attempts:4,complete:true,nextAt:s.daily.nextAt};status='attempts-exhausted'}}
   if(status!=='attempts-exhausted'){const attempts=s.daily?.day===day?s.daily.attempts+1:1;assert(attempts<=4,'Retry budget exhausted');next.daily={day,attempts,complete:false,nextAt:now+RETRY_MS,pending:randomBytes(16).toString('hex')};status='reserved'}
+ }else if(kind==='manual-edit'){
+  assert(!globalStop&&!s.stopped,'Publication stopped');
+  const proposal=manualXPProposal(current,sourceResult,{reason:request.reason,preparedAt:request.preparedAt,now,isolated:request.isolated});
+  const proof=approveManual(proposal,request.approvalBytes,request.trustedApprovalSha256);
+  db=sourceResult.database;rows=sourceResult.rows;provenance={...sourceResult.provenance,origin:'manual',manualProof:proof};blocked=[];
+  const a=values(old),b=values(db);for(const id of Object.keys(a))if(!equal(a[id],b[id]))assert(!quarantineKeys(id,a[id],b[id]).some(h=>s.quarantine.includes(h)),'Candidate quarantined');
+  next.genuineChanges++;
  }else if(['manual','daily','recover'].includes(kind)){
   assert(!globalStop&&!s.stopped,'Publication stopped');
   if(kind!=='recover'&&!s.enabled)return {status:'paused',files:writes,record:s};
@@ -98,7 +125,7 @@ export function plan({files,key,request,now,activationApproved=false,globalStop=
    assert(request.recoveryApproved===true&&Number.isFinite(request.approval?.preparedAt)&&request.approval.preparedAt<=now,'Recovery not approved');
    const target=recoveryTarget(files,current,request.revision,request.approval.preparedAt);
    assert(equal(request.approval,target.preview.approval),'Stale or changed recovery approval');
-   db=target.db;rows=target.preview.rows;restored=request.revision;provenance={historical:target.preview.historical,previewHash:target.preview.approval.previewHash};
+   db=target.db;retainLocks(current.manualLocks,xpValues(db));rows=target.preview.rows;restored=request.revision;provenance={historical:target.preview.historical,previewHash:target.preview.approval.previewHash};
    const a=values(old),b=values(db);for(const id of Object.keys(a))if(!equal(a[id],b[id])){for(const h of quarantineKeys(id,b[id],a[id]))if(!next.quarantine.includes(h))next.quarantine.push(h)}
   }else{
    assert(sourceResult&&['unchanged','candidate','temporary-failure','blocked'].includes(sourceResult.status),'Missing source result');status=sourceResult.status;
@@ -110,13 +137,18 @@ export function plan({files,key,request,now,activationApproved=false,globalStop=
    if(status==='blocked'){assert(hex(sourceResult.eventHash),'Invalid block identity');notice(next,'blocked:'+sourceResult.eventHash,'blocked')}
    if(status==='candidate'){
     assert(verifiedCandidate(sourceResult,old,now),'Missing, stale or altered candidate proof');
-    db=sourceResult.database;rows=sourceResult.rows;blocked=sourceResult.blocked;provenance=sourceResult.provenance;
-    assert(db.version===m.version+1&&semantic(db)!==semantic(old),'Not a new semantic revision');validateStrict(db,old,now);assert(coherentRewardTotals(db),'Incoherent reward totals');
-    const a=values(old),b=values(db);for(const id of Object.keys(a))if(!equal(a[id],b[id]))assert(!quarantineKeys(id,a[id],b[id]).some(h=>s.quarantine.includes(h)),'Candidate quarantined');
-    if(blocked.length)notice(next,'blocked:'+sha256(canonical(blocked)),'blocked');
-    next.genuineChanges++;
+    const proposed=sourceResult.database;
+    assert(proposed.version===m.version+1&&semantic(proposed)!==semantic(old),'Not a new semantic revision');validateStrict(proposed,old,now);assert(coherentRewardTotals(proposed),'Incoherent reward totals');
+    const a=values(old),b=values(proposed);for(const id of Object.keys(a))if(!equal(a[id],b[id]))assert(!quarantineKeys(id,a[id],b[id]).some(h=>s.quarantine.includes(h)),'Candidate quarantined');
+    try{retainLocks(current.manualLocks,xpValues(proposed));}catch(e){if(!Array.isArray(e.conflicts))throw e;conflicts=e.conflicts;status='blocked';notice(next,'blocked:'+sha256(canonical(conflicts)),'blocked');}
+    if(!conflicts.length){db=proposed;rows=sourceResult.rows;blocked=sourceResult.blocked;provenance=sourceResult.provenance;
+     if(blocked.length)notice(next,'blocked:'+sha256(canonical(blocked)),'blocked');
+     next.genuineChanges++;
+    }
    }
   }
+
+ }else throw Error('Unsupported request');
   if(db){
    const raw=JSON.stringify(db),hash=sha256(raw),path=revPath(db.version,hash);
    const report={schema:1,database:'xp',kind:restored===null?'content':'recovery',before:{revision:m.version,sha256:m.sha256},after:{revision:db.version,sha256:hash},inloop:restored===null&&next.genuineChanges<=3,rows,blocked,provenance};
@@ -128,12 +160,12 @@ export function plan({files,key,request,now,activationApproved=false,globalStop=
    notice(next,'published:'+db.version,restored===null?'published':'recovery');if(report.inloop)notice(next,'review:'+db.version,'review');
    status='published';published=true;
   }
- }else throw Error('Unsupported request');
  if(!equal(s,next)){writes[STATE]=seal(next,key);if(publicStatus(s)!==publicStatus(next))writes[STATUS]=publicStatus(next)}
- return {status,files:writes,record:next,published};
+ return {status,files:writes,record:next,published,...(conflicts.length?{conflicts}: {})};
 }
 export function timelineEvent(manifest){
  if(manifest.kind==='migration')return null;
  assert(manifest.database==='xp'&&['content','recovery'].includes(manifest.kind)&&Number.isSafeInteger(manifest.version)&&hex(manifest.sha256)&&Number.isFinite(Date.parse(manifest.publishedAt)),'Invalid XP Timeline metadata');
  return {id:'xp-revision-'+manifest.version,database:'xp',revision:manifest.version,kind:manifest.kind,at:manifest.publishedAt,sha256:manifest.sha256,recoveredFrom:manifest.recoveredFrom,provenance:manifest.provenance,report:manifest.report};
 }
+

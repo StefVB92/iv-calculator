@@ -7,7 +7,7 @@ export async function runReviewedXPCycle({store,key,request,now,clock=Date.now,a
  if(activationApproved!==true)throw Error('Isolated activation not authorized');
  const readGate=bindGate(readSnapshot,'xp');
  let head=store.head(),files=store.read(head),{record,database}=verify(files,key);
- const initialGate=readGate()===true;let sourceResult;
+ const initialGate=readGate()===true;let sourceResult,registryBytes;
  if(request.kind==='daily'&&initialGate&&record.enabled&&!record.stopped){
   const reserve=plan({files,key,request:{kind:'begin-daily'},now,activationApproved,globalStop:false});
   if(Object.keys(reserve.files).length){store.commit(head,reserve.files,{activationApproved,gate:()=>readGate()===true});head=store.head();files=store.read(head);const verified=verify(files,key);record=verified.record;database=verified.database;
@@ -15,15 +15,16 @@ export async function runReviewedXPCycle({store,key,request,now,clock=Date.now,a
   if(reserve.status!=='reserved')return {status:reserve.status,published:false};
   request={...request,attemptId:reserve.record.daily.pending};
  }
- if(['manual','daily'].includes(request.kind)&&initialGate&&record.enabled&&!record.stopped){
-  try{const bytes=await readRegistry();const policy=reviewedPolicy(bytes,{trustedSha256,clock});sourceResult=candidate(database,policy,{quarantine:record.quarantine});}
+ if(['manual','daily','manual-edit'].includes(request.kind)&&initialGate&&(record.enabled||request.kind==='manual-edit')&&!record.stopped){
+  try{const bytes=await readRegistry();registryBytes=bytes;const policy=reviewedPolicy(bytes,{trustedSha256,clock});sourceResult=candidate(database,policy,{quarantine:record.quarantine});}
   catch(e){sourceResult=e instanceof SourceUnavailable?{status:'temporary-failure'}:{status:'blocked',eventHash:sha256('xp-blocked:'+String(e?.message??'Unknown error'))}}
  }
- const p=plan({files,key,request,now:['manual','daily'].includes(request.kind)?clock():now,activationApproved,globalStop:!initialGate,sourceResult});
+ const p=plan({files,key,request,now:['manual','daily','manual-edit'].includes(request.kind)?clock():now,activationApproved,globalStop:!initialGate,sourceResult});
  if(Object.keys(p.files).length){
-  const publication=['manual','daily','recover','enable'].includes(request.kind);
-  function gate(){if(!publication)return true;if(readGate()!==true)return false;if(!p.published||request.kind==='recover')return true;return sourceFresh(Date.parse(sourceResult.provenance.checkedAt),clock());}
+  const publication=['manual','daily','manual-edit','recover','enable'].includes(request.kind);
+  function gate(){if(!publication)return true;if(readGate()!==true)return false;if(!p.published||request.kind==='recover')return true;return sourceFresh(Date.parse(sourceResult.provenance.checkedAt),clock())&&(request.kind!=='manual-edit'||Buffer.isBuffer(registryBytes)&&sha256(registryBytes)===trustedSha256&&Buffer.isBuffer(request.approvalBytes)&&sha256(request.approvalBytes)===request.trustedApprovalSha256);}
   store.commit(head,p.files,{activationApproved,gate});
  }
- return {status:p.status,published:p.published===true};
+ return {status:p.status,published:p.published===true,...(p.conflicts?{conflicts:p.conflicts}:{})};
 }
+

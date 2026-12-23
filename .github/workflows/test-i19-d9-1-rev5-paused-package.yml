@@ -1,4 +1,4 @@
-name: I19 D9.1 IV content and recovery
+name: I19 D9.1 IV XP protected corrections
 on:
   push:
     branches: [test-i19-d9-1-leekduck-xp]
@@ -9,6 +9,11 @@ on:
       - scripts/i19-source/REV5-PAUSED-PACKAGE.md
       - scripts/i19-source/test-iv-content-transaction.mjs
       - scripts/i19-source/IV-CONTENT-TRANSACTION.md
+      - scripts/i19-source/manual-protection.mjs
+      - scripts/i19-source/test-manual-protection.mjs
+      - scripts/i19-source/MANUAL-PROTECTION.md
+      - scripts/xp-maintenance/core.mjs
+      - scripts/xp-maintenance/cycle.mjs
       - .github/workflows/test-i19-d9-1-rev5-paused-package.yml
 permissions:
   contents: read
@@ -48,6 +53,11 @@ jobs:
           ref: eb9d74455d409043f91559eb1a6ad31896f16546
           path: rocket-current
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce
+          path: xp-current
+          persist-credentials: false
       - name: Verify exact checkout identities
         run: |
           set -euo pipefail
@@ -56,9 +66,16 @@ jobs:
           test "$(git -C source-old rev-parse HEAD)" = 175bbf4794ca925842c0f65d02f71ffd24e22a1d
           test "$(git -C source-new rev-parse HEAD)" = 0af1aa7832c1ac5b26343037ade2a4fbe7194fbb
           test "$(git -C rocket-current rev-parse HEAD)" = eb9d74455d409043f91559eb1a6ad31896f16546
-      - name: Paused package, atomic local transaction, integrity and recovery tests
+          test "$(git -C xp-current rev-parse HEAD)" = a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce
+          cmp xp-current/xp-database-v1.json scripts/xp-maintenance/baseline-v1.json
+          cmp xp-current/xp-database-v2.json scripts/xp-maintenance/baseline-v2.json
+      - name: Paused package, atomic local transaction, recovery and manual protection
         env:
           IV_MIGRATION_PATHS: '["iv-old/pokemon-database-v1.json","iv-new/pokemon-database-v1.json","source-old/src/data/gamemaster.min.json","source-new/src/data/gamemaster.min.json","source-old/src/js/pokemon/Pokemon.js","source-new/src/js/pokemon/Pokemon.js","source-new/LICENSE"]'
           IV_MIGRATION_SOURCE_DIR: source-new
           IV_CONTENT_ROCKET_DIR: rocket-current
-        run: node --test scripts/i19-source/test-rev5-paused-package.mjs scripts/i19-source/test-iv-content-transaction.mjs
+        run: node --test scripts/i19-source/test-rev5-paused-package.mjs scripts/i19-source/test-iv-content-transaction.mjs scripts/i19-source/test-manual-protection.mjs
+      - name: Existing XP C9 compatibility and safety controls
+        run: |
+          for f in scripts/xp-maintenance/*.mjs; do node --check "$f"; done
+          node scripts/xp-maintenance/test-c9.mjs
