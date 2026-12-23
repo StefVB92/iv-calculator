@@ -78,7 +78,8 @@ export function localClock(now){const p=Object.fromEntries(new Intl.DateTimeForm
 export function dailyDue(s,now){const {day,minute}=localClock(now);if(minute<317)return false;return s.daily?.day!==day||!s.daily.complete&&(s.daily.attempts<4||!!s.daily.pending)&&now>=s.daily.nextAt}
 function notice(s,id,kind){if(!s.notices.some(n=>n.id===id))s.notices.push({id,kind,ack:false})}
 // Inputs come from the trusted reader, never from operator-supplied request fields.
-function recoveryTarget(files, revision, current, rocket) {
+// Also reused read-only by the isolated schema-2 adapter after its own package verification.
+export function recoveryTarget(files, revision, current, rocket) {
  const {database:old,manifest:m}=current;
  require(Number.isSafeInteger(revision)&&revision>0&&revision<m.version,'Recovery not authorized');
  const paths=Object.keys(files).filter(p=>p.startsWith('revisions/'+revision+'-'));
