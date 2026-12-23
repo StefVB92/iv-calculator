@@ -1,5 +1,12 @@
 # Current project status
 
+## I19 D9.2 — free isolated organization and repository established (23 December 2026 CET)
+
+- Owner confirmed organization creation, use of their existing verified GitHub contact email and acceptance of GitHub Standard Terms for the free organization. Browser verified `StefVB-Automation` created under personal account `StefVB92`, one member, no invite sent, Free plan selected. Public profile email is blank; contact email not copied into evidence.
+- Created and independently read back `StefVB-Automation/federation-pilot` (public synthetic test only, repository ID 1508759294, organization ID 372772862, default branch `main`, initial SHA `b6fa1f596fa9fa9563fb65b65fad05d0ec663df9`, README only). No existing app/user data copied. No subscription upgrade/payment. GitHub connector can read public repo metadata but integration denied tree creation (HTTP 403). No probe workflows or App installed yet. Use owner browser to stage the three approved synthetic files; do not broaden ChatGPT integration access just to bypass this limit.
+- Org Registered GitHub Apps confirmed empty. Attempt to open registration form reached GitHub Confirm access (sudo mode). Owner notified per readiness protocol; no approval request sent yet. After owner readiness, follow visible authentication and verify fresh app registration page. Create private org-owned read-only App only; no static key and no personal repo access.
+- All existing production and candidate refs rechecked unchanged: Build 46 / IV Rev 5 / XP Rev 3 / Rocket Rev 1. I19 new writer HOLD CLOSED. Existing 34/34 isolated recovery and 8/8 mocked pilot tests retained. No actual hosted federation proof yet; continue from these exact checkpoints.
+ 
 ## I19 D9.2 — keyless GitHub host pilot, decision and checkpoint (23 December 2026 CET)
 
 - Existing isolated recovery proof 34/34 remains valid; no repeat of B/C core or other successful tests without technical cause. Candidate branch `test-i19-d9-1-leekduck-xp` advanced from `3dbccefd00801b4339a9ea263b4a8cc959e15793` to `7c327c82f1caae2b274847ffd1f783f6fdd6c928` with five additive, inactive templates under `scripts/i19-security/federation-pilot/` only. Byte-exact readback and diff verified; 8/8 local mocked probe tests passed; both YAML templates parsed. No real federation test has been run or claimed. No template was added to active workflow locations.
