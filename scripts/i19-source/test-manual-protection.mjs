@@ -104,5 +104,11 @@ const gate={commit:'a'.repeat(40),gate:{schema:1,sequence:1,globalOpen:true,perm
 test('XP manual cycle local Git gate rejects revocation, then exact atomic correction persists',async()=>{
  let reads=0;const args={store:xs,key:xkey,request:xm.request,now:t,clock:()=>t,activationApproved:true,readRegistry:async()=>xpInput.rb,trustedSha256:sha256(xpInput.rb)};
  await assert.rejects(runReviewedXPCycle(args,{readSnapshot:()=>++reads===1?gate:{...gate,commit:'b'.repeat(40)}}),/lease or stop rejected/);assert.equal(xs.head(),xh3);
+ // Source is still fresh, but the earlier manual approval expires at the final fence.
+ const preparedAt=t-899999,expiring={...xm.request,preparedAt,...approval(XP.previewManualXP({files:xf,key:xkey,sourceResult:xpInput.r,reason,preparedAt,now:t,isolated:true}))};
+ let at=t,gateReads=0;await assert.rejects(runReviewedXPCycle({...args,request:expiring,clock:()=>at},{readSnapshot:()=>{if(++gateReads===2)at=t+2;return gate;}}),/lease or stop rejected/);assert.equal(xs.head(),xh3);
+ // Changing both caller-owned approval bytes and its digest cannot rebind the approved write.
+ const mutable={...xm.request,approvalBytes:Buffer.from(xm.request.approvalBytes)};gateReads=0;
+ await assert.rejects(runReviewedXPCycle({...args,request:mutable},{readSnapshot:()=>{if(++gateReads===2){mutable.approvalBytes[0]^=1;mutable.trustedApprovalSha256=sha256(mutable.approvalBytes);}return gate;}}),/lease or stop rejected/);assert.equal(xs.head(),xh3);
  const r=await runReviewedXPCycle(args,{readSnapshot:()=>gate});assert.equal(r.published,true);const q=XP.verify(xs.read(),xkey);assert.equal(q.record.revision,4);assert.deepEqual(q.manualLocks.get(xid),xFixed);assert.equal(q.record.enabled,false);
 });

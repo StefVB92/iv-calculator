@@ -22,7 +22,8 @@ export async function runReviewedXPCycle({store,key,request,now,clock=Date.now,a
  const p=plan({files,key,request,now:['manual','daily','manual-edit'].includes(request.kind)?clock():now,activationApproved,globalStop:!initialGate,sourceResult});
  if(Object.keys(p.files).length){
   const publication=['manual','daily','manual-edit','recover','enable'].includes(request.kind);
-  function gate(){if(!publication)return true;if(readGate()!==true)return false;if(!p.published||request.kind==='recover')return true;return sourceFresh(Date.parse(sourceResult.provenance.checkedAt),clock())&&(request.kind!=='manual-edit'||Buffer.isBuffer(registryBytes)&&sha256(registryBytes)===trustedSha256&&Buffer.isBuffer(request.approvalBytes)&&sha256(request.approvalBytes)===request.trustedApprovalSha256);}
+  const manual=request.kind==='manual-edit'?{preparedAt:request.preparedAt,approvalBytes:request.approvalBytes,approvalSha256:request.trustedApprovalSha256}:null;
+  function gate(){if(!publication)return true;if(readGate()!==true)return false;if(!p.published||request.kind==='recover')return true;const at=clock();return sourceFresh(Date.parse(sourceResult.provenance.checkedAt),at)&&(!manual||at>=manual.preparedAt&&at-manual.preparedAt<=15*60*1000&&Buffer.isBuffer(registryBytes)&&sha256(registryBytes)===trustedSha256&&Buffer.isBuffer(manual.approvalBytes)&&sha256(manual.approvalBytes)===manual.approvalSha256);}
   store.commit(head,p.files,{activationApproved,gate});
  }
  return {status:p.status,published:p.published===true,...(p.conflicts?{conflicts:p.conflicts}:{})};
