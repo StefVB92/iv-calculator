@@ -1,13 +1,14 @@
 import {test,after} from 'node:test';import assert from 'node:assert/strict';
 import {spawnSync,execFileSync} from 'node:child_process';
-import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {fileURLToPath} from 'node:url';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,renameSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {fileURLToPath} from 'node:url';
 import {createLocalPackageAuthority} from './package-authority.mjs';
 import * as XP from '../xp-maintenance/core.mjs';import {values} from '../xp-maintenance/contract.mjs';import {verifyPausedPackage} from '../i19-source/rev5-paused-package.mjs';
 const root=mkdtempSync(join(tmpdir(),'i19-recovery-tests-')),roots=new Set(),active=new Set();after(()=>{for(const a of active)a.close();for(const r of roots)rmSync(r,{recursive:true,force:true});rmSync(root,{recursive:true,force:true});});
 const t=Date.parse('2026-12-23T09:00:00.000Z'),clock=()=>t+20*60000,keys={iv:Buffer.alloc(32,81),xp:Buffer.alloc(32,82),anchor:Buffer.alloc(32,83)};
 const child=fileURLToPath(new URL('./package-recovery-crash-fixture.mjs',import.meta.url));
+let fixtureNumber=0;
 function crash(mode){
- const path=join(root,mode+'.json'),r=spawnSync(process.execPath,[child,mode,path],{encoding:'utf8',timeout:120000,maxBuffer:3000000});
+ const path=join(root,mode+'-'+(++fixtureNumber)+'.json'),r=spawnSync(process.execPath,[child,mode,path],{encoding:'utf8',timeout:120000,maxBuffer:3000000});
  assert.equal(r.status,77,r.stderr||r.stdout);const v=JSON.parse(readFileSync(path,'utf8'));roots.add(v.checkpoint.root);return v;
 }
 function reopen(checkpoint,extra={}){const a=createLocalPackageAuthority({restart:checkpoint,keys,clock,isolated:true,exposeTestInternals:true,...extra});active.add(a);return a;}
@@ -75,4 +76,51 @@ test('real process death before gate transaction: exact old closed gate settled,
  assert.throws(()=>a.adjudicate(a.owner,'gate',{approved:true,previewHash:'0'.repeat(64)}),/Exact current/);
  approve(a,'gate',p);assert.equal(a.snapshot().commit,fixture.prior);assert.equal(a.snapshot().startupHold,true);
  assert.notEqual(assertClose(a).commit,fixture.prior);assert.equal(state(a,'iv').descriptor.revision,5);assert.equal(state(a,'xp').descriptor.revision,3);
+});
+
+function damagedCommit(a,db,field,prior){
+ const env={...process.env,GIT_AUTHOR_NAME:'Synthetic fault fixture',GIT_AUTHOR_EMAIL:'local@example.invalid',GIT_COMMITTER_NAME:'Synthetic fault fixture',GIT_COMMITTER_EMAIL:'local@example.invalid'},g=(args,input)=>execFileSync('git',['-C',a.testPaths.repo,...args],{encoding:'utf8',input,env,stdio:['pipe','pipe','pipe']}).trim();
+ const blob=g(['hash-object','-w','--stdin'],'{}'),tree=g(['mktree'],`100644 blob ${blob}\tbroken.json\n`),bad=g(['commit-tree',tree,'-p',prior[field],'-m','Synthetic broken package']);
+ g(['update-ref',field==='head'?a.testPaths.dataRef(db):a.testPaths.floorRef(db),bad,prior[field]]);return bad;
+}
+const repairApproval=p=>({approved:true,preparedAt:p.preparedAt,previewHash:p.previewHash});
+test('IV corrupt current content after validated publication: exact authenticated bytes only, no database or availability revision churn',()=>{
+ const fixture=crash('iv-after');let now=t+20*60000;const a=reopen(fixture.checkpoint,{clock:()=>now});assertClose(a);approve(a,'iv');const old=state(a,'iv'),other=state(a,'xp');
+ const previousHead=git(a,'rev-parse',old.head+'^'),previousFloor=git(a,'rev-parse',old.floor+'^');
+ change(a,'trust',{db:'xp',epoch:1,registrySha256:'3'.repeat(64)});change(a,'open');change(a,'permit',{db:'iv'});change(a,'permit',{db:'xp'});
+ assert.throws(()=>a.repairPreview(a.owner,'iv'),/revoked/);change(a,'revoke',{db:'iv'});assert.throws(()=>a.repairPreview(a.owner,'iv'),/No differing/);
+ // Fully authenticated historical replay is never repaired as corruption.
+ git(a,'update-ref',a.testPaths.dataRef('iv'),previousHead,old.head);git(a,'update-ref',a.testPaths.floorRef('iv'),previousFloor,old.floor);
+ assert.throws(()=>a.repairPreview(a.owner,'iv'),/Alternate authenticated package/);
+ git(a,'update-ref',a.testPaths.dataRef('iv'),old.head,previousHead);git(a,'update-ref',a.testPaths.floorRef('iv'),old.floor,previousFloor);
+ const broken=damagedCommit(a,'iv','head',old);assert.throws(()=>state(a,'iv'),/floor mismatch/);assert.equal(state(a,'xp').head,other.head);
+ // The trusted current commit itself must be hash-verified, not merely named by a ref.
+ const objectPath=join(a.testPaths.repo,'objects',old.head.slice(0,2),old.head.slice(2)),savedObject=objectPath+'.saved';renameSync(objectPath,savedObject);try{writeFileSync(objectPath,'damaged object');assert.throws(()=>a.repairPreview(a.owner,'iv'),/Trusted recovery object/);}finally{rmSync(objectPath,{force:true});renameSync(savedObject,objectPath);}
+ assert.throws(()=>a.repairPreview(a.credentials.iv,'iv'),/Operator/);const p=a.repairPreview(a.owner,'iv');assert.equal(p.observed.head,broken);assert.equal(p.receipt,old.descriptor.receipt);assert.equal(p.revision,6);assert.equal(p.availabilityRevision,2);
+ assert.throws(()=>a.repairExact(a.credentials.iv,'iv',repairApproval(p)),/Operator/);assert.throws(()=>a.repairExact(a.owner,'iv',{...repairApproval(p),previewHash:'0'.repeat(64)}),/approval required/);
+ now+=900001;assert.throws(()=>a.repairExact(a.owner,'iv',repairApproval(p)),/expired/);now-=900001;
+ change(a,'stop');assert.throws(()=>a.repairExact(a.owner,'iv',repairApproval(p)),/operator gate/);change(a,'open');change(a,'permit',{db:'xp'});
+ assert.throws(()=>a.repairExact(a.owner,'iv',repairApproval(p)),/approval required/);
+ const latest=a.repairPreview(a.owner,'iv'),r=a.repairExact(a.owner,'iv',repairApproval(latest)),v=state(a,'iv');
+ assert.equal(r.status,'repaired');assert.deepEqual(v.files,old.files);assert.equal(v.descriptor.revision,6);assert.equal(v.descriptor.availabilityRevision,2);assert.equal(v.descriptor.receipt,old.descriptor.receipt);assert.equal(v.descriptor.sequence,old.descriptor.sequence+1);assert.equal(git(a,'rev-parse',v.head+'^'),old.head);assert.equal(git(a,'rev-parse',v.floor+'^'),old.floor);assert.equal(state(a,'xp').head,other.head);assert.equal(a.snapshot().gate.permitted.iv,false);assert.equal(a.snapshot().gate.permitted.xp,true);assert.equal(witness(a,'iv').adjudications.at(-1).kind,'exact-current-repair');assert.throws(()=>a.repairExact(a.owner,'iv',repairApproval(latest)),/No differing/);
+});
+test('damaged XP floor on restart: independently pinned trusted intact objects can be repaired, bad witness cannot be re-trusted',()=>{
+ const fixture=crash('xp-after'),a=reopen(fixture.checkpoint);assertClose(a);approve(a,'xp');const old=state(a,'xp'),broken=damagedCommit(a,'xp','floor',old),pin=a.suspend(a.owner);active.delete(a);
+ const b=reopen(pin);assertClose(b);assert.throws(()=>state(b,'xp'),/floor mismatch/);change(b,'open');const p=b.repairPreview(b.owner,'xp');assert.equal(p.observed.floor,broken);assert.equal(p.revision,4);
+ const currentWitness=readFileSync(join(b.testPaths.anchorDir,'xp.json'));writeFileSync(join(b.testPaths.anchorDir,'xp.json'),fixture.oldWitness);assert.throws(()=>b.repairPreview(b.owner,'xp'),/trusted pin/);writeFileSync(join(b.testPaths.anchorDir,'xp.json'),currentWitness);
+ // Gate stop wins at the actual atomic transaction; no implicit approval retry.
+ assert.throws(()=>b.repairExact(b.owner,'xp',repairApproval(p),{beforeRefTransactionTest:()=>change(b,'stop')}),/atomic Git operation rejected/);assert.equal(b.snapshot().gate.mode,'closed');assert.equal(git(b,'rev-parse',b.testPaths.floorRef('xp')),broken);assert.throws(()=>state(b,'xp'),/pending/);
+ const pending=b.inspectPending(b.owner,'xp');assert.equal(pending.outcome,'not-committed');approve(b,'xp',pending);assert.throws(()=>state(b,'xp'),/floor mismatch/);
+ change(b,'open');const q=b.repairPreview(b.owner,'xp');b.repairExact(b.owner,'xp',repairApproval(q));const v=state(b,'xp');assert.deepEqual(v.files,old.files);assert.equal(v.descriptor.revision,4);assert.equal(v.descriptor.sequence,old.descriptor.sequence+1);assert.equal(v.descriptor.receipt,old.descriptor.receipt);assert.equal(state(b,'iv').descriptor.revision,5);
+});
+test('real process death before exact XP corruption repair: remains corrupt until fresh explicit approved repair',()=>{
+ const fixture=crash('xp-repair-before'),a=reopen(fixture.checkpoint);assertClose(a);const p=a.inspectPending(a.owner,'xp');assert.equal(p.kind,'exact-current-repair');assert.equal(p.outcome,'not-committed');assert.equal(p.revision,4);assert.equal(p.sequence,fixture.prior.sequence);
+ approve(a,'xp',p);assert.throws(()=>state(a,'xp'),/floor mismatch/);change(a,'open');assert.throws(()=>change(a,'permit',{db:'xp'}),/floor mismatch/);
+ const q=a.repairPreview(a.owner,'xp');a.repairExact(a.owner,'xp',repairApproval(q));assert.equal(state(a,'xp').descriptor.receipt,fixture.prior.receipt);assert.equal(state(a,'xp').descriptor.revision,4);assert.equal(state(a,'xp').descriptor.sequence,fixture.prior.sequence+1);
+});
+test('real process death after exact XP corruption repair: recognize same revision and receipt with new transport floor',()=>{
+ const fixture=crash('xp-repair-after'),a=reopen(fixture.checkpoint);assertClose(a);const p=a.inspectPending(a.owner,'xp');assert.equal(p.outcome,'committed');assert.equal(p.revision,4);assert.equal(p.receipt,fixture.prior.receipt);assert.equal(p.sequence,fixture.prior.sequence+1);
+ // Mixed pair is neither approved outcome, even when both endpoint objects exist.
+ git(a,'update-ref',a.testPaths.floorRef('xp'),fixture.prior.floor,p.next.floor);assert.equal(a.inspectPending(a.owner,'xp').outcome,'held');assert.throws(()=>approve(a,'xp'),/Exact current/);git(a,'update-ref',a.testPaths.floorRef('xp'),p.next.floor,fixture.prior.floor);
+ approve(a,'xp',p);const v=state(a,'xp');assert.equal(v.descriptor.receipt,fixture.prior.receipt);assert.equal(v.descriptor.revision,4);assert.equal(v.head,p.next.head);assert.equal(v.floor,p.next.floor);assert.equal(v.descriptor.sequence,fixture.prior.sequence+1);assert.equal(witness(a,'xp').adjudications.at(-1).kind,'exact-current-repair');assert.equal(state(a,'iv').descriptor.revision,5);
 });

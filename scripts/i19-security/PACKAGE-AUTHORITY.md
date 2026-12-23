@@ -55,6 +55,10 @@ pin publication, real key escrow/rotation and real host enforcement remain
 required. The demonstration uses a local exclusive authority and atomic Git
 transactions; GitHub does not expose this exact multi-ref gate transaction. Previous real-host D9.2 HOLD CLOSED and token expiry/issuance
 fence remain mandatory. No production writer or scheduler may use this code.
-Explicit semantic/corruption recovery authority transport still needs its own
-operator and exact current Rocket/receipt fences; unsupported recovery requests
-are held here, while prior isolated core recovery tests remain valid.
+Exact-current corruption repair now has a distinct isolated operator path
+with authenticated current receipt, exact damaged-ref/gate CAS, review expiry
+and restart adjudication (see [PACKAGE-RECOVERY.md](PACKAGE-RECOVERY.md)).
+It does not accept a historical package or recover loss of trusted objects.
+Explicit semantic rollback still needs its own operator and exact current
+Rocket/receipt fences; unsupported normal writer requests remain held, while
+prior isolated core recovery tests remain valid.

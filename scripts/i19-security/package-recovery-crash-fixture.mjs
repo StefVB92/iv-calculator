@@ -6,7 +6,7 @@ import {verifyPausedPackage} from '../i19-source/rev5-paused-package.mjs';
 import {sha256,gitBlob,semantic} from '../iv-maintenance/core.mjs';import {pinnedSource} from '../iv-maintenance/pinned-source.mjs';import {buildDatabase} from '../update-pokemon-data.mjs';
 import * as XP from '../xp-maintenance/core.mjs';import {values} from '../xp-maintenance/contract.mjs';import {conditions} from '../xp-maintenance/evidence.mjs';
 const [mode,receiptPath]=process.argv.slice(2);
-if(!['xp-before','xp-after','iv-after','gate-before','gate-after'].includes(mode)||!receiptPath)throw Error('Missing isolated crash mode');
+if(!['xp-before','xp-after','iv-after','gate-before','gate-after','xp-repair-before','xp-repair-after'].includes(mode)||!receiptPath)throw Error('Missing isolated crash mode');
 const paths=process.env.IV_MIGRATION_PATHS?JSON.parse(process.env.IV_MIGRATION_PATHS):['iv-baseline.json','rev5-review/iv-rev5.json','rev5-review/old-gm.json','rev5-review/new-gm.json','rev5-review/old-pokemon.js','rev5-review/new-pokemon.js','rev5-review/LICENSE'];
 const bytes=paths.map(p=>readFileSync(p)),[old,live,,newGM,,newCPM,license]=bytes,t=Date.parse('2026-12-23T09:00:00.000Z'),clock=()=>t,time=new Date(t).toISOString(),enc=o=>Buffer.from(JSON.stringify(o));
 const keys={iv:Buffer.alloc(32,81),xp:Buffer.alloc(32,82),anchor:Buffer.alloc(32,83)};
@@ -31,7 +31,13 @@ try{
   const g=a.snapshot().commit,en=a.prepare(owner,'xp',state('xp').head,g,{kind:'enable'});a.finish(owner,en.ticket);
   const old=state('xp'),prior={head:old.head,floor:old.floor,revision:old.descriptor.revision,receipt:old.descriptor.receipt,sequence:old.descriptor.sequence},oldWitness=readFileSync(join(tp.anchorDir,'xp.json'),'utf8');
   const p=a.prepare(c.xp,'xp',old.head,g,{kind:'manual',registryBytes:rb}),hook=()=>stopNow('xp',prior,{oldWitness,value});
-  a.finish(c.xp,p.ticket,mode==='xp-before'?{afterIntentTest:hook}:{afterCommitTest:hook});
+  if(mode.startsWith('xp-repair-')){
+   a.finish(c.xp,p.ticket);change('revoke',{db:'xp'});const latest=state('xp'),repairPrior={head:latest.head,floor:latest.floor,revision:latest.descriptor.revision,receipt:latest.descriptor.receipt,sequence:latest.descriptor.sequence};
+   const env={...process.env,GIT_AUTHOR_NAME:'Synthetic fault fixture',GIT_AUTHOR_EMAIL:'local@example.invalid',GIT_COMMITTER_NAME:'Synthetic fault fixture',GIT_COMMITTER_EMAIL:'local@example.invalid'},g=(args,input)=>execFileSync('git',['-C',tp.repo,...args],{encoding:'utf8',input,env,stdio:['pipe','pipe','pipe']}).trim();
+   const blob=g(['hash-object','-w','--stdin'],'{}'),tree=g(['mktree'],`100644 blob ${blob}\tbroken.json\n`),bad=g(['commit-tree',tree,'-p',latest.head,'-m','Synthetic broken package']);g(['update-ref',tp.dataRef('xp'),bad,latest.head]);
+   const preview=a.repairPreview(owner,'xp'),approval={approved:true,preparedAt:preview.preparedAt,previewHash:preview.previewHash},repairHook=()=>stopNow('xp',repairPrior,{oldWitness,value});
+   a.repairExact(owner,'xp',approval,mode==='xp-repair-before'?{afterIntentTest:repairHook}:{afterCommitTest:repairHook});
+  }else a.finish(c.xp,p.ticket,mode==='xp-before'?{afterIntentTest:hook}:{afterCommitTest:hook});
  }else{
   const v=verifyPausedPackage(state('iv').files,keys.iv,{now:t}),g=JSON.parse(newGM);g.timestamp='2026-12-23 01:55:00';g.pokemon.find(p=>p.speciesId==='bulbasaur').baseStats.atk++;
   sourceDir=mkdtempSync(join(tmpdir(),'i19-crash-source-'));const git=(...args)=>execFileSync('git',['-C',sourceDir,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();

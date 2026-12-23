@@ -31,7 +31,7 @@ const packageReceipt=files=>hash(json(Object.keys(files).sort().map(p=>[p,hash(f
 const trustFields=['registrySha256','evidenceSha256','intakeRegistrySha256','intakeEvidenceSha256','approvalSha256'];
 const emptyTrust=()=>({epoch:0,...Object.fromEntries(trustFields.map(k=>[k,null]))});
 const safePath=p=>/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*(?:\.enc)?\.json$/.test(p);
-const env={...process.env,GIT_AUTHOR_NAME:'I19 isolated authority',GIT_AUTHOR_EMAIL:'local@example.invalid',GIT_COMMITTER_NAME:'I19 isolated authority',GIT_COMMITTER_EMAIL:'local@example.invalid',GIT_TERMINAL_PROMPT:'0'};
+const env={...process.env,GIT_AUTHOR_NAME:'I19 isolated authority',GIT_AUTHOR_EMAIL:'local@example.invalid',GIT_COMMITTER_NAME:'I19 isolated authority',GIT_COMMITTER_EMAIL:'local@example.invalid',GIT_TERMINAL_PROMPT:'0',GIT_NO_REPLACE_OBJECTS:'1'};
 function durableReplace(dir,name,bytes){
  const temp=join(dir,name+'.'+randomBytes(8).toString('hex')+'.tmp'),fd=openSync(temp,'wx',0o600);
  try{writeFileSync(fd,bytes);fsyncSync(fd);}finally{closeSync(fd);}
@@ -42,7 +42,7 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
  if(restart!==null){need(exact(restart,'root,witnessPins')&&exact(restart.witnessPins,'gate,iv,xp')&&names.every(n=>hex(restart.witnessPins[n])),'Independent trusted restart witness pins required');restart=structuredClone(restart);}
  const active=Object.fromEntries(['iv','xp','anchor'].map(k=>[k,Buffer.from(keys[k])])),root=restart?safeRestartRoot(restart.root):mkdtempSync(join(realpathSync(tmpdir()),'i19-package-authority-')),repo=join(root,'objects'),anchorDir=join(root,'external-witness');
  if(!restart){mkdirSync(repo,{mode:0o700});mkdirSync(anchorDir,{mode:0o700});}
- const lockFd=lockRoot(root);let closed=false,startupHold=!!restart;const startupBlocked=new Set(),roles=new Map(),tickets=new WeakMap();
+ const lockFd=lockRoot(root);let closed=false,startupHold=!!restart;const startupBlocked=new Set(),roles=new Map(),tickets=new WeakMap(),pins={...(restart?.witnessPins??{})};
  function git(args,input,extra={}){need(!closed,'Local authority closed');const r=spawnSync('git',['-C',repo,...args],{input,encoding:'utf8',timeout:30000,maxBuffer:40_000_000,env:{...env,...extra}});need(r.status===0,'Local atomic Git operation rejected: '+args[0]);return r.stdout;}
  const head=r=>git(['rev-parse','--verify',r]).trim();
  function validateDb(db){need(databases.includes(db),'Unmanaged database');return db;}
@@ -56,9 +56,9 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
  function role(secret){need(roles.has(secret),'Unauthenticated actor');return roles.get(secret);}
  const ownerOnly=s=>need(role(s)==='operator','Operator required');
  const seal=v=>createHmac('sha256',active.anchor).update(json(v)).digest('hex');
- function setAnchor(name,value){need(names.includes(name)&&!startupBlocked.has(name),'Witness held at startup');durableReplace(anchorDir,name+'.json',json({value,mac:seal(value)}));}
+ function setAnchor(name,value){need(names.includes(name)&&!startupBlocked.has(name),'Witness held at startup');const bytes=json({value,mac:seal(value)});durableReplace(anchorDir,name+'.json',bytes);pins[name]=hash(bytes);}
  function anchorBytes(name){need(names.includes(name)&&!startupBlocked.has(name),'Witness held at startup');const p=join(anchorDir,name+'.json');need(lstatSync(p).isFile()&&realpathSync(p)===p,'Unsafe witness path');return readFileSync(p);}
- function anchor(name){const a=JSON.parse(anchorBytes(name));need(hex(a.mac)&&timingSafeEqual(Buffer.from(a.mac,'hex'),Buffer.from(seal(a.value),'hex'))&&a.value.name===name&&['settled','pending'].includes(a.value.status)&&Array.isArray(a.value.adjudications??[]),'Invalid external authenticated witness');return a.value;}
+ function anchor(name){const bytes=anchorBytes(name),a=JSON.parse(bytes);need(hex(a.mac)&&timingSafeEqual(Buffer.from(a.mac,'hex'),Buffer.from(seal(a.value),'hex'))&&a.value.name===name&&['settled','pending'].includes(a.value.status)&&Array.isArray(a.value.adjudications??[]),'Invalid external authenticated witness');need(hash(bytes)===pins[name],'Invalid external authenticated witness: trusted pin/floor mismatch');return a.value;}
  function settled(name){const a=anchor(name);need(a.status==='settled','Uncertain pending transaction: held closed');return a.current;}
  function direct(parent,next){need(git(['rev-list','--parents','-n','1',next]).trim()===next+' '+parent,'Not exact direct successor');}
  function verified(db,pack){return db==='iv'?iv.verifyPausedPackage(pack,active.iv,{now:clock()}):xp.verify(pack,active.xp);}
@@ -89,7 +89,7 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
   }else{
    need(git(['rev-parse','--is-bare-repository']).trim()==='true'&&git(['remote']).trim()==='','Only isolated bare repository without remotes accepted');
    const allowed=[gateRef,...databases.flatMap(d=>[dataRef(d),floorRef(d)])].sort();need(eq(git(['for-each-ref','--format=%(refname)']).trim().split('\n').sort(),allowed),'Unexpected isolated authority ref');
-   for(const name of names){try{need(hash(anchorBytes(name))===restart.witnessPins[name],'Trusted restart witness pin mismatch');const a=anchor(name);if(name==='gate'&&a.status==='settled')snapshot();if(name!=='gate'&&a.status==='settled')current(name);}catch(e){if(name==='gate')throw e;startupBlocked.add(name);}}
+   for(const name of names){try{need(hash(anchorBytes(name))===restart.witnessPins[name],'Trusted restart witness pin mismatch');const a=anchor(name);if(name==='gate'&&a.status==='settled')snapshot();if(name!=='gate'&&a.status==='settled')loadPair(name,a.current);}catch(e){if(name==='gate')throw e;startupBlocked.add(name);}}
   }
  }catch(e){closeSync(lockFd);for(const k of Object.values(active))k.fill(0);if(!restart)rmSync(root,{recursive:true,force:true});throw e;}
  const owner=issue('operator'),credentials={iv:issue('iv'),xp:issue('xp'),reader:issue('reader'),legacy:issue('legacy')};
@@ -161,10 +161,62 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
   updateAnchor(z.db,old,next,()=>{auth(secret,z.db,z.g,z.kind);z.p.final();if(beforeRefTransactionTest)beforeRefTransactionTest();return git(['update-ref','--stdin'],`start\nverify ${gateRef} ${z.g}\nupdate ${dataRef(z.db)} ${next.head} ${old.head}\nupdate ${floorRef(z.db)} ${next.floor} ${old.floor}\nprepare\ncommit\n`);},()=>rawPair(z.db),afterCommitTest,afterIntentTest);
   const x=current(z.db);return {status:z.p.status,head:x.head,descriptor:x.descriptor};
  }
+ // Exact-current repair: distinct operator action, never a writer ticket or
+ // selection of an old revision. The trusted objects must still be intact.
+ function checkObject(type,id){need(oid(id),'Invalid trusted object id');const r=spawnSync('git',['-C',repo,'cat-file',type,id],{timeout:30000,maxBuffer:40_000_000,env});need(r.status===0,'Trusted recovery object unavailable');const bytes=r.stdout;need(createHash('sha1').update(`${type} ${bytes.length}\0`).update(bytes).digest('hex')===id,'Trusted recovery object hash mismatch');return bytes;}
+ function checkTree(h){const first=checkObject('commit',h).toString('utf8').split('\n')[0],m=first.match(/^tree ([a-f0-9]{40})$/);need(m,'Invalid trusted commit tree');checkObject('tree',m[1]);for(const row of git(['ls-tree','-rtz','--full-tree',h]).split('\0').filter(Boolean)){const q=row.match(/^(?:040000|100644) (tree|blob) ([a-f0-9]{40})\t([^\n]+)$/);need(q,'Unsafe recovery tree');checkObject(q[1],q[2]);}}
+ function trustedRepairPair(db,pair){checkTree(pair.head);checkTree(pair.floor);return loadPair(db,pair);}
+ function repairGate(db){const s=snapshot();need(!s.startupHold&&s.gate.mode==='open'&&!s.gate.permitted[db],'Exact repair requires explicit open operator gate with affected writer revoked');return s;}
+ function tryVerified(fn){try{return fn();}catch{return null;}}
+ function repairPreview(secret,db,{preparedAt=clock()}={}){
+  ownerOnly(secret);validateDb(db);const s=repairGate(db),n=clock();need(Number.isSafeInteger(preparedAt)&&n>=preparedAt&&n-preparedAt<=900000,'Repair approval expired or invalid');
+  const trusted=settled(db),observed=rawPair(db);need(pairOK(observed)&&!eq(trusted,observed),'No differing current refs to repair');
+  // Refuse an alternate fully valid data package/floor, even if stale. This
+  // transport repairs invalid objects/pairs, never adjudicates competing valid state.
+  const x=trustedRepairPair(db,trusted);checkTree(s.commit);
+  // This transport requires readable, hash-verified observed Git objects.
+  // Physical object loss/corruption needs a separately escrowed recovery path.
+  checkTree(observed.head);checkTree(observed.floor);
+  need(!tryVerified(()=>loadPair(db,observed)),'Alternate authenticated package; recovery held');
+  if(observed.head!==trusted.head)need(!tryVerified(()=>verified(db,files(observed.head))),'Alternate authenticated data head; recovery held');
+  if(observed.floor!==trusted.floor)need(!tryVerified(()=>{const f=JSON.parse(files(observed.floor)['floor.json']);return loadPair(db,{head:f.head,floor:observed.floor});}),'Alternate authenticated floor; recovery held');
+  git(['merge-base','--is-ancestor',x.descriptor.gate,s.commit]);need(x.descriptor.sequence<Number.MAX_SAFE_INTEGER&&s.gate.trust[db].epoch>=x.descriptor.trustEpoch,'Repair floor exhausted or trust regressed');
+  const preview={kind:'exact-current-repair',database:db,gateCommit:s.commit,trusted,observed,witnessPin:pins[db],revision:x.descriptor.revision,availabilityRevision:x.descriptor.availabilityRevision,receipt:x.descriptor.receipt,sequence:x.descriptor.sequence,nextSequence:x.descriptor.sequence+1,preparedAt};
+  return {...preview,previewHash:hash(json(preview))};
+ }
+ function repairExact(secret,db,approval,{beforeRefTransactionTest,afterIntentTest,afterCommitTest}={}){
+  ownerOnly(secret);need(exposeTestInternals||(!beforeRefTransactionTest&&!afterIntentTest&&!afterCommitTest),'Test hooks disabled');
+  const p=repairPreview(secret,db,{preparedAt:approval?.preparedAt});need(approval?.approved===true&&approval.preparedAt===p.preparedAt&&approval.previewHash===p.previewHash,'Exact current repair approval required');
+  const x=trustedRepairPair(db,p.trusted),h=commit(x.head,x.pack),f=commit(x.floor,{'floor.json':json(floorValue(db,h,x.pack,x.v,p.nextSequence,x.descriptor.trustEpoch,p.gateCommit))}),next={head:h,floor:f};
+  direct(x.head,h);direct(x.floor,f);const post=trustedRepairPair(db,next);need(eq(post.pack,x.pack)&&post.descriptor.receipt===x.descriptor.receipt,'Exact repair bytes changed');
+  need(repairPreview(secret,db,{preparedAt:p.preparedAt}).previewHash===p.previewHash,'Repair review changed');
+  const a=anchor(db),adjudications=a.adjudications??[],intent={name:db,status:'pending',before:p.trusted,next,repair:p,adjudications};setAnchor(db,intent);
+  if(afterIntentTest)afterIntentTest();
+  // Uncertain repair retains its intent even when the corrupt refs remain.
+  // An explicit adjudication settles it; never issue a retry automatically.
+  const s=repairGate(db);need(s.commit===p.gateCommit&&clock()>=p.preparedAt&&clock()-p.preparedAt<=900000&&eq(rawPair(db),p.observed)&&eq(anchor(db),intent),'Repair gate, lease or approval changed');
+  if(beforeRefTransactionTest)beforeRefTransactionTest();
+  git(['update-ref','--stdin'],`start\nverify ${gateRef} ${p.gateCommit}\nupdate ${dataRef(db)} ${h} ${p.observed.head}\nupdate ${floorRef(db)} ${f} ${p.observed.floor}\nprepare\ncommit\n`);
+  if(afterCommitTest)afterCommitTest();
+  need(eq(rawPair(db),next),'Repair transaction readback uncertain');trustedRepairPair(db,next);
+  const audit={kind:p.kind,outcome:'committed',preview:p,observed:next,resolvedAt:new Date(clock()).toISOString()};
+  setAnchor(db,{name:db,status:'settled',current:next,adjudications:[...adjudications,audit]});
+  return {status:'repaired',head:h,floor:f,descriptor:current(db).descriptor,audit};
+ }
+ function inspectRepair(name,a,observed){
+  const p=a.repair,base={name,kind:'exact-current-repair',before:a.before,next:a.next,observed,intentSha256:hash(anchorBytes(name))};
+  const outcome=eq(observed,p.observed)?'not-committed':eq(observed,a.next)?'committed':'held';if(outcome==='held')return {...base,outcome,reason:'Mixed or unrelated repair refs; no settlement'};
+  const {previewHash,...review}=p;need(hash(json(review))===previewHash&&p.kind==='exact-current-repair'&&p.database===name&&eq(p.trusted,a.before)&&pairOK(p.observed)&&!eq(p.observed,a.before),'Invalid authenticated repair intent');
+  const {commit:g,gate}=snapshot(),pre=trustedRepairPair(name,a.before),post=trustedRepairPair(name,a.next);checkTree(g);checkTree(p.gateCommit);const original=gateFor(p.gateCommit);
+  direct(a.before.head,a.next.head);direct(a.before.floor,a.next.floor);git(['merge-base','--is-ancestor',p.gateCommit,g]);
+  need(original.mode==='open'&&!original.permitted[name]&&post.descriptor.gate===p.gateCommit&&post.descriptor.sequence===pre.descriptor.sequence+1&&p.sequence===pre.descriptor.sequence&&p.nextSequence===post.descriptor.sequence&&post.descriptor.trustEpoch===pre.descriptor.trustEpoch&&p.receipt===pre.descriptor.receipt&&p.revision===pre.descriptor.revision&&p.availabilityRevision===pre.descriptor.availabilityRevision&&post.descriptor.receipt===pre.descriptor.receipt&&eq(post.pack,pre.pack),'Invalid exact-current repair successor');
+  const preview={...base,outcome,gateCommit:g,permitted:gate.permitted[name],revision:pre.descriptor.revision,receipt:pre.descriptor.receipt,sequence:outcome==='committed'?post.descriptor.sequence:pre.descriptor.sequence,settle:outcome==='committed'?a.next:a.before,repairPreviewHash:p.previewHash};
+  return {...preview,previewHash:hash(json(preview))};
+ }
  // Inspect only the authenticated pending intent, never a caller-selected
  // historic revision. Verify both originally prepared endpoints and exact refs.
  function inspectPending(secret,name){ownerOnly(secret);need(names.includes(name),'Unmanaged recovery name');const a=anchor(name);need(a.status==='pending','No pending transaction');
-  const observed=name==='gate'?head(gateRef):rawPair(name),outcome=eq(observed,a.before)?'not-committed':eq(observed,a.next)?'committed':'held';
+  const observed=name==='gate'?head(gateRef):rawPair(name);if(a.repair){need(name!=='gate','Unexpected gate repair');return inspectRepair(name,a,observed);}const outcome=eq(observed,a.before)?'not-committed':eq(observed,a.next)?'committed':'held';
   const base={name,outcome,before:a.before,next:a.next,observed,intentSha256:hash(anchorBytes(name))};
   if(outcome==='held')return {...base,reason:'Mixed or unrelated observed refs; no settlement'};
   if(name==='gate'){
@@ -190,8 +242,8 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
   git(['update-ref','--stdin'],['start',...checks.map(x=>x.join(' ')),'prepare','commit',''].join('\n'));
   const fresh=inspectPending(secret,name);need(fresh.previewHash===p.previewHash,'Pending intent or refs changed');
   const record={...p,resolvedAt:new Date(clock()).toISOString()};
-  setAnchor(name,{name,status:'settled',current:p.observed,adjudications:[...(a.adjudications??[]),record]});
-  if(name==='gate'){need(snapshot().commit===p.observed,'Gate settlement uncertain');}else need(eq(rawPair(name),p.observed)&&current(name).descriptor.receipt===p.receipt,'Database settlement uncertain');
+  setAnchor(name,{name,status:'settled',current:p.settle??p.observed,adjudications:[...(a.adjudications??[]),record]});
+  if(name==='gate'){need(snapshot().commit===p.observed,'Gate settlement uncertain');}else if(p.kind==='exact-current-repair'&&p.outcome==='not-committed')need(eq(rawPair(name),p.observed)&&trustedRepairPair(name,p.settle).descriptor.receipt===p.receipt,'Repair abort settlement uncertain');else need(eq(rawPair(name),p.observed)&&current(name).descriptor.receipt===p.receipt,'Database settlement uncertain');
   return record;
  }
  function startupClose(secret){ownerOnly(secret);need(startupHold,'No startup closure pending');const s=snapshot();changeGate(secret,s.commit,{kind:'stop'});startupHold=false;return snapshot();}
@@ -202,5 +254,5 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
  function release(remove){if(closed)return;closed=true;roles.clear();for(const k of Object.values(active))k.fill(0);try{if(remove){const grave=root+'-disposed-'+randomBytes(8).toString('hex');renameSync(root,grave);rmSync(grave,{recursive:true,force:true});}}finally{closeSync(lockFd);}}
  function suspend(secret){const saved=checkpoint(secret);release(false);return saved;}
  function close(){release(true);}
- return {owner,credentials,snapshot,read,changeGate,renewWriter,prepare,finish,inspectPending,adjudicate,startupClose,checkpoint,suspend,close,...(exposeTestInternals?{testPaths:{repo,anchorDir,gateRef,dataRef,floorRef}}:{})};
+ return {owner,credentials,snapshot,read,changeGate,renewWriter,prepare,finish,repairPreview,repairExact,inspectPending,adjudicate,startupClose,checkpoint,suspend,close,...(exposeTestInternals?{testPaths:{repo,anchorDir,gateRef,dataRef,floorRef}}:{})};
 }

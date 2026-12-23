@@ -30,8 +30,11 @@ distinct keys, an exact isolated temporary root and **independently retained
 latest per-witness SHA-256 pins** supplied by the trusted operator, never
 derived from the restored repository at startup. It checks the HMAC witnesses,
 the allowed bare repo refs/no remotes, and settled package receipts; a
-mismatched DB pin/receipt remains independently held, and a mismatched gate
-prevents startup entirely. New in-memory credentials/tickets replace all old
+mismatched DB pin or invalid trusted package remains independently held, and a
+mismatched gate prevents startup entirely. If the witness and trusted package
+remain valid but current refs differ, normal reads/writes remain held while a
+separately approved exact-current repair can be reviewed. Runtime witness pins
+also reject replacement by an older correctly authenticated witness. New in-memory credentials/tickets replace all old
 ones. On restart a logical global startup hold denies every writer. A pending
 gate is adjudicated only against its exact old/new commit, still held even if
 the observed commit was open; an explicit fresh stop successor is required
@@ -56,6 +59,45 @@ external checkpoint is itself rolled back together with the repository and
 witness, the model cannot detect it. Production monotonic trusted storage,
 publication/receipt reconciliation with the actual remote host, key escrow
 and credential expiry/issuance enforcement remain mandatory; D9.2 HOLD CLOSED.
-Explicit semantic rollback and exact-current corruption repair transport
-require a distinct operator review/authority path and remain out of scope.
+Explicit semantic rollback still requires its own historical-content review
+and current independently verified Rocket fence; it remains out of scope here.
+
+## Exact-current corruption repair (distinct from semantic rollback)
+
+* A revoked affected writer, an explicit open operator gate, no startup hold,
+  settled authenticated current witness and matching independently held pin are
+  mandatory. The normal worker prepare/finish interface cannot issue repairs.
+  A global stop invalidates the operator repair gate as well.
+* Review is bound to the exact observed damaged ref pair and independently
+  trusted current pair, witness pin, gate, receipt, current content and
+  availability revisions, next monotonic transport sequence and review time.
+  Only an operator may approve that exact preview within 15 minutes. A valid
+  current package needs no repair. Another valid data head or floor (including
+  an old authentic package) is ambiguous and remains held, not overwritten.
+* Both observed and trusted Git commit/tree/blob identities must be readable and
+  hash-verified; the trusted pair must also pass the existing complete
+  authenticated package and receipt-floor validators. No caller-supplied bytes
+  or selection of a historical revision is accepted. Missing or physically
+  corrupted objects and lost/invalid external trust require a separate
+  independently escrowed recovery path; they are not guessed or repaired.
+* Prepare an exact byte-for-byte package successor of the trusted head and a
+  new receipt floor successor of the trusted floor. Content and availability
+  revisions, state, report/history bytes and receipt are identical; only the
+  transport floor sequence advances. Native atomic Git ref CAS compares the
+  explicit reviewed damaged refs and the exact still-open revoked gate. A
+  fsynced repair intent precedes CAS; append the approved preview and outcome to
+  authenticated witness audit history. The damaged observed identities remain
+  recorded; this model does not provide external retention of damaged objects.
+* If a process stops or CAS fails, explicit pending-repair adjudication settles
+  only the exact reviewed damaged pair (not committed; restore trusted witness
+  only, DB still blocked), or the exact repaired successor (committed; same
+  revision/receipt). Mixed refs stay held. Adjudication never retries repair;
+  a fresh operator review is necessary for a subsequent repair. No new game
+  database revision, Timeline event, permission or automatic permit is created.
+* Tests cover actual invalid IV content and XP floor commits, alternate valid
+  state rejection, altered trusted object, old signed witness, exact approval
+  and expiration, stop at atomic CAS, unaffected healthy DB, and actual child
+  process exits before and after repair CAS. This is isolated transport proof,
+  not recovery from real remote damage, total object loss or power failure.
+
 All data/keys/corrections are test-only; no production writes or game claims.
