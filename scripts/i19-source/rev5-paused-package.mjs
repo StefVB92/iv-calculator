@@ -7,7 +7,7 @@ import {PIN,reconcile} from './rev5-reconciliation.mjs';
 import {previewAvailability,validateAvailabilityMetadata,formFingerprint} from './announced-availability.mjs';
 import {reviewIntegratedIV} from './integrated-iv-preparation.mjs';
 import {isReviewedIntake} from './registry.mjs';
-import {manualProposal,approveManual,verifyManualProof,retainLocks,applyLocks,canonicalManual} from './manual-protection.mjs';
+import {manualProposal,approveManual,verifyManualProof,retainLocks,applyLocks,canonicalManual,manualEffectiveFloor,automaticResolution,replayResolutions} from './manual-protection.mjs';
 
 export const AVAILABILITY='availability.json';
 export const MODE='isolated-rev5-paused';
@@ -63,7 +63,7 @@ function verifyBootstrap(m,meta){
 function stateFor(m,manifestRaw){
  const last=m.availabilityHistory.at(-1),content=m.contentHistory;
  const genuineChanges=content.filter(c=>c.kind==='content').length;
- const notices=m.availabilityHistory.slice(1).map(e=>({id:e.kind==='metadata'?'availability:'+e.revision:e.kind+':'+e.databaseVersion,kind:e.kind==='recovery'?'recovery':'review',ack:false}));
+ const notices=m.availabilityHistory.slice(1).map(e=>({id:['metadata','confirmation'].includes(e.kind)?'availability:'+e.revision:e.kind+':'+e.databaseVersion,kind:e.kind==='recovery'?'recovery':'review',ack:false}));
  return {schema:2,mode:MODE,enabled:false,stopped:false,revision:m.version,hash:m.sha256,availabilityRevision:last.revision,availabilityHash:last.sha256,manifestHash:sha256(manifestRaw),genuineChanges,notices,quarantine:content.filter(c=>c.kind==='recovery').map(c=>c.quarantineHash),daily:null,manual:{failures:0,episode:null}};
 }
 const statusFor=s=>obj({schema:2,database:'iv',revision:s.revision,availabilityRevision:s.availabilityRevision,notices:s.notices});
@@ -77,7 +77,7 @@ export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=nu
  need(same(s,stateFor(m,files[MANIFEST])),'State/manifest mismatch or package not paused');
  need(files[STATUS]===statusFor(s),'Status/state mismatch');
  const expected=new Set([LEGACY,MANIFEST,STATE,STATUS,AVAILABILITY]),dbs=new Map(),entries=new Map();
- let prevDb=null,prevRaw=null,manualLocks=new Map();
+ let prevDb=null,prevRaw=null,manualLocks=new Map(),manualFloors=new Map();
  for(let i=0;i<m.contentHistory.length;i++){
   const c=m.contentHistory[i],version=i+5;
   need(keys(c,'availabilityRevision,file,kind,manualProof,origin,quarantineHash,rankChecks,recoveredFrom,recoveryProof,report,sha256,version')&&c.version===version&&hex(c.sha256)&&c.file===legacyFile(version,c.sha256)&&Number.isSafeInteger(c.rankChecks)&&c.rankChecks>=0&&Number.isSafeInteger(c.availabilityRevision)&&c.availabilityRevision>=1,'Invalid immutable content history');
@@ -90,9 +90,10 @@ export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=nu
     need(c.kind==='content'&&c.manualProof!==null&&equal(prevDb.data.source,db.data.source),'Invalid manual content provenance');
     const edits=verifyManualProof(c.manualProof,{database:'iv',beforeRaw:prevRaw,afterRaw:dbRaw,before:ivValues(prevDb),after:ivValues(db),now});
     manualLocks=applyLocks(manualLocks,edits,ivValues(db));
+    for(const edit of edits)manualFloors.set(edit.id,manualEffectiveFloor(c.manualProof,edit.id));
    }else{
     need(c.manualProof===null&&c.origin===(c.kind==='content'?'automatic':'recovery'),'Invalid automatic/recovery origin');
-    retainLocks(manualLocks,ivValues(db));
+    if(c.kind==='recovery')retainLocks(manualLocks,ivValues(db));
    }
 
    if(c.kind==='content')need(c.recoveredFrom===null&&c.recoveryProof===null&&c.quarantineHash===null&&!c.report.delta.removals.length&&!c.report.delta.anomalies.length&&!c.report.delta.shadow.length&&!c.report.delta.cpmChanged&&!m.contentHistory.slice(0,i).some(e=>e.quarantineHash===sha256(semantic(db))),'Unexpected content alteration or quarantined replay');
@@ -103,20 +104,30 @@ export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=nu
     need(q&&sha256(obj(q))===p.approval.previewHash&&q.current?.revision===version-1&&q.current.sha256===m.contentHistory[i-1].sha256&&q.historical?.revision===c.recoveredFrom&&q.historical.sha256===p.approval.historicalHash&&q.proposed?.revision===version&&q.proposed.sha256===c.sha256&&q.rankChecks===c.rankChecks&&equal(q.delta,c.report.delta)&&same(q.rocket,p.rocket)&&hex(q.currentReceipt)&&hex(q.rocketBinding),'Recovery preview integrity mismatch');
    }
   }
+  const events=m.availabilityHistory.filter(h=>h.databaseVersion===version);
+  for(const h of events){
+   const resolutions=h.manualResolutions??[];
+   need(Array.isArray(resolutions),'Invalid manual resolution history');
+   need(!resolutions.length||((h.kind==='content'&&c.origin==='automatic')||['metadata','confirmation'].includes(h.kind)),'Resolution cannot bypass manual or recovery gate');
+   if(resolutions.length){
+    need(resolutions.every(r=>equal(r.source.upstream,h.source)&&r.source.reviewSha256===h.reviewSha256&&r.source.evidenceSha256===h.evidenceSha256),'Resolution upstream proof mismatch');
+    ({locks:manualLocks,floors:manualFloors}=replayResolutions(manualLocks,manualFloors,ivValues(db),resolutions,time(h.recordedAt)));
+   }else retainLocks(manualLocks,ivValues(db));
+  }
   prevDb=db;prevRaw=dbRaw;dbs.set(version,{db,raw:dbRaw});entries.set(c.availabilityRevision,c);expected.add(c.file);
  }
  const lastContent=m.contentHistory.at(-1);need(lastContent.file===m.file&&lastContent.sha256===m.sha256&&lastContent.kind===m.kind&&lastContent.recoveredFrom===m.recoveredFrom,'Current content pointer mismatch');
  let previous=null,lastRaw=null,lastAt=-Infinity,lastVersion=4;
  for(let i=0;i<m.availabilityHistory.length;i++){
   const h=m.availabilityHistory[i],c=entries.get(i+1);
-  need(keys(h,'changes,databaseVersion,evidenceSha256,file,kind,recordedAt,reviewSha256,revision,sha256,source')&&h.revision===i+1&&hex(h.sha256)&&h.file===historical(h.revision,h.sha256)&&hex(h.reviewSha256)&&sourceShape(h.source)&&time(h.recordedAt)<=now&&time(h.recordedAt)>=lastAt,'Invalid immutable availability history');
-  need(c?(h.kind===c.kind&&h.databaseVersion===c.version&&h.databaseVersion===lastVersion+1):(h.kind==='metadata'&&h.databaseVersion===lastVersion),'Metadata and content sequence mismatch');
+  need((keys(h,'changes,databaseVersion,evidenceSha256,file,kind,recordedAt,reviewSha256,revision,sha256,source')||keys(h,'changes,databaseVersion,evidenceSha256,file,kind,manualResolutions,recordedAt,reviewSha256,revision,sha256,source'))&&h.revision===i+1&&hex(h.sha256)&&h.file===historical(h.revision,h.sha256)&&hex(h.reviewSha256)&&sourceShape(h.source)&&time(h.recordedAt)<=now&&time(h.recordedAt)>=lastAt,'Invalid immutable availability history');
+  need(c?(h.kind===c.kind&&h.databaseVersion===c.version&&h.databaseVersion===lastVersion+1):(['metadata','confirmation'].includes(h.kind)&&h.databaseVersion===lastVersion),'Metadata and content sequence mismatch');
   need(i>0?hex(h.evidenceSha256):((m.provenance.reviewProof==='historical-pins'&&h.evidenceSha256===null)||(m.provenance.reviewProof==='authenticated-git-review'&&hex(h.evidenceSha256))),'Missing review evidence binding');
   const data=files[h.file];need(typeof data==='string'&&sha256(data)===h.sha256,'Immutable metadata bytes mismatch');
   parsed(data);const dbRaw=dbs.get(h.databaseVersion)?.raw;need(typeof dbRaw==='string','Missing historical IV snapshot');
   const meta=validateAvailabilityMetadata(Buffer.from(data),Buffer.from(dbRaw),time(h.recordedAt));
   if(i===0){verifyBootstrap(m,meta);need(same(h.source,pinnedSource),'Migration source pin mismatch');}
-  const delta=changes(previous,meta,h.kind);need((h.kind!=='metadata'||delta.length>0)&&same(delta,h.changes),'Invalid availability change report');
+  const delta=changes(previous,meta,h.kind==='confirmation'?'metadata':h.kind);need((h.kind!=='metadata'||delta.length>0)&&(h.kind!=='confirmation'||(!delta.length&&h.manualResolutions?.length>0))&&same(delta,h.changes),'Invalid availability change report');
   if(h.kind==='content'){
    const src=dbs.get(h.databaseVersion).db.data.source;
    if(c.origin==='manual'){
@@ -136,7 +147,7 @@ export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=nu
  need(Object.keys(files).length===expected.size&&Object.keys(files).every(p=>expected.has(p)),'Unexpected or missing package files');
  const receipt=receiptFor(files);
  if(expectedReceipt!==null)need(hex(expectedReceipt)&&receipt===expectedReceipt,'Trusted package receipt mismatch');
- return {manifest:m,record:s,metadata:previous,raw,metadataRaw:lastRaw,receipt,availabilityRevision:s.availabilityRevision,manualLocks};
+ return {manifest:m,record:s,metadata:previous,raw,metadataRaw:lastRaw,receipt,availabilityRevision:s.availabilityRevision,manualLocks,manualFloors};
 }
 const prepared=new WeakMap();
 function mark(files,key,now,previousReceipt=null,fence=null){const v=verifyPausedPackage(files,key,{now});prepared.set(files,{receipt:v.receipt,previousReceipt,fence});return files;}
@@ -180,16 +191,35 @@ export function preparePausedRev5({bytes,registryBytes,trustedSha256,key,clock=D
 }
 function reviewCurrent(v,reviewArgs,clock){return reviewIntegratedIV({...reviewArgs,priorRaw:Buffer.from(v.raw),legacyRev5Raw:null,priorSidecarBytes:Buffer.from(v.metadataRaw),trustedPriorSha256:v.manifest.availabilityHistory.at(-1).sha256,clock});}
 function currentReview({files,key,expectedReceipt,clock,isolated}){need(isolated===true&&hex(expectedReceipt),'Trusted current receipt and isolated mode required');return verifyPausedPackage(files,key,{now:clock(),expectedReceipt});}
+// Automatic resolution uses the ordinary full reviewed IV projection plus an
+// independent official or two-lineage exact row check. No extra manual approval.
+function reviewedResolutions(v,r,reviewArgs,now){
+ const after=ivValues(JSON.parse(r.candidateRaw)),extra=reviewArgs.manualResolution;
+ const resolutions=[],receipts=[],intake=extra?.intake,artifacts=extra?.artifacts;
+ if(extra!==undefined){need(isReviewedIntake(intake),'Reviewed isolated resolution intake required');intake.assertCurrent();
+  for(const id of v.manualLocks.keys()){
+   const d=intake.decide('iv-primary',id,manualIVConditions(id),{officialOrganization:'pokemon-go',excludeLineage:'pvpoke',artifacts});
+   if(d.status!=='verified'||!equal(d.value,after[id]))continue;
+   const observations=d.support.map(o=>({source:o.url,organization:o.organization,lineage:o.lineage,attribution:o.attribution,conditions:o.conditions,value:o.value,artifactSha256:o.artifactSha256,effectiveAt:o.effectiveAt,reviewedAt:o.reviewedAt}));
+   const resolution=automaticResolution({id,locks:v.manualLocks,floors:v.manualFloors,after,observations,checkedAt:intake.checkedAt,now,source:{upstream:r.source,reviewSha256:reviewArgs.trustedSha256,evidenceSha256:reviewArgs.trustedEvidenceSha256}});
+   if(resolution){resolutions.push(resolution);receipts.push(...observations);}
+  }
+ }
+ replayResolutions(v.manualLocks,v.manualFloors,after,resolutions,now);
+ const base=sourceFence(reviewArgs);
+ return {resolutions,fence:n=>{try{if(!base(n))return false;if(!receipts.length)return true;intake.assertCurrent();return sourceFresh(Date.parse(intake.checkedAt),n)&&receipts.every(o=>Buffer.isBuffer(artifacts.get(o.artifactSha256))&&sha256(artifacts.get(o.artifactSha256))===o.artifactSha256);}catch{return false;}}};
+}
 // Metadata-only review on the *verified current package*.
 export function prepareMetadataUpdate({files,key,expectedReceipt,reviewArgs,clock=Date.now,isolated=false}){
  const now=clock(),v=currentReview({files,key,expectedReceipt,clock,isolated}),r=reviewCurrent(v,reviewArgs,clock);
  need(r.contentChanged===false&&r.candidateRaw.equals(Buffer.from(v.raw)),'Not a metadata-only review');
- const delta=changes(v.metadata,r.availability.metadata,'metadata');
- if(!delta.length)return {status:'unchanged',files:null,availabilityRevision:v.availabilityRevision,changes:[]};
- const e=event(v.availabilityRevision+1,r.availability.metadata,v.metadata,r.source,reviewArgs.trustedSha256,reviewArgs.trustedEvidenceSha256,now,'metadata');
+ const delta=changes(v.metadata,r.availability.metadata,'metadata'),{resolutions,fence}=reviewedResolutions(v,r,reviewArgs,now);
+ if(!delta.length&&!resolutions.length)return {status:'unchanged',files:null,availabilityRevision:v.availabilityRevision,changes:[]};
+ const e=event(v.availabilityRevision+1,r.availability.metadata,v.metadata,r.source,reviewArgs.trustedSha256,reviewArgs.trustedEvidenceSha256,now,delta.length?'metadata':'confirmation');
+ if(resolutions.length)e.record.manualResolutions=resolutions;
  const m={...v.manifest,availabilityHistory:[...v.manifest.availabilityHistory,e.record]};
- const next=compose(v.raw,m,{...files,[e.record.file]:e.raw},key,now,v.receipt,sourceFence(reviewArgs));
- return {status:'review-only',files:next,availabilityRevision:e.record.revision,changes:delta};
+ const next=compose(v.raw,m,{...files,[e.record.file]:e.raw},key,now,v.receipt,fence);
+ return {status:'review-only',files:next,availabilityRevision:e.record.revision,changes:delta,manualResolutions:resolutions};
 }
 // Content-only or mixed reviewed content preparation from the exact current
 // authenticated package. Each content revision binds a new availability
@@ -199,11 +229,12 @@ export function prepareContentUpdate({files,key,expectedReceipt,reviewArgs,clock
  need(r.contentChanged===true,'Not a content revision');
  const raw=r.candidateRaw.toString('utf8'),old=JSON.parse(v.raw),db=JSON.parse(raw);
  need(db.version===v.manifest.version+1&&!v.record.quarantine.includes(sha256(semantic(db))),'Nonmonotonic revision or quarantined replay');
- retainLocks(v.manualLocks,ivValues(db));
+ const {resolutions,fence}=reviewedResolutions(v,r,reviewArgs,now);
  const e=event(v.availabilityRevision+1,r.availability.metadata,v.metadata,r.source,reviewArgs.trustedSha256,reviewArgs.trustedEvidenceSha256,now,'content');
+ if(resolutions.length)e.record.manualResolutions=resolutions;
  const report=contentReport(old,db),c=contentEntry(raw,'content',e.record.revision,report,r.rankChecks);
- const next=compose(raw,nextManifest(v.manifest,c,e),{...files,[e.record.file]:e.raw},key,now,v.receipt,sourceFence(reviewArgs));
- return {status:'review-only',files:next,revision:db.version,availabilityRevision:e.record.revision,report,changes:e.record.changes,rankChecks:r.rankChecks};
+ const next=compose(raw,nextManifest(v.manifest,c,e),{...files,[e.record.file]:e.raw},key,now,v.receipt,fence);
+ return {status:'review-only',files:next,revision:db.version,availabilityRevision:e.record.revision,report,changes:e.record.changes,rankChecks:r.rankChecks,manualResolutions:resolutions};
 }
 // Manually reviewed permanent numerical/type correction, independent of
 // the PvPoke adapter. Only existing untracked forms, no release/mapping,

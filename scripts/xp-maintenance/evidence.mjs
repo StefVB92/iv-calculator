@@ -13,7 +13,7 @@ export function conditions(id){
 }
 // Preserve potentially coupled catch/spin/evolution reward totals as groups.
 const families=[actionKeys.filter(k=>/catch$|catch \/ GO Plus catch$/.test(k)),['Evolve a Pokémon','New Pokédex entry through evolution (total)','New Pokédex entry (bonus)'],['Spin a PokéStop','New PokéStop (base + bonus)','Spin with 6+ items (base + bonus)']];
-const verified=new WeakMap(), policies=new WeakSet();
+const verified=new WeakMap(), reviewedFacts=new WeakMap(), policies=new WeakSet();
 const tstamp=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))?Date.parse(s):NaN;
 export function reviewedPolicy(bytes,{trustedSha256,clock=Date.now}={}){
  assert(Buffer.isBuffer(bytes)&&bytes.length<=2_000_000&&hex(trustedSha256)&&sha256(bytes)===trustedSha256,'Untrusted reviewed XP registry');
@@ -72,8 +72,21 @@ export function candidate(old,policy,{quarantine=[]}={}){
   }
  }
  assert(coherentRewardTotals(next),'Incoherent coupled XP totals; aggregate review required');
+ // Preserve independently reviewed matching observations, including a
+ // no-content-change result. Only complete, unblocked reward families qualify.
+ function remember(result){
+  const facts={},nextValues=values(next);
+  for(const [id,d] of decisions){
+   const group=families.map(g=>g.map(k=>'action:'+k)).find(g=>g.includes(id));
+   if(d.status!=='verified'||blocked.some(b=>b.id===id)||!sameValue(id,nextValues[id],d.value)||
+     group&&group.some(k=>decisions.get(k).status!=='verified'||blocked.some(b=>b.id===k)))continue;
+   facts[id]=d.evidence.map(o=>({...o,value:normalizedValue(id,o.observedValue)}));
+  }
+  reviewedFacts.set(result,{baseline:sha256(JSON.stringify(old)),digest:sha256(JSON.stringify(result)),checkedAt:snapshot.checkedAt,registrySha256:policy.digest,facts});
+  return result;
+ }
  if(semantic(next)===semantic(old)){
-  return blocked.length?{status:'blocked',eventHash:sha256(canonical(blocked)),blocked}:{status:'unchanged'};
+  return remember(blocked.length?{status:'blocked',eventHash:sha256(canonical(blocked)),blocked}:{status:'unchanged'});
  }
  next.version=old.version+1;next.updatedAt=new Date(now).toISOString();
  validateStrict(next,old,now);
@@ -81,9 +94,14 @@ export function candidate(old,policy,{quarantine=[]}={}){
  assert(reportRows.length&&reportRows.every(r=>r.evidence?.length),'Incomplete change report');
  const result={status:'candidate',database:next,rows:reportRows,blocked,provenance:{registrySha256:policy.digest,checkedAt:snapshot.checkedAt,synthetic:true}};
  verified.set(result,{baseline:sha256(JSON.stringify(old)),digest:sha256(JSON.stringify(result))});
- return result;
+ return remember(result);
 }
 export function verifiedCandidate(result,old,now){
  const p=verified.get(result);
  return p?.baseline===sha256(JSON.stringify(old))&&p.digest===sha256(JSON.stringify(result))&&sourceFresh(tstamp(result.provenance.checkedAt),now);
+}
+
+export function verifiedFacts(result,old,now){
+ const p=reviewedFacts.get(result);
+ return p?.baseline===sha256(JSON.stringify(old))&&p.digest===sha256(JSON.stringify(result))&&sourceFresh(tstamp(p.checkedAt),now)?structuredClone(p):null;
 }

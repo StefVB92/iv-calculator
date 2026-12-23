@@ -2,8 +2,8 @@
 // All effects are isolated. XP-specific key domain, version, history and reports.
 import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
 import {assert,sha256,canonical,equal,hex,gitBlob,BASE_BLOB,BASE_RAW,LEGACY1_BLOB,baseline,validateStrict,values,semantic,setValue,diff,quarantineKeys,coherentRewardTotals,normalizedValue} from './contract.mjs';
-import {verifiedCandidate} from './evidence.mjs';
-import {manualProposal,approveManual,verifyManualProof,retainLocks,applyLocks} from '../i19-source/manual-protection.mjs';
+import {verifiedCandidate,verifiedFacts} from './evidence.mjs';
+import {manualProposal,approveManual,verifyManualProof,retainLocks,applyLocks,manualEffectiveFloor,automaticResolution,replayResolutions} from '../i19-source/manual-protection.mjs';
 export {sha256,validateStrict} from './contract.mjs';
 const xpValues=d=>Object.fromEntries(Object.entries(values(d)).map(([id,v])=>[id,normalizedValue(id,v)]));
 export const LEGACY='xp-database-v2.json', LEGACY1='xp-database-v1.json', STATE='control-state.enc.json', MANIFEST='manifest.json', STATUS='status.json';
@@ -29,7 +29,8 @@ export function verify(files,key){
  assert(gitBlob(files[LEGACY1])===LEGACY1_BLOB,'Schema 1 legacy changed');
  assert(m.schema===1&&m.database==='xp'&&m.version===s.revision&&m.sha256===s.hash&&m.file===revPath(m.version,m.sha256)&&sha256(files[MANIFEST])===s.manifestHash&&files[m.file]===raw&&sha256(raw)===m.sha256,'Manifest, state or legacy mismatch');
  assert(files[STATUS]===publicStatus(s),'Status mismatch');
- const paths=new Set();let previous=null,previousRaw=null,manualLocks=new Map();
+ const paths=new Set();let previous=null,previousRaw=null,manualLocks=new Map(),manualFloors=new Map();
+ const releaseEvents=s.manualResolutions??[];assert(Array.isArray(releaseEvents)&&releaseEvents.every((e,i)=>Number.isInteger(e.revision)&&e.revision>=4&&e.revision<=s.revision&&(!i||e.revision>=releaseEvents[i-1].revision)&&Array.isArray(e.resolutions)&&e.resolutions.length&&Number.isFinite(Date.parse(e.recordedAt))),'Invalid authenticated manual resolution history');
  for(const h of s.history){
   const p=revPath(h.revision,h.hash),b=files[p];paths.add(p);
   assert(typeof b==='string'&&sha256(b)===h.hash,'Historical bytes mismatch');
@@ -39,22 +40,33 @@ export function verify(files,key){
    assert(typeof rr==='string'&&sha256(rr)===h.reportHash,'Historical report mismatch');
    const r=JSON.parse(rr);
    assert(r.database==='xp'&&r.before.revision===h.revision-1&&r.before.sha256===s.history[h.revision-4].hash&&r.after.revision===h.revision&&r.after.sha256===h.hash&&equal(r.rows.map(({evidence,approvalReason,...row})=>row),diff(previous,db)),'Report not bound to exact change');
+   if(r.provenance?.manualResolutions!==undefined){
+    const e=releaseEvents.find(e=>e.revision===h.revision);
+    assert(r.kind==='content'&&r.provenance.origin!=='manual'&&e&&equal(e.resolutions,r.provenance.manualResolutions)&&e.resolutions.every(x=>x.source.registrySha256===r.provenance.registrySha256),'XP content resolution report mismatch');
+   }
    if(r.provenance?.origin==='manual'){
     const proof=r.provenance.manualProof,edits=verifyManualProof(proof,{database:'xp',beforeRaw:previousRaw,afterRaw:b,before:xpValues(previous),after:xpValues(db),now:Date.parse(r.provenance.checkedAt)+15*60*1000});
     assert(equal(proof.approval.sourceProof,{mode:'reviewed-xp-candidate',registrySha256:r.provenance.registrySha256,checkedAt:r.provenance.checkedAt,rows:r.rows}),'XP manual evidence proof mismatch');
     manualLocks=applyLocks(manualLocks,edits,xpValues(db));
+    for(const edit of edits)manualFloors.set(edit.id,manualEffectiveFloor(proof,edit.id));
    }else{
     assert(r.provenance?.manualProof===undefined&&(r.provenance?.origin===undefined||r.provenance.origin==='automatic'),'Invalid XP correction origin');
-    retainLocks(manualLocks,xpValues(db));
+    if(r.kind==='recovery')retainLocks(manualLocks,xpValues(db));
    }
 
   }
+  for(const e of releaseEvents.filter(e=>e.revision===h.revision)){
+   assert(e.resolutions.every(x=>x.kind!=='superseded'||h.reportHash!==null&&JSON.parse(files[reportPath(h.revision,h.reportHash)]).provenance?.manualResolutions?.some(y=>equal(x,y))),'Missing XP supersession report');
+   assert(e.hash===h.hash&&e.resolutions.every(r=>hex(r.source.registrySha256)),'XP resolution database/source binding mismatch');
+   ({locks:manualLocks,floors:manualFloors}=replayResolutions(manualLocks,manualFloors,xpValues(db),e.resolutions,Date.parse(e.recordedAt)));
+  }
+  retainLocks(manualLocks,xpValues(db));
   previous=db;previousRaw=b;
  }
  assert(Object.keys(files).filter(p=>p.startsWith('revisions/')||p.startsWith('reports/')).every(p=>paths.has(p)),'Unrecognized history artifact');
  assert(m.report=== (s.history.at(-1).reportHash===null?null:reportPath(m.version,s.history.at(-1).reportHash)),'Report manifest mismatch');
  assert(m.kind==='migration'?m.version===3&&m.publishedAt===null&&m.recoveredFrom===null:['content','recovery'].includes(m.kind)&&Number.isFinite(Date.parse(m.publishedAt))&&(m.kind==='recovery'?Number.isSafeInteger(m.recoveredFrom)&&m.recoveredFrom<m.version:m.recoveredFrom===null),'Invalid publication type');
- return {manifest:m,record:s,database:JSON.parse(raw),raw,manualLocks};
+ return {manifest:m,record:s,database:JSON.parse(raw),raw,manualLocks,manualFloors};
 }
 export function migrate(raw,legacy1,key,{activationApproved=false}={}){
  assert(activationApproved===true&&gitBlob(raw)===BASE_BLOB&&gitBlob(legacy1)===LEGACY1_BLOB,'XP migration unauthorized or baseline mismatch');validateStrict(JSON.parse(raw));
@@ -95,10 +107,19 @@ function manualXPProposal(current,sourceResult,{reason,preparedAt,now,isolated})
  return manualProposal({database:'xp',beforeRaw:current.raw,afterRaw:JSON.stringify(db),before:xpValues(old),after:xpValues(db),reason,preparedAt,now,sourceProof:{mode:'reviewed-xp-candidate',registrySha256:sourceResult.provenance.registrySha256,checkedAt:sourceResult.provenance.checkedAt,rows:sourceResult.rows}});
 }
 export function previewManualXP({files,key,sourceResult,reason,preparedAt,now,isolated=false}){return manualXPProposal(verify(files,key),sourceResult,{reason,preparedAt,now,isolated});}
+function xpResolutions(current,proposed,result,now){
+ const proof=verifiedFacts(result,current.database,now),after=xpValues(proposed),resolutions=[];
+ if(proof)for(const id of current.manualLocks.keys()){
+  const r=automaticResolution({id,locks:current.manualLocks,floors:current.manualFloors,after,observations:proof.facts[id],checkedAt:proof.checkedAt,now,source:{registrySha256:proof.registrySha256}});
+  if(r)resolutions.push(r);
+ }
+ replayResolutions(current.manualLocks,current.manualFloors,after,resolutions,now);
+ return resolutions;
+}
 export function plan({files,key,request,now,activationApproved=false,globalStop=true,sourceResult}){
  assert(activationApproved===true&&Number.isFinite(now),'Isolated activation not authorized');
  const current=verify(files,key),{record:s,manifest:m,database:old}=current,next=structuredClone(s),writes={};
- const {kind}=request;let status=kind,published=false,db,rows,provenance,restored=null,blocked=[],conflicts=[];
+ const {kind}=request;let status=kind,published=false,db,rows,provenance,restored=null,blocked=[],conflicts=[],resolutions=[];
  if(kind==='status')return {status,files:writes,record:s};
  if(kind==='pause')next.enabled=false;
  else if(kind==='stop'){next.enabled=false;next.stopped=true}
@@ -135,13 +156,14 @@ export function plan({files,key,request,now,activationApproved=false,globalStop=
     else if(status==='unchanged'||status==='candidate')next.manual={failures:0,episode:null};
    }
    if(status==='blocked'){assert(hex(sourceResult.eventHash),'Invalid block identity');notice(next,'blocked:'+sourceResult.eventHash,'blocked')}
+   if(status==='unchanged')resolutions=xpResolutions(current,old,sourceResult,now);
    if(status==='candidate'){
     assert(verifiedCandidate(sourceResult,old,now),'Missing, stale or altered candidate proof');
     const proposed=sourceResult.database;
     assert(proposed.version===m.version+1&&semantic(proposed)!==semantic(old),'Not a new semantic revision');validateStrict(proposed,old,now);assert(coherentRewardTotals(proposed),'Incoherent reward totals');
     const a=values(old),b=values(proposed);for(const id of Object.keys(a))if(!equal(a[id],b[id]))assert(!quarantineKeys(id,a[id],b[id]).some(h=>s.quarantine.includes(h)),'Candidate quarantined');
-    try{retainLocks(current.manualLocks,xpValues(proposed));}catch(e){if(!Array.isArray(e.conflicts))throw e;conflicts=e.conflicts;status='blocked';notice(next,'blocked:'+sha256(canonical(conflicts)),'blocked');}
-    if(!conflicts.length){db=proposed;rows=sourceResult.rows;blocked=sourceResult.blocked;provenance=sourceResult.provenance;
+    try{resolutions=xpResolutions(current,proposed,sourceResult,now);}catch(e){if(!Array.isArray(e.conflicts))throw e;conflicts=e.conflicts;status='blocked';notice(next,'blocked:'+sha256(canonical(conflicts)),'blocked');}
+    if(!conflicts.length){db=proposed;rows=sourceResult.rows;blocked=sourceResult.blocked;provenance={...sourceResult.provenance,...(resolutions.length?{manualResolutions:resolutions}:{})};
      if(blocked.length)notice(next,'blocked:'+sha256(canonical(blocked)),'blocked');
      next.genuineChanges++;
     }
@@ -160,8 +182,13 @@ export function plan({files,key,request,now,activationApproved=false,globalStop=
    notice(next,'published:'+db.version,restored===null?'published':'recovery');if(report.inloop)notice(next,'review:'+db.version,'review');
    status='published';published=true;
   }
+ if(resolutions.length){
+  const checkedAt=new Date(now).toISOString();
+  next.manualResolutions=[...(s.manualResolutions??[]),{revision:next.revision,hash:next.hash,recordedAt:checkedAt,resolutions}];
+  if(!db)status='confirmed';
+ }
  if(!equal(s,next)){writes[STATE]=seal(next,key);if(publicStatus(s)!==publicStatus(next))writes[STATUS]=publicStatus(next)}
- return {status,files:writes,record:next,published,...(conflicts.length?{conflicts}: {})};
+ return {status,files:writes,record:next,published,...(conflicts.length?{conflicts}: {}),...(resolutions.length?{manualResolutions:resolutions}: {})};
 }
 export function timelineEvent(manifest){
  if(manifest.kind==='migration')return null;

@@ -51,3 +51,33 @@ export function applyLocks(locks,edits,after){
  const proposed=new Map(locks);for(const r of edits)proposed.set(r.id,structuredClone(r.after));
  retainLocks(proposed,after);return proposed;
 }
+
+// A correction is provisional. Independent automatic evidence may confirm it
+// (same effective epoch or newer) or replace it (strictly newer effective
+// epoch). Re-fetching an old fact never establishes a newer effective epoch.
+export function manualEffectiveFloor(proof,id){
+ const p=proof.approval.sourceProof;
+ const observations=p.mode==='reviewed-manual-intake'?p.support.find(x=>x.id===id)?.observations:
+  p.rows.filter(x=>x.id===id).flatMap(x=>x.evidence??[]);
+ need(Array.isArray(observations)&&observations.length&&observations.every(o=>Number.isFinite(time(o.effectiveAt))),'Missing manual effective evidence');
+ return Math.max(...observations.map(o=>time(o.effectiveAt)));
+}
+export function automaticResolution({id,locks,floors,after,observations,checkedAt,now,source}){
+ if(!locks.has(id)||!own(after,id)||!Array.isArray(observations)||!observations.length)return null;
+ const before=locks.get(id),proposed=after[id],floor=floors.get(id),same=equal(before,proposed);
+ if(!Number.isFinite(floor)||!Number.isFinite(time(checkedAt))||time(checkedAt)>now||now-time(checkedAt)>900000||
+  !observations.every(o=>equal(o.value,proposed)&&Number.isFinite(time(o.effectiveAt))&&time(o.effectiveAt)<=time(checkedAt)&&
+   (same?time(o.effectiveAt)>=floor:time(o.effectiveAt)>floor)))return null;
+ return {id,before:structuredClone(before),after:structuredClone(proposed),kind:same?'confirmed':'superseded',checkedAt,source:structuredClone(source),observations:structuredClone(observations)};
+}
+export function replayResolutions(locks,floors,after,resolutions,now){
+ need(Array.isArray(resolutions)&&resolutions.length<=locks.size,'Invalid automatic resolution list');
+ const next=new Map(locks),nf=new Map(floors);
+ for(const r of resolutions){
+  const expected=automaticResolution({id:r.id,locks:next,floors:nf,after,observations:r.observations,checkedAt:r.checkedAt,now,source:r.source});
+  need(expected&&equal(expected,r),'Automatic resolution not bound to active correction and newer evidence');
+  next.delete(r.id);nf.delete(r.id);
+ }
+ retainLocks(next,after);
+ return {locks:next,floors:nf};
+}

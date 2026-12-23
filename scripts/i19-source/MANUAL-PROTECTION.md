@@ -22,16 +22,30 @@ integrity checks and final write fences still apply.
   review. A new mechanic that fits an existing supported identity can be
   corrected through that identity; genuinely new keys need an explicit
   schema/client extension before use.
-- Both: replay the protected values from authenticated revision history.
-  Protect the entire changed semantic identity (including the relevant
-  coupled/grouped information), not just an isolated display number. An
-  automated candidate which changes or removes it is blocked as a complete
-  content transaction, returning exact identity/protected/proposed values.
-  A matching source with otherwise valid unrelated changes can proceed,
-  **without unlocking the previously corrected identity**. Recovery cannot
-  silently restore older conflicting values. A fresh approved manual
-  replacement updates the protection; no automatic expiry or standalone
-  release/unlock is implemented.
+- Both: replay active provisional protections from authenticated history.
+  Protect the entire changed semantic identity (including coupled/grouped
+  information). An unverified, conflicting, stale, removed or same-effective
+  contradictory automatic value cannot replace it. A correct automatic
+  confirmation of the exact value at an equal or newer effective epoch
+  resolves the protection. A different automatic value requires a strictly
+  newer effective epoch and independently verified exact permanent evidence
+  (official or two independent reviewed lineages). A freshly retrieved old
+  fact is not new effective evidence. No operator approval or manual unlock
+  is needed for either verified transition. IV requires the full ordinary
+  pinned reviewed projection plus independent exact row intake/proof; XP
+  uses the existing reviewed source decisions, with complete coherent
+  dependent reward families. Missing evidence is not a confirmation. Exact
+  protected/proposed conflicts abort the content transaction; underlying
+  source conflicts are still reported through the original blocked notices.
+  The automatic resolution records exact before/after, checked/effective
+  timestamps and source receipts in authenticated history. Confirmation
+  without content changes does not increment the DB revision; IV records
+  a separate availability-history confirmation and XP updates authenticated
+  state. There is no content/timeline update for confirmation alone.
+  A subsequent automatic check follows ordinary validation after protection
+  resolves. Explicit recovery cannot silently restore conflicting values
+  while protection is active. Fresh approved manual replacement rebinds
+  the provisional protection, and no elapsed-time expiry is permitted.
 - XP conflict notices have a stable hash; the caller receives conflict details.
   Durable delivery of exact details to the administrator and client notification
   integration remain separate integration work.
@@ -43,6 +57,5 @@ is claimed. XP histories without a manual origin remain valid. Production
 legacy payloads and refs are not changed. The automated test evidence and
 approval/receipt trust are synthetic; no production source or manual writer
 is admitted. Production current-receipt anchoring, operator authentication,
-real reviewed evidence, standalone explicit unlock policy and deployment
-authority remain separate decisions. The test modifications are not factual
+real reviewed evidence and deployment authority remain separate decisions. The test modifications are not factual
 Pokémon GO data.

@@ -14,6 +14,8 @@ on:
       - scripts/i19-source/MANUAL-PROTECTION.md
       - scripts/xp-maintenance/core.mjs
       - scripts/xp-maintenance/cycle.mjs
+      - scripts/xp-maintenance/evidence.mjs
+      - scripts/xp-maintenance/staging-git-store.mjs
       - .github/workflows/test-i19-d9-1-rev5-paused-package.yml
 permissions:
   contents: read
