@@ -29,6 +29,17 @@ function checkRecord(r,records,dbRows,now){
  }
  records.set(r.id,r);
 }
+// Verify an already persisted sidecar against exact DB bytes. Authenticity
+// (digest/manifest/encrypted state, history and trusted head) is the caller's
+// responsibility. This function checks shape, identity and evidence chronology.
+export function validateAvailabilityMetadata(raw,dbRaw,now){
+ need(Number.isFinite(now),'Invalid review clock');
+ const db=validateStrict(parse(dbRaw,4000000)),m=parse(raw,256000);
+ need(keys(m,'databaseBlob,entries,region,schema,version')&&m.schema===1&&m.databaseBlob===gitBlob(dbRaw)&&m.version===db.version&&m.region==='BE'&&Array.isArray(m.entries),'Availability metadata mismatch');
+ const checked=new Map(),dbRows=rows(db);for(const r of m.entries)checkRecord(r,checked,dbRows,now);
+ need([...checked.keys()].join(',')===[...checked.keys()].sort().join(','),'Noncanonical availability identity order');
+ return m;
+}
 export function formFingerprint(raw,id){const r=rows(validateStrict(parse(raw,4000000))).get(id);need(r,'Unknown database identity');return fingerprint(r);}
 export function previewAvailability({priorRaw,candidateRaw,registryBytes,trustedSha256,priorSidecarBytes=null,trustedPriorSha256=null,now,currentSource=null}){
  need(Number.isFinite(now),'Invalid review clock');

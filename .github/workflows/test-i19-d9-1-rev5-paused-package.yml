@@ -1,0 +1,55 @@
+name: I19 D9.1 paused Rev5 package
+on:
+  push:
+    branches: [test-i19-d9-1-leekduck-xp]
+    paths:
+      - scripts/i19-source/rev5-paused-package.mjs
+      - scripts/i19-source/rev5-paused-local-store.mjs
+      - scripts/i19-source/test-rev5-paused-package.mjs
+      - scripts/i19-source/REV5-PAUSED-PACKAGE.md
+      - .github/workflows/test-i19-d9-1-rev5-paused-package.yml
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-leekduck-xp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1096d2273bc919d7d11f9025c1b4c2946e2b138d
+          path: iv-old
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1bef0c169c935f18c9e1327cba71aaf469fba66b
+          path: iv-new
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pvpoke/pvpoke
+          ref: 175bbf4794ca925842c0f65d02f71ffd24e22a1d
+          path: source-old
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pvpoke/pvpoke
+          ref: 0af1aa7832c1ac5b26343037ade2a4fbe7194fbb
+          path: source-new
+          persist-credentials: false
+      - name: Verify exact checkout identities
+        run: |
+          set -euo pipefail
+          test "$(git -C iv-old rev-parse HEAD)" = 1096d2273bc919d7d11f9025c1b4c2946e2b138d
+          test "$(git -C iv-new rev-parse HEAD)" = 1bef0c169c935f18c9e1327cba71aaf469fba66b
+          test "$(git -C source-old rev-parse HEAD)" = 175bbf4794ca925842c0f65d02f71ffd24e22a1d
+          test "$(git -C source-new rev-parse HEAD)" = 0af1aa7832c1ac5b26343037ade2a4fbe7194fbb
+      - name: Paused package, atomic local transaction, integrity and recovery tests
+        env:
+          IV_MIGRATION_PATHS: '["iv-old/pokemon-database-v1.json","iv-new/pokemon-database-v1.json","source-old/src/data/gamemaster.min.json","source-new/src/data/gamemaster.min.json","source-old/src/js/pokemon/Pokemon.js","source-new/src/js/pokemon/Pokemon.js","source-new/LICENSE"]'
+          IV_MIGRATION_SOURCE_DIR: source-new
+        run: node --test scripts/i19-source/test-rev5-paused-package.mjs
