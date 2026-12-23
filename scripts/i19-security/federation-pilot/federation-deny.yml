@@ -1,0 +1,31 @@
+name: I19 federation deny read-only pilot
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: i19-federation-read-only-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == vars.PILOT_REPOSITORY && github.repository_id == vars.PILOT_REPOSITORY_ID && github.actor_id == vars.PILOT_ACTOR_ID && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PILOT_MODE: deny
+      PILOT_EXPECT_DENIED: "true"
+      PILOT_REPOSITORY: ${{ vars.PILOT_REPOSITORY }}
+      PILOT_REPOSITORY_ID: ${{ vars.PILOT_REPOSITORY_ID }}
+      PILOT_OWNER_ID: ${{ vars.PILOT_OWNER_ID }}
+      PILOT_ACTOR_ID: ${{ vars.PILOT_ACTOR_ID }}
+      PILOT_APP_ID: ${{ vars.PILOT_APP_ID }}
+      PILOT_INSTALLATION_ID: ${{ vars.PILOT_INSTALLATION_ID }}
+      PILOT_CLIENT_ID: ${{ vars.PILOT_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: node scripts/probe.mjs
