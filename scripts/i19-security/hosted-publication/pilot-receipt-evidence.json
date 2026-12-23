@@ -1,0 +1,206 @@
+[
+  {
+    "db": "iv",
+    "head": "5ea1e14599d467a157753b75fc6ff79ca875097c",
+    "run": 51457934595,
+    "job": 159015653963,
+    "commit": {
+      "sha": "5ea1e14599d467a157753b75fc6ff79ca875097c",
+      "parents": [
+        "bc0b3690a55e27e2a5c01d98d9f3816b7dcde1b1"
+      ],
+      "tree": "e4a327cbc25e8a5c5bbd354098208e1c84acf975"
+    },
+    "workflow": {
+      "id": 51457934595,
+      "head_sha": "6a36dd9849de359d5183eca396671607e9235467",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "repository_id": 1509057244
+    },
+    "jobResult": [
+      {
+        "id": 159015653963,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "lines": [
+      {
+        "db": "iv",
+        "phase": "closed-own-denial",
+        "status": 422
+      },
+      {
+        "db": "iv",
+        "phase": "READY-OPEN-ONLY-SUPERVISED"
+      },
+      {
+        "db": "iv",
+        "phase": "protected-ref-denial",
+        "branch": "main",
+        "status": 422
+      },
+      {
+        "db": "iv",
+        "phase": "protected-ref-denial",
+        "branch": "xp-package",
+        "status": 422
+      },
+      {
+        "db": "iv",
+        "phase": "protected-ref-denial",
+        "branch": "iv-receipts",
+        "status": 422
+      },
+      {
+        "db": "iv",
+        "phase": "protected-ref-denial",
+        "branch": "xp-receipts",
+        "status": 422
+      },
+      {
+        "db": "iv",
+        "phase": "OWN-WRITE-CLOSE-HARD-STOP-NOW",
+        "head": "5ea1e14599d467a157753b75fc6ff79ca875097c"
+      },
+      {
+        "db": "iv",
+        "phase": "delayed-denial",
+        "status": 422
+      },
+      {
+        "db": "iv",
+        "phase": "revocation-acknowledged",
+        "status": 204
+      },
+      {
+        "db": "iv",
+        "phase": "PASS",
+        "head": "5ea1e14599d467a157753b75fc6ff79ca875097c",
+        "productionWrite": false,
+        "receiptNotAdvanced": true
+      }
+    ],
+    "tree": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "866034fb8290379ec8e1208e733436c79b36d45b"
+      },
+      {
+        "path": "fixture.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "681a77e13dfdadb3055daa73f4e1c74a1486f750"
+      }
+    ],
+    "fixture": "{\"schema\":1,\"synthetic\":true,\"database\":\"iv\",\"run\":\"51457934595\"}\n",
+    "blob": "681a77e13dfdadb3055daa73f4e1c74a1486f750"
+  },
+  {
+    "db": "xp",
+    "head": "78e052d824280c11b1e486e15ff49a28267f694c",
+    "run": 51458376832,
+    "job": 159017145246,
+    "commit": {
+      "sha": "78e052d824280c11b1e486e15ff49a28267f694c",
+      "parents": [
+        "bc0b3690a55e27e2a5c01d98d9f3816b7dcde1b1"
+      ],
+      "tree": "ce3c6502ed0c3f81a848e2cae26e97759024ee6a"
+    },
+    "workflow": {
+      "id": 51458376832,
+      "head_sha": "6a36dd9849de359d5183eca396671607e9235467",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "repository_id": 1509057244
+    },
+    "jobResult": [
+      {
+        "id": 159017145246,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "lines": [
+      {
+        "db": "xp",
+        "phase": "closed-own-denial",
+        "status": 422
+      },
+      {
+        "db": "xp",
+        "phase": "READY-OPEN-ONLY-SUPERVISED"
+      },
+      {
+        "db": "xp",
+        "phase": "protected-ref-denial",
+        "branch": "main",
+        "status": 422
+      },
+      {
+        "db": "xp",
+        "phase": "protected-ref-denial",
+        "branch": "iv-package",
+        "status": 422
+      },
+      {
+        "db": "xp",
+        "phase": "protected-ref-denial",
+        "branch": "iv-receipts",
+        "status": 422
+      },
+      {
+        "db": "xp",
+        "phase": "protected-ref-denial",
+        "branch": "xp-receipts",
+        "status": 422
+      },
+      {
+        "db": "xp",
+        "phase": "OWN-WRITE-CLOSE-HARD-STOP-NOW",
+        "head": "78e052d824280c11b1e486e15ff49a28267f694c"
+      },
+      {
+        "db": "xp",
+        "phase": "delayed-denial",
+        "status": 422
+      },
+      {
+        "db": "xp",
+        "phase": "revocation-acknowledged",
+        "status": 204
+      },
+      {
+        "db": "xp",
+        "phase": "PASS",
+        "head": "78e052d824280c11b1e486e15ff49a28267f694c",
+        "productionWrite": false,
+        "receiptNotAdvanced": true
+      }
+    ],
+    "tree": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "866034fb8290379ec8e1208e733436c79b36d45b"
+      },
+      {
+        "path": "fixture.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22003c0885d34cc56c37a254ab8aadb8c9fc9f91"
+      }
+    ],
+    "fixture": "{\"schema\":1,\"synthetic\":true,\"database\":\"xp\",\"run\":\"51458376832\"}\n",
+    "blob": "22003c0885d34cc56c37a254ab8aadb8c9fc9f91"
+  }
+]

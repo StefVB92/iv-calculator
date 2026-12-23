@@ -1,0 +1,74 @@
+{
+  "git/ref/heads/iv-receipts": {
+    "ref": "refs/heads/iv-receipts",
+    "object": {
+      "type": "commit",
+      "sha": "bc0b3690a55e27e2a5c01d98d9f3816b7dcde1b1"
+    }
+  },
+  "git/commits/5ea1e14599d467a157753b75fc6ff79ca875097c": {
+    "sha": "5ea1e14599d467a157753b75fc6ff79ca875097c",
+    "tree": {
+      "sha": "e4a327cbc25e8a5c5bbd354098208e1c84acf975"
+    },
+    "parents": [
+      {
+        "sha": "bc0b3690a55e27e2a5c01d98d9f3816b7dcde1b1"
+      }
+    ]
+  },
+  "git/trees/e4a327cbc25e8a5c5bbd354098208e1c84acf975": {
+    "sha": "e4a327cbc25e8a5c5bbd354098208e1c84acf975",
+    "truncated": false,
+    "tree": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "866034fb8290379ec8e1208e733436c79b36d45b"
+      },
+      {
+        "path": "fixture.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "681a77e13dfdadb3055daa73f4e1c74a1486f750"
+      }
+    ]
+  },
+  "git/ref/heads/xp-receipts": {
+    "ref": "refs/heads/xp-receipts",
+    "object": {
+      "type": "commit",
+      "sha": "bc0b3690a55e27e2a5c01d98d9f3816b7dcde1b1"
+    }
+  },
+  "git/commits/78e052d824280c11b1e486e15ff49a28267f694c": {
+    "sha": "78e052d824280c11b1e486e15ff49a28267f694c",
+    "tree": {
+      "sha": "ce3c6502ed0c3f81a848e2cae26e97759024ee6a"
+    },
+    "parents": [
+      {
+        "sha": "bc0b3690a55e27e2a5c01d98d9f3816b7dcde1b1"
+      }
+    ]
+  },
+  "git/trees/ce3c6502ed0c3f81a848e2cae26e97759024ee6a": {
+    "sha": "ce3c6502ed0c3f81a848e2cae26e97759024ee6a",
+    "truncated": false,
+    "tree": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "866034fb8290379ec8e1208e733436c79b36d45b"
+      },
+      {
+        "path": "fixture.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22003c0885d34cc56c37a254ab8aadb8c9fc9f91"
+      }
+    ]
+  }
+}
