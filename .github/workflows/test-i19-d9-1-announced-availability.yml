@@ -1,0 +1,39 @@
+name: I19 D9.1 announced availability
+on:
+  push:
+    branches: [test-i19-d9-1-leekduck-xp]
+    paths:
+      - scripts/i19-source/announced-availability.mjs
+      - scripts/i19-source/test-announced-availability.mjs
+      - scripts/i19-source/ANNOUNCED-AVAILABILITY.md
+      - .github/workflows/test-i19-d9-1-announced-availability.yml
+permissions:
+  contents: read
+jobs:
+  availability:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-leekduck-xp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1096d2273bc919d7d11f9025c1b4c2946e2b138d
+          path: iv-old
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1bef0c169c935f18c9e1327cba71aaf469fba66b
+          path: iv-new
+          persist-credentials: false
+      - name: Verify exact checkout identities
+        run: |
+          set -euo pipefail
+          test "$(git -C iv-old rev-parse HEAD)" = 1096d2273bc919d7d11f9025c1b4c2946e2b138d
+          test "$(git -C iv-new rev-parse HEAD)" = 1bef0c169c935f18c9e1327cba71aaf469fba66b
+      - name: Targeted availability tests
+        env:
+          IV_AVAILABILITY_PATHS: '["iv-old/pokemon-database-v1.json","iv-new/pokemon-database-v1.json"]'
+        run: node --test scripts/i19-source/test-announced-availability.mjs
