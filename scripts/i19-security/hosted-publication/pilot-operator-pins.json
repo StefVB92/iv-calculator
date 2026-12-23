@@ -1,0 +1,19 @@
+{
+  "scope": "synthetic-supervised-bootstrap-only",
+  "repository": "StefVB-Automation/publication-pilot",
+  "repositoryId": 1509057244,
+  "pins": {
+    "iv": {
+      "database": "iv",
+      "receiptHead": "cac6f7e10298064c06c606fdd73080402c419ed4",
+      "receiptSha256": "900de52ac2e62da7a8e9836d4f7ccb89e194a44937caffc537d176877a137a11",
+      "sequence": 0
+    },
+    "xp": {
+      "database": "xp",
+      "receiptHead": "aa40208fc06c6f062ba4cabdc5aa3d99a557a651",
+      "receiptSha256": "80089c30daf409015274ffe7aa8c1e75bdacc1f9dd2e80d9e187a1fcac88977a",
+      "sequence": 0
+    }
+  }
+}
