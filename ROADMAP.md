@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — owner scope decision and Rev5 reconciliation (23 December 2026 CET)
+
+Proceed to finish I19; official advance-announced forms allowed for planning, explicitly Announced vs Available; no inferred actual release, preserve existing live Rev5 with Mega Froslass. Continue XP while progress is possible; only a genuine scoped XP impasse may pause that subpart, never independently qualified IV. Validated manual IV/XP maintenance and change provenance with automated conflict protection always available. Separate release only after applicable gates, explicit owner approval. Prior 31/31 Rev5 reconciliation, actual expiry 2/2; next isolated announced-form and inherited baseline/migration controls; D9.1/D9.2 not yet accepted. See PROJECT_STATUS.md and project documentation. Build46, IV Rev5, XP Rev3, Rocket Rev1, B15 6/10.
+
 ## I19 – D9.1 isolated implementation verified; real-source blockers remain (20 December 2026 CET)
 
 Candidate [`3d045d2693eb64dad3163ed7cbf02bc201f3a7d9`](https://github.com/StefVB92/iv-calculator/commit/3d045d2693eb64dad3163ed7cbf02bc201f3a7d9), exact approved IV/XP trees integrated; 52/52 new local and hosted targeted assertions (run 50632267399); original 459/459 and 179/179 retained, no repeats. Source rights and lineage inventory, synthetic trusted evidence adapters and fail-closed validation; real PvPoke Git metadata same two prior data blobs, official XP eight milestones match existing baseline, derivative reports not independent sources. Actual official terms restrict automated extraction; remaining real source rights/authorized transport/coverage/independent evidence and authenticated trust gates remain open. No D9.1 full acceptance, D9.2 authorization or activation inferred. See PROJECT_STATUS.md checkpoint. Main/data refs unchanged, Build46, B15 6/10, no app build/archive or paid services.

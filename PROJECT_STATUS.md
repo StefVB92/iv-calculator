@@ -1,5 +1,13 @@
 # Current project status
 
+## I19 — owner-approved D9.1 scope refinements (23 December 2026 CET)
+
+Owner approved option A: officially announced Pokémon/forms may be included in advance for preparation, visibly distinguished as Announced versus actually Available. Exact reviewed official form/date/region/conditions, numeric source and independent trust/source gates remain; upstream released flag, passage of date or app visibility alone cannot establish Available. Mega Froslass Rev5 is retained live; owner UI verified; formal migration review must explicitly carry its announced status (official 9 Jan 2027 announcement), not grandfather source trust or mark actual release. No production change approved here.
+
+Owner explicitly decided I19 continues; **only if a genuine XP impasse occurs**, quarantine/park solely the blocked XP subpart with exact blocker, validated work, refs and resume condition. Do not proactively park XP. IV can independently proceed and be separately released after its own and necessary shared integration/security gates pass, with explicit release approval; XP baseline Rev3 and C candidate retained, no uncertain-value admission. Remaining D9.1 work and D9.2 closure/authority remain independently gated.
+
+Both IV and XP must retain validated manual maintenance (e.g. new raid type user-supplied confirmed values before source adapter support), compatible DB revision without new build where possible; preserve source/condition and writer authorization, revision history, backups/recovery and validation, explicit source provenance + automatic/manual designation, old/new values and notice/timeline. Protect manual entries against silent automated removal/overwrite; conflicts require explicit review. All 98 numbered agreements unchanged; no scope expansion beyond these decisions; no paid services or immediate live changes. Formal project documentation and roadmap updated together. Next: isolated announced-status/admission and Rev5 migration readiness design; keep strict defaults, do not weaken actual Available evidence or other authority gates. No automatic publication.
+
 ## I19 D9.1 — Rev5 baseline reconciled; inherited announced Mega requires review (23 December 2026 CET)
 
 Owner confirmed in the live app today: **IV Database Revision 5 displays Mega Froslass**. Practical app observation PASS, not Pokémon GO encounter/release confirmation and not a new app functional release. Existing legacy scheduled run 51252846094 published Rev5 independently of I19 at 06:05:43 CET.
