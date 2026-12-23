@@ -1,0 +1,41 @@
+name: I19 synthetic IV federation writer
+on:
+  workflow_dispatch:
+    inputs:
+      expected_heads:
+        description: Exact independently verified five branch heads JSON
+        required: true
+        type: string
+      expect_denied:
+        description: Former trusted workflow must fail before token mint
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: i19-synthetic-publication-pilot
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'StefVB-Automation/publication-pilot' && github.repository_id == vars.PILOT_REPOSITORY_ID && github.actor_id == vars.PILOT_ACTOR_ID && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      WRITER_DB: iv
+      EXPECT_DENIED: ${{ inputs.expect_denied }}
+      EXPECTED_HEADS: ${{ inputs.expected_heads }}
+      EXPECTED_RULES: ${{ vars.PILOT_EXPECTED_RULES }}
+      PILOT_REPOSITORY_ID: ${{ vars.PILOT_REPOSITORY_ID }}
+      PILOT_OWNER_ID: ${{ vars.PILOT_OWNER_ID }}
+      PILOT_ACTOR_ID: ${{ vars.PILOT_ACTOR_ID }}
+      PILOT_APP_ID: ${{ vars.PILOT_IV_APP_ID }}
+      PILOT_INSTALLATION_ID: ${{ vars.PILOT_IV_INSTALLATION_ID }}
+      PILOT_CLIENT_ID: ${{ vars.PILOT_IV_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: node scripts/writer-probe.mjs
