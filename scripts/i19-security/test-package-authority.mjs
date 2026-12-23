@@ -1,6 +1,7 @@
 import {test,after} from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,rmSync} from 'node:fs';
 import {join} from 'node:path';import {tmpdir} from 'node:os';import {execFileSync} from 'node:child_process';
+import {isolatedRocketFixture} from './package-rocket-fixture.mjs';
 import {createLocalPackageAuthority} from './package-authority.mjs';
 import {rev5ReviewFixture,formFingerprint} from '../i19-source/announced-availability.mjs';
 import {verifyPausedPackage,previewManualIV,manualIVConditions} from '../i19-source/rev5-paused-package.mjs';
@@ -14,7 +15,7 @@ const bytes=paths.map(p=>readFileSync(p)),[old,live,,newGM,,newCPM,license]=byte
 const t=Date.parse('2026-12-23T09:00:00.000Z');let now=t;const clock=()=>now,iso=()=>new Date(now).toISOString(),enc=o=>Buffer.from(JSON.stringify(o));
 const keys={iv:Buffer.alloc(32,31),xp:Buffer.alloc(32,32),anchor:Buffer.alloc(32,33)};
 const registryBytes=enc(rev5ReviewFixture(old,live)),ivBootstrap={bytes,registryBytes,trustedSha256:sha256(registryBytes)};
-const a=createLocalPackageAuthority({ivBootstrap,keys,clock,isolated:true,exposeTestInternals:true});
+const a=createLocalPackageAuthority({ivBootstrap,keys,clock,isolated:true,exposeTestInternals:true,rocketAuthority:isolatedRocketFixture().rocketAuthority});
 const {owner,credentials:c,testPaths:tp}=a,root=mkdtempSync(join(tmpdir(),'i19-authority-source-'));after(()=>{a.close();rmSync(root,{recursive:true,force:true});});
 function git(dir,...args){return execFileSync('git',['-C',dir,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();}
 git(root,'init','-q');git(root,'config','user.name','I19 Test');git(root,'config','user.email','test@example.invalid');mkdirSync(join(root,'src/data'),{recursive:true});mkdirSync(join(root,'src/js/pokemon'),{recursive:true});writeFileSync(join(root,'src/js/pokemon/Pokemon.js'),newCPM);writeFileSync(join(root,'LICENSE'),license);
@@ -58,6 +59,7 @@ test('XP explicit operator-approved manual correction, then newer automatic supe
  change('stop');trust('xp',2,{registrySha256:sha256(rb),approvalSha256:sha256(approvalBytes)});open('xp');
  const req={kind:'manual-edit',registryBytes:rb,reason,preparedAt:now,approvalBytes};assert.throws(()=>prepare('xp',req),/unauthorized/);assert.throws(()=>prepare('xp',{...req,approvalBytes:Buffer.from('{}')},owner),/Untrusted/);
  finish('xp',prepare('xp',req,owner),owner);assert.deepEqual(readXP().manualLocks.get(xid),edited);assert.equal(state('xp').descriptor.revision,5);
+ change('revoke',{db:'xp'});assert.throws(()=>a.semanticPreview(owner,'xp',{revision:4}),/Manual correction conflict/);
  now+=60000;const corrected={...edited,xp:edited.xp+100},fresh=xpBytes(corrected);
  change('stop');trust('xp',3,{registrySha256:sha256(fresh)});open('xp');finish('xp',prepare('xp',{kind:'manual',registryBytes:fresh}));assert.equal(state('xp').descriptor.revision,6);assert(!readXP().manualLocks.has(xid));assert.deepEqual(values(readXP().database)[xid],corrected);assert.equal(readXP().manifest.provenance.manualResolutions[0].kind,'superseded');
 });
@@ -72,6 +74,7 @@ test('IV operator manual proof is bound to authority-issued intake; automatic co
  change('stop');trust('iv',2,{...extra.trust,approvalSha256:sha256(approvalBytes)});open('iv');
  const req={kind:'manual-edit',ids:['form:bulbasaur'],independent:extra,reason,preparedAt:now,approvalBytes};
  assert.throws(()=>prepare('iv',req),/unauthorized/);finish('iv',prepare('iv',req,owner),owner);assert.equal(readIV().manifest.version,7);assert(readIV().manualLocks.has('form:bulbasaur'));
+ change('revoke',{db:'iv'});assert.throws(()=>a.semanticPreview(owner,'iv',{revision:6}),/Manual correction conflict/);
  const confirm=independent(row,3),args={...ivArgs(source(row.stats[0])),independent:confirm};
  change('stop');trust('iv',3,{...ivTrust(args),...confirm.trust});open('iv');
  const current=state('iv');finish('iv',prepare('iv',{kind:'auto-metadata',reviewArgs:args}));const q=readIV();assert.equal(q.manifest.version,7);assert.equal(q.raw,current.files[IV_LEGACY]);assert.equal(q.availabilityRevision,current.descriptor.availabilityRevision+1);assert(!q.manualLocks.has('form:bulbasaur'));assert.equal(q.manifest.availabilityHistory.at(-1).manualResolutions[0].kind,'confirmed');

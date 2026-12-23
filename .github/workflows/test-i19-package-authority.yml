@@ -7,6 +7,7 @@ on:
       - scripts/i19-security/test-package-authority.mjs
       - scripts/i19-security/PACKAGE-AUTHORITY.md
       - scripts/i19-security/PACKAGE-RECOVERY.md
+      - scripts/i19-security/package-rocket-fixture.mjs
       - scripts/i19-security/package-recovery-crash-fixture.mjs
       - scripts/i19-security/test-package-recovery.mjs
       - .github/workflows/test-i19-package-authority.yml
@@ -48,6 +49,11 @@ jobs:
           ref: a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce
           path: xp-current
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 963981d13e8aa59c179ed4aa9d0a44b3a724a5f3
+          path: rocket-semantic-current
+          persist-credentials: false
       - name: Verify exact checkout identities
         run: |
           set -euo pipefail
@@ -56,6 +62,7 @@ jobs:
           test "$(git -C source-old rev-parse HEAD)" = 175bbf4794ca925842c0f65d02f71ffd24e22a1d
           test "$(git -C source-new rev-parse HEAD)" = 0af1aa7832c1ac5b26343037ade2a4fbe7194fbb
           test "$(git -C xp-current rev-parse HEAD)" = a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce
+          test "$(git -C rocket-semantic-current rev-parse HEAD)" = 963981d13e8aa59c179ed4aa9d0a44b3a724a5f3
           cmp xp-current/xp-database-v1.json scripts/xp-maintenance/baseline-v1.json
           cmp xp-current/xp-database-v2.json scripts/xp-maintenance/baseline-v2.json
       - name: Local atomic package authority and independent receipt floor

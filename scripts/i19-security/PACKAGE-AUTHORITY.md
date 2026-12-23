@@ -59,6 +59,10 @@ Exact-current corruption repair now has a distinct isolated operator path
 with authenticated current receipt, exact damaged-ref/gate CAS, review expiry
 and restart adjudication (see [PACKAGE-RECOVERY.md](PACKAGE-RECOVERY.md)).
 It does not accept a historical package or recover loss of trusted objects.
-Explicit semantic rollback still needs its own operator and exact current
-Rocket/receipt fences; unsupported normal writer requests remain held, while
-prior isolated core recovery tests remain valid.
+Historical semantic recovery also has a distinct isolated operator path,
+with exact historical review, revoked affected writer, expiring approval,
+new monotonic revision, immutable history, independent current Rocket
+receipt read/final check for IV, and explicit interrupted-recovery settlement.
+See [PACKAGE-RECOVERY.md](PACKAGE-RECOVERY.md) for proof boundaries; this is
+not an atomic distributed Rocket/data/gate fence. Unsupported normal writer
+recovery requests remain held.

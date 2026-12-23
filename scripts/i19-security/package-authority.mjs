@@ -37,8 +37,10 @@ function durableReplace(dir,name,bytes){
  try{writeFileSync(fd,bytes);fsyncSync(fd);}finally{closeSync(fd);}
  renameSync(temp,join(dir,name));const d=openSync(dir,'r');try{fsyncSync(d);}finally{closeSync(d);}
 }
-export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,isolated=false,exposeTestInternals=false,restart=null}){
+export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,isolated=false,exposeTestInternals=false,restart=null,rocketAuthority=null}){
  need(isolated===true&&['iv','xp','anchor'].every(k=>keyOK(keys?.[k]))&&new Set(['iv','xp','anchor'].map(k=>keys[k].toString('hex'))).size===3,'Distinct isolated database/anchor keys required');
+ if(rocketAuthority!==null)need(exact(rocketAuthority,'readSnapshot,readTrust')&&typeof rocketAuthority.readSnapshot==='function'&&typeof rocketAuthority.readTrust==='function','Independent Rocket authority readers required');
+ const rocketReaders=rocketAuthority?{...rocketAuthority}:null;
  if(restart!==null){need(exact(restart,'root,witnessPins')&&exact(restart.witnessPins,'gate,iv,xp')&&names.every(n=>hex(restart.witnessPins[n])),'Independent trusted restart witness pins required');restart=structuredClone(restart);}
  const active=Object.fromEntries(['iv','xp','anchor'].map(k=>[k,Buffer.from(keys[k])])),root=restart?safeRestartRoot(restart.root):mkdtempSync(join(realpathSync(tmpdir()),'i19-package-authority-')),repo=join(root,'objects'),anchorDir=join(root,'external-witness');
  if(!restart){mkdirSync(repo,{mode:0o700});mkdirSync(anchorDir,{mode:0o700});}
@@ -213,10 +215,77 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
   const preview={...base,outcome,gateCommit:g,permitted:gate.permitted[name],revision:pre.descriptor.revision,receipt:pre.descriptor.receipt,sequence:outcome==='committed'?post.descriptor.sequence:pre.descriptor.sequence,settle:outcome==='committed'?a.next:a.before,repairPreviewHash:p.previewHash};
   return {...preview,previewHash:hash(json(preview))};
  }
+ // Historical semantic recovery is intentionally separate from normal writer
+ // preparation and exact-current ref repair. Trust readers belong to the
+ // isolated authority configuration, not to an operator/worker request.
+ function rocketEvidence(expected=null){
+  need(rocketReaders,'Independent Rocket authority absent');
+  const pin=()=>{const r=rocketReaders.readTrust();need(exact(r,'commit,manifestSha256,payloadSha256')&&oid(r.commit)&&hex(r.manifestSha256)&&hex(r.payloadSha256),'Invalid independent Rocket pin');return {commit:r.commit,manifestSha256:r.manifestSha256,payloadSha256:r.payloadSha256};};
+  const t=pin(),s=rocketReaders.readSnapshot();need(exact(s,'commit,manifestRaw,payload')&&s.commit===t.commit&&typeof s.manifestRaw==='string'&&typeof s.payload==='string'&&hash(s.manifestRaw)===t.manifestSha256&&hash(s.payload)===t.payloadSha256&&eq(pin(),t),'Untrusted or changed current Rocket snapshot');
+  need(!expected||eq(t,expected),'Rocket receipt changed after review');return {pin:t,snapshot:{manifest:JSON.parse(s.manifestRaw),payload:s.payload}};
+ }
+ function semanticGate(db){const s=snapshot();need(!s.startupHold&&s.gate.mode==='open'&&!s.gate.permitted[db],'Semantic recovery requires explicit open operator gate with affected writer revoked');return s;}
+ function approvalFresh(at){const n=clock();need(Number.isSafeInteger(at)&&n>=at&&n-at<=900000,'Semantic recovery approval expired or invalid');}
+ function semanticPlan(db,x,revision,preparedAt,expectedRocket=null,prepare=false){
+  if(db==='iv'){
+   const rocket=rocketEvidence(expectedRocket),readRocket=()=>rocketEvidence(rocket.pin).snapshot,args={files:x.pack,key:active.iv,expectedReceipt:x.v.receipt,revision,readRocket,clock,isolated:true};
+   const core=iv.previewSemanticRecovery(args),p=prepare?iv.prepareSemanticRecovery({...args,approval:core.approval}):null;
+   return {core,rocketPin:rocket.pin,files:p?.files,final:()=>{approvalFresh(preparedAt);rocketEvidence(rocket.pin);iv.checkPreparedFiles(p.files,active.iv,clock(),x.v.receipt);}};
+  }
+  const core=xp.previewRecovery({files:x.pack,key:active.xp,revision,now:preparedAt}),p=xp.plan({files:x.pack,key:active.xp,request:{kind:'recover',revision,recoveryApproved:true,approval:core.approval},now:clock(),activationApproved:true,globalStop:false});
+  need(p.status==='published'&&p.published===true,'Semantic XP recovery was not published by planner');
+  // The dry-run above also enforces protected manual corrections and XP stop state.
+  return {core,rocketPin:null,files:prepare?{...x.pack,...p.files}:null,final:()=>approvalFresh(preparedAt)};
+ }
+ function semanticPreview(secret,db,{revision,preparedAt=clock()}={}){
+  ownerOnly(secret);validateDb(db);const s=semanticGate(db);approvalFresh(preparedAt);const pair=rawPair(db);need(eq(pair,settled(db)),'External current receipt floor mismatch');
+  const x=trustedRepairPair(db,pair);checkTree(s.commit);git(['merge-base','--is-ancestor',x.descriptor.gate,s.commit]);
+  need(Number.isSafeInteger(revision)&&revision<x.descriptor.revision&&x.descriptor.revision<Number.MAX_SAFE_INTEGER&&x.descriptor.sequence<Number.MAX_SAFE_INTEGER&&s.gate.trust[db].epoch>=x.descriptor.trustEpoch,'Invalid semantic historical revision or floor');
+  const p=semanticPlan(db,x,revision,preparedAt),preview={kind:'semantic-recovery',database:db,gateCommit:s.commit,before:pair,witnessPin:pins[db],receipt:x.descriptor.receipt,priorRevision:x.descriptor.revision,nextRevision:x.descriptor.revision+1,availabilityRevision:x.descriptor.availabilityRevision,sequence:x.descriptor.sequence,nextSequence:x.descriptor.sequence+1,trustEpoch:s.gate.trust[db].epoch,revision,preparedAt,rocketPin:p.rocketPin,core:p.core};
+  approvalFresh(preparedAt);return {...preview,previewHash:hash(json(preview))};
+ }
+ function semanticSuccessor(db,p,pre,post){
+  transition(db,pre,post.pack);const {previewHash,...review}=p;
+  need(hash(json(review))===previewHash&&p.kind==='semantic-recovery'&&p.database===db&&eq(p.before,{head:pre.head,floor:pre.floor})&&p.receipt===pre.descriptor.receipt&&p.priorRevision===pre.descriptor.revision&&p.nextRevision===pre.descriptor.revision+1&&post.descriptor.revision===p.nextRevision&&post.v.manifest.kind==='recovery'&&post.v.manifest.recoveredFrom===p.revision&&p.sequence===pre.descriptor.sequence&&p.nextSequence===pre.descriptor.sequence+1&&post.descriptor.sequence===p.nextSequence&&p.availabilityRevision===pre.descriptor.availabilityRevision&&post.descriptor.gate===p.gateCommit&&post.descriptor.trustEpoch===p.trustEpoch&&p.trustEpoch>=pre.descriptor.trustEpoch&&post.v.record.genuineChanges===pre.v.record.genuineChanges,'Invalid semantic recovery successor');
+  if(db==='iv'){
+   const proof=post.v.manifest.contentHistory.at(-1).recoveryProof,{approval,...core}=p.core,{approval:innerApproval,...proofCore}=proof.preview;need(innerApproval.revision===approval.revision&&innerApproval.historicalHash===approval.historicalHash&&hex(innerApproval.previewHash)&&p.rocketPin&&oid(p.rocketPin.commit)&&hex(p.rocketPin.manifestSha256)&&p.rocketPin.payloadSha256===p.core.rocket.sha256&&eq(proof.approval,approval)&&eq(proofCore,core)&&post.v.manifest.sha256===p.core.proposed.sha256&&p.core.currentReceipt===pre.v.receipt,'Semantic IV recovery proof mismatch');
+  }else{
+   const provenance=post.v.manifest.provenance;need(p.rocketPin===null&&provenance.previewHash===p.core.approval.previewHash&&eq(provenance.historical,p.core.historical)&&post.v.manifest.sha256===p.core.after.sha256&&p.core.before.sha256===pre.v.manifest.sha256,'Semantic XP recovery proof mismatch');
+  }
+ }
+ function publishSemantic(secret,db,approval,{beforeRefTransactionTest,afterIntentTest,afterCommitTest}={}){
+  ownerOnly(secret);need(exposeTestInternals||(!beforeRefTransactionTest&&!afterIntentTest&&!afterCommitTest),'Test hooks disabled');
+  const p=semanticPreview(secret,db,{revision:approval?.revision,preparedAt:approval?.preparedAt});need(approval?.approved===true&&approval.preparedAt===p.preparedAt&&approval.previewHash===p.previewHash,'Exact semantic recovery approval required');
+  const x=trustedRepairPair(db,p.before),plan=semanticPlan(db,x,p.revision,p.preparedAt,p.rocketPin,true);need(eq(plan.core,p.core)&&eq(plan.rocketPin,p.rocketPin),'Semantic recovery proposal changed');
+  const v=transition(db,x,plan.files),h=commit(x.head,plan.files),pack=files(h);need(packageReceipt(pack)===packageReceipt(plan.files),'Semantic recovery readback mismatch');const f=commit(x.floor,{'floor.json':json(floorValue(db,h,pack,v,p.nextSequence,p.trustEpoch,p.gateCommit))}),next={head:h,floor:f};
+  direct(x.head,h);direct(x.floor,f);semanticSuccessor(db,p,x,trustedRepairPair(db,next));plan.final();
+  need(semanticPreview(secret,db,{revision:p.revision,preparedAt:p.preparedAt}).previewHash===p.previewHash,'Semantic recovery review changed');
+  const a=anchor(db),adjudications=a.adjudications??[],intent={name:db,status:'pending',before:p.before,next,semantic:p,adjudications};setAnchor(db,intent);if(afterIntentTest)afterIntentTest();
+  const s=semanticGate(db);need(s.commit===p.gateCommit&&eq(rawPair(db),p.before)&&eq(anchor(db),intent),'Semantic recovery gate or lease changed');
+  if(beforeRefTransactionTest)beforeRefTransactionTest();
+  // Final source/approval fence after test hook; the gate and data CAS still
+  // occur together. Real independent remote Rocket atomicity remains open.
+  plan.final();need(eq(anchor(db),intent),'Semantic recovery intent changed');
+  git(['update-ref','--stdin'],`start\nverify ${gateRef} ${p.gateCommit}\nupdate ${dataRef(db)} ${h} ${p.before.head}\nupdate ${floorRef(db)} ${f} ${p.before.floor}\nprepare\ncommit\n`);
+  if(afterCommitTest)afterCommitTest();need(eq(rawPair(db),next),'Semantic recovery readback uncertain');semanticSuccessor(db,p,x,trustedRepairPair(db,next));
+  const audit={kind:p.kind,outcome:'committed',preview:p,observed:next,resolvedAt:new Date(clock()).toISOString()};setAnchor(db,{name:db,status:'settled',current:next,adjudications:[...adjudications,audit]});
+  return {status:'recovered',head:h,floor:f,descriptor:current(db).descriptor,audit};
+ }
+ function inspectSemantic(name,a,observed){
+  const p=a.semantic,outcome=eq(observed,a.before)?'not-committed':eq(observed,a.next)?'committed':'held',base={name,kind:'semantic-recovery',outcome,before:a.before,next:a.next,observed,intentSha256:hash(anchorBytes(name))};
+  if(outcome==='held')return {...base,reason:'Mixed or unrelated semantic recovery refs; no settlement'};
+  const {commit:g,gate}=snapshot(),pre=trustedRepairPair(name,a.before),post=trustedRepairPair(name,a.next);checkTree(g);checkTree(p.gateCommit);const original=gateFor(p.gateCommit);
+  direct(a.before.head,a.next.head);direct(a.before.floor,a.next.floor);git(['merge-base','--is-ancestor',p.gateCommit,g]);
+  need(original.mode==='open'&&!original.permitted[name]&&original.trust[name].epoch===p.trustEpoch,'Invalid original semantic recovery gate');semanticSuccessor(name,p,pre,post);
+  // Already committed content is recognized by its authenticated historical
+  // approval; no current Rocket snapshot, expiry renewal or write is required.
+  const actual=outcome==='committed'?post:pre,preview={...base,gateCommit:g,permitted:gate.permitted[name],priorRevision:pre.descriptor.revision,nextRevision:post.descriptor.revision,revision:actual.descriptor.revision,receipt:actual.descriptor.receipt,sequence:actual.descriptor.sequence,semanticPreviewHash:p.previewHash};
+  return {...preview,previewHash:hash(json(preview))};
+ }
  // Inspect only the authenticated pending intent, never a caller-selected
  // historic revision. Verify both originally prepared endpoints and exact refs.
  function inspectPending(secret,name){ownerOnly(secret);need(names.includes(name),'Unmanaged recovery name');const a=anchor(name);need(a.status==='pending','No pending transaction');
-  const observed=name==='gate'?head(gateRef):rawPair(name);if(a.repair){need(name!=='gate','Unexpected gate repair');return inspectRepair(name,a,observed);}const outcome=eq(observed,a.before)?'not-committed':eq(observed,a.next)?'committed':'held';
+  const observed=name==='gate'?head(gateRef):rawPair(name);if(a.repair){need(name!=='gate','Unexpected gate repair');return inspectRepair(name,a,observed);}if(a.semantic){need(name!=='gate','Unexpected gate semantic recovery');return inspectSemantic(name,a,observed);}const outcome=eq(observed,a.before)?'not-committed':eq(observed,a.next)?'committed':'held';
   const base={name,outcome,before:a.before,next:a.next,observed,intentSha256:hash(anchorBytes(name))};
   if(outcome==='held')return {...base,reason:'Mixed or unrelated observed refs; no settlement'};
   if(name==='gate'){
@@ -254,5 +323,5 @@ export function createLocalPackageAuthority({ivBootstrap,keys,clock=Date.now,iso
  function release(remove){if(closed)return;closed=true;roles.clear();for(const k of Object.values(active))k.fill(0);try{if(remove){const grave=root+'-disposed-'+randomBytes(8).toString('hex');renameSync(root,grave);rmSync(grave,{recursive:true,force:true});}}finally{closeSync(lockFd);}}
  function suspend(secret){const saved=checkpoint(secret);release(false);return saved;}
  function close(){release(true);}
- return {owner,credentials,snapshot,read,changeGate,renewWriter,prepare,finish,repairPreview,repairExact,inspectPending,adjudicate,startupClose,checkpoint,suspend,close,...(exposeTestInternals?{testPaths:{repo,anchorDir,gateRef,dataRef,floorRef}}:{})};
+ return {owner,credentials,snapshot,read,changeGate,renewWriter,prepare,finish,repairPreview,repairExact,semanticPreview,publishSemantic,inspectPending,adjudicate,startupClose,checkpoint,suspend,close,...(exposeTestInternals?{testPaths:{repo,anchorDir,gateRef,dataRef,floorRef}}:{})};
 }

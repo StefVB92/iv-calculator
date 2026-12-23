@@ -1,8 +1,11 @@
 import {test,after} from 'node:test';import assert from 'node:assert/strict';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,renameSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {fileURLToPath} from 'node:url';
+import {isolatedRocketFixture} from './package-rocket-fixture.mjs';
+import {semantic as ivSemantic,sha256} from '../iv-maintenance/core.mjs';
+import {conditions} from '../xp-maintenance/evidence.mjs';
 import {createLocalPackageAuthority} from './package-authority.mjs';
-import * as XP from '../xp-maintenance/core.mjs';import {values} from '../xp-maintenance/contract.mjs';import {verifyPausedPackage} from '../i19-source/rev5-paused-package.mjs';
+import * as XP from '../xp-maintenance/core.mjs';import {values,semantic as xpSemantic} from '../xp-maintenance/contract.mjs';import {verifyPausedPackage} from '../i19-source/rev5-paused-package.mjs';
 const root=mkdtempSync(join(tmpdir(),'i19-recovery-tests-')),roots=new Set(),active=new Set();after(()=>{for(const a of active)a.close();for(const r of roots)rmSync(r,{recursive:true,force:true});rmSync(root,{recursive:true,force:true});});
 const t=Date.parse('2026-12-23T09:00:00.000Z'),clock=()=>t+20*60000,keys={iv:Buffer.alloc(32,81),xp:Buffer.alloc(32,82),anchor:Buffer.alloc(32,83)};
 const child=fileURLToPath(new URL('./package-recovery-crash-fixture.mjs',import.meta.url));
@@ -123,4 +126,44 @@ test('real process death after exact XP corruption repair: recognize same revisi
  // Mixed pair is neither approved outcome, even when both endpoint objects exist.
  git(a,'update-ref',a.testPaths.floorRef('xp'),fixture.prior.floor,p.next.floor);assert.equal(a.inspectPending(a.owner,'xp').outcome,'held');assert.throws(()=>approve(a,'xp'),/Exact current/);git(a,'update-ref',a.testPaths.floorRef('xp'),p.next.floor,fixture.prior.floor);
  approve(a,'xp',p);const v=state(a,'xp');assert.equal(v.descriptor.receipt,fixture.prior.receipt);assert.equal(v.descriptor.revision,4);assert.equal(v.head,p.next.head);assert.equal(v.floor,p.next.floor);assert.equal(v.descriptor.sequence,fixture.prior.sequence+1);assert.equal(witness(a,'xp').adjudications.at(-1).kind,'exact-current-repair');assert.equal(state(a,'iv').descriptor.revision,5);
+});
+
+const semanticApproval=p=>({approved:true,revision:p.revision,preparedAt:p.preparedAt,previewHash:p.previewHash});
+test('IV historical semantic recovery requires current independent Rocket snapshot and exact operator approval, preserves histories',()=>{
+ const fixture=crash('iv-after'),rocket=isolatedRocketFixture();let now=t+2*3600000;const a=reopen(fixture.checkpoint,{clock:()=>now,rocketAuthority:rocket.rocketAuthority});assertClose(a);approve(a,'iv');const old=state(a,'iv'),other=state(a,'xp');
+ change(a,'trust',{db:'xp',epoch:1,registrySha256:'3'.repeat(64)});change(a,'open');change(a,'permit',{db:'iv'});change(a,'permit',{db:'xp'});assert.throws(()=>a.semanticPreview(a.owner,'iv',{revision:5}),/revoked/);change(a,'revoke',{db:'iv'});
+ assert.throws(()=>a.semanticPreview(a.credentials.iv,'iv',{revision:5}),/Operator/);assert.throws(()=>a.semanticPreview(a.owner,'iv',{revision:4}),/Historical revision unavailable/);
+ const changed={...rocket.original,commit:'a'.repeat(40),manifestRaw:JSON.stringify({...JSON.parse(rocket.original.manifestRaw),source:{...JSON.parse(rocket.original.manifestRaw).source,jobId:987654}})};
+ rocket.setSnapshot(changed);assert.throws(()=>a.semanticPreview(a.owner,'iv',{revision:5}),/Untrusted or changed/);rocket.reset();
+ const p=a.semanticPreview(a.owner,'iv',{revision:5});assert.equal(p.priorRevision,6);assert.equal(p.nextRevision,7);assert.equal(p.core.rocket.revision,1);assert.equal(p.rocketPin.commit,rocket.original.commit);assert.throws(()=>a.publishSemantic(a.credentials.xp,'iv',semanticApproval(p)),/Operator/);
+ assert.throws(()=>a.publishSemantic(a.owner,'iv',{...semanticApproval(p),previewHash:'0'.repeat(64)}),/approval required/);now+=900001;assert.throws(()=>a.publishSemantic(a.owner,'iv',semanticApproval(p)),/expired/);now-=900001;
+ rocket.setSnapshot(changed);rocket.setPin(rocket.pinFor(changed));assert.throws(()=>a.publishSemantic(a.owner,'iv',semanticApproval(p)),/approval required/);rocket.reset();
+ // Change both independent Rocket provider and trusted pin after intent but
+ // before final fence; original historical approval cannot authorize a write.
+ assert.throws(()=>a.publishSemantic(a.owner,'iv',semanticApproval(p),{beforeRefTransactionTest:()=>{rocket.setSnapshot(changed);rocket.setPin(rocket.pinFor(changed));}}),/Rocket receipt changed/);
+ assert.equal(git(a,'rev-parse',a.testPaths.dataRef('iv')),old.head);assert.throws(()=>state(a,'iv'),/pending/);assert.equal(state(a,'xp').head,other.head);const abort=a.inspectPending(a.owner,'iv');assert.equal(abort.outcome,'not-committed');approve(a,'iv',abort);assert.equal(state(a,'iv').head,old.head);
+ rocket.reset();const fresh=a.semanticPreview(a.owner,'iv',{revision:5}),r=a.publishSemantic(a.owner,'iv',semanticApproval(fresh)),v=state(a,'iv'),q=verifyPausedPackage(v.files,keys.iv,{now});
+ assert.equal(r.status,'recovered');assert.equal(q.manifest.version,7);assert.equal(q.manifest.kind,'recovery');assert.equal(q.manifest.recoveredFrom,5);assert.equal(q.availabilityRevision,old.descriptor.availabilityRevision+1);assert.equal(ivSemantic(JSON.parse(q.raw)),ivSemantic(JSON.parse(v.files[q.manifest.contentHistory[0].file])));assert.equal(q.record.genuineChanges,1);assert.equal(q.record.quarantine.length,1);
+ for(const path of Object.keys(old.files).filter(p=>p.startsWith('revisions/')||p.startsWith('availability-revisions/')))assert.equal(v.files[path],old.files[path]);
+ assert.equal(git(a,'rev-parse',v.head+'^'),old.head);assert.equal(git(a,'rev-parse',v.floor+'^'),old.floor);assert.equal(v.descriptor.sequence,old.descriptor.sequence+1);assert.equal(a.snapshot().gate.permitted.iv,false);assert.equal(a.snapshot().gate.permitted.xp,true);assert.equal(state(a,'xp').head,other.head);assert.equal(witness(a,'iv').adjudications.at(-1).kind,'semantic-recovery');
+});
+test('XP semantic recovery cannot reuse stale gate or bypass hard stop; approved new revision quarantines superseded data',()=>{
+ const fixture=crash('xp-after'),a=reopen(fixture.checkpoint);assertClose(a);approve(a,'xp');const old=state(a,'xp'),other=state(a,'iv');change(a,'open');const p=a.semanticPreview(a.owner,'xp',{revision:3});assert.equal(p.core.after.revision,5);assert.equal(p.rocketPin,null);
+ change(a,'stop');assert.throws(()=>a.publishSemantic(a.owner,'xp',semanticApproval(p)),/operator gate/);change(a,'open');assert.throws(()=>a.publishSemantic(a.owner,'xp',semanticApproval(p)),/approval required/);
+ const q=a.semanticPreview(a.owner,'xp',{revision:3});assert.throws(()=>a.publishSemantic(a.owner,'xp',semanticApproval(q),{beforeRefTransactionTest:()=>change(a,'stop')}),/atomic Git operation rejected/);assert.equal(git(a,'rev-parse',a.testPaths.dataRef('xp')),old.head);assert.equal(a.snapshot().gate.mode,'closed');const pending=a.inspectPending(a.owner,'xp');assert.equal(pending.outcome,'not-committed');approve(a,'xp',pending);assert.equal(state(a,'xp').head,old.head);
+ change(a,'open');const fresh=a.semanticPreview(a.owner,'xp',{revision:3}),r=a.publishSemantic(a.owner,'xp',semanticApproval(fresh)),v=state(a,'xp'),x=XP.verify(v.files,keys.xp);assert.equal(r.status,'recovered');assert.equal(x.manifest.version,5);assert.equal(x.manifest.recoveredFrom,3);assert.equal(x.manifest.kind,'recovery');const historical=Object.keys(v.files).find(k=>k.startsWith('revisions/3-'));assert(historical);assert.equal(xpSemantic(x.database),xpSemantic(JSON.parse(v.files[historical])));
+ assert.equal(x.record.genuineChanges,1);assert(x.record.quarantine.length>0);assert.equal(XP.timelineEvent(x.manifest).kind,'recovery');for(const path of Object.keys(old.files).filter(p=>p.startsWith('revisions/')||p.startsWith('reports/')))assert.equal(v.files[path],old.files[path]);assert.equal(v.descriptor.sequence,old.descriptor.sequence+1);assert.equal(state(a,'iv').head,other.head);assert.equal(a.snapshot().gate.permitted.xp,false);
+ // Re-observing the rejected synthetic value through ordinary reviewed intake
+ // must not immediately undo the explicit recovery.
+ const id='action:5-star Max Battle',time=new Date(clock()).toISOString(),rb=Buffer.from(JSON.stringify({schema:1,synthetic:true,checkedAt:time,observations:[{id,value:fixture.value,conditions:conditions(id),source:'https://pokemongo.com/news/i19-synthetic-semantic-replay',lineage:'synthetic-replay',note:'Synthetic rejected-value test only.',rights:'reviewed',effectiveAt:time,reviewedAt:time}]}));
+ change(a,'stop');change(a,'trust',{db:'xp',epoch:2,registrySha256:sha256(rb)});change(a,'open');change(a,'permit',{db:'xp'});const replay=a.prepare(a.credentials.xp,'xp',v.head,a.snapshot().commit,{kind:'manual',registryBytes:rb});assert.equal(replay.status,'blocked');if(replay.ticket)a.finish(a.credentials.xp,replay.ticket);assert.equal(state(a,'xp').descriptor.revision,5);assert.equal(XP.verify(state(a,'xp').files,keys.xp).raw,x.raw);
+});
+test('real process death before XP semantic recovery: settle old revision without automatic retry, then fresh review',()=>{
+ const fixture=crash('xp-semantic-before'),a=reopen(fixture.checkpoint);assertClose(a);const p=a.inspectPending(a.owner,'xp');assert.equal(p.kind,'semantic-recovery');assert.equal(p.outcome,'not-committed');assert.equal(p.revision,4);approve(a,'xp',p);assert.equal(state(a,'xp').head,fixture.prior.head);change(a,'open');const q=a.semanticPreview(a.owner,'xp',{revision:3});a.publishSemantic(a.owner,'xp',semanticApproval(q));assert.equal(state(a,'xp').descriptor.revision,5);
+});
+test('real process death after XP semantic recovery: exact revision recognized once; mixed refs held',()=>{
+ const fixture=crash('xp-semantic-after'),a=reopen(fixture.checkpoint);assertClose(a);const p=a.inspectPending(a.owner,'xp');assert.equal(p.kind,'semantic-recovery');assert.equal(p.outcome,'committed');assert.equal(p.revision,5);git(a,'update-ref',a.testPaths.floorRef('xp'),fixture.prior.floor,p.next.floor);assert.equal(a.inspectPending(a.owner,'xp').outcome,'held');assert.throws(()=>approve(a,'xp'),/Exact current/);git(a,'update-ref',a.testPaths.floorRef('xp'),p.next.floor,fixture.prior.floor);approve(a,'xp',p);assert.equal(state(a,'xp').head,p.next.head);assert.equal(state(a,'xp').descriptor.sequence,fixture.prior.sequence+1);assert.equal(XP.verify(state(a,'xp').files,keys.xp).manifest.recoveredFrom,3);
+});
+test('real process death after IV semantic recovery: recognize authorized revision even when live Rocket reader is unavailable',()=>{
+ const fixture=crash('iv-semantic-after'),a=reopen(fixture.checkpoint,{clock:()=>t+2*3600000});assertClose(a);const p=a.inspectPending(a.owner,'iv');assert.equal(p.kind,'semantic-recovery');assert.equal(p.outcome,'committed');assert.equal(p.revision,7);approve(a,'iv',p);const v=state(a,'iv'),q=verifyPausedPackage(v.files,keys.iv,{now:t+2*3600000});assert.equal(q.manifest.recoveredFrom,5);assert.equal(q.manifest.contentHistory.at(-1).recoveryProof.rocket.revision,1);assert.equal(v.descriptor.sequence,fixture.prior.sequence+1);assert.equal(state(a,'xp').descriptor.revision,3);change(a,'open');assert.throws(()=>a.semanticPreview(a.owner,'iv',{revision:6}),/Rocket authority absent/);
 });

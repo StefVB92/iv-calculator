@@ -1,16 +1,17 @@
 // Child process for the isolated real-process exit test. Synthetic keys only.
 import {readFileSync,writeFileSync,openSync,closeSync,fsyncSync,mkdirSync,rmSync,mkdtempSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';import {join} from 'node:path';import {tmpdir} from 'node:os';
+import {isolatedRocketFixture} from './package-rocket-fixture.mjs';
 import {createLocalPackageAuthority} from './package-authority.mjs';import {rev5ReviewFixture,formFingerprint} from '../i19-source/announced-availability.mjs';
 import {verifyPausedPackage} from '../i19-source/rev5-paused-package.mjs';
 import {sha256,gitBlob,semantic} from '../iv-maintenance/core.mjs';import {pinnedSource} from '../iv-maintenance/pinned-source.mjs';import {buildDatabase} from '../update-pokemon-data.mjs';
 import * as XP from '../xp-maintenance/core.mjs';import {values} from '../xp-maintenance/contract.mjs';import {conditions} from '../xp-maintenance/evidence.mjs';
 const [mode,receiptPath]=process.argv.slice(2);
-if(!['xp-before','xp-after','iv-after','gate-before','gate-after','xp-repair-before','xp-repair-after'].includes(mode)||!receiptPath)throw Error('Missing isolated crash mode');
+if(!['xp-before','xp-after','iv-after','gate-before','gate-after','xp-repair-before','xp-repair-after','xp-semantic-before','xp-semantic-after','iv-semantic-after'].includes(mode)||!receiptPath)throw Error('Missing isolated crash mode');
 const paths=process.env.IV_MIGRATION_PATHS?JSON.parse(process.env.IV_MIGRATION_PATHS):['iv-baseline.json','rev5-review/iv-rev5.json','rev5-review/old-gm.json','rev5-review/new-gm.json','rev5-review/old-pokemon.js','rev5-review/new-pokemon.js','rev5-review/LICENSE'];
-const bytes=paths.map(p=>readFileSync(p)),[old,live,,newGM,,newCPM,license]=bytes,t=Date.parse('2026-12-23T09:00:00.000Z'),clock=()=>t,time=new Date(t).toISOString(),enc=o=>Buffer.from(JSON.stringify(o));
+const bytes=paths.map(p=>readFileSync(p)),[old,live,,newGM,,newCPM,license]=bytes,t=Date.parse(mode==='iv-semantic-after'?'2026-12-23T10:30:00.000Z':'2026-12-23T09:00:00.000Z'),clock=()=>t,time=new Date(t).toISOString(),enc=o=>Buffer.from(JSON.stringify(o));
 const keys={iv:Buffer.alloc(32,81),xp:Buffer.alloc(32,82),anchor:Buffer.alloc(32,83)};
-const registryBytes=enc(rev5ReviewFixture(old,live)),a=createLocalPackageAuthority({ivBootstrap:{bytes,registryBytes,trustedSha256:sha256(registryBytes)},keys,clock,isolated:true,exposeTestInternals:true});
+const registryBytes=enc(rev5ReviewFixture(old,live)),a=createLocalPackageAuthority({ivBootstrap:{bytes,registryBytes,trustedSha256:sha256(registryBytes)},keys,clock,isolated:true,exposeTestInternals:true,rocketAuthority:isolatedRocketFixture().rocketAuthority});
 const {owner,credentials:c,testPaths:tp}=a;let sourceDir=null;
 const state=db=>a.read(owner,db),change=(kind,more={})=>a.changeGate(owner,a.snapshot().commit,{kind,...more}),trust=(db,extra)=>change('trust',{db,epoch:1,...extra});
 function stopNow(db,prior,extra={}){
@@ -37,6 +38,9 @@ try{
    const blob=g(['hash-object','-w','--stdin'],'{}'),tree=g(['mktree'],`100644 blob ${blob}\tbroken.json\n`),bad=g(['commit-tree',tree,'-p',latest.head,'-m','Synthetic broken package']);g(['update-ref',tp.dataRef('xp'),bad,latest.head]);
    const preview=a.repairPreview(owner,'xp'),approval={approved:true,preparedAt:preview.preparedAt,previewHash:preview.previewHash},repairHook=()=>stopNow('xp',repairPrior,{oldWitness,value});
    a.repairExact(owner,'xp',approval,mode==='xp-repair-before'?{afterIntentTest:repairHook}:{afterCommitTest:repairHook});
+   }else if(mode.startsWith('xp-semantic-')){
+   a.finish(c.xp,p.ticket);change('revoke',{db:'xp'});const latest=state('xp'),semPrior={head:latest.head,floor:latest.floor,revision:latest.descriptor.revision,receipt:latest.descriptor.receipt,sequence:latest.descriptor.sequence},preview=a.semanticPreview(owner,'xp',{revision:3}),approval={approved:true,revision:3,preparedAt:preview.preparedAt,previewHash:preview.previewHash},semanticHook=()=>stopNow('xp',semPrior,{value});
+   a.publishSemantic(owner,'xp',approval,mode==='xp-semantic-before'?{afterIntentTest:semanticHook}:{afterCommitTest:semanticHook});
   }else a.finish(c.xp,p.ticket,mode==='xp-before'?{afterIntentTest:hook}:{afterCommitTest:hook});
  }else{
   const v=verifyPausedPackage(state('iv').files,keys.iv,{now:t}),g=JSON.parse(newGM);g.timestamp='2026-12-23 01:55:00';g.pokemon.find(p=>p.speciesId==='bulbasaur').baseStats.atk++;
@@ -49,7 +53,10 @@ try{
   trust('iv',{registrySha256:sha256(rb),evidenceSha256:sha256(eb)});change('open');change('permit',{db:'iv'});
   const old=state('iv'),prior={head:old.head,floor:old.floor,revision:old.descriptor.revision,receipt:old.descriptor.receipt,sequence:old.descriptor.sequence};
   const p=a.prepare(c.iv,'iv',old.head,a.snapshot().commit,{kind:'auto-content',reviewArgs:{snapshot:s,registryBytes:rb,evidenceBytes:eb}});
-  a.finish(c.iv,p.ticket,{afterCommitTest:()=>stopNow('iv',prior)});
+  if(mode==='iv-semantic-after'){
+   a.finish(c.iv,p.ticket);change('revoke',{db:'iv'});const latest=state('iv'),semPrior={head:latest.head,floor:latest.floor,revision:latest.descriptor.revision,receipt:latest.descriptor.receipt,sequence:latest.descriptor.sequence},preview=a.semanticPreview(owner,'iv',{revision:5}),approval={approved:true,revision:5,preparedAt:preview.preparedAt,previewHash:preview.previewHash};
+   a.publishSemantic(owner,'iv',approval,{afterCommitTest:()=>stopNow('iv',semPrior)});
+  }else a.finish(c.iv,p.ticket,{afterCommitTest:()=>stopNow('iv',prior)});
  }
  throw Error('Crash hook did not execute');
 }catch(e){a.close();if(sourceDir)rmSync(sourceDir,{recursive:true,force:true});throw e;}

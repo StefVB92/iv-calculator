@@ -59,8 +59,6 @@ external checkpoint is itself rolled back together with the repository and
 witness, the model cannot detect it. Production monotonic trusted storage,
 publication/receipt reconciliation with the actual remote host, key escrow
 and credential expiry/issuance enforcement remain mandatory; D9.2 HOLD CLOSED.
-Explicit semantic rollback still requires its own historical-content review
-and current independently verified Rocket fence; it remains out of scope here.
 
 ## Exact-current corruption repair (distinct from semantic rollback)
 
@@ -100,4 +98,56 @@ and current independently verified Rocket fence; it remains out of scope here.
   process exits before and after repair CAS. This is isolated transport proof,
   not recovery from real remote damage, total object loss or power failure.
 
-All data/keys/corrections are test-only; no production writes or game claims.
+## Explicit historical-content recovery (semantic rollback)
+
+* Separate operator-only `semanticPreview`/`publishSemantic` path; no normal
+  writer `recover` ticket, arbitrary bytes or reactivation of an older ref.
+  Exact independently authenticated current pair, readable hash-verified
+  Git objects, explicit open operator gate with affected writer revoked,
+  unexpired 15-minute exact preview approval and monotonic floor/epoch needed.
+  A global stop also stops this separate operation. A healthy unrelated DB
+  may remain permitted; the recovered DB remains revoked.
+* The existing verified IV/XP historical recovery planners validate the
+  historical content, exact differences/reports, rank and availability rules,
+  protected manual corrections and quarantined rejected data. XP preview also
+  dry-runs its planner, so a protected value or stopped XP state refuses review.
+  Restored meaning is written as **current content Revision + 1**, never the old
+  number/ref. All immutable content/availability/report history retained,
+  recovery provenance and new receipt floor recorded, genuine automatic-change
+  counter unchanged. A superseded synthetic XP observation cannot automatically
+  undo recovery (quarantine blocks a repeat); manually protected values still
+  require independent automatic confirmation/supersession as agreed.
+* IV depends on a separately configured Rocket reader plus independent trust
+  reader, neither supplied by the repair request nor the normal writer.
+  Bind exact Rocket commit and raw manifest/payload SHA-256; compare provider
+  bytes and current trust before/after reading, require the existing full
+  Rocket compatibility validator via the IV recovery core, and recheck the
+  exact pin at final preparation/write fence. A changed valid Rocket receipt
+  invalidates approval; a provider/pin mismatch or unavailable reader holds
+  IV semantic publication. XP has no Rocket dependency. Hosted fixture pins
+  the actually observed Rocket Revision 1 branch commit
+  `963981d13e8aa59c179ed4aa9d0a44b3a724a5f3`, manifest blob
+  `0d2f0ce39703f564bf20491a757065ee700a636c` (23 Dec check metadata),
+  and payload blob `7cd0d6cbd8abb96a2b248d3b89aa1d3dff0ac3ed`.
+  This is a fixed test checkout, not a live Rocket authority.
+* Fsynced authenticated semantic intent records the exact approved historical
+  preview, before and intended-next ref pairs and receipt. Native local atomic
+  Git ref CAS verifies original gate and both current refs; post-commit verify
+  exact planner proof, new revision, history and floor before settling witness.
+  Actual process exits before/after XP recovery and after IV recovery exercise
+  restart settlement: exact old pair means no publication; exact approved
+  successor means recognize new revision once; mixed refs held. No retry or
+  permission grant from adjudication. An already committed result may be
+  recognized without the original current Rocket reader or unexpired review,
+  since recognition is not a new game-data publication.
+* Tests explicitly deny actor/approval mismatch, stale changed gate, elapsed
+  review, changed/invalid Rocket pin, stop at CAS, protected manual values,
+  automatic replay and mixed refs. Only synthetic history is restored.
+
+Limits: Rocket exact-pin read/final validation in an isolated synchronous
+process is not an atomic distributed Rocket/data/gate CAS; actual independently
+fenced hosted Rocket observation and publication authority are unimplemented.
+D9.1 real source admission HOLD / D9.2 real writer HOLD CLOSED still apply.
+External checkpoint durability, real host enforcement and key custody,
+recovery of lost physical objects and eventual consumer integration remain
+required. All data/keys/corrections are test-only; no production writes or game claims.
