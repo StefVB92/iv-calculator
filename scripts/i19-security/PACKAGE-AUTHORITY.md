@@ -41,18 +41,19 @@ there is no remote, network, production ref, token, or actual writer admission.
   blocking further writes/reads for the affected database until adjudicated.
   Tests model a stop immediately before the actual atomic transaction, competing
   writers, expired evidence, old signed witness, historical ref replay and
-  interrupted post-commit readback. This is intentionally a fail-closed model,
-  not a completed crash/restart/reconciliation or key-escrow service.
+  interrupted post-commit readback. The subsequent local recovery extension
+  adds verified restart and explicit pending-intent adjudication; see
+  [PACKAGE-RECOVERY.md](PACKAGE-RECOVERY.md).
 
 Limits: the test directory and anchor HMAC key belong to the same simulated
-trusted operator; no independently hosted or hardware-backed monotonic store,
-cross-process lock, real restart/open procedure or uncertain-commit recovery
-is established. If both the Git repository and trusted witness are restored
-together, this model alone cannot detect that rollback. Separate durable,
-externally protected current-floor storage and recovery/rotation procedure are
-still required. The demonstration uses synchronous single-process authority
-and local atomic Git transactions; GitHub does not expose this exact multi-ref
-gate transaction. Previous real-host D9.2 HOLD CLOSED and token expiry/issuance
+trusted operator. Local exclusive OS lock and genuine process-exit/restart
+are tested; independently protected latest witness pins are supplied by the
+simulated operator. If both Git and the local witness are rolled back, only
+a separately retained latest trusted checkpoint detects that rollback.
+A production monotonic checkpoint service, continuously durable independent
+pin publication, real key escrow/rotation and real host enforcement remain
+required. The demonstration uses a local exclusive authority and atomic Git
+transactions; GitHub does not expose this exact multi-ref gate transaction. Previous real-host D9.2 HOLD CLOSED and token expiry/issuance
 fence remain mandatory. No production writer or scheduler may use this code.
 Explicit semantic/corruption recovery authority transport still needs its own
 operator and exact current Rocket/receipt fences; unsupported recovery requests

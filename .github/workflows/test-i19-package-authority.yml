@@ -6,6 +6,9 @@ on:
       - scripts/i19-security/package-authority.mjs
       - scripts/i19-security/test-package-authority.mjs
       - scripts/i19-security/PACKAGE-AUTHORITY.md
+      - scripts/i19-security/PACKAGE-RECOVERY.md
+      - scripts/i19-security/package-recovery-crash-fixture.mjs
+      - scripts/i19-security/test-package-recovery.mjs
       - .github/workflows/test-i19-package-authority.yml
 permissions:
   contents: read
@@ -58,4 +61,6 @@ jobs:
       - name: Local atomic package authority and independent receipt floor
         env:
           IV_MIGRATION_PATHS: '["iv-old/pokemon-database-v1.json","iv-new/pokemon-database-v1.json","source-old/src/data/gamemaster.min.json","source-new/src/data/gamemaster.min.json","source-old/src/js/pokemon/Pokemon.js","source-new/src/js/pokemon/Pokemon.js","source-new/LICENSE"]'
-        run: node --test scripts/i19-security/test-package-authority.mjs
+        run: |
+          command -v flock
+          node --test scripts/i19-security/test-package-authority.mjs scripts/i19-security/test-package-recovery.mjs
