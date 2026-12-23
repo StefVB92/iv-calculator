@@ -39,10 +39,10 @@ export function reviewedPolicy(bytes,{trustedSha256,clock=Date.now}={}){
  return Object.freeze({
   sourceRightsVerified:true,
   verifyPinnedSnapshot,
-  verifyRelease(id,s){
+  verifyRelease(id,s,scope=null){
    if(!verifyPinnedSnapshot(s))return false;
    const r=release.get(binding(s)+':'+id), t=safeTime();
-   return !!r&&matches(r,s)&&r.status==='released'&&stamp(r.effectiveAt)<=stamp(r.reviewedAt)&&stamp(r.reviewedAt)<=t;
+   return !!r&&matches(r,s)&&r.status==='released'&&stamp(r.effectiveAt)<=stamp(r.reviewedAt)&&stamp(r.reviewedAt)<=t&&(scope===null||(r.region===scope.region&&r.source===scope.source&&r.effectiveAt===scope.effectiveAt));
   },
   verifyCpm(s,values){
    if(!verifyPinnedSnapshot(s))return false;

@@ -30,7 +30,7 @@ function checkRecord(r,records,dbRows,now){
  records.set(r.id,r);
 }
 export function formFingerprint(raw,id){const r=rows(validateStrict(parse(raw,4000000))).get(id);need(r,'Unknown database identity');return fingerprint(r);}
-export function previewAvailability({priorRaw,candidateRaw,registryBytes,trustedSha256,priorSidecarBytes=null,trustedPriorSha256=null,now}){
+export function previewAvailability({priorRaw,candidateRaw,registryBytes,trustedSha256,priorSidecarBytes=null,trustedPriorSha256=null,now,currentSource=null}){
  need(Number.isFinite(now),'Invalid review clock');
  const old=validateStrict(parse(priorRaw,4000000)),next=validateStrict(parse(candidateRaw,4000000),old);
  const priorBlob=gitBlob(priorRaw),candidateBlob=gitBlob(candidateRaw),registry=trusted(registryBytes,trustedSha256);
@@ -38,7 +38,12 @@ export function previewAvailability({priorRaw,candidateRaw,registryBytes,trusted
  // This is an exact-byte review binding, not proof of source rights or the
  // commit/tree relation. Existing pinned-source gate is still mandatory.
  const s=registry.source,p=next.data.source;
- need(keys(s,'commit,cpmsBlob,gameMasterBlob')&&oid(s.commit)&&oid(s.cpmsBlob)&&oid(s.gameMasterBlob)&&s.cpmsBlob===p.cpmsBlob&&s.gameMasterBlob===p.gameMasterBlob&&(!p.commit||s.commit===p.commit),'Source binding mismatch');
+ need(keys(s,'commit,cpmsBlob,gameMasterBlob')&&oid(s.commit)&&oid(s.cpmsBlob)&&oid(s.gameMasterBlob),'Source binding mismatch');
+ // On a content-unchanged projection the legacy DB retains historical source
+ // provenance. Bind an explicitly supplied current snapshot independently;
+ // the integration adapter authenticates its bytes and exact Git provenance.
+ if(currentSource!==null)need(keys(currentSource,'commit,cpmsBlob,gameMasterBlob')&&s.commit===currentSource.commit&&s.cpmsBlob===currentSource.cpmsBlob&&s.gameMasterBlob===currentSource.gameMasterBlob,'Current review source mismatch');
+ if(priorBlob!==candidateBlob||currentSource===null)need(s.cpmsBlob===p.cpmsBlob&&s.gameMasterBlob===p.gameMasterBlob&&(!p.commit||s.commit===p.commit),'Source binding mismatch');
  const d=diff(old,next);
  need(!d.removals.length&&!d.anomalies.length&&!d.shadow.length&&!d.cpmChanged,'Other changes require existing gates');
  need((priorBlob===candidateBlob&&old.version===next.version)||next.version===old.version+1,'Unexpected revision change');

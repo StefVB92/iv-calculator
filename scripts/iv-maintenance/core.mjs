@@ -24,7 +24,45 @@ export function verifyRanks(old,next){let checks=0;const p=forms(old);for(const 
 export const MAX_SOURCE_AGE_MS=15*60*1000, RETRY_MS=30*60*1000, STAT_REVIEW_THRESHOLD=.25;
 export function sourceFresh(checkedAt,now){return Number.isFinite(now)&&Number.isFinite(checkedAt)&&checkedAt<=now&&now-checkedAt<=MAX_SOURCE_AGE_MS}
 const verifiedCandidates=new WeakMap();
-export function candidate(old,snapshot,policy){validateStrict(old);const {commit,gm,cpms,gameMasterBlob,cpmsBlob,checkedAt}=snapshot;require(oid(commit)&&Buffer.isBuffer(gm)&&Buffer.isBuffer(cpms)&&gitBlob(gm)===gameMasterBlob&&gitBlob(cpms)===cpmsBlob,'Unverified upstream blobs');require(policy?.verifyPinnedSnapshot?.(snapshot)===true,'Unverified same-commit provenance');require(policy?.sourceRightsVerified===true,'Source rights unverified');const now=policy.now;require(sourceFresh(checkedAt,now),'Stale source retrieval');const parsed=JSON.parse(gm);require(typeof parsed.timestamp==='string'&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(parsed.timestamp)&&parsed.timestamp>=old.data.source.timestamp,'Source timestamp regressed or invalid');require(Array.isArray(parsed.pokemon)&&Array.isArray(parsed.shadowPokemon)&&parsed.shadowPokemon.every(x=>typeof x==='string'),'Invalid source coverage');const next=buildDatabase(old,parsed,cpms.toString('utf8'),{gameMasterBlob,cpmsBlob,commit});if(semantic(old)===semantic(next))return {status:'unchanged',database:old};validateStrict(next,old);const delta=diff(old,next);require(!delta.removals.length&&!delta.anomalies.length,'Removal or anomalous change requires review');for(const id of [...delta.additions,...delta.shadow])require(policy.verifyRelease?.(id,snapshot)===true,'Unverified release: '+id);if(delta.cpmChanged)require(policy.verifyCpm?.(snapshot,next.data.cpms)===true,'Unverified CPM change');const rankChecks=verifyRanks(old,next);const result={status:'candidate',database:next,delta,rankChecks,provenance:{commit,gameMasterBlob,cpmsBlob,checkedAt:new Date(checkedAt).toISOString()}};verifiedCandidates.set(result,{baseline:sha256(JSON.stringify(old)),digest:sha256(JSON.stringify(result))});return result}
+// Shared exact-source and numeric projection. The preparation variant is
+// deliberately not entered in verifiedCandidates: only the legacy release
+// candidate can be handed to plan() until atomic availability persistence
+// and publication authorization are implemented.
+function projectCandidate(old,snapshot,policy,{announcedIds=[]}={}){
+ validateStrict(old);
+ const {commit,gm,cpms,gameMasterBlob,cpmsBlob,checkedAt}=snapshot;
+ require(oid(commit)&&Buffer.isBuffer(gm)&&Buffer.isBuffer(cpms)&&gitBlob(gm)===gameMasterBlob&&gitBlob(cpms)===cpmsBlob,'Unverified upstream blobs');
+ require(policy?.verifyPinnedSnapshot?.(snapshot)===true,'Unverified same-commit provenance');
+ require(policy?.sourceRightsVerified===true,'Source rights unverified');
+ const now=policy.now;
+ require(sourceFresh(checkedAt,now),'Stale source retrieval');
+ const parsed=JSON.parse(gm);
+ require(typeof parsed.timestamp==='string'&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(parsed.timestamp)&&parsed.timestamp>=old.data.source.timestamp,'Source timestamp regressed or invalid');
+ require(Array.isArray(parsed.pokemon)&&Array.isArray(parsed.shadowPokemon)&&parsed.shadowPokemon.every(x=>typeof x==='string'),'Invalid source coverage');
+ const next=buildDatabase(old,parsed,cpms.toString('utf8'),{gameMasterBlob,cpmsBlob,commit},{announcedIds});
+ const provenance={commit,gameMasterBlob,cpmsBlob,checkedAt:new Date(checkedAt).toISOString()};
+ if(semantic(old)===semantic(next))return {status:'unchanged',database:old,delta:diff(old,old),rankChecks:0,provenance};
+ validateStrict(next,old);
+ const delta=diff(old,next);
+ require(!delta.removals.length&&!delta.anomalies.length,'Removal or anomalous change requires review');
+ return {status:'candidate',database:next,delta,provenance};
+}
+export function candidate(old,snapshot,policy){
+ const result=projectCandidate(old,snapshot,policy);
+ if(result.status==='unchanged')return {status:'unchanged',database:old};
+ for(const id of [...result.delta.additions,...result.delta.shadow])require(policy.verifyRelease?.(id,snapshot)===true,'Unverified release: '+id);
+ if(result.delta.cpmChanged)require(policy.verifyCpm?.(snapshot,result.database.data.cpms)===true,'Unverified CPM change');
+ const rankChecks=verifyRanks(old,result.database);
+ const verified={status:'candidate',database:result.database,delta:result.delta,rankChecks,provenance:result.provenance};
+ verifiedCandidates.set(verified,{baseline:sha256(JSON.stringify(old)),digest:sha256(JSON.stringify(verified))});
+ return verified;
+}
+export function previewPreparedIV(old,snapshot,policy,announcedIds){
+ const result=projectCandidate(old,snapshot,policy,{announcedIds});
+ if(result.delta.cpmChanged)require(policy.verifyCpm?.(snapshot,result.database.data.cpms)===true,'Unverified CPM change');
+ return {...result,status:'review-only',contentChanged:result.status==='candidate',rankChecks:verifyRanks(old,result.database)};
+}
+
 const aad=Buffer.from('iv-calculator/iv-state/v1');
 function keyCheck(key){require(Buffer.isBuffer(key)&&key.length===32,'IV state key unavailable')}
 export function seal(s,key){keyCheck(key);const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',key,iv);c.setAAD(aad);const data=Buffer.concat([c.update(JSON.stringify(s)),c.final()]);return JSON.stringify({schema:1,iv:iv.toString('base64'),tag:c.getAuthTag().toString('base64'),data:data.toString('base64')})}

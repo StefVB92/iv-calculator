@@ -1,4 +1,4 @@
-name: I19 D9.1 announced availability
+name: I19 D9.1 IV preparation integration
 on:
   push:
     branches: [test-i19-d9-1-leekduck-xp]
@@ -6,6 +6,12 @@ on:
       - scripts/i19-source/announced-availability.mjs
       - scripts/i19-source/test-announced-availability.mjs
       - scripts/i19-source/ANNOUNCED-AVAILABILITY.md
+      - scripts/i19-source/integrated-iv-preparation.mjs
+      - scripts/i19-source/test-integrated-iv-preparation.mjs
+      - scripts/i19-source/INTEGRATED-IV-PREPARATION.md
+      - scripts/update-pokemon-data.mjs
+      - scripts/iv-maintenance/core.mjs
+      - scripts/iv-maintenance/reviewed-evidence.mjs
       - .github/workflows/test-i19-d9-1-announced-availability.yml
 permissions:
   contents: read
@@ -13,7 +19,7 @@ jobs:
   availability:
     if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/test-i19-d9-1-leekduck-xp'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -28,12 +34,35 @@ jobs:
           ref: 1bef0c169c935f18c9e1327cba71aaf469fba66b
           path: iv-new
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pvpoke/pvpoke
+          ref: 175bbf4794ca925842c0f65d02f71ffd24e22a1d
+          path: source-old
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pvpoke/pvpoke
+          ref: 0af1aa7832c1ac5b26343037ade2a4fbe7194fbb
+          path: source-new
+          persist-credentials: false
       - name: Verify exact checkout identities
         run: |
           set -euo pipefail
           test "$(git -C iv-old rev-parse HEAD)" = 1096d2273bc919d7d11f9025c1b4c2946e2b138d
           test "$(git -C iv-new rev-parse HEAD)" = 1bef0c169c935f18c9e1327cba71aaf469fba66b
-      - name: Targeted availability tests
+          test "$(git -C source-old rev-parse HEAD)" = 175bbf4794ca925842c0f65d02f71ffd24e22a1d
+          test "$(git -C source-new rev-parse HEAD)" = 0af1aa7832c1ac5b26343037ade2a4fbe7194fbb
+      - name: Integrated availability and exact Rev5 migration review
         env:
           IV_AVAILABILITY_PATHS: '["iv-old/pokemon-database-v1.json","iv-new/pokemon-database-v1.json"]'
-        run: node --test scripts/i19-source/test-announced-availability.mjs
+          IV_RECONCILIATION_PATHS: '["iv-old/pokemon-database-v1.json","iv-new/pokemon-database-v1.json","source-old/src/data/gamemaster.min.json","source-new/src/data/gamemaster.min.json","source-old/src/js/pokemon/Pokemon.js","source-new/src/js/pokemon/Pokemon.js","source-new/LICENSE"]'
+          IV_PREPARATION_PATHS: '["iv-old/pokemon-database-v1.json","iv-new/pokemon-database-v1.json","source-new/src/data/gamemaster.min.json","source-new/src/js/pokemon/Pokemon.js","source-new/LICENSE"]'
+          IV_PREPARATION_SOURCE_DIR: source-new
+        run: node --test scripts/i19-source/test-integrated-iv-preparation.mjs scripts/i19-source/test-announced-availability.mjs scripts/i19-source/test-rev5-reconciliation.mjs
+      - name: Affected B9 core and source policy regression
+        run: |
+          set -euo pipefail
+          node scripts/iv-maintenance/test-b9.mjs iv-old/pokemon-database-v1.json
+          node scripts/iv-maintenance/test-reviewed-evidence.mjs iv-old/pokemon-database-v1.json
+          node scripts/iv-maintenance/test-b9-policy.mjs iv-old/pokemon-database-v1.json
