@@ -5,6 +5,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {maintenanceGitStore} from './git-store.mjs';
+import {decodeFile} from './private-files.mjs';
+import {ownerEvents,ownerWatch} from './owner-reports.mjs';
+import {runOwnerCheck} from './owner-check.mjs';
 import {sha256,LEGACY as IV_LEGACY} from '../iv-maintenance/core.mjs';
 import {rev5ReviewFixture} from '../i19-source/announced-availability.mjs';
 import {pinnedSource} from '../iv-maintenance/pinned-source.mjs';
@@ -53,6 +56,25 @@ test('XP reviewed synthetic candidate advances one revision in one ordinary comm
  let files=xs.read();const enabled=xp.plan({files,key,request:{kind:'enable',enableApproved:true},now,activationApproved:true,globalStop:false});x=xs.commit(x,enabled.files,opts);
  files=xs.read();const id='action:Primal raid';const observed={id,value:{...values(baseline())[id],unconfirmed:false},conditions:conditions(id),source:'https://pokemongo.com/news/synthetic-test',lineage:'official-test',note:'Synthetic test only, not a real observation.',rights:'reviewed',reviewedAt:new Date(now).toISOString(),effectiveAt:new Date(now-60000).toISOString()};const raw=Buffer.from(JSON.stringify({schema:1,synthetic:true,checkedAt:new Date(now).toISOString(),observations:[observed]}));const reviewed=xpCandidate(baseline(),reviewedPolicy(raw,{trustedSha256:sha256(raw),clock:()=>now}));
  const update=xp.plan({files,key,request:{kind:'manual'},now,activationApproved:true,globalStop:false,sourceResult:reviewed});assert.equal(update.published,true);const previous=x;x=xs.commit(previous,update.files,opts);assert.equal(git(repo,'rev-parse',x+'^'),previous);assert.equal(xp.verify(xs.read(),key).manifest.version,4);assert.equal(head('pokemon-data'),i);
+});
+test('D9.3 public IV/XP manifests, diagnostics and XP report contain only public summaries or ciphertext',()=>{
+ for(const [db,branch,store] of [['iv','pokemon-data',iv],['xp','xp-data',xs]]){
+  const raw=git(repo,'show',branch+':manifest.json'),manifest=JSON.parse(raw),status=JSON.parse(git(repo,'show',branch+':status.json'));
+  assert.ok(manifest.private&&status.private);assert.equal(manifest.contentHistory,undefined);assert.equal(manifest.provenance,undefined);assert.equal(status.notices,undefined);assert.equal(manifest.version,db==='iv'?5:4);
+  assert.equal(decodeFile(db,'manifest.json',raw,key),store.read()['manifest.json']);assert.throws(()=>decodeFile(db,'manifest.json',raw,Buffer.alloc(32,99)));assert.throws(()=>decodeFile(db,'manifest.json',JSON.stringify({...manifest,version:99}),key));
+ }
+ const path=JSON.parse(xs.read()[xp.MANIFEST]).report,raw=git(repo,'show','xp-data:'+path);assert.ok(JSON.parse(raw).private);assert.equal(JSON.parse(raw).rows,undefined);assert.equal(decodeFile('xp',path,raw,key),xs.read()[path]);assert.throws(()=>decodeFile('xp',path+'-altered',raw,key));
+});
+test('D9.3 private events use complete verified reports and exclude migrations',()=>{
+ const [availability]=ownerEvents('iv',iv.read(),key,{now:ivNow});assert.equal(availability.eventId,'iv:availability:2');assert.equal(JSON.parse(availability.report.raw).details.changes[0].after.status,'available');
+ const events=ownerEvents('xp',xs.read(),key,{now});const publication=events.find(e=>e.eventId==='xp:published:4');assert.ok(publication);assert.equal(events.filter(e=>e.eventId==='xp:published:4').length,1);const report=JSON.parse(publication.report.raw);assert.equal(report.before.revision,3);assert.equal(report.after.revision,4);assert.equal(report.inloop,true);assert.ok(report.rows[0].evidence.length>0);assert.equal(sha256(publication.report.raw),publication.report.sha256);assert.ok(!events.some(e=>e.eventId==='xp:published:3'));
+});
+test('D9.3 watchdog differentiates missed, unavailable, intentionally stopped and not due',()=>{
+ const settings={files:xs.read(),key,now:Date.parse('2026-12-23T14:00:00Z'),due:true,deadlineMinute:870};assert.equal(ownerWatch('xp',settings).kind,'incomplete');assert.equal(ownerWatch('xp',{...settings,files:null}).kind,'monitor-unavailable');assert.equal(ownerWatch('xp',{...settings,stopped:true}),null);assert.equal(ownerWatch('xp',{...settings,due:false}),null);assert.equal(ownerWatch('iv',{...settings,files:iv.read(),now:ivNow,deadlineMinute:0}),null);
+});
+test('D9.3 independent owner-check runner delivers report and watchdog, isolates failed sends',async()=>{
+ const calls=[];const delivery={deliver:async(event,commit)=>{calls.push({event,commit});if(event.report)throw Error('Synthetic send unavailable');return {status:'created'};}};const settings={database:'xp',store:xs,key,delivery,now:Date.parse('2026-12-23T14:00:00Z'),due:true,deadlineMinute:870};const results=await runOwnerCheck(settings);assert.ok(results.some(r=>r.eventId==='xp:published:4'&&r.status==='pending'));assert.ok(results.some(r=>r.eventId.includes(':incomplete:')&&r.status==='created'));assert.ok(calls.every(c=>c.commit===x));assert.ok(!JSON.stringify(results).includes('synthetic-test'));
+ const unavailable=await runOwnerCheck({...settings,store:{head:()=>{throw Error('offline')}}});assert.equal(unavailable[0].eventId,'xp:monitor-unavailable:2026-12-23');assert.equal(unavailable[0].status,'created');
 });
 test('stop at final gate preserves latest valid XP package',()=>{
  const files=xs.read();const paused=xp.plan({files,key,request:{kind:'pause'},now,activationApproved:true,globalStop:false});let calls=0;assert.throws(()=>xs.commit(x,paused.files,{...opts,gate:()=>++calls===1}));assert.equal(head('xp-data'),x);assert.equal(xp.verify(xs.read(),key).manifest.version,4);

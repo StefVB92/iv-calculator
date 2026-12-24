@@ -10,6 +10,7 @@ import {pinnedSource} from '../iv-maintenance/pinned-source.mjs';
 import {rev5ReviewFixture,formFingerprint} from './announced-availability.mjs';
 import {PIN} from './rev5-reconciliation.mjs';
 import {AVAILABILITY,preparePausedRev5,verifyPausedPackage,prepareContentUpdate,prepareMetadataUpdate,previewSemanticRecovery,prepareSemanticRecovery,previewExactRecovery} from './rev5-paused-package.mjs';
+import {ownerEvents,derivedIV} from '../i19-maintenance/owner-reports.mjs';
 import {TEST_REF,pausedLocalStore} from './rev5-paused-local-store.mjs';
 
 const paths=process.env.IV_MIGRATION_PATHS?JSON.parse(process.env.IV_MIGRATION_PATHS):['iv-baseline.json','rev5-review/iv-rev5.json','rev5-review/old-gm.json','rev5-review/new-gm.json','rev5-review/old-pokemon.js','rev5-review/new-pokemon.js','rev5-review/LICENSE'];
@@ -91,3 +92,13 @@ test('recovery cannot remove an independently reviewed Available synthetic form'
 });
 test('recovery proof persists exact approved preview and favorite impact',()=>{const p=seven.manifest.contentHistory.at(-1).recoveryProof;assert.equal(sha256(JSON.stringify(p.preview)),p.approval.previewHash);assert.equal(p.preview.metadataSha256,seven.manifest.availabilityHistory.at(-1).sha256);assert(p.preview.possiblyUnavailableFavorites.pvp.includes('arbok_i19_content_test'));});
 test('legacy B9 writer incompatible by design; no production refs or remote exist',()=>{assert.equal(git(storage,'remote'),'');assert.equal(seven.manifest.mode,'isolated-rev5-paused');assert.equal(seven.record.enabled,false);});
+
+test('D9.3 IV full content and recovery owner reports include exact form, CP, Rank1 and provenance',()=>{
+ const reports=ownerEvents('iv',rec.files,key,{now:later});const six=JSON.parse(reports.find(r=>r.eventId==='iv:published:6').report.raw),seven=JSON.parse(reports.find(r=>r.eventId==='iv:published:7').report.raw);
+ assert.equal(six.before.revision,5);assert.equal(six.after.revision,6);assert.equal(six.inloop,true);assert.equal(six.report.forms.length,2);assert.equal(six.derived.length,2);assert.ok(six.derived.find(x=>x.id.startsWith('form:')).after.rank1[1500].length);assert.ok(six.derived.every(x=>Number.isInteger(x.after.raidCP[20].perfect)));assert.ok(six.provenance.source.commit);assert.equal(seven.inloop,false);assert.equal(seven.recoveredFrom,5);assert.equal(seven.derived.length,2);assert.ok(seven.derived.every(x=>x.after===null));assert.ok(!reports.some(r=>r.eventId==='iv:published:5'));
+});
+
+test('D9.3 raid CP follows catch-form mapping rather than fused or mega battle form',()=>{
+ const old=JSON.parse(live),next=structuredClone(old),forms=next.data.groups.flatMap(g=>g.forms),base=forms.find(f=>f.id==='kyurem');base.stats[0]++;
+ const changes=derivedIV(old,next),fused=changes.find(x=>x.id==='form:kyurem_black'),ordinary=changes.find(x=>x.id==='form:kyurem');assert.ok(fused&&ordinary);assert.equal(fused.after.catchId,'kyurem');assert.deepEqual(fused.after.raidCP,ordinary.after.raidCP);assert.deepEqual(fused.after.perfectCP,fused.before.perfectCP);
+});

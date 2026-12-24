@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {verifyPausedPackage,checkPreparedFiles,AVAILABILITY} from '../i19-source/rev5-paused-package.mjs';
 import * as iv from '../iv-maintenance/core.mjs';
 import * as xp from '../xp-maintenance/core.mjs';
+import {encodeFile,decodeFile} from './private-files.mjs';
 
 const need=(ok,message)=>{if(!ok)throw Error(message);};
 const history=/^(?:revisions|availability-revisions|reports)\/[1-9]\d*-[0-9a-f]{64}\.json$/;
@@ -28,7 +29,7 @@ export function maintenanceGitStore(dir,database,key,{clock=Date.now}={}){
   for(const entry of git(['ls-tree','-rz','--full-tree',h]).split('\0').filter(Boolean)){
    const tab=entry.indexOf('\t'),path=entry.slice(tab+1);if(!managed(path))continue;
    const match=entry.slice(0,tab).match(/^100644 blob ([0-9a-f]{40})$/);need(match,'Invalid database file mode');
-   files[path]=git(['cat-file','blob',match[1]]);
+   files[path]=decodeFile(database,path,git(['cat-file','blob',match[1]]),key);
   }
   return files;
  }
@@ -58,11 +59,12 @@ export function maintenanceGitStore(dir,database,key,{clock=Date.now}={}){
   const env={GIT_INDEX_FILE:join(temp,'index'),GIT_AUTHOR_NAME:'github-actions[bot]',GIT_AUTHOR_EMAIL:'41898282+github-actions[bot]@users.noreply.github.com',GIT_COMMITTER_NAME:'github-actions[bot]',GIT_COMMITTER_EMAIL:'41898282+github-actions[bot]@users.noreply.github.com'};
   try{
    git(['read-tree',expected],undefined,env);
-   for(const [p,v] of changes){const blob=git(['hash-object','-w','--stdin'],v,env).trim();git(['update-index','--add','--cacheinfo',`100644,${blob},${p}`],undefined,env);}
+   for(const [p,v] of changes){const blob=git(['hash-object','-w','--stdin'],encodeFile(database,p,v,key),env).trim();git(['update-index','--add','--cacheinfo',`100644,${blob},${p}`],undefined,env);}
    const tree=git(['write-tree'],undefined,env).trim();
    const commit=git(['commit-tree',tree,'-p',expected,'-m',`Update ${database.toUpperCase()} database`],undefined,env).trim();
    verify(read(commit),now);
    need(gate()===true&&remoteHead()===expected,'Paused or concurrent update');
+   if(isIV)checkPreparedFiles(writes,key,clock(),prior?.receipt??null);
    // Ordinary direct fast-forward; a competing successor causes rejection.
    git(['push','origin',`${commit}:${ref}`]);
    const actual=head();need(actual===commit,'Database advanced after push; inspect latest');verify(read(actual),clock());
