@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — D9.3 simplified technical checkpoint completed (24 December 2026 CET)
+
+Candidate `test-i19-d9-2-simple@2d927fe40ef17f0f5be6bd85b7090be88cd26ffb`: 20/20 relevant local tests passed. Full owner reports and diagnostics privately encrypted in public transport, private report/notice logic reuses existing private GitHub notification repository. No new repository or permanent write credential; no live dispatch. Proceed to D9.4 scheduling/retry/catch-up and Timeline, then D9.5 public summary/app compatibility, D10 targeted end validation and normal publication. Actual workflow wiring/owner receipt remain pending; four live refs unchanged.
+
 ## I19 — D9.2 simplified technical checkpoint completed (24 December 2026 CET)
 
 Isolated candidate `test-i19-d9-2-simple@497d6018b21087bd2e4fc1258e15e12781afb138`: 9/9 focused local ordinary Git transport tests passed; all four live refs unchanged. Proceed directly to D9.3 (private reports, durable notices/watchdog), then D9.4 scheduling, D9.5 integration and targeted D10. Existing native Actions transport is chosen; no separate authorities or permanent write credentials. Not a production release/activation.
