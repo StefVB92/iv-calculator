@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I19 v1.9.8 Build 2 — approved test archive (24 December 2026 CET)
+
+Owner accepted Build2 following the Rocket date refinement; exact tested candidate `1c6893cb7ea4896c5c52113aee8608c375299981` (tree `9ec3106f11d28d56e7eb2d8d6270230e5f088798`). Reconstructed from prior verified Build46 ZIP and locally held/fetched exact Git blobs; ZIP CRC, exact commit comment, all **227/227** paths, file modes, size and blob IDs verified against GitHub. Historical experimental files remain in the exact isolated test archive, not intended for public runtime. Build1 was superseded by this requested refinement. Archive: `IV-Calculator-v1.9.8-Build-2-Test.zip`, 964828 bytes, SHA-256 `6114b1fd5addd5a39a13b454c26a163475366fd4da2b21faddd612e619444e7e`, Library `libfile_e9d407e900f48191bbff0743632ed094`, durably stored and offered in chat; local receipt not verified. Production archive still open pending clean candidate. No release or activation authorized by test approval.
+
 ## I19 D9.2 — superseded security experiments (24 December 2026 CET)
 
 Technical archive only (not an E14 approved app build/archive). Previous integrated candidate `test-i19-d9-1-leekduck-xp@86bac82df9009f923e97a89a32ce35ed53727fb2` and historical protected synthetic test evidence remain intact. Owner directed simpler native Actions approach; independent identity/receipt/pin experiments remain suspended, not part of intended production implementation. No GitHub history or artifact deletion; no further trial App/organization required.
