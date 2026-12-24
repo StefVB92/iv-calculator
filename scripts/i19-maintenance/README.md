@@ -1,0 +1,11 @@
+# I19 D9.2 — ordinary Git maintenance transport
+
+Owner direction, 24 December 2026: use normal GitHub Actions credentials, one repository, independent existing IV and XP branches, not an external identity/receipt infrastructure. The previous experiments are archived on their original branches; their code is not an intended production dependency.
+
+`maintenanceGitStore(dir, database, key)` uses the caller's existing Git origin and Git credentials, fixed IV/XP refs, existing core validators and prepared transactions, an allowed set of paths, an append-only revision history, one ordinary direct-child commit (never force-push), final gate and readback. The existing private state key is a data-encryption key, not write authorization. No new permanent write credential, configurable target ref, identity pilot, receipt publisher or external service. Standard GITHUB_TOKEN will be repository-scoped; the branch restriction is implemented in trusted workflow code. Deliberate owner repair remains possible.
+
+**Not activated:** the module is an isolated integration candidate; no production workflow, schedules, credentials, or branch changes were made. The IV planner currently makes paused Rev5 packages; the XP reports/privacy and production orchestration still need their existing D9 integration steps. No source/release claim is made by synthetic tests. Prior owner-only report requirement remains binding; do not activate this transport with public detailed reports until D9.3 resolves that requirement. Data validation and existing source restrictions are not weakened. No tests open a network connection: they initialize a temporary local bare Git origin with all four branch names and throw it away.
+
+Run from repository root with the seven pinned input paths used by the existing D9.1 Rev5 tests (`IV_MIGRATION_PATHS` JSON array, or their default local fixture names): `node --test scripts/i19-maintenance/test-git-store.mjs`.
+
+Local run: 9/9 passed. Exact live IV Rev5 bytes; metadata-only revision; exact XP Rev3 and legacy schema-1 bytes; disabled/no-op/stale refusal; invalid/unrelated/history refusal; a synthetic XP content revision; final pause; competing successor; main/Rocket and unrelated bytes unchanged. No repeated comprehensive B10/C10 suite.
