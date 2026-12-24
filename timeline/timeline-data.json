@@ -2689,6 +2689,24 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/886d76e24a52ca8dfa146b9ebae4d99b005a0b71",
       "commit": "886d76e24a52ca8dfa146b9ebae4d99b005a0b71",
       "description": "The Rocket database status in Settings now includes the approved revision date, consistent with the IV and XP date-and-revision layout. Test-only; no database or public release change."
+    },
+    {
+      "id": "release-1.9.8",
+      "category": "release",
+      "title": "Database Maintenance",
+      "version": "1.9.8",
+      "build": 2,
+      "date": "2026-12-24T15:06:06Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/51610934531",
+      "description": "Added support for independently maintained IV database packages, verified availability labels for announced and available Pokémon forms, and database update entries in the Development Timeline. Added optional database update notifications in Settings, off by default. Level Up remains in Beta; XP source checks support manual review rather than automatic XP publication. Rocket Intelligence remains independently maintained. The public Pages workflow completed successfully.",
+      "commit": "716ac272ba1411f87616dfb5ec53395d77e5eab7",
+      "whatsNew": {
+        "title": "Database Maintenance",
+        "intro": "Updates behind the scenes make Pokémon data easier to keep current. Officially announced forms can be distinguished from available forms when verified availability data is provided. Level Up remains in Beta while XP maintenance still needs manual review.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/716ac272ba1411f87616dfb5ec53395d77e5eab7/index.html"
+      }
     }
   ]
 }
