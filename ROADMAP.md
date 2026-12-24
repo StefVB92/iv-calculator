@@ -1,5 +1,13 @@
 # Roadmap
 
+## Actuele roadmap — na v1.9.8 Build 3 (24 december 2026 CET)
+
+- **I19** – apprelease en releasecontent geaccepteerd; IV-activering nog open (geldige IV_STATE_KEY, bestaande migratie/enable, broncontrole en privémelding, inloop eerste drie werkelijke revisies); geen nieuwe functionaliteit, XP en Rocket onafhankelijk. Eerste daadwerkelijke wekelijkse XP read-only controle/ontvangst nog bevestigen. Live B3, IV5/XP3/Rocket1, B15 7/10.
+- **I22 – XP Data Verification:** zeven bestaande Unconfirmed-flags + zes bronconflicten met drie overlappen = tien prioritaire controlepunten; acht aanvullende S-punten opportunistisch. Exacte lijst met huidige cijfers en bewijs in [ideeënbord, I22](IV-Calculator-Projectdocumentatie-Revisie-2.md#i22--xp-controlelijst-24-december-2026). Geen verplichte wijziging, grind of aankoop; noem echte bevestigingen en bewaar voorwaarden.
+- **I23 – Automatic XP Database Maintenance – continuation:** 73 activiteitssleutels nog niet automatisch toegelaten; bestaande read-only wekelijkse Leek Duck-controle blijft, handmatige updates mogelijk. Hergebruik I19-werk en breid onderbouwde automatische intake/publicatie uit wanneer betrouwbare toegestane gegevens beschikbaar zijn. Level Up blijft Beta totdat onderhoud volledig automatisch is. Geen betaalde of extra complexe infrastructuur.
+- Beide XP-I'tjes staan open en blokkeren geen volgende ontwikkeling. I02 Pokémon GO Agenda was de eerder aangegeven voorkeur; keuze van volgende update, scope en versie volgt nog samen met eigenaar. I18 on hold, I17 wacht op platformondersteuning. Zie het actuele ideeënregister (I01–I23).
+- Lessons learned: nieuwe functionele update in nieuw gesprek, fase-overdracht vooraf, oude gestructureerde releaseoverzichtprocedure in chat (§9/10) voor iedere update, expliciete publicatiegoedkeuring, ook bij autonome uitvoering. Gerichte tests, zuinig verbruik. Geen nieuwe app- of databasewijzigingen in deze administratie.
+
 ## I19 — Build 3 release-content refinement published (24 December 2026 CET)
 
 Live v1.9.8 Build 3 `4d9819d47958c378af3ad8e323115c301738a498`, Pages verified and actual Chrome confirms Build 3 and new notes, IV5/XP3/Rocket1. Timeline fix milestone `668a20bc39dbe84394d2a72c3b0cce19de51df7b` deployed. Verified test and production archives delivered via Library. B15 7/10. Owner checks live What's New / What have you missed after reporting old versions on isolated test origin; no flow change made. IV key correction/activation remains pending. XP remains Beta/read-only, Rocket independent.
