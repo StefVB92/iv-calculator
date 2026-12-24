@@ -1,5 +1,9 @@
 # Current project status
 
+## I19 E – v1.9.8 Build 2 isolated date-display refinement (24 December 2026 CET)
+
+Owner reported Build1 looks good and requested matching date on Rocket database in Settings. Build2 changes only display + synchronized app/SW build number: use the immutable source approvedAt date (Rev1 2026-12-13), not changedAt or daily checkedAt/verifiedAt; bundled and installed packages use the same path. Existing compact Rocket footer stays unchanged. Exact app commit `886d76e24a52ca8dfa146b9ebae4d99b005a0b71`, final test branch `test-v1.9.8-database-maintenance` head `1c6893cb7ea4896c5c52113aee8608c375299981`, tree `9ec3106f11d28d56e7eb2d8d6270230e5f088798`; [immutable Build 2](https://raw.githack.com/StefVB92/iv-calculator/1c6893cb7ea4896c5c52113aee8608c375299981/index.html). Both changed app blob identities and subsequent Timeline milestone blob verified. Targeted rendering checks pass for bundled data, same revision with refreshed check metadata, new revision, unchanged footer, JS and service-worker syntax. Chrome Settings actually displays Build2 and IV 2026-12-23 Rev5, XP 2026-12-01 Rev3, Rocket 2026-12-13 Rev1. Timeline test-build milestone records exact app commit. Await owner confirmation of this single refinement; don't repeat Build1 practical checks without cause. Production, databases and workflows untouched; same publication and E14 archive prerequisites as Build1.
+
 ## I19 E – v1.9.8 Build 1 isolated testbuild (24 December 2026 CET)
 
 **Significant milestone:** D10 is complete; owner approved XP option A and retention of Beta until fully automatic maintenance, even when all current values confirmed. XP Rev3 stays manually maintainable, weekly read-only Leek Duck monitor draft retained, no automatic XP publication or obligation to resolve remaining flags as a release prerequisite. Independent IV proceeds. See project documentation clarification above.
