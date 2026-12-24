@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — Build 3 release-content refinement awaiting acceptance (24 December 2026 CET)
+
+Isolated v1.9.8 Build 3 `5f1495637146e37d7babc40ac0f9b753e0c5e396`: 38/38 focused technical checks, same release summary in Update Log and Timeline, revised What's New and Help; no onboarding logic or database change. Practical approval, decision on same-version hotfix delivery, verified archives and separate public approval pending. Production remains Build 2, B15 7/10; IV key correction and existing activation still pending, XP weekly read-only/Beta and Rocket independent.
+
 ## I19 — Build 2 published, Timeline live, IV activation awaits key correction (24 December 2026 CET)
 
 Live v1.9.8 Build2 / B15 7/10. Independent Timeline feed synchronized and actual 220 milestones verified. XP weekly read-only Tuesday 10:20 configured in existing private repo; XP Rev3 Beta, automatic publication held. IV migration stopped at state key format validation, current Rev5 intact; owner must correct matching 64-hex secrets before migration, enable and owner monitor. Rocket Rev1 unchanged. See PROJECT_STATUS.md for exact refs, runs and continuation.
