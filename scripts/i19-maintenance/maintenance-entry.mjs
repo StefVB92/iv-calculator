@@ -1,5 +1,5 @@
-// Activation entry for the future native workflow. The approved-source module
-// is intentionally NOT present until D9.5 wires actual authorized intake.
+// Activation entry for the future native workflow. IV numeric intake is wired;
+// XP publication stays held until its independent evidence is admitted.
 import {maintenanceGitStore} from './git-store.mjs';
 import {runMaintenanceCycle,dispatchTimeline} from './run-cycle.mjs';
 export function stateKey(raw){if(typeof raw!=='string'||!/^[a-f0-9]{64}$/i.test(raw))throw Error('Missing database state key');return Buffer.from(raw,'hex');}

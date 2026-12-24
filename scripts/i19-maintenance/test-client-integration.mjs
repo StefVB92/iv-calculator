@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {webcrypto} from 'node:crypto';
+import {mergePublicTimeline} from './timeline-merge.mjs';
+import {gitBlob} from '../iv-maintenance/core.mjs';
+const main=readFileSync(new URL('../../index.html',import.meta.url),'utf8'),timeline=readFileSync(new URL('../../timeline/index.html',import.meta.url),'utf8');
+const segment=(a,b)=>{const start=main.indexOf(a),end=main.indexOf(b,start);assert(start>=0&&end>start);return main.slice(start,end)};
+const make=runInNewContext(segment('const DB_NOTICE_FLOORS=','const dbNoticeReady=')+'\nmakeDatabaseNoticeTracker');
+function fixture(on=true){const items=new Map(),notices=[];let enabled=on;
+ const storage={getItem:k=>items.get(k)??null,setItem:(k,v)=>items.set(k,v)};
+ const record=make({storage,lock:async(k,fn)=>fn(),enabled:()=>enabled,onNotice:(...v)=>notices.push(v)});
+ return {record,notices,toggle:v=>enabled=v,storage};}
+test('first observation, previous legacy revisions, pinned migration do not notify',async()=>{const f=fixture();await f.record('iv',1);await f.record('iv',5);await f.record('xp',3);await f.record('rocket',1);await f.record('iv',6,true);assert.deepEqual(f.notices,[])});
+test('new installed versions independently notify once; no rollback or no-op',async()=>{const f=fixture();await f.record('iv',5);await f.record('xp',3);await f.record('rocket',1);await f.record('iv',6);await f.record('xp',4);await f.record('rocket',2);await f.record('iv',6);await f.record('iv',4);assert.deepEqual(f.notices,[['iv',6],['xp',4],['rocket',2]])});
+test('off updates watermark, enabling does not replay; next revision notifies',async()=>{const f=fixture(false);await f.record('iv',5);await f.record('iv',6);f.toggle(true);await f.record('iv',6);await f.record('iv',7);assert.deepEqual(f.notices,[['iv',7]])});
+test('reload and concurrent readers share the watermark',async()=>{const f=fixture();await f.record('xp',3);const other=make({storage:f.storage,lock:async(k,fn)=>fn(),enabled:()=>true,onNotice:(...v)=>f.notices.push(v)});await Promise.all([f.record('xp',4),other('xp',4)]);assert.deepEqual(f.notices,[['xp',4]])});
+test('storage/lock failure never affects actual database activation',async()=>{let called=false;const record=make({storage:{getItem(){throw Error('disabled')}},lock:async(k,fn)=>fn(),enabled:()=>true,onNotice:()=>called=true});await record('iv',6);assert.equal(called,false)});
+test('setting default, old backup optional, export normalization, three independent activation hooks',()=>{assert.match(main,/databaseUpdateNotifications:false/);assert.match(main,/Object.keys\(s\).*typeof saved\?\.\[key\]==='boolean'/);assert.match(main,/restored.databaseUpdateNotifications=data.settings.databaseUpdateNotifications===true/);assert.match(main,/settings:normalizeUserSettings\(sharedState.settings\)/);for(const d of ['iv','xp','rocket'])assert.match(main,new RegExp("observeDatabaseRevision\\('"+d+"'"));assert.match(main,/seedDatabaseNotice\('iv',dbCurrent.version,migrated\)/);assert.match(main,/seedDatabaseNotice\('xp',xpCurrent.version\)/);assert.match(main,/seedDatabaseNotice\('rocket',rocketCurrent.version\)/);assert.match(main,/setTimeout\(dismissDatabaseNotice,5000\)/);assert.match(main,/onclick=dismissDatabaseNotice/);assert.match(main,/dbBusy\|\|xpBusy\|\|rocketBusy\|\|combinedDbBusy/)});
+const availabilityFor=runInNewContext(segment('async function availabilityFor(','async function loadAvailability(')+'\navailabilityFor',{TextEncoder,crypto:webcrypto});
+const liveRaw=readFileSync(process.env.IV_REV5_PATH||'rev5-review/iv-rev5.json','utf8'),live=JSON.parse(liveRaw);
+const sidecar={schema:1,version:5,databaseBlob:gitBlob(Buffer.from(liveRaw)),region:'BE',entries:[{id:'mega:froslass_mega',status:'announced',actualRelease:null}]};
+test('exact historical Rev5 binds availability and announced status',async()=>{assert.deepEqual(Array.from(await availabilityFor(live,JSON.stringify(sidecar)),x=>Array.from(x)),[['mega:froslass_mega','announced']])});
+test('wrong revision, digest or unknown form rejected',async()=>{for(const bad of [{...sidecar,version:4},{...sidecar,databaseBlob:'0'.repeat(40)},{...sidecar,entries:[{id:'mega:fictitious',status:'available'}]}])await assert.rejects(availabilityFor(live,JSON.stringify(bad)))});
+test('timeline view uses optional merged feed, not replacement of historical milestones',()=>{assert.match(timeline,/mergePublicTimeline\(base,await response.json\(\)\)/);assert.match(timeline,/catch\{return base\}/);assert.match(timeline,/events=validate\(await withDatabaseFeed\(data\)\)/);const base=JSON.parse(readFileSync('timeline/timeline-data.json'));const feed=JSON.parse(readFileSync(process.env.TIMELINE_FEED_PATH||'timeline-catchup-check.json'));assert.equal(base.events.length,215);assert.equal(mergePublicTimeline(base,feed).events.length,217);assert.equal(mergePublicTimeline(base,{schema:1,events:[]}).events.length,215)});
+test('actual toast renderer bundles, waits for busy and hidden state, and auto-dismisses at five seconds',()=>{
+ class El{constructor(){this.children=[];this.hidden=true;this.textContent='';}append(...els){this.children.push(...els)}replaceChildren(...els){this.children=els}}
+ const toast=new El(),tasks=new Map();let ticket=0;
+ const ctx={settings:{databaseUpdateNotifications:true},localStorage:{getItem:()=>null,setItem(){}},navigator:{locks:{request:(k,f)=>f()}},document:{hidden:false,createElement:()=>new El(),addEventListener(){}},appReady:true,dbBusy:true,xpBusy:false,rocketBusy:false,combinedDbBusy:false,$:()=>toast,openAchievementOverlay:el=>el.hidden=false,closeAchievementOverlay:el=>el.hidden=true,setTimeout:(fn,delay)=>{tasks.set(++ticket,{fn,delay});return ticket},clearTimeout:id=>tasks.delete(id)};
+ const script=segment('const DB_NOTICE_FLOORS=','function achievementFallbackNote');
+ const api=runInNewContext(script+'\n({queue(db,rev){dbNoticePending.set(db,rev);scheduleDatabaseNotices()},flushDatabaseNotices,clearDatabaseNotices})',ctx);
+ api.queue('iv',6);api.queue('xp',4);api.flushDatabaseNotices();assert.equal(toast.hidden,true);
+ ctx.dbBusy=false;ctx.document.hidden=true;api.flushDatabaseNotices();assert.equal(toast.hidden,true);
+ ctx.document.hidden=false;api.flushDatabaseNotices();assert.equal(toast.hidden,false);
+ assert.deepEqual(toast.children[0].children.map(x=>x.textContent),['Database updated','IV database · Rev. 6','XP database · Rev. 4']);
+ toast.onclick();assert.equal(toast.hidden,true);
+ api.queue('rocket',2);api.flushDatabaseNotices();assert.equal(toast.hidden,false);
+ const timer=[...tasks.values()].find(x=>x.delay===5000);assert(timer);timer.fn();assert.equal(toast.hidden,true);
+ api.queue('iv',7);ctx.settings.databaseUpdateNotifications=false;api.flushDatabaseNotices();assert.equal(toast.hidden,true);
+});

@@ -6,6 +6,8 @@ on:
       timezone: Europe/Brussels
     - cron: '30 14 * * *'
       timezone: Europe/Brussels
+    - cron: '20 10 * * 2'
+      timezone: Europe/Brussels
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'StefVB92/iv-calculator-schedule-test' && vars.I19_OWNER_ACTIVATED == 'true'
+    if: github.repository == 'StefVB92/iv-calculator-schedule-test' && vars.I19_OWNER_ACTIVATED == 'true' && github.event.schedule != '20 10 * * 2'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -31,3 +33,15 @@ jobs:
           I19_IV_MONITOR: ${{ vars.I19_IV_MONITOR }}
           I19_XP_MONITOR: ${{ vars.I19_XP_MONITOR }}
         run: node public-app/scripts/i19-maintenance/owner-entry.mjs public-app
+
+  xp-read-only:
+    if: github.repository == 'StefVB92/iv-calculator-schedule-test' && vars.I19_OWNER_ACTIVATED == 'true' && github.event.schedule == '20 10 * * 2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Read approved public source comparison
+        run: git clone --depth=1 --no-tags --branch main https://github.com/StefVB92/iv-calculator.git public-app
+      - name: Leek Duck weekly read-only comparison (private result)
+        run: python3 public-app/scripts/i19-source/leekduck-levels.py --live

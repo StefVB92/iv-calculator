@@ -1,4 +1,5 @@
-# DRAFT ONLY — install on approved release after actual source wiring.
+# HELD DRAFT — do not install until independent XP evidence is admitted.
+# The private owner workflow has the separate weekly Leek Duck read-only check.
 name: I19 XP maintenance
 on:
   schedule:
