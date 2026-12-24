@@ -1,5 +1,11 @@
 # Current project status
 
+## I19 D9.2 — scope correction / simplification (24 December 2026 CET)
+
+Owner instructed downsizing: stop disproportionate security work; simplicity, maintenance, progress and ordinary trusted-owner operations take priority. Apply B16/B17 and proportionality clarification in the governing documentation. Supersedes earlier D9.2 separate writer identity/authority, external trusted pin, receipt publisher, and additional keyless infrastructure requirements. Preserve prior evidence and test refs without deletion, do not repeat previously passed B10 IV 459/459 or C10 XP 179/179 unless technically affected. Existing test writer Apps suspended; no further trial organization or App needed. Native Actions repository token is intentionally repository-scoped; fixed target and allowed paths are software controls, not branch-specific credential permissions. No new permanent write credential, subscription or service. Existing live IV workflow demonstrates the intended normal GitHub transport; Rocket remains untouched. Prepare and validate narrowly on an isolated candidate before D9.3 onward; no production activation or publication authorization. User's instruction to continue without asking for routine decisions remains in force.
+
+Protected live snapshot before isolated work: main `7c240fcefeea2a398d11ab08eaa3c791178c91ba`; pokemon-data `1bef0c169c935f18c9e1327cba71aaf469fba66b` (Rev5); xp-data `a02b234f5c1ecf5ef844d6aeeb154bc0fa77a3ce` (Rev3); rocket-data `963981d13e8aa59c179ed4aa9d0a44b3a724a5f3` (Rev1). B15 6/10. Prior integrated candidate retained at `test-i19-d9-1-leekduck-xp@86bac82df9009f923e97a89a32ce35ed53727fb2`. Source admission remains independent; a genuine unresolved XP value must not block IV or the rest of I19.
+
 ## I19 D9.2 — actual owner receipt and independent consumer acceptance 3/3 (24 December 2026 CET)
 
 **Significant milestone:** actual separately authorized receipt commits on both protected synthetic refs, independent trusted immutable pins outside both writer Apps' selected repository, real consumer verification across 20 fresh GitHub connector read requests, and atomic local snapshot reopen all passed. No production authorization.

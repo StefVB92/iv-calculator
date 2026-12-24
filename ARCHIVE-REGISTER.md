@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I19 D9.2 — superseded security experiments (24 December 2026 CET)
+
+Technical archive only (not an E14 approved app build/archive). Previous integrated candidate `test-i19-d9-1-leekduck-xp@86bac82df9009f923e97a89a32ce35ed53727fb2` and historical protected synthetic test evidence remain intact. Owner directed simpler native Actions approach; independent identity/receipt/pin experiments remain suspended, not part of intended production implementation. No GitHub history or artifact deletion; no further trial App/organization required.
+
 ## Rocket repair promotion — existing verified archive reused (22 December 2026 CET)
 
 Owner expressly approved repair publication. Main fast-forwarded exactly to archived candidate `7c240fcefeea2a398d11ab08eaa3c791178c91ba`; successful Pages deployment [51012886633](https://github.com/StefVB92/iv-calculator/actions/runs/51012886633), all three jobs success. The already delivered `IV-Calculator-v1.9.7-Build-46-Rocket-Repair-Test.zip` (Library `libfile_d6dcbedb29b88191bd3c3557bdbac05d`, 531154 bytes, SHA-256 `ba68a56fdd9085dd95f307498159117921de7523a03f2028e280a86e0f1f278c`) is exact promoted source; no new build/archive duplication. Pre-repair backup retained. See preceding preparation entry for verified 59-file tree/CRC evidence and receipt limitation.

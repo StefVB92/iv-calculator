@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — proportional D9.2 scope (24 December 2026 CET)
+
+Use one existing repository and ordinary GitHub Actions, independent fixed IV/XP targets with existing content validation and normal forward-only commits. No separate authority project, App, keyless pilot, receipt/pin infrastructure or new external service. Earlier D9.2 proof is archival only. Narrow transport validation → D9.3 notifications/privacy → D9.4/D9.5 integration per current requirements → D10 targeted end validation and normal release process. Existing source/data and publication requirements preserved. Actual production changes still require explicit release approval.
+
 ## I19 — owner scope decision and Rev5 reconciliation (23 December 2026 CET)
 
 Proceed to finish I19; official advance-announced forms allowed for planning, explicitly Announced vs Available; no inferred actual release, preserve existing live Rev5 with Mega Froslass. Continue XP while progress is possible; only a genuine scoped XP impasse may pause that subpart, never independently qualified IV. Validated manual IV/XP maintenance and change provenance with provisional automatic conflict protection; independently verified matching evidence releases protection, a verified newer effective value may automatically supersede it without additional owner approval (23 Dec 2026 owner clarification). Separate release only after applicable gates, explicit owner approval. Prior 31/31 Rev5 reconciliation, actual expiry 2/2; next isolated announced-form and inherited baseline/migration controls; D9.1/D9.2 not yet accepted. See PROJECT_STATUS.md and project documentation. Build46, IV Rev5, XP Rev3, Rocket Rev1, B15 6/10.
