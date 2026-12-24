@@ -2,6 +2,12 @@
   "schema": 1,
   "notes": [
     {
+      "version": "1.8.6",
+      "title": "Take a quick tour",
+      "text": "Take a skippable tour on first launch, after a reset or from Help. Explore IV calculation, PvP, raids, XP, history and settings. Choose whether to enable Rank 1 Detection and see home screen tips for your device. The tour remembers your place if interrupted. This update offers the tour to returning users, including those who discover it in a later version. Reset confirmation now uses green for Cancel and red for Reset app. Touch focus rings have been removed and keyboard focus has a neutral indicator. In What’s New, Start tour is now green and Skip tour has a neutral outline.",
+      "date": "30 Nov 2026 · 20:39 CET"
+    },
+    {
       "version": "1.8.5",
       "title": "A fresh start",
       "text": "Use Reset app in Settings to clear your calculation history and start setup again. Your installed version and downloaded databases stay on your device.",
