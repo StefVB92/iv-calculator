@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 – Integration & Release, 24 december 2026
+
+D10 technische eindvalidatie afgerond. Eigenaar kiest XP-optie A: huidige XP Rev3 + wekelijkse read-only Leek Duck-broncontrole, handmatige beoordeling zonder verplichte wijziging; Beta blijft zolang onderhoud niet volledig automatisch is. De onafhankelijke IV-release gaat verder. Voorgestelde versie v1.9.8 – Database Maintenance, geïsoleerde Build 1 `7a97dcb657ad3b454ef98d0f67500d23e9a81a9a` klaar voor fysieke praktijktest. Daarna gecontroleerde E14-archieven, gewone productievoorbereiding/activatie, afzonderlijke publicatiegoedkeuring en productiepraktijktest. Geen nieuwe infrastructuur. Productie Build46 en revisies IV5/XP3/Rocket1, B15 6/10, ongewijzigd.
+
 ## I19 — D9.4 simplified technical checkpoint completed (24 December 2026 CET)
 
 Candidate `test-i19-d9-2-simple@00a042c82d0e500e1388444f34b127d11403239a`: 29/29 focused tests, independent native Brussels-time scheduling/retry, ordinary post-publication dispatch plus 12:47 fallback, public Timeline summary/dedup/recovery. 215 original timeline events preserved, preview 217 (actual missing IV revisions 4 and 5); no public deployment. Four inactive workflow drafts, actual source adapter/wiring, migration/keys, owner receipt and app integration pending D9.5, then D10 and normal explicit release. Rocket independent state-only check confirmed Rev1 unchanged; all start/end live refs unchanged.

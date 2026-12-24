@@ -1,5 +1,9 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
+## I19 – XP voortzetting en Beta (24 december 2026)
+
+Na D10 heeft de eigenaar optie A goedgekeurd: XP Revision 3 blijft de functionerende basis; de wekelijkse controle via Leek Duck (dinsdag 10:20 Belgische tijd) is uitsluitend read-only en ondersteunt handmatige beoordeling. Geen verplichte wijziging, automatische XP-publicatie of extra brononderzoek dat onafhankelijke IV-release blokkeert. De 73 voor automatische toelating onbevestigde activiteitwaarden/voorwaarden en zeven voorlopige flags blijven behouden totdat concrete betrouwbare informatie een onderbouwde correctie mogelijk maakt. Handmatige correcties blijven mogelijk. **Level Up behoudt de Beta-tag zolang het onderhoud niet volledig automatisch werkt**, ook indien alle bestaande waarden bevestigd zijn: handmatige opvolging kan vertraging veroorzaken. Deze beslissing verduidelijkt de bestaande I19-scope zonder een extra genummerde afspraak; wijziging van de publieke workflow volgt pas de normale releaseprocedure.
+
 ## Verduidelijking proportionaliteit en onderhoudbaarheid — 24 december 2026
 
 Eigenaar: de app en het onderhoud moeten eenvoudig blijven. Dit verduidelijkt A07, A09, B11, B12, B16 en B17 (de bedoelde efficiëntieafspraken zijn B16/B17, niet D16/D17; D loopt in Rev. 2 tot D08). Geen nieuwe genummerde afspraak. Gebruik de bestaande, bewezen oplossing tenzij een concreet probleem een toevoeging vereist. Beveiliging en testdiepte in verhouding tot het praktische risico; geen beveiliging tegen normale, bewuste handelingen van de eigenaar, geen hypothetische uitzonderingsketens, geen herhaling van geslaagde tests zonder technische aanleiding. Stop niet voor gewone technische beslissingen; rapporteer bij een significant resultaat, echte keuze of benodigde tussenkomst. Alle bestaande afspraken inzake datakwaliteit, privacy, bronrechten, back-ups, archivering en expliciete productiepublicatie blijven gelden.
