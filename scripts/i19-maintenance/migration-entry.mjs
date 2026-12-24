@@ -28,16 +28,22 @@ export function readHistoricalInputs(app){
 
 export function migrateRev5({store,key,readGate,readBytes,clock=Date.now}){
  if(readGate()!==true)throw Error('Migration not activated');
+ console.log('Migration: reading existing database branch');
  const head=store.head(),before=store.read(head);
+ console.log('Migration: existing database read');
  if(before[MANIFEST]){
   const current=verifyPausedPackage(before,key,{now:clock()});
   return {status:'already-migrated',revision:current.manifest.version};
  }
  if(head!==PIN.newDB||gitBlob(Buffer.from(before[LEGACY]??''))!==PIN.newDBBlob)throw Error('Legacy head differs from reviewed Rev5; review required');
- const bytes=readBytes(),registryBytes=Buffer.from(JSON.stringify(rev5ReviewedRegistry(bytes[0],bytes[1])));
+ console.log('Migration: retrieving exact historical source bytes');
+ const bytes=readBytes();console.log('Migration: historical source bytes retrieved');
+ const registryBytes=Buffer.from(JSON.stringify(rev5ReviewedRegistry(bytes[0],bytes[1])));
  const plan=preparePausedRev5({bytes,registryBytes,trustedSha256:sha256(registryBytes),key,clock,isolated:true});
  const next=verifyPausedPackage(plan,key,{now:clock()});
+ console.log('Migration: prepared package verified');
  if(next.raw!==before[LEGACY]||next.record.enabled||next.record.stopped)throw Error('Migration must preserve paused Rev5');
+ console.log('Migration: committing paused package');
  const commit=store.commit(head,plan,{activationApproved:true,gate:()=>readGate()===true});
  return {status:'migrated-paused',revision:5,commit};
 }
