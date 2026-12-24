@@ -1,0 +1,33 @@
+# DRAFT ONLY — install in EXISTING private iv-calculator-schedule-test, not app repository.
+name: I19 private owner check
+on:
+  schedule:
+    - cron: '0 10 * * *'
+      timezone: Europe/Brussels
+    - cron: '30 14 * * *'
+      timezone: Europe/Brussels
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: i19-owner-check
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'StefVB92/iv-calculator-schedule-test' && vars.I19_OWNER_ACTIVATED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Read approved public maintenance code and independent data refs
+        run: git clone --no-tags --filter=blob:none --single-branch --branch main https://github.com/StefVB92/iv-calculator.git public-app
+      - name: Verify state; save full private reports and owner issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IV_STATE_KEY: ${{ secrets.IV_STATE_KEY }}
+          XP_STATE_KEY: ${{ secrets.XP_STATE_KEY }}
+          I19_IV_MONITOR: ${{ vars.I19_IV_MONITOR }}
+          I19_XP_MONITOR: ${{ vars.I19_XP_MONITOR }}
+        run: node public-app/scripts/i19-maintenance/owner-entry.mjs public-app

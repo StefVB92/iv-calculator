@@ -45,7 +45,9 @@ export function maintenanceGitStore(dir,database,key,{clock=Date.now}={}){
   if(!prior){
    need(merged[core.LEGACY]===before[core.LEGACY]&&(isIV?next.manifest.version===5&&next.availabilityRevision===1:next.manifest.kind==='migration'),'Migration must preserve current database');
   }else if(isIV){
-   need(next.availabilityRevision===prior.availabilityRevision+1&&same(next.manifest.availabilityHistory.slice(0,-1),prior.manifest.availabilityHistory),'Invalid availability transition');
+   const stateOnly=next.availabilityRevision===prior.availabilityRevision;
+   if(stateOnly)need(changes.every(([p])=>p===core.STATE||p===core.STATUS),'Invalid IV state-only update');
+   else need(next.availabilityRevision===prior.availabilityRevision+1&&same(next.manifest.availabilityHistory.slice(0,-1),prior.manifest.availabilityHistory),'Invalid availability transition');
    const updated=next.manifest.version!==prior.manifest.version;
    need(updated?next.manifest.version===prior.manifest.version+1&&same(next.manifest.contentHistory.slice(0,-1),prior.manifest.contentHistory):merged[core.LEGACY]===before[core.LEGACY]&&same(next.manifest.contentHistory,prior.manifest.contentHistory),'Invalid IV content transition');
   }else{

@@ -3,9 +3,9 @@ import {candidate,reviewedPolicy,sourceFresh} from './evidence.mjs';
 import {plan,verify,sha256} from './core.mjs';
 import {bindGate} from './publication-gate.mjs';
 export class SourceUnavailable extends Error{}
-export async function runReviewedXPCycle({store,key,request,now,clock=Date.now,activationApproved=false,readRegistry,trustedSha256},{readSnapshot}){
+export async function runReviewedXPCycle({store,key,request,now,clock=Date.now,activationApproved=false,readRegistry,trustedSha256},{readSnapshot,readGate:ordinaryGate}){
  if(activationApproved!==true)throw Error('Isolated activation not authorized');
- const readGate=bindGate(readSnapshot,'xp');
+ const readGate=typeof ordinaryGate==='function'?ordinaryGate:bindGate(readSnapshot,'xp');
  let head=store.head(),files=store.read(head),{record,database}=verify(files,key);
  const initialGate=readGate()===true;let sourceResult,registryBytes;
  if(request.kind==='daily'&&initialGate&&record.enabled&&!record.stopped){

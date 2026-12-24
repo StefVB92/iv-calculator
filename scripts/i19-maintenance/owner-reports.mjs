@@ -37,7 +37,8 @@ export function ownerEvents(database,files,key,{now=Date.now()}={}){
   return withReport({eventId:`iv:published:${c.version}`,kind,title:`IV revision ${c.version} ${kind==='recovery'?'recovered':'published'}`,message:report.inloop?'Retrospective review requested; verified revision recorded.':'Verified revision recorded.'},report);
  });
  const availability=v.manifest.availabilityHistory.filter(h=>pending.has(`availability:${h.revision}`)).map(h=>withReport({eventId:`iv:availability:${h.revision}`,kind:'availability',title:`IV availability revision ${h.revision}`,message:'Reviewed availability or manual confirmation changed; no new content revision.'},{schema:1,database:'iv',kind:h.kind,revision:h.databaseVersion,availabilityRevision:h.revision,details:h}));
- return [...content,...availability];
+ const operational=v.record.notices.filter(n=>!n.ack&&['blocked','source-failure'].includes(n.kind)).map(n=>({eventId:'iv:'+n.id,kind:n.kind,title:n.kind==='blocked'?'IV source review required':'IV source checks failed',message:n.kind==='blocked'?'A source change was blocked; the last valid database is retained.':'Failure threshold reached; the last valid database is retained.'}));
+ return [...content,...availability,...operational];
 }
 // Caller supplies the expected due day/deadline from D9.4 and a fresh fetch of
 // the database branch. A missing/unverifiable package is not a source failure.

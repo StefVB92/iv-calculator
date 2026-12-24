@@ -1,0 +1,35 @@
+# DRAFT ONLY — install on approved release after actual source wiring.
+name: I19 XP maintenance
+on:
+  schedule:
+    - cron: '37 11,12,13 * * *'
+      timezone: Europe/Brussels
+    - cron: '7 12,13,14 * * *'
+      timezone: Europe/Brussels
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [manual, enable, pause, stop]
+        default: manual
+permissions:
+  contents: read
+concurrency:
+  group: i19-xp-maintenance
+  cancel-in-progress: false
+jobs:
+  maintenance:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/main' && vars.I19_XP_ACTIVATED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run independent approved database cycle
+        env:
+          I19_ACTIVATED: ${{ vars.I19_XP_ACTIVATED }}
+          I19_STATE_KEY: ${{ secrets.XP_STATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REQUEST: ${{ github.event.inputs.action || 'daily' }}
+        run: node scripts/i19-maintenance/maintenance-entry.mjs xp "$REQUEST"

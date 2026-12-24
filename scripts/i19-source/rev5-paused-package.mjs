@@ -7,6 +7,7 @@ import {PIN,reconcile} from './rev5-reconciliation.mjs';
 import {previewAvailability,validateAvailabilityMetadata,formFingerprint} from './announced-availability.mjs';
 import {reviewIntegratedIV} from './integrated-iv-preparation.mjs';
 import {isReviewedIntake} from './registry.mjs';
+import {localClock,eligible,RETRY_MS,MAX_ATTEMPTS} from '../i19-maintenance/schedule-policy.mjs';
 import {manualProposal,approveManual,verifyManualProof,retainLocks,applyLocks,canonicalManual,manualEffectiveFloor,automaticResolution,replayResolutions} from './manual-protection.mjs';
 
 export const AVAILABILITY='availability.json';
@@ -66,6 +67,20 @@ function stateFor(m,manifestRaw){
  const notices=m.availabilityHistory.slice(1).map(e=>({id:['metadata','confirmation'].includes(e.kind)?'availability:'+e.revision:e.kind+':'+e.databaseVersion,kind:e.kind==='recovery'?'recovery':'review',ack:false}));
  return {schema:2,mode:MODE,enabled:false,stopped:false,revision:m.version,hash:m.sha256,availabilityRevision:last.revision,availabilityHash:last.sha256,manifestHash:sha256(manifestRaw),genuineChanges,notices,quarantine:content.filter(c=>c.kind==='recovery').map(c=>c.quarantineHash),daily:null,manual:{failures:0,episode:null}};
 }
+const runtimeNotice=id=>/^(?:blocked:[a-f0-9]{64}|manual-failure:[a-f0-9]{32}|failure:\d{4}-\d{2}-\d{2})$/.test(id);
+function runtimeState(base,prior){
+ if(!prior)return base;
+ return {...base,enabled:prior.enabled,stopped:prior.stopped,daily:prior.daily,manual:prior.manual,notices:[...base.notices,...prior.notices.filter(n=>runtimeNotice(n.id))]};
+}
+function verifyRuntime(s,base){
+ const d=s.daily,m=s.manual;
+ need(typeof s.enabled==='boolean'&&typeof s.stopped==='boolean'&&!(s.enabled&&s.stopped),'Invalid IV runtime mode');
+ need(d===null||d&&/^\d{4}-\d{2}-\d{2}$/.test(d.day)&&Number.isInteger(d.attempts)&&d.attempts>=1&&d.attempts<=MAX_ATTEMPTS&&typeof d.complete==='boolean'&&Number.isFinite(d.nextAt)&&(!d.pending||!d.complete&&/^[a-f0-9]{32}$/.test(d.pending)),'Invalid IV attempt state');
+ need(m&&Number.isInteger(m.failures)&&m.failures>=0&&m.failures<=4&&(m.failures===0?m.episode===null:/^[a-f0-9]{32}$/.test(m.episode)),'Invalid IV manual state');
+ const runtime=s.notices.filter(n=>runtimeNotice(n.id));
+ need(new Set(runtime.map(n=>n.id)).size===runtime.length&&runtime.every(n=>n.ack===false&&n.kind===(n.id.startsWith('blocked:')?'blocked':'source-failure')),'Invalid IV operational notice');
+ need(same(s,runtimeState(base,s)),'State/manifest mismatch');
+}
 const statusFor=s=>obj({schema:2,database:'iv',revision:s.revision,availabilityRevision:s.availabilityRevision,notices:s.notices});
 export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=null}={}){
  need(current(now)&&files&&typeof files==='object'&&!Array.isArray(files),'Invalid verification input');
@@ -74,7 +89,7 @@ export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=nu
  need(keys(m,'availabilityHistory,contentHistory,file,kind,mode,provenance,publishedAt,recoveredFrom,schema,sha256,version')&&m.schema===2&&m.mode===MODE&&Number.isSafeInteger(m.version)&&m.version>=5&&m.publishedAt===null&&m.sha256===sha256(raw)&&m.file===legacyFile(m.version,m.sha256)&&files[m.file]===raw,'Invalid migration manifest or immutable legacy copy');
  need(Array.isArray(m.availabilityHistory)&&m.availabilityHistory.length>0&&m.availabilityHistory.length<=1000&&Array.isArray(m.contentHistory)&&m.contentHistory.length===m.version-4,'Invalid availability/content history');
  const s=decrypt(files[STATE],key);
- need(same(s,stateFor(m,files[MANIFEST])),'State/manifest mismatch or package not paused');
+ verifyRuntime(s,stateFor(m,files[MANIFEST]));
  need(files[STATUS]===statusFor(s),'Status/state mismatch');
  const expected=new Set([LEGACY,MANIFEST,STATE,STATUS,AVAILABILITY]),dbs=new Map(),entries=new Map();
  let prevDb=null,prevRaw=null,manualLocks=new Map(),manualFloors=new Map();
@@ -152,8 +167,36 @@ export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=nu
 const prepared=new WeakMap();
 function mark(files,key,now,previousReceipt=null,fence=null){const v=verifyPausedPackage(files,key,{now});prepared.set(files,{receipt:v.receipt,previousReceipt,fence});return files;}
 export function checkPreparedFiles(files,key,now,previousReceipt=null){const p=prepared.get(files),v=verifyPausedPackage(files,key,{now});need(p&&p.receipt===v.receipt&&p.previousReceipt===previousReceipt,'Unverified or stale package plan');need(!p.fence||p.fence(now)===true,'Source/recovery write fence refused');return v;}
+// State-only action or atomically complete a reviewed change with its run state.
+// This does not grant source admission or switch on a production workflow.
+export function prepareIVRuntime({files,key,request,now=Date.now(),activationApproved=false,proposal=null,result=null}){
+ need(activationApproved===true,'IV runtime not authorized');
+ const v=verifyPausedPackage(files,key,{now}),prior=v.record,kind=request.kind,{day}=localClock(now);
+ const notice=(s,id)=>{if(!s.notices.some(n=>n.id===id))s.notices.push({id,kind:id.startsWith('blocked:')?'blocked':'source-failure',ack:false});};
+ let status=kind,base=files,s=structuredClone(prior),fence=null;
+ if(kind==='enable'){need(request.enableApproved===true,'Enable not approved');s.enabled=true;s.stopped=false;}
+ else if(kind==='pause'||kind==='stop'){s.enabled=false;s.stopped=kind==='stop';}
+ else if(kind==='begin-daily'){
+  if(!eligible('iv',s,now))return {status:'not-due',files:null,record:prior};
+  if(s.daily?.pending&&s.daily.attempts===MAX_ATTEMPTS){notice(s,'failure:'+s.daily.day);if(s.daily.day===day){s.daily={day,attempts:MAX_ATTEMPTS,complete:true,nextAt:s.daily.nextAt};status='attempts-exhausted';}}
+  if(status!=='attempts-exhausted'){s.daily={day,attempts:s.daily?.day===day?s.daily.attempts+1:1,complete:false,nextAt:now+RETRY_MS,pending:randomBytes(16).toString('hex')};status='reserved';}
+ }else if(kind==='daily'||kind==='manual'){
+  need(prior.enabled&&!prior.stopped,'IV maintenance paused');
+  if(kind==='daily')need(prior.daily?.pending&&request.attemptId===prior.daily.pending&&prior.daily.day===day&&now<prior.daily.nextAt,'Expired or superseded IV attempt');
+  need(result&&['unchanged','candidate','temporary-failure','blocked'].includes(result.status),'Invalid IV source result');status=result.status;
+  if(proposal){need(status==='candidate','Unexpected IV proposal');const p=checkPreparedFiles(proposal,key,now,v.receipt);base=proposal;s=structuredClone(p.record);fence=prepared.get(proposal).fence;}
+  else need(status!=='candidate','Missing reviewed IV proposal');
+  if(kind==='daily'){const attempts=prior.daily.attempts;s.daily={day,attempts,complete:status!=='temporary-failure'||attempts===MAX_ATTEMPTS,nextAt:Math.max(prior.daily.nextAt,now+RETRY_MS)};if(status==='temporary-failure'&&attempts===MAX_ATTEMPTS)notice(s,'failure:'+day);}
+  else if(status==='temporary-failure'){s.manual={failures:Math.min(4,prior.manual.failures+1),episode:prior.manual.episode??randomBytes(16).toString('hex')};if(s.manual.failures===4)notice(s,'manual-failure:'+s.manual.episode);}
+  else if(status==='unchanged'||status==='candidate')s.manual={failures:0,episode:null};
+  if(status==='blocked'){need(hex(result.eventHash),'Invalid IV blocked identity');notice(s,'blocked:'+result.eventHash);}
+ }else throw Error('Unsupported IV runtime request');
+ if(base===files&&same(s,prior))return {status,files:null,record:prior};
+ const next=mark({...base,[STATE]:encrypted(s,key),[STATUS]:statusFor(s)},key,now,v.receipt,fence);
+ return {status,files:next,record:s,published:!!proposal&&s.revision!==prior.revision};
+}
 function compose(raw,m,files,key,now,previousReceipt=null,fence=null){
- const manifestRaw=obj(m),s=stateFor(m,manifestRaw),last=m.availabilityHistory.at(-1);
+ const manifestRaw=obj(m),s=runtimeState(stateFor(m,manifestRaw),files[STATE]?decrypt(files[STATE],key):null),last=m.availabilityHistory.at(-1);
  return mark({...files,[LEGACY]:raw,[m.file]:raw,[MANIFEST]:manifestRaw,[STATE]:encrypted(s,key),[STATUS]:statusFor(s),[AVAILABILITY]:files[last.file]},key,now,previousReceipt,fence);
 }
 function event(revision,meta,previous,source,reviewSha256,evidenceSha256,now,kind){

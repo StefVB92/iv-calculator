@@ -7,6 +7,8 @@ import {execFileSync} from 'node:child_process';
 import {maintenanceGitStore} from './git-store.mjs';
 import {decodeFile} from './private-files.mjs';
 import {ownerEvents,ownerWatch} from './owner-reports.mjs';
+import {runMaintenanceCycle,SourceUnavailable,XPUnavailable,dispatchTimeline} from './run-cycle.mjs';
+import {localClock,PLANNING} from './schedule-policy.mjs';
 import {runOwnerCheck} from './owner-check.mjs';
 import {sha256,LEGACY as IV_LEGACY} from '../iv-maintenance/core.mjs';
 import {rev5ReviewFixture} from '../i19-source/announced-availability.mjs';
@@ -85,3 +87,24 @@ test('competing valid successor is not overwritten',()=>{
 test('main, Rocket and unrelated files entirely unchanged',()=>{
  assert.equal(head('main'),start);assert.equal(head('rocket-data'),start);assert.equal(head('pokemon-data'),i);for(const b of ['pokemon-data','xp-data'])assert.equal(git(repo,'show',`${b}:keep.txt`),'unrelated');assert.equal(git(repo,'show','xp-data:'+IV_LEGACY),live.toString().trim());assert.equal(git(repo,'show','pokemon-data:'+xp.LEGACY),BASE_RAW.trim());
 });
+
+test('D9.4 Brussels local slots work in winter and summer',()=>{
+ assert.equal(localClock(Date.parse('2026-12-24T04:17:00Z')).minute,PLANNING.iv.minute);assert.equal(localClock(Date.parse('2027-07-24T03:17:00Z')).minute,PLANNING.iv.minute);assert.equal(localClock(Date.parse('2026-12-24T10:37:00Z')).minute,PLANNING.xp.minute);assert.equal(localClock(Date.parse('2027-07-24T09:37:00Z')).minute,PLANNING.xp.minute);
+});
+test('D9.4 IV reserve, retry, missed trigger, fourth failure notice and no fifth source call',async()=>{
+ const at=Date.parse('2027-01-11T04:17:00Z');let reads=0;const run=async(kind,t,extra={})=>{ivNow=t;return runMaintenanceCycle('iv',{store:iv,key,request:{kind,...extra},now:t,clock:()=>ivNow,activationApproved:true,readReviewArgs:async()=>{reads++;throw new SourceUnavailable('synthetic unavailable');}},{readGate:()=>true});};
+ await run('enable',at-60000,{enableApproved:true});assert.equal((await run('daily',at-60000)).status,'not-due');assert.equal(reads,0);
+ for(const minutes of [0,30,90,120]){assert.equal((await run('daily',at+minutes*60000)).status,'temporary-failure');if(minutes===0)assert.equal((await run('daily',at+60000)).status,'not-due');}
+ assert.equal(reads,4);assert.equal((await run('daily',at+180*60000)).status,'not-due');assert.equal(reads,4);const v=verifyPausedPackage(iv.read(),key,{now:ivNow});assert.equal(v.record.daily.attempts,4);assert.equal(v.record.daily.complete,true);assert.equal(v.record.revision,5);assert.equal(ownerEvents('iv',iv.read(),key,{now:ivNow}).filter(e=>e.eventId==='iv:failure:2027-01-11').length,1);
+});
+test('D9.4 IV interruption counts, evidence conflict is terminal, manual pause suppresses later checks',async()=>{
+ let t=Date.parse('2027-01-12T04:17:00Z');ivNow=t;const {prepareIVRuntime}=await import('../i19-source/rev5-paused-package.mjs');const current=iv.head(),reserved=prepareIVRuntime({files:iv.read(current),key,request:{kind:'begin-daily'},now:t,activationApproved:true});iv.commit(current,reserved.files,opts);let reads=0;
+ const run=async(kind,t)=>{ivNow=t;return runMaintenanceCycle('iv',{store:iv,key,request:{kind},now:t,clock:()=>ivNow,activationApproved:true,readReviewArgs:async()=>{reads++;throw Error('synthetic source conflict');}},{readGate:()=>true});};
+ assert.equal((await run('daily',t+60000)).status,'not-due');assert.equal((await run('daily',t+30*60000)).status,'blocked');assert.equal((await run('daily',t+60*60000)).status,'not-due');assert.equal(reads,1);const v=verifyPausedPackage(iv.read(),key,{now:ivNow});assert.equal(v.record.daily.attempts,2);assert.equal(v.record.daily.complete,true);assert.ok(ownerEvents('iv',iv.read(),key,{now:ivNow}).some(e=>e.kind==='blocked'));await run('pause',t+61*60000);assert.equal((await run('daily',t+90*60000)).status,'paused');assert.equal(reads,1);
+});
+test('D9.4 XP native gate and verified publication dispatch independently; failed dispatch leaves data committed',async()=>{
+ const t=Date.parse('2026-12-24T10:37:00Z'),files=xs.read(),current=xp.verify(files,key).database,id='action:Elite raid';const observed={id,value:{...values(current)[id],unconfirmed:false},conditions:conditions(id),source:'https://pokemongo.com/news/synthetic-test',lineage:'official-test',note:'Synthetic test only, not a real observation.',rights:'reviewed',reviewedAt:new Date(t).toISOString(),effectiveAt:new Date(t-60000).toISOString()};const raw=Buffer.from(JSON.stringify({schema:1,synthetic:true,checkedAt:new Date(t).toISOString(),observations:[observed]}));let reads=0,signals=0;
+ const run=(time)=>runMaintenanceCycle('xp',{store:xs,key,request:{kind:'daily'},now:time,clock:()=>time,activationApproved:true,readRegistry:async()=>{reads++;return raw;},trustedSha256:sha256(raw)},{readGate:()=>true,notifyTimeline:async(db)=>{assert.equal(db,'xp');signals++;throw Error('synthetic dispatch outage');}});
+ assert.equal((await run(t-60000)).status,'not-due');assert.equal(reads,0);const result=await run(t);assert.equal(result.published,true);assert.equal(result.timelinePending,true);assert.equal(signals,1);assert.equal(xp.verify(xs.read(),key).manifest.version,5);assert.equal((await run(t+30*60000)).status,'not-due');assert.equal(signals,1);assert.equal(reads,1);
+});
+test('D9.4 dispatch includes only database identity and never private report data',async()=>{let calls=0;await dispatchTimeline('iv','synthetic-token',{request:async(url,options)=>{calls++;assert.ok(url.endsWith('/dispatches'));assert.deepEqual(JSON.parse(options.body),{event_type:'database-published',client_payload:{database:'iv'}});return {ok:true};}});assert.equal(calls,1);});

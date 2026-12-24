@@ -9,7 +9,7 @@ import {buildDatabase} from '../update-pokemon-data.mjs';
 import {pinnedSource} from '../iv-maintenance/pinned-source.mjs';
 import {rev5ReviewFixture,formFingerprint} from './announced-availability.mjs';
 import {PIN} from './rev5-reconciliation.mjs';
-import {AVAILABILITY,preparePausedRev5,verifyPausedPackage,prepareContentUpdate,prepareMetadataUpdate,previewSemanticRecovery,prepareSemanticRecovery,previewExactRecovery} from './rev5-paused-package.mjs';
+import {AVAILABILITY,preparePausedRev5,verifyPausedPackage,prepareIVRuntime,prepareContentUpdate,prepareMetadataUpdate,previewSemanticRecovery,prepareSemanticRecovery,previewExactRecovery} from './rev5-paused-package.mjs';
 import {ownerEvents,derivedIV} from '../i19-maintenance/owner-reports.mjs';
 import {TEST_REF,pausedLocalStore} from './rev5-paused-local-store.mjs';
 
@@ -101,4 +101,8 @@ test('D9.3 IV full content and recovery owner reports include exact form, CP, Ra
 test('D9.3 raid CP follows catch-form mapping rather than fused or mega battle form',()=>{
  const old=JSON.parse(live),next=structuredClone(old),forms=next.data.groups.flatMap(g=>g.forms),base=forms.find(f=>f.id==='kyurem');base.stats[0]++;
  const changes=derivedIV(old,next),fused=changes.find(x=>x.id==='form:kyurem_black'),ordinary=changes.find(x=>x.id==='form:kyurem');assert.ok(fused&&ordinary);assert.equal(fused.after.catchId,'kyurem');assert.deepEqual(fused.after.raidCP,ordinary.after.raidCP);assert.deepEqual(fused.after.perfectCP,fused.before.perfectCP);
+});
+
+test('D9.4 enabled IV schedule and genuine source plan complete atomically',()=>{
+ const enabled=prepareIVRuntime({files,key,request:{kind:'enable',enableApproved:true},now:t,activationApproved:true});const active=enabled.files;const reserved=prepareIVRuntime({files:active,key,request:{kind:'begin-daily'},now:t,activationApproved:true});const initial=verifyPausedPackage(reserved.files,key,{now:t});const proposal=prepareContentUpdate({files:reserved.files,key,expectedReceipt:initial.receipt,reviewArgs:prepared.args,clock:()=>t,isolated:true});const finished=prepareIVRuntime({files:reserved.files,key,request:{kind:'daily',attemptId:reserved.record.daily.pending},now:t,activationApproved:true,proposal:proposal.files,result:{status:'candidate'}});const final=verifyPausedPackage(finished.files,key,{now:t});assert.equal(finished.published,true);assert.equal(final.record.revision,6);assert.equal(final.record.enabled,true);assert.equal(final.record.daily.complete,true);assert.equal(final.manifest.contentHistory.length,2);
 });
