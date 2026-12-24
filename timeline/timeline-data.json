@@ -2699,14 +2699,32 @@
       "date": "2026-12-24T15:06:06Z",
       "dateType": "documented-pages-deployment",
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/51610934531",
-      "description": "Added support for independently maintained IV database packages, verified availability labels for announced and available Pokémon forms, and database update entries in the Development Timeline. Added optional database update notifications in Settings, off by default. Level Up remains in Beta; XP source checks support manual review rather than automatic XP publication. Rocket Intelligence remains independently maintained. The public Pages workflow completed successfully.",
+      "description": "Added support for improved automatic IV database maintenance. Added support for officially announced Pokémon forms, distinguished from available forms. Added database revision history to the Development Timeline. Added optional database update notifications, disabled by default. Introduced weekly XP data checks. Level Up remains in Beta while XP updates require manual review. Rocket Intelligence continues to receive independent database updates.",
       "commit": "716ac272ba1411f87616dfb5ec53395d77e5eab7",
       "whatsNew": {
+        "title": "Always one step ahead!",
+        "intro": "Get ready for upcoming Pokémon with improved database maintenance and support for officially announced forms. Database updates now have their own place in the Development Timeline.\n\nEven Professor Willow likes to stay up to date!",
+        "kind": "later-archive",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/c00b998394e2e014684db5078710fcbe0e7acc97/index.html"
+      },
+      "originalWhatsNew": {
         "title": "Database Maintenance",
         "intro": "Updates behind the scenes make Pokémon data easier to keep current. Officially announced forms can be distinguished from available forms when verified availability data is provided. Level Up remains in Beta while XP maintenance still needs manual review.",
         "kind": "original",
         "source": "https://github.com/StefVB92/iv-calculator/blob/716ac272ba1411f87616dfb5ec53395d77e5eab7/index.html"
       }
+    },
+    {
+      "id": "test-1.9.8-3",
+      "category": "test-build",
+      "title": "Release Refinement – Build 3",
+      "version": "1.9.8",
+      "build": 3,
+      "date": "2026-12-24T20:06:57Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c00b998394e2e014684db5078710fcbe0e7acc97",
+      "commit": "c00b998394e2e014684db5078710fcbe0e7acc97",
+      "description": "Refined release notes and Help documentation to better explain database maintenance, announced Pokémon forms and optional database update notifications. The revised What's New is sourced from Build 3; the original Build 2 wording remains archived at its original commit. Test-only; no database or public release change."
     }
   ]
 }

@@ -127,7 +127,7 @@ function showReleaseMessage(e,changed){
  if(!w){$('releaseMessageTitle').textContent='';$('releaseMessageIntro').textContent='';$('releaseMessageBullets').replaceChildren();$('releaseMessageBullets').hidden=true;$('releaseMessageOutro').textContent='';$('releaseMessageOutro').hidden=true;$('releaseMessageNote').textContent='';$('releaseMessageNote').hidden=true;return}
  const retro=w.kind==='retrospective',later=w.kind==='later-archive';
  $('releaseMessageLabel').textContent=retro?'Historical release note':"What's New";
- $('releaseMessageNote').textContent=retro?"This note was added retrospectively when What's New was introduced in v1.4.6.":later?'Archived wording from a later app version.':'';
+ $('releaseMessageNote').textContent=retro?"This note was added retrospectively when What's New was introduced in v1.4.6.":later?(e.originalWhatsNew?'Updated wording from a later build.':'Archived wording from a later app version.'):'';
  $('releaseMessageNote').hidden=!retro&&!later;
  $('releaseMessageTitle').textContent=w.title;
  $('releaseMessageIntro').textContent=w.intro;
