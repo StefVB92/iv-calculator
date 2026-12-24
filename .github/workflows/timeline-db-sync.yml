@@ -1,0 +1,45 @@
+name: Synchronize database timeline
+on:
+  schedule:
+    - cron: '47 12 * * *'
+      timezone: Europe/Brussels
+  repository_dispatch:
+    types: [database-published]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: database-timeline-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'StefVB92/iv-calculator' && github.ref == 'refs/heads/main' && vars.I19_TIMELINE_ACTIVATED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Verify published database history and append public events
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/pokemon-data:refs/remotes/origin/pokemon-data refs/heads/xp-data:refs/remotes/origin/xp-data refs/heads/rocket-data:refs/remotes/origin/rocket-data refs/heads/timeline-db-data:refs/remotes/origin/timeline-db-data
+          head=$(git rev-parse refs/remotes/origin/timeline-db-data)
+          dir="$RUNNER_TEMP/timeline-feed"
+          git worktree add --detach "$dir" "$head"
+          test "$(cat "$dir/TIMELINE-DATA.txt")" = "IV Calculator database timeline feed v1"
+          test "$(git -C "$dir" ls-files | sort)" = "$(printf '%s\n' TIMELINE-DATA.txt database-events.json)"
+          python3 scripts/timeline-db-scan.py --allow-partial --out "$RUNNER_TEMP/scan.json"
+          python3 scripts/timeline-db-feed.py --previous "$dir/database-events.json" --scan "$RUNNER_TEMP/scan.json" --out "$RUNNER_TEMP/next.json"
+          if ! cmp -s "$dir/database-events.json" "$RUNNER_TEMP/next.json"; then
+            cp "$RUNNER_TEMP/next.json" "$dir/database-events.json"
+            git -C "$dir" add -- database-events.json
+            test "$(git -C "$dir" diff --cached --name-only)" = database-events.json
+            git -C "$dir" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Synchronize database timeline'
+            git -C "$dir" push origin HEAD:refs/heads/timeline-db-data
+            test "$(git ls-remote origin refs/heads/timeline-db-data | cut -f1)" = "$(git -C "$dir" rev-parse HEAD)"
+          fi
+          python3 -c 'import json,sys; sys.exit(bool(json.load(open(sys.argv[1]))["errors"]))' "$RUNNER_TEMP/scan.json"

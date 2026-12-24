@@ -56,22 +56,31 @@ root.IVPvP=Object.freeze({rank,matches});
 })(globalThis);
 
 
-function buildDatabase(old,gm,pokemonJS,source){
+function buildDatabase(old,gm,pokemonJS,source,{announcedIds=[]}={}){
  validateDatabase(old,old);if(old.simulated)throw Error('Simulated database cannot be published');
  if(!Array.isArray(gm.pokemon)||!Array.isArray(gm.shadowPokemon)||typeof gm.timestamp!=='string')throw Error('Invalid upstream data');
+ // Preparation projection only. Callers must validate the exact independently
+ // reviewed identity/data before considering any candidate. Default remains
+ // released-only; the legacy CLI never enables this option.
+ if(!Array.isArray(announcedIds)||announcedIds.length>10000||new Set(announcedIds).size!==announcedIds.length||announcedIds.some(id=>typeof id!=='string'||!/^(form|mega):[a-z0-9_]+$/.test(id)))throw Error('Invalid announced identities');
+ const announced=new Set(announcedIds);
+ const identity=p=>(p.tags?.includes('mega')?'mega:':'form:')+p.speciesId;
+ const included=p=>p.released===true||(p.released===false&&announced.has(identity(p)));
+
  if(gm.timestamp<old.data.source.timestamp)throw Error('Upstream timestamp went backwards');
  const cpms=JSON.parse(pokemonJS.match(/var cpms\s*=\s*(\[[\s\S]*?\]);/)?.[1]||'null')?.slice(0,99);
  if(!cpms||cpms.length!==99)throw Error('Missing CPMs');
  const previous=new Map(old.data.groups.flatMap(g=>g.forms.map(f=>[f.id,f]))),groups=new Map(),shadow=new Set(gm.shadowPokemon);
  const cosmeticPikachu=new Set(['pikachu_5th_anniversary','pikachu_flying','pikachu_horizons','pikachu_kariyushi','pikachu_libre','pikachu_pop_star','pikachu_rock_star','pikachu_shaymin']);
- for(const p of gm.pokemon){if(p.released!==true||p.tags?.includes('mega')||p.tags?.includes('shadow')||cosmeticPikachu.has(p.speciesId))continue;
+ for(const p of gm.pokemon){if(!included(p)||p.tags?.includes('mega')||p.tags?.includes('shadow')||cosmeticPikachu.has(p.speciesId))continue;
  const f={id:p.speciesId,name:p.speciesName,stats:[p.baseStats.atk,p.baseStats.def,p.baseStats.hp],types:p.types.filter(t=>t!=='none'),shadow:shadow.has(p.speciesId)};
  const catchId=RAID_CATCH_EXCEPTIONS.get(f.id)??previous.get(f.id)?.catchId;if(catchId!==undefined)f.catchId=catchId;
  if(!groups.has(p.dex))groups.set(p.dex,{dex:p.dex,name:old.data.groups.find(g=>g.dex===p.dex)?.name||p.speciesName.split(' (')[0],forms:[]});groups.get(p.dex).forms.push(f)}
  const list=[...groups.values()].sort((a,b)=>a.dex-b.dex);for(const g of list){const prev=old.data.groups.find(x=>x.dex===g.dex);const order=new Map((prev?.forms||[]).map((f,i)=>[f.id,i]));g.forms.sort((a,b)=>(order.get(a.id)??1e6)-(order.get(b.id)??1e6)||a.name.localeCompare(b.name))}
  raidCatchMappings(list);
  const ids=new Map(list.flatMap(g=>g.forms.map(f=>[f.id,g])));for(const id of previous.keys())if(!ids.has(id))throw Error('Existing form disappeared: '+id);
- const megaForms=[];for(const p of gm.pokemon.filter(p=>p.released===true&&p.tags?.includes('mega'))){const catchId=p.speciesId.replace(/_(mega(?:_[xyz])?|primal)$/,'');const group=ids.get(catchId),suffix=p.speciesName.match(/\((Mega(?: [XYZ])?|Primal)\)$/)?.[1];if(!group||group.dex!==p.dex||!suffix)throw Error('Unsupported Mega/Primal catch mapping: '+p.speciesId);megaForms.push({id:p.speciesId,name:suffix==='Primal'?'Primal '+group.name:'Mega '+group.name+(suffix.length>4?suffix.slice(4):''),types:p.types.filter(t=>t!=='none'),catchId,dex:p.dex,kind:suffix==='Primal'?'primal':'mega'})}
+ const megaForms=[];for(const p of gm.pokemon.filter(p=>included(p)&&p.tags?.includes('mega'))){const catchId=p.speciesId.replace(/_(mega(?:_[xyz])?|primal)$/,'');const group=ids.get(catchId),suffix=p.speciesName.match(/\((Mega(?: [XYZ])?|Primal)\)$/)?.[1];if(!group||group.dex!==p.dex||!suffix)throw Error('Unsupported Mega/Primal catch mapping: '+p.speciesId);megaForms.push({id:p.speciesId,name:suffix==='Primal'?'Primal '+group.name:'Mega '+group.name+(suffix.length>4?suffix.slice(4):''),types:p.types.filter(t=>t!=='none'),catchId,dex:p.dex,kind:suffix==='Primal'?'primal':'mega'})}
+ for(const id of announced){const matching=gm.pokemon.filter(p=>identity(p)===id);if(matching.length!==1||typeof matching[0].released!=='boolean'||matching[0].tags?.includes('shadow')||!(id.startsWith('mega:')?megaForms.some(f=>'mega:'+f.id===id):ids.has(id.slice(5))))throw Error('Announced identity absent or unsupported: '+id);}
  const byId=new Map(megaForms.map(f=>[f.id,f]));for(const f of old.megaForms)if(!byId.has(f.id))throw Error('Existing Mega disappeared: '+f.id);
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);if(equal(list,old.data.groups)&&equal(cpms,old.data.cpms)&&equal(megaForms,old.megaForms))return old;
  const all=list.flatMap(g=>g.forms);const sameCpms=equal(cpms,old.data.cpms),rank1={500:{},1500:{},2500:{}};
@@ -80,6 +89,11 @@ function buildDatabase(old,gm,pokemonJS,source){
  const next={schema:1,version:old.version+1,simulated:false,data:{source:{...old.data.source,timestamp:gm.timestamp,...source},cpms,groups:list,rank1},megaForms};return validateDatabase(next,old)
 }
 
+export {buildDatabase,validateDatabase,raidCatchMappings};
+import {pathToFileURL} from 'node:url';
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const [dbPath,gmPath,cpmsPath]=process.argv.slice(2);if(!dbPath||!gmPath||!cpmsPath)throw Error('Usage: node update-pokemon-data.mjs DATABASE GAME_MASTER POKEMON_JS');
 const gmText=fs.readFileSync(gmPath),cpmsText=fs.readFileSync(cpmsPath);const blob=b=>crypto.createHash('sha1').update('blob '+b.length+String.fromCharCode(0)).update(b).digest('hex');
 const old=JSON.parse(fs.readFileSync(dbPath,'utf8'));const next=buildDatabase(old,JSON.parse(gmText.toString('utf8')),cpmsText.toString('utf8'),{gameMasterBlob:blob(gmText),cpmsBlob:blob(cpmsText)});if(next===old){console.log('No relevant database changes');}else{fs.writeFileSync(dbPath+'.tmp',JSON.stringify(next));fs.renameSync(dbPath+'.tmp',dbPath);console.log('Validated database revision '+next.version);}
+
+}
