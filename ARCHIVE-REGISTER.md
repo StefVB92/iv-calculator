@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I19 v1.9.8 Build 2 — post-release Timeline and backend follow-up (24 December 2026 CET)
+
+Main `d8ff116c532b7d21dd07e9297b954eebe444979a` remains the exact released app HTML/SW with subsequent Timeline release event and exact approved test merge module restored, plus safe backend logging to diagnose failed IV key format. Pages 51612553694 successful and actual public Timeline 220/220. Build2 archive remains exact initial release commit; no new functional build or archive duplication.
+
 ## I19 v1.9.8 Build 2 — published exact archive (24 December 2026 CET)
 
 Explicit owner approval received. Exact archived `716ac272ba1411f87616dfb5ec53395d77e5eab7` went live without force; [Pages run 51610934531](https://github.com/StefVB92/iv-calculator/actions/runs/51610934531) successful 16:06:06 CET. Actual live Settings confirms v1.9.8 Build 2. Existing verified production ZIP `IV-Calculator-v1.9.8-Build-2.zip` (Library `libfile_c7c711d91b8481918d134886119e9e2c`, SHA-256 `ef8e5001032eee0df50fd5531a132703c2796c49cfcaab3b3f88b626da6d0e9c`) is exact released source; no duplicate ZIP. Subsequent metadata-only Timeline event and backend safe diagnostic changes do not change app HTML/SW/build. User local receipt not independently verified. B15 7/10.

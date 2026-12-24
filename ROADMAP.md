@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — Build 2 published, Timeline live, IV activation awaits key correction (24 December 2026 CET)
+
+Live v1.9.8 Build2 / B15 7/10. Independent Timeline feed synchronized and actual 220 milestones verified. XP weekly read-only Tuesday 10:20 configured in existing private repo; XP Rev3 Beta, automatic publication held. IV migration stopped at state key format validation, current Rev5 intact; owner must correct matching 64-hex secrets before migration, enable and owner monitor. Rocket Rev1 unchanged. See PROJECT_STATUS.md for exact refs, runs and continuation.
+
 ## I19 — Build 2 functional release published, activation in progress (24 December 2026 CET)
 
 v1.9.8 Build 2 `716ac272ba1411f87616dfb5ec53395d77e5eab7` published, Pages success and actual Chrome verified; B15 7/10. Production IV Rev5 retained; migration first run failed before any write, narrow diagnostic retry on main pending (see PROJECT_STATUS.md). XP Beta Rev3 and weekly read-only scope, Rocket Rev1 independent. No extra infrastructure; complete existing activation and production validation.
