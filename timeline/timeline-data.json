@@ -2725,6 +2725,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/c00b998394e2e014684db5078710fcbe0e7acc97",
       "commit": "c00b998394e2e014684db5078710fcbe0e7acc97",
       "description": "Refined release notes and Help documentation to better explain database maintenance, announced Pokémon forms and optional database update notifications. The revised What's New is sourced from Build 3; the original Build 2 wording remains archived at its original commit. Test-only; no database or public release change."
+    },
+    {
+      "id": "fix-1.9.8-3",
+      "category": "fix",
+      "title": "Release Refinement – Build 3",
+      "version": "1.9.8",
+      "build": 3,
+      "date": "2026-12-24T20:18:24Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/51660074921",
+      "commit": "4d9819d47958c378af3ad8e323115c301738a498",
+      "description": "Refined release notes and Help documentation, including the updated What's New, identical Update Log and Development Timeline descriptions, announced Pokémon forms and optional database update notifications. Same-version hotfix; no additional What's New announcement for users who already acknowledged v1.9.8. Databases and app features unchanged. Public Pages deployment verified successful."
     }
   ]
 }
