@@ -2677,6 +2677,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/3585170986a64e280ab875430dc9e9e3229a1f95",
       "commit": "3585170986a64e280ab875430dc9e9e3229a1f95",
       "description": "The isolated first test build combines the independently maintained IV database integration, database update notification setting and availability and Timeline support. Level Up remains in Beta with XP changes subject to manual review. Device acceptance and production activation are pending."
+    },
+    {
+      "id": "test-1.9.8-2",
+      "category": "test-build",
+      "title": "Rocket database date – Build 2",
+      "version": "1.9.8",
+      "build": 2,
+      "date": "2026-12-24T12:48:19Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/886d76e24a52ca8dfa146b9ebae4d99b005a0b71",
+      "commit": "886d76e24a52ca8dfa146b9ebae4d99b005a0b71",
+      "description": "The Rocket database status in Settings now includes the approved revision date, consistent with the IV and XP date-and-revision layout. Test-only; no database or public release change."
     }
   ]
 }
