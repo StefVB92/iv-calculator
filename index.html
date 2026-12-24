@@ -1506,8 +1506,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.8';
-const BUILD=1;
-// Build revision: 1.9.8-1
+const BUILD=2;
+// Build revision: 1.9.8-2
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -3173,10 +3173,10 @@ function rocketToggleDetails(){const d=$('rocketDbDetails');d.hidden=!d.hidden;$
 $('rocketDbDetailsToggle').onclick=rocketToggleDetails;$('rocketDbDetailsToggle').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rocketToggleDetails()}};
 function rocketAssistantOpen(){return $('rocketDialog').open===true}
 function rocketRender(){
- $('rocketDbVersion').textContent='Rocket database · Rev. '+rocketCurrent.version;
+ const s=rocketRecord?.manifest.source||ROCKET_BASE_SOURCE;
+ $('rocketDbVersion').textContent='Rocket database · '+s.approvedAt.slice(0,10)+' · Rev. '+rocketCurrent.version;
  $('rocketDbDetailsToggle').textContent='Rocket DB · Rev. '+rocketCurrent.version;
  $('rocketLastChecked').textContent='Last checked: '+(rocketLastSuccess?new Date(rocketLastSuccess).toLocaleString():'—');
- const s=rocketRecord?.manifest.source||ROCKET_BASE_SOURCE;
  $('rocketSourceChanged').textContent='Source last changed: '+new Date(s.changedAt).toLocaleString();
  $('rocketSourceVerified').textContent='Source last verified: '+(s?.verifiedAt?new Date(s.verifiedAt).toLocaleString():'—');
  $('rocketAutoStatus').textContent=settings.autoRocketUpdates?'Automatic database updates: on':'Automatic database updates: off';
