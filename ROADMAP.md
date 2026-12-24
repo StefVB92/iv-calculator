@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — D9.2 simplified technical checkpoint completed (24 December 2026 CET)
+
+Isolated candidate `test-i19-d9-2-simple@497d6018b21087bd2e4fc1258e15e12781afb138`: 9/9 focused local ordinary Git transport tests passed; all four live refs unchanged. Proceed directly to D9.3 (private reports, durable notices/watchdog), then D9.4 scheduling, D9.5 integration and targeted D10. Existing native Actions transport is chosen; no separate authorities or permanent write credentials. Not a production release/activation.
+
 ## I19 — proportional D9.2 scope (24 December 2026 CET)
 
 Use one existing repository and ordinary GitHub Actions, independent fixed IV/XP targets with existing content validation and normal forward-only commits. No separate authority project, App, keyless pilot, receipt/pin infrastructure or new external service. Earlier D9.2 proof is archival only. Narrow transport validation → D9.3 notifications/privacy → D9.4/D9.5 integration per current requirements → D10 targeted end validation and normal release process. Existing source/data and publication requirements preserved. Actual production changes still require explicit release approval.
