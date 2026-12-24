@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — Build 3 release-content refinement published (24 December 2026 CET)
+
+Live v1.9.8 Build 3 `4d9819d47958c378af3ad8e323115c301738a498`, Pages verified and actual Chrome confirms Build 3 and new notes, IV5/XP3/Rocket1. Timeline fix milestone `668a20bc39dbe84394d2a72c3b0cce19de51df7b` deployed. Verified test and production archives delivered via Library. B15 7/10. Owner checks live What's New / What have you missed after reporting old versions on isolated test origin; no flow change made. IV key correction/activation remains pending. XP remains Beta/read-only, Rocket independent.
+
 ## I19 — Build 3 release-content refinement awaiting acceptance (24 December 2026 CET)
 
 Isolated v1.9.8 Build 3 `5f1495637146e37d7babc40ac0f9b753e0c5e396`: 38/38 focused technical checks, same release summary in Update Log and Timeline, revised What's New and Help; no onboarding logic or database change. Practical approval, decision on same-version hotfix delivery, verified archives and separate public approval pending. Production remains Build 2, B15 7/10; IV key correction and existing activation still pending, XP weekly read-only/Beta and Rocket independent.
