@@ -2665,6 +2665,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/49622923964",
       "commit": "109a56180674794fe92886ded0faa3e5068c03d6",
       "description": "Build 46 adds matching module header and Help menu icons, improves Help menu consistency and shortens the Rocket Intelligence Help description. Public Pages deployment verified successful; no new What's New announcement."
+    },
+    {
+      "id": "test-1.9.8-1",
+      "category": "test-build",
+      "title": "Database Maintenance – Build 1",
+      "version": "1.9.8",
+      "build": 1,
+      "date": "2026-12-24T12:40:33Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/3585170986a64e280ab875430dc9e9e3229a1f95",
+      "commit": "3585170986a64e280ab875430dc9e9e3229a1f95",
+      "description": "The isolated first test build combines the independently maintained IV database integration, database update notification setting and availability and Timeline support. Level Up remains in Beta with XP changes subject to manual review. Device acceptance and production activation are pending."
     }
   ]
 }
