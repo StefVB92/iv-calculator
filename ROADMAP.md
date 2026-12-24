@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — D9.4 simplified technical checkpoint completed (24 December 2026 CET)
+
+Candidate `test-i19-d9-2-simple@00a042c82d0e500e1388444f34b127d11403239a`: 29/29 focused tests, independent native Brussels-time scheduling/retry, ordinary post-publication dispatch plus 12:47 fallback, public Timeline summary/dedup/recovery. 215 original timeline events preserved, preview 217 (actual missing IV revisions 4 and 5); no public deployment. Four inactive workflow drafts, actual source adapter/wiring, migration/keys, owner receipt and app integration pending D9.5, then D10 and normal explicit release. Rocket independent state-only check confirmed Rev1 unchanged; all start/end live refs unchanged.
+
 ## I19 — D9.3 simplified technical checkpoint completed (24 December 2026 CET)
 
 Candidate `test-i19-d9-2-simple@2d927fe40ef17f0f5be6bd85b7090be88cd26ffb`: 20/20 relevant local tests passed. Full owner reports and diagnostics privately encrypted in public transport, private report/notice logic reuses existing private GitHub notification repository. No new repository or permanent write credential; no live dispatch. Proceed to D9.4 scheduling/retry/catch-up and Timeline, then D9.5 public summary/app compatibility, D10 targeted end validation and normal publication. Actual workflow wiring/owner receipt remain pending; four live refs unchanged.
