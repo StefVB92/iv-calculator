@@ -1,5 +1,9 @@
 # Roadmap
 
+## I19 — Build 2 functional release published, activation in progress (24 December 2026 CET)
+
+v1.9.8 Build 2 `716ac272ba1411f87616dfb5ec53395d77e5eab7` published, Pages success and actual Chrome verified; B15 7/10. Production IV Rev5 retained; migration first run failed before any write, narrow diagnostic retry on main pending (see PROJECT_STATUS.md). XP Beta Rev3 and weekly read-only scope, Rocket Rev1 independent. No extra infrastructure; complete existing activation and production validation.
+
 ## I19 – Integration & Release, 24 december 2026
 
 D10 technische eindvalidatie afgerond. Eigenaar kiest XP-optie A: huidige XP Rev3 + wekelijkse read-only Leek Duck-broncontrole, handmatige beoordeling zonder verplichte wijziging; Beta blijft zolang onderhoud niet volledig automatisch is. De onafhankelijke IV-release gaat verder. Voorgestelde versie v1.9.8 – Database Maintenance, geïsoleerde Build 1 `7a97dcb657ad3b454ef98d0f67500d23e9a81a9a` klaar voor fysieke praktijktest. Daarna gecontroleerde E14-archieven, gewone productievoorbereiding/activatie, afzonderlijke publicatiegoedkeuring en productiepraktijktest. Geen nieuwe infrastructuur. Productie Build46 en revisies IV5/XP3/Rocket1, B15 6/10, ongewijzigd.

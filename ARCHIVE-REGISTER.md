@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I19 v1.9.8 Build 2 — published exact archive (24 December 2026 CET)
+
+Explicit owner approval received. Exact archived `716ac272ba1411f87616dfb5ec53395d77e5eab7` went live without force; [Pages run 51610934531](https://github.com/StefVB92/iv-calculator/actions/runs/51610934531) successful 16:06:06 CET. Actual live Settings confirms v1.9.8 Build 2. Existing verified production ZIP `IV-Calculator-v1.9.8-Build-2.zip` (Library `libfile_c7c711d91b8481918d134886119e9e2c`, SHA-256 `ef8e5001032eee0df50fd5531a132703c2796c49cfcaab3b3f88b626da6d0e9c`) is exact released source; no duplicate ZIP. Subsequent metadata-only Timeline event and backend safe diagnostic changes do not change app HTML/SW/build. User local receipt not independently verified. B15 7/10.
+
 ## I19 v1.9.8 Build 2 — prepared production candidate archive (24 December 2026 CET)
 
 Clean production candidate `716ac272ba1411f87616dfb5ec53395d77e5eab7`, tree `1213cd5a42cddd9d4db480468280fea4cc9d4ae5`, direct parent production Build46 `7c240fcefeea2a398d11ab08eaa3c791178c91ba`. Exact 93/93 paths, modes, blob identities, ZIP CRC and commit comment checked. Approved Build2 app and UI bytes unchanged; D07 excludes previous experiment/test workflow additions; production configuration staged inactive. `IV-Calculator-v1.9.8-Build-2.zip`, 629850 bytes, SHA-256 `ef8e5001032eee0df50fd5531a132703c2796c49cfcaab3b3f88b626da6d0e9c`, Library `libfile_c7c711d91b8481918d134886119e9e2c`, saved and offered in chat. Not yet public release: publication and activation require explicit approval; archive can be reused if this exact commit is promoted without changes. User local download not verified. No duplicate test archive, pre-existing verified Build46 backup retained.
