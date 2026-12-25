@@ -1,12 +1,13 @@
 # Roadmap
 
-## Actuele roadmap — na v1.9.8 Build 3 (24 december 2026 CET)
+## Actuele roadmap — na v1.9.8 Build 3 (25 december 2026 CET)
 
 - **I19** – apprelease en releasecontent geaccepteerd; IV-activering nog open (geldige IV_STATE_KEY, bestaande migratie/enable, broncontrole en privémelding, inloop eerste drie werkelijke revisies); geen nieuwe functionaliteit, XP en Rocket onafhankelijk. Eerste daadwerkelijke wekelijkse XP read-only controle/ontvangst nog bevestigen. Live B3, IV5/XP3/Rocket1, B15 7/10.
 - **I22 – XP Data Verification:** zeven bestaande Unconfirmed-flags + zes bronconflicten met drie overlappen = tien prioritaire controlepunten; acht aanvullende S-punten opportunistisch. Exacte lijst met huidige cijfers en bewijs in [ideeënbord, I22](IV-Calculator-Projectdocumentatie-Revisie-2.md#i22--xp-controlelijst-24-december-2026). Geen verplichte wijziging, grind of aankoop; noem echte bevestigingen en bewaar voorwaarden.
 - **I23 – Automatic XP Database Maintenance – continuation:** 73 activiteitssleutels nog niet automatisch toegelaten; bestaande read-only wekelijkse Leek Duck-controle blijft, handmatige updates mogelijk. Hergebruik I19-werk en breid onderbouwde automatische intake/publicatie uit wanneer betrouwbare toegestane gegevens beschikbaar zijn. Level Up blijft Beta totdat onderhoud volledig automatisch is. Geen betaalde of extra complexe infrastructuur.
-- **I21 – PvP Assistant: Evolution Intelligence:** gekozen volgende functionele update (voorstel v1.9.9); scope en ontwerp in nieuw gesprek. Nog geen implementatie of publicatie goedgekeurd. I02 Pokémon GO Agenda uitgesteld ten gunste van I21; I18 on hold. I19/I22/I23 blijven onafhankelijk open zoals hierboven; geen blokkade voor I21.
-- **I17:** eigenaar bevestigt verwijdering van de maandelijkse taak op 24 december 2026. Handmatige opvolging bij concrete aanwijzingen, geen vervangende taak. Status **Wachten op ondersteuning door Apple** blijft ongewijzigd. Zie het actuele ideeënregister (I01–I23).
+- **I21 – PvP Assistant: Evolution Intelligence:** A0-inventarisatie afgerond, A1 Functional Scope volgt (voorstel v1.9.9). Optimize, Stage-vergelijking, PvPoke-rang/score en instelbare score/CP-grenzen besproken; 75/95% voorlopig, geen definitief ontwerp of implementatie/publicatie goedgekeurd. Zie Revisie 2 en PROJECT_STATUS.md. I02 uitgesteld ten gunste van I21; I18 on hold. I19/I22/I23 blijven onafhankelijk open.
+- **I24 – Evolution Assistant:** nieuw afzonderlijk toekomstig idee; offline evolutieboom, candy/items/voorwaarden en mogelijk online Pokédex-link. Hergebruik I21-evolutiedata waar mogelijk; geen releaseplanning, geen implementatie in I21.
+- **I17:** eigenaar bevestigt verwijdering van de maandelijkse taak op 24 december 2026. Handmatige opvolging bij concrete aanwijzingen, geen vervangende taak. Status **Wachten op ondersteuning door Apple** blijft ongewijzigd. Zie het actuele ideeënregister (I01–I24).
 - Lessons learned: nieuwe functionele update in nieuw gesprek, fase-overdracht vooraf, oude gestructureerde releaseoverzichtprocedure in chat (§9/10) voor iedere update, expliciete publicatiegoedkeuring, ook bij autonome uitvoering. Gerichte tests, zuinig verbruik. Geen nieuwe app- of databasewijzigingen in deze administratie.
 
 ## I19 — Build 3 release-content refinement published (24 December 2026 CET)
