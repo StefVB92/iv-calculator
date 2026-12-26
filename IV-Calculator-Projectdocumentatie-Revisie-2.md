@@ -1,5 +1,11 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
+## I21 — Fase C definitief goedgekeurd (26 december 2026 CET)
+
+Eigenaar geeft definitief akkoord op C1–C5 en opdracht fase D te starten. Gevalideerde kandidaat `test-i21-c5-validation` / `91747d2db3e9acf966cf7b402e229f0fbde274c5`; bewijs: `scripts/i21-data/C5-REVIEW.md` op die commit. C1 26/26, C2 56/56, C3 58/58, C4 50/50, C5 55/55 = **245/245**. PvPoke-bronmapping 1.560 identiteiten, 756 evolutierelaties, 157 met voorwaarden; bestaande IV-schema- en onderhoudscompatibiliteit, geïsoleerde Git-publicatie/readback, oude lezer/offline en Timeline-semantiek (ranking/evolutie) gevalideerd. Geen productie-DB-revisie, echte melding, live Timeline of fysieke device-test uitgevoerd in C. A7/A8 en B1–B6 blijven bindend.
+
+D: Evolution Intelligence app-implementatie op afzonderlijke testbranch vanaf C5; bestaande IV-motor (level 50) en IV-DB-lezer uitbreiden, exacte beschikbare vormen/voorwaarden, Soft/Soft defaults, gedeelde 75/95 OF-drempels, Master alleen score, onbekend behouden, tijdelijke Hard-fallback volgens A7/A8. Geen menu/Top Performers/Rank 1-integratie (E), publicatie of extra infrastructuur. E/F en release-/archiefcontroles blijven vereist. Live v1.9.8 B3, IV5/XP3/Rocket1, B15 7/10.
+
 ## I21 — B1–B6 Technical Design goedgekeurd (26 december 2026 CET)
 
 Eigenaar keurt fase B goed; fase A (9/9) en bindende A7/A8 blijven leidend. Technisch ontwerp akkoord, geen code-/databankwijzigingen of publicatie; implementatie begint pas met afzonderlijke opdracht in fase C.

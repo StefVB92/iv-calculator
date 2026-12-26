@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I21 v1.9.9 — fase C definitief goedgekeurd (26 December 2026 CET)
+
+C5 `91747d2db3e9acf966cf7b402e229f0fbde274c5`, tree `3b5b7118d050fd0db62ed019d760e12bcaea68d5`, C1–C5 245/245. Geïsoleerde data-/backendkandidaat zonder appbuild of publieke release; geen nieuwe E14-ZIP vereist en geen bestaand archief gewijzigd. E14 blijft verplicht voor daadwerkelijk goedgekeurde testbuilds en publieke release. B15 7/10.
+
 ## I19 v1.9.8 — administratieve archiefcontrole (24 December 2026 CET)
 
 Gereviewd tegen PROJECT_STATUS.md: reeds geaccepteerde testbuilds B2 en B3 en beide publiek gepubliceerde builds hebben elk een exact commitgebonden, gecontroleerd en bezorgd ZIP-archief in het register, met boom/blob-/CRC-bewijs, SHA-256, grootte en Library-identiteit (vier afzonderlijke bestandsrecords hieronder). B1 is door de aangevraagde Rocket-datumcorrectie vervangen vóór definitieve aanvaarding; oude testcommits blijven bestaan. B2/B3 E14-records en voorafgaande Build46-/Rocket-back-ups blijven intact. Geen herdownload, nieuwe verificatie van ZIP-bytes of aparte lokale ontvangstbevestiging uitgevoerd in deze administratie; bestaande bewezen verificaties zijn voldoende. De eigenaar aanvaardt de B3-logteksten, geen afzonderlijke numerieke device-test gerapporteerd; geen nieuwe build/ZIP vereist voor documentatie-only afsluiting. B15 7/10.
