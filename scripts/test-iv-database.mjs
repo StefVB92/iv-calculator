@@ -10,7 +10,7 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const ver=html.match(/const VERSION='([^']+)'/)[1],build=html.match(/const BUILD=(\d+);/)[1];
  check(worker.includes("const VERSION='"+ver+"'")&&worker.includes("const BUILD="+build+";")&&html.includes("Build revision: "+ver+"-"+build)&&worker.includes("const FORCED=false;"),"build metadata","build");
  function slice(a,b){const x=html.indexOf(a),y=html.indexOf(b,x+a.length);if(x<0||y<0)throw Error("source slice "+a);return html.slice(x,y)}
- const base={schema:1,version:1,simulated:false,data:JSON.parse(html.match(/let PVP_DATA=(\{[^\n]*\});/)[1]),megaForms:JSON.parse(html.match(/let RAID_MEGA_FORMS=(\[[^\n]*\]);/)[1])};
+ const base={schema:1,version:Number(html.match(/const DB_BASE=\{schema:1,version:(\d+),/)[1]),simulated:false,data:JSON.parse(html.match(/let PVP_DATA=(\{[^\n]*\});/)[1]),megaForms:JSON.parse(html.match(/let RAID_MEGA_FORMS=(\[[^\n]*\]);/)[1])};
  const newer=publicFeed||{...clone(base),version:base.version+1};
  const core=slice("const RAID_CATCH_EXCEPTIONS=","function raidCatchForm(")+slice("const DB_TYPES=","const DB_BASE=");
  const net=slice("// N24: compare and commit","// Shared database entry point");
@@ -36,7 +36,7 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const reorder=x=>Array.isArray(x)?x.map(reorder):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).reverse().map(k=>[k,reorder(x[k])])):x;
  check(rt.chooseDatabase(base,reorder(base),base)===base,"reordered object keys","revision");
  check(rt.chooseDatabase(base,newer,base)===newer,"newer","revision");
- throws(()=>rt.chooseDatabase(newer,base,base),/older revision offered \(Rev\. 1\)/,"revision");
+ throws(()=>rt.chooseDatabase(newer,base,base),/older revision offered/,"revision");
  const changed=clone(base);changed.data.groups[0].forms[0].stats[0]++;
  throws(()=>rt.chooseDatabase(base,changed,base),/changed data/,"revision");
  const changedNew=clone(newer);changedNew.data.groups[0].forms[0].stats[0]++;
@@ -46,15 +46,15 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  for(const bad of [null,{}, {...base,version:0},{...base,schema:2},{...base,simulated:true},{...base,data:{...base.data,groups:[]}}])throws(()=>rt.chooseDatabase(base,bad,base),/Unsupported|test databases|Incomplete/,"revision");
  const raid=rt.raidBuildGroups(newer.data.groups,newer.megaForms);const mappings=raid.flatMap(g=>g.forms).filter(f=>['kyurem_black','kyurem_white','necrozma_dawn_wings','necrozma_dusk_mane','zacian_crowned_sword','zamazenta_crowned_shield'].includes(f.id));
  check(mappings.length===6&&mappings.every(f=>f.catchId),"six catch mappings","raid");
- for(const [raw,version,rejected,activations] of [[null,1,false,0],[JSON.stringify(base),1,false,0],[JSON.stringify(reorder(base)),1,false,0],[JSON.stringify(newer),newer.version,false,1],[JSON.stringify(changed),1,true,0],["{",1,true,0],["null",1,true,0],[JSON.stringify({...base,simulated:true}),1,true,0],[JSON.stringify({...base,version:0}),1,true,0]]){
+ for(const [raw,version,rejected,activations] of [[null,base.version,false,0],[JSON.stringify(base),base.version,false,0],[JSON.stringify(reorder(base)),base.version,false,0],[JSON.stringify(newer),newer.version,false,1],[JSON.stringify(changed),base.version,true,0],["{",base.version,true,0],["null",base.version,true,0],[JSON.stringify({...base,simulated:true}),base.version,true,0],[JSON.stringify({...base,version:0}),base.version,true,0]]){
   const fresh=new Function("DB_BASE",core+`let dbCurrent=DB_BASE;const DB_CACHE_KEY='cache';let raw,status='',activated=0;const localStorage={getItem:()=>raw};const setDatabaseStatus=(id,msg)=>status=msg;const dbActivate=d=>{dbCurrent=d;activated++};`+restore+`return v=>{raw=v;dbRestore();return {version:dbCurrent.version,status,activated}}`)(base);const result=fresh(raw);
   check(result.version===version&&result.activated===activations&&result.status.includes("rejected")===rejected,"cache "+String(raw).slice(0,50),"cache");
  }
- const lowerBase={...base,version:2};const olderRestore=new Function("DB_BASE","raw",core+`let status='',activated=0;const DB_CACHE_KEY='cache';const localStorage={getItem:()=>raw};const setDatabaseStatus=(id,msg)=>status=msg;const dbActivate=()=>activated++;`+restore+`dbRestore();return {status,activated}`)(lowerBase,JSON.stringify(base));check(olderRestore.status.includes("rejected")&&olderRestore.activated===0,"older cache","cache");
+ const lowerBase={...base,version:base.version+1};const olderRestore=new Function("DB_BASE","raw",core+`let status='',activated=0;const DB_CACHE_KEY='cache';const localStorage={getItem:()=>raw};const setDatabaseStatus=(id,msg)=>status=msg;const dbActivate=()=>activated++;`+restore+`dbRestore();return {status,activated}`)(lowerBase,JSON.stringify(base));check(!olderRestore.status.includes("rejected")&&olderRestore.activated===0,"superseded cache retained without false rejection","cache");
  async function scenario(o,expected){rt.configure(o);await rt.dbCheck(true);const s=rt.state();check(expected(s)&&!s.busy&&!s.disabled,"network "+s.status,"network")}
  await scenario({response:base},s=>s.status==="IV database is up to date."&&s.temporary&&s.stored===0);
  await scenario({response:changed},s=>s.status.includes("changed data")&&!s.temporary&&s.stored===0);
- await scenario({response:newer,failWrite:true},s=>s.status.includes("Storage unavailable")&&s.version===1&&s.activated===0&&!s.temporary);
+ await scenario({response:newer,failWrite:true},s=>s.status.includes("Storage unavailable")&&s.version===base.version&&s.activated===0&&!s.temporary);
  await scenario({failWrite:false,response:newer},s=>s.version===newer.version&&s.stored===1&&s.activated===1&&s.temporary&&s.status.includes("updated"));
  const saved=rt.state().raw;
  await scenario({response:base},s=>s.status.includes("older revision offered")&&!s.temporary&&s.raw===saved&&s.version===newer.version);
@@ -69,7 +69,7 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  rt.configure({afterFetch:null,assistant:false,auto:false});const before=rt.state().fetchCount;await rt.dbCheck();check(rt.state().fetchCount===before,"automatic off","network");
  const line=(source,part)=>source.split("\n").find(l=>l.includes(part));
  check(line(html,"pages.pvp=").includes("Little Cup, Great League and Ultra League")&&line(html,"pages.pvp=").includes("Master League is available in PvP IV Search but is not included in automatic detection."),"Help text","help");
- check(html.includes("return [500,1500,2500].map")&&html.includes("cap==='master'?Infinity:Number(cap)"),"league behavior","help");
+ check(html.includes("return [500,1500,2500].map")&&html.includes("league==='master'||league===Infinity?Infinity:Number(league)"),"league behavior","help");
  if(previousHtml){check(line(html,"pages.settings=")===line(previousHtml,"pages.settings="),"Settings help unchanged","help");check(line(html,"function matches(data,ivs)")===line(previousHtml,"function matches(data,ivs)")&&line(html,"function pvpRank()")===line(previousHtml,"function pvpRank()"),"rank source unchanged","help")}
  return counts;
 }
