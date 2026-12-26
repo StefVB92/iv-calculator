@@ -1,0 +1,5 @@
+# I21 D3 — Optimize controls and persistence (26 December 2026)
+
+Parent: D2 `9b0243637fcdf5b4d489ac1af753c20da8b84586`. Four independent scalar settings reuse the existing user state, settings delta, backup schema 7 and full reset. IV Rankings and Check my IVs both default Soft, independent modes; shared thresholds default 75 and 95, 0–100 integer. Legacy state/backup defaults; invalid settings normalize to defaults. Popup edits current tab, with colored compact button beside Pokémon, numeric keyboard and selection, sliders and typed values synchronized on commit, invalid/empty values revert. Popup reset only restores thresholds. No new storage keys, engine change, database, build or version change. D4 renders comparison results using the settings adapter; Rank 1 integration remains E. No production publication.
+
+Validation: 21/21 focused D3 assertions, HTML script syntax; source consistency 11/11. Settings/backup and control behavior simulated, not actual browser/iOS keyboard or device test. Existing D1/D2/C results retained, not repeated. F physical and integration checks remain.
