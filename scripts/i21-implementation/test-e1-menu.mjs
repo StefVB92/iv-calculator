@@ -10,8 +10,8 @@ for(const id of ['pvpAssistantDialog','pvpAssistantTitle','pvpAssistantBody','pv
 const menu=html.match(/<dialog id="pvpAssistantDialog".*?<\/dialog>/s)[0];
 ok(menu.includes('aria-labelledby="pvpAssistantTitle"'));
 ok(/id="pvpIVSearchOpen"[^>]*><svg.*?<strong>PvP IV Search<\/strong>.*?<svg class="menuArrow"/s.test(menu));
-ok(/id="pvpTopPerformersOpen"[^>]*hidden disabled[^>]*><svg.*?<strong>Top Performers<\/strong>/s.test(menu));
-ok(html.includes('pvpAssistantTitle:\'pvpSearch\',pvpTitle:\'pvpSearch\',pvpMatchesTitle:\'pvpMatchLink\''));
+ok(/id="pvpTopPerformersOpen"[^>]*><svg.*?<strong>Top Performers<\/strong>/s.test(menu));
+ok(html.includes('pvpAssistantTitle:\'pvpSearch\',topTitle:\'pvpSearch\',pvpTitle:\'pvpSearch\',pvpMatchesTitle:\'pvpMatchLink\''));
 ok(html.includes("cloneModuleIcon('pvpIVSearchOpen','moduleActionIcon')"));
 ok(html.includes("$('pvpTitle').after(pvpActionIcon)"));
 ok(html.includes('[hidden]{display:none!important}'));
@@ -20,7 +20,7 @@ const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+a.length);assert(
 const runtime=new Function(`
 const nodes=new Map();
 const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,value:'',scrollTop:99,showModal(){if([...nodes.values()].some(e=>e.open))throw Error('overlapping modal');this.open=true},close(){this.open=false},addEventListener(e,fn,capture){if(e==='click'&&capture)this.capture=fn},click(){this.capture?.();this.onclick?.()}});return nodes.get(id)};
-let calls=[],pvpFromMatches=false,pvpMatchSnapshot={};
+let calls=[],pvpFromTop=false,pvpFromMatches=false,pvpMatchSnapshot={};
 const pvpClearCheck=v=>calls.push(['clear',v]),pvpSetMode=v=>calls.push(['mode',v]),setFavoriteMode=(k,v)=>calls.push(['favorites',k,v]),pvpSearchResults=()=>calls.push(['search']);
 `+slice("function returnToMenu()","const FEATURE_REGISTRY=")+
 slice("$('pvpIVSearchOpen').onclick=",";$('pvpClose').onclick=")+`;
