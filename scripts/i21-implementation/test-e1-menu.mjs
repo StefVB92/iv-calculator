@@ -20,7 +20,8 @@ const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+a.length);assert(
 const runtime=new Function(`
 const nodes=new Map();
 const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,value:'',scrollTop:99,showModal(){if([...nodes.values()].some(e=>e.open))throw Error('overlapping modal');this.open=true},close(){this.open=false},addEventListener(e,fn,capture){if(e==='click'&&capture)this.capture=fn},click(){this.capture?.();this.onclick?.()}});return nodes.get(id)};
-let calls=[],pvpFromTop=false,pvpFromMatches=false,pvpMatchSnapshot={};
+let calls=[],pvpFromTop=false,pvpFromMatches=false,pvpMatchSnapshot={},pvpMatchReturnView=null;
+const showRank1Matches=()=>$('pvpMatchesDialog').showModal();
 const pvpClearCheck=v=>calls.push(['clear',v]),pvpSetMode=v=>calls.push(['mode',v]),setFavoriteMode=(k,v)=>calls.push(['favorites',k,v]),pvpSearchResults=()=>calls.push(['search']);
 `+slice("function returnToMenu()","const FEATURE_REGISTRY=")+
 slice("$('pvpIVSearchOpen').onclick=",";$('pvpClose').onclick=")+`;

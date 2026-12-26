@@ -30,7 +30,7 @@ const rt=new Function('initial',`const globalThis={};${engine.slice(start)}\ncon
  slice('function pvpFillForms(','function pvpUpdateForm(')+slice('function pvpInstallCatalog(','async function loadAvailability(')+
  slice('// N24: compare and commit','async function databaseInstall(')+line('function dbActivate(db)')+`\n`+
  slice('const PVP_FAVORITE_CAPS=','function favoriteCapsFor(')+slice('function favoriteCapsFor(','function setFavoriteState(')+`
- const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,open:false,children:[],replaceChildren(...args){this.children=args},append(...a){this.children.push(...a)},blur(){},close(){this.open=false}});return nodes.get(id)};
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,open:false,dataset:{},children:[],replaceChildren(...args){this.children=args},append(...a){this.children.push(...a)},blur(){},close(){this.open=false}});return nodes.get(id)};
  const pvpEl=(tag,cls,text)=>({tag,cls,text,value:''});const favoriteMode={pvp:false};const setFavoriteMode=(k,b)=>favoriteMode[k]=b;
  let PVP_DATA=initial.data,RAID_MEGA_FORMS=initial.megaForms,dbCurrent=initial,dbAvailability=new Map(),catalog=pvpCatalog(PVP_DATA,dbAvailability),pvpEvolution=catalog.model,pvpGroups=catalog.groups,pvpForms=catalog.forms,raidGroups=raidBuildGroups(PVP_DATA.groups,RAID_MEGA_FORMS),pvpGroup=null,raidGroup=null,pvpMatchSnapshot=null,pvpRows=[],pvpLastKey='',pvpComparisons={list:null,check:null},raw=JSON.stringify(initial),clears=0,searches=0,renders=0,refreshes=0,loads=0,topRefreshes=0;
  const localStorage={getItem:()=>raw,setItem:(key,v)=>{raw=v}},dbNoticeReady={iv:false},navigator={onLine:false};

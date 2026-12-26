@@ -1,0 +1,70 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import '../../pvp-engine.js';
+const db=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),legacy=JSON.parse(fs.readFileSync(process.argv[3],'utf8')),html=fs.readFileSync('index.html','utf8');
+const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return html.slice(i,j)};
+let n=0;
+const eq=(a,b)=>{assert.deepEqual(a,b);n++},ok=x=>{assert.ok(x);n++};
+const data=db.data,model=IVPvP.evolutionModel(data),opts={score:75,cp:95,list:'soft',check:'off'};
+const {rank1MatchCP,rank1FilteredGroups}=new Function('IVPvP',slice('function rank1MatchCP(','function rank1ViewState(')+'return {rank1MatchCP,rank1FilteredGroups} ')({...IVPvP,rank(){throw Error('Detection must not rank 4096 combinations')}});
+const ivs=[15,15,15],g=rank1FilteredGroups(data,model,ivs,opts),all=rank1FilteredGroups(data,model,ivs,{score:0,cp:0});
+eq(g.map(x=>x.cap),[500,1500,2500]);
+const get=(groups,cap,id)=>groups.find(g=>g.cap===cap).performance.get(id);
+ok(get(g,500,'caterpie').scoreWarning);ok(!get(g,500,'magikarp'));ok(get(g,500,'cosmog').scoreWarning);
+ok(!get(g,1500,'slowpoke').scoreWarning);ok(get(g,1500,'slowpoke').cpUtilization<95);
+ok(get(g,1500,'sandshrew_alolan'));ok(get(all,500,'magikarp'));
+eq(g.map(x=>x.ids),rank1FilteredGroups(data,model,ivs,{...opts,list:'off',check:'hard'}).map(x=>x.ids));
+const strict=rank1FilteredGroups(data,model,ivs,{score:100,cp:100});
+ok(get(strict,500,'cosmog'));ok(!get(strict,500,'caterpie'));
+ok(!get(g,500,'mewtwo')); // not eligible for Little Cup
+for(const combination of [ivs,[0,15,15],[0,14,15],[1,15,14]]){
+ const groups=rank1FilteredGroups(data,model,combination,opts);
+ for(const group of groups){
+  const indexed=new Set(IVPvP.matches(data,combination).find(g=>g.cap===group.cap).ids);
+  ok(group.ids.every(id=>indexed.has(model.identities.get(id).ivId)&&model.eligible(id,group.cap)));
+  eq(group.ids.length,new Set(group.ids).size);
+  ok(group.ids.every(id=>{const x=group.performance.get(id);return x.score===null||x.score>=75||x.cpUtilization>=95}));
+  for(const id of group.ids.slice(0,2)){
+   const form=model.identities.get(id).form;
+   const row=IVPvP.rank(form.stats,data.cpms,group.cap).find(r=>r.ivs.join()===combination.join());
+   eq(row.rank,1);eq(rank1MatchCP(form.stats,data.cpms,combination,group.cap),row.cp);
+  }
+ }
+}
+const shadow=rank1FilteredGroups(data,model,[0,14,15],opts);
+ok(get(shadow,500,'ekans'));ok(get(shadow,500,'ekans_shadow'));
+ok(get(shadow,500,'ekans').scoreWarning&&!get(shadow,500,'ekans_shadow').scoreWarning);
+for(const [base,exactIds] of [['maushold',['maushold_family_of_three','maushold_family_of_four']],['toxtricity',['toxtricity_amped','toxtricity_low_key']],['rockruff',['rockruff','rockruff_dusk_eligible']]]){
+ const form=model.identities.get(base).form,cap=1500,iv=IVPvP.rank(form.stats,data.cpms,cap)[0].ivs;
+ const group=rank1FilteredGroups(data,model,iv,{score:0,cp:0}).find(x=>x.cap===cap);
+ ok(exactIds.every(id=>group.ids.includes(id)));if(!exactIds.includes(base))ok(!group.ids.includes(base));
+}
+const restricted=IVPvP.evolutionModel(data,new Map([['form:caterpie','announced']]));
+ok(!rank1FilteredGroups(data,restricted,ivs,opts).some(g=>g.ids.includes('caterpie')));
+const old=IVPvP.evolutionModel(legacy.data);
+eq(rank1FilteredGroups(legacy.data,old,ivs,{score:100,cp:100}).map(g=>g.ids),IVPvP.matches(legacy.data,ivs).map(g=>g.ids));
+const runtime=new Function('IVPvP','data','model',`
+const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,open:false,scrollTop:0,value:'',append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c)},querySelectorAll(c){return c==='details[open]'?this.children.filter(x=>x.tag==='details'&&x.open):[]},setAttribute(k,v){this[k]=v},showModal(){this.open=true},close(){this.open=false;this.onclose?.()},addEventListener(e,fn){if(e==='close')this.onclose=fn},after(){},remove(){}});
+const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
+const pvpEl=node,leagueMark=cap=>node('span','leagueMark',cap),document={createTextNode:t=>node('text','',t)},pvpLeagues={500:'Little',1500:'Great',2500:'Ultra'};
+const pvpCard=(group,form,action,kind,choose,cap)=>({...node('card','pvpCard',form.name),children:[node('span','pvpCardText')],id:form.id,action,kind,cap});
+let pvpEvolution=model,PVP_DATA=data,pvpForms=new Map([...model.identities].map(([id,e])=>[id,{group:e.group,form:e.form}])),vals=[15,15,15],calculated=true,pvpMatchSnapshot=null,pvpFromMatches=false,pvpFromTop=false,pvpComparisons={list:null,check:null};
+const settings={pvpDetect:true,list:'off',check:'soft',score:75,cp:95},favoriteLeagueLabels={500:'Little',1500:'Great',2500:'Ultra'};
+const setModuleHeadingIcon=()=>{},cloneModuleIcon=()=>node(),pvpOptimizeSettings=()=>settings,pvpSelect=(group,id)=>{$('pvpForm').value=id},pvpSetMode=mode=>{$('pvpMode').value=mode},pvpCheck=()=>{};
+`+slice('function rank1MatchCP(','let pvpFromMatches=false;')+slice('function pvpRankDetail(','function topOpenDetail(')+slice(" $('pvpBack').onclick=".trim(),"$('backImport').onclick=")+slice('function pvpComparison(','function pvpStageTitle(')+`
+return {$,settings,refresh:refreshPvPMatches,snapshot:()=>pvpMatchSnapshot,compare:pvpComparison,calc:v=>calculated=v};
+`)(IVPvP,data,model);
+const r=runtime,{$}=r;
+r.refresh();eq($('rankBadgeCount').textContent,new Set(r.snapshot().groups.flatMap(g=>g.ids)).size+' Rank 1');ok(!$('pvpMatchLink').hidden);
+$('pvpMatchLink').onclick();ok($('pvpMatchesDialog').open);
+const little=$('pvpMatchesBody').children.find(e=>e.dataset.cap==='500');little.open=true;$('pvpMatchesBody').scrollTop=123;
+const card=little.children.find(e=>e.id==='caterpie');eq(card.kind,'pvp');eq(card.cap,'500');ok(card.children[0].children[0].children.some(e=>e.cls==='pvpPerformanceWarning'));
+card.action();ok(!$('pvpMatchesDialog').open&&$('pvpDialog').open);eq($('pvpForm').value,'caterpie');eq($('pvpLeague').value,'500');eq($('pvpMode').value,'check');eq($('pvpTitle').textContent,'Rank 1 PvP match');eq($('pvpDialog').dataset.rankDetail,'true');eq([0,1,2].map(i=>$('pvpIV'+i).value),['15','15','15']);
+const detail=r.compare('check',ivs);eq(detail.result.stages.map(s=>s.id),['caterpie']);eq(detail.result.stages[0].row.rank,1);ok(detail.result.stages[0].scoreWarning);eq(r.settings.check,'soft');
+$('pvpBack').onclick();ok($('pvpMatchesDialog').open);eq($('pvpDialog').dataset.rankDetail,'false');eq($('pvpMatchesBody').scrollTop,123);ok($('pvpMatchesBody').children.find(e=>e.dataset.cap==='500').open);
+r.settings.score=100;r.settings.cp=100;r.refresh();ok(!r.snapshot().groups[0].ids.includes('caterpie'));ok($('pvpMatchesDialog').open);
+r.settings.pvpDetect=false;r.refresh();ok($('pvpMatchLink').hidden&&!$('pvpMatchesDialog').open);eq(r.snapshot(),null);
+r.settings.pvpDetect=true;r.calc(false);r.refresh();ok($('pvpMatchLink').hidden);
+ok(html.includes('before.pvpOptimizeScore!==settings.pvpOptimizeScore||before.pvpOptimizeCP!==settings.pvpOptimizeCP'));
+ok(html.includes('[data-rank-detail="true"]'));
+console.log('E3: '+n+'/'+n+' focused Rank 1 checks passed (actual index, CP parity and simulated navigation).');
