@@ -78,5 +78,5 @@ export function projectSource({databaseBytes,availabilityBytes,gameMasterBytes,l
     const parent=upstream.get(p.family.parent);
     if(!exact(p.family.parent)||!parent.family?.evolutions?.includes(p.speciesId))review.push({from:p.family.parent,to:p.speciesId,issues:['reverse-only-parent']});
   }
-  return {schema:1,source:{repository:'https://github.com/pvpoke/pvpoke',commit:pins.commit,gameMaster:pins.gameMaster,license:pins.license,rankings:{...pins.rankings},timestamp:gm.timestamp},ranking,review:{consistent,exceptions:review}};
+  return {schema:1,source:{repository:'https://github.com/pvpoke/pvpoke',commit:pins.commit,gameMaster:pins.gameMaster,license:pins.license,rankings:{...pins.rankings},timestamp:gm.timestamp},ranking,identities:gm.pokemon.filter(p=>exact(p.speciesId)).map(p=>p.speciesId),review:{consistent,exceptions:review}};
 }
