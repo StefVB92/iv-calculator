@@ -31,7 +31,7 @@ for(const [name,path] of [['DB_URL','pokemon-database-v1.json'],['AVAILABILITY_U
 for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(m[1].includes('ld+json'))JSON.parse(m[2]);else new Function(m[2]);count++}
 new Function(sw);count++;
 const validWorker=new Function(slice(sw,'function validBuildHTML(','\nasync function ')+'return validBuildHTML')();
-ok(validWorker(html,'1.9.9',1,1));ok(!validWorker(html,'1.9.8',3,1));ok(sw.includes('const FORCED=false;'));
+const build=Number(html.match(/^const BUILD=(\d+);$/m)[1]);ok(validWorker(html,'1.9.9',build,1));ok(!validWorker(html,'1.9.8',3,1));ok(sw.includes('const FORCED=false;'));
 const core=s=>slice(s,'const RAID_CATCH_EXCEPTIONS=','function raidCatchForm(')+slice(s,'const DB_TYPES=','const DB_BASE=');
 const oldCore=new Function(core(old)+'return {chooseDatabase,raidBuildGroups}')();
 eq(oldCore.chooseDatabase(legacy,db,legacy),db); // old production reader accepts unknown extension

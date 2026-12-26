@@ -15,7 +15,12 @@ ok(!get(g,1500,'slowpoke').scoreWarning);ok(get(g,1500,'slowpoke').cpUtilization
 ok(get(g,1500,'sandshrew_alolan'));ok(get(all,500,'magikarp'));
 eq(g.map(x=>x.ids),rank1FilteredGroups(data,model,ivs,{...opts,list:'off',check:'hard'}).map(x=>x.ids));
 const strict=rank1FilteredGroups(data,model,ivs,{score:100,cp:100});
-ok(get(strict,500,'cosmog'));ok(!get(strict,500,'caterpie'));
+ok(!get(strict,500,'cosmog'));ok(!get(strict,500,'caterpie'));
+eq(new Set(g.flatMap(x=>x.ids)).size,127);eq(g.map(x=>x.ids.length),[3,47,77]);
+ok(g.flatMap(x=>[...x.performance.values()]).some(x=>x.score===null&&x.cpUtilization>=95));
+ok(!g.flatMap(x=>[...x.performance.values()]).some(x=>x.score===null&&x.cpUtilization<95));
+// Search still retains unknown scores below the CP threshold; only detection changed.
+ok(!IVPvP.optimizeResult({cp:100},null,1500,opts).excluded);
 ok(!get(g,500,'mewtwo')); // not eligible for Little Cup
 for(const combination of [ivs,[0,15,15],[0,14,15],[1,15,14]]){
  const groups=rank1FilteredGroups(data,model,combination,opts);
@@ -23,7 +28,7 @@ for(const combination of [ivs,[0,15,15],[0,14,15],[1,15,14]]){
   const indexed=new Set(IVPvP.matches(data,combination).find(g=>g.cap===group.cap).ids);
   ok(group.ids.every(id=>indexed.has(model.identities.get(id).ivId)&&model.eligible(id,group.cap)));
   eq(group.ids.length,new Set(group.ids).size);
-  ok(group.ids.every(id=>{const x=group.performance.get(id);return x.score===null||x.score>=75||x.cpUtilization>=95}));
+  ok(group.ids.every(id=>{const x=group.performance.get(id);return (x.score!==null&&x.score>=75)||x.cpUtilization>=95}));
   for(const id of group.ids.slice(0,2)){
    const form=model.identities.get(id).form;
    const row=IVPvP.rank(form.stats,data.cpms,group.cap).find(r=>r.ivs.join()===combination.join());
@@ -42,7 +47,8 @@ for(const [base,exactIds] of [['maushold',['maushold_family_of_three','maushold_
 const restricted=IVPvP.evolutionModel(data,new Map([['form:caterpie','announced']]));
 ok(!rank1FilteredGroups(data,restricted,ivs,opts).some(g=>g.ids.includes('caterpie')));
 const old=IVPvP.evolutionModel(legacy.data);
-eq(rank1FilteredGroups(legacy.data,old,ivs,{score:100,cp:100}).map(g=>g.ids),IVPvP.matches(legacy.data,ivs).map(g=>g.ids));
+eq(rank1FilteredGroups(legacy.data,old,ivs,{score:0,cp:0}).map(g=>g.ids),IVPvP.matches(legacy.data,ivs).map(g=>g.ids));
+ok(rank1FilteredGroups(legacy.data,old,ivs,{score:100,cp:100}).flatMap(g=>[...g.performance.values()]).every(x=>x.score===null&&x.cpUtilization===100));
 const runtime=new Function('IVPvP','data','model',`
 const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,open:false,scrollTop:0,value:'',append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c)},querySelectorAll(c){return c==='details[open]'?this.children.filter(x=>x.tag==='details'&&x.open):[]},setAttribute(k,v){this[k]=v},showModal(){this.open=true},close(){this.open=false;this.onclose?.()},addEventListener(e,fn){if(e==='close')this.onclose=fn},after(){},remove(){}});
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
