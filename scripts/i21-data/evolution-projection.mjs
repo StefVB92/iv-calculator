@@ -25,7 +25,8 @@ const evidence={
   regional:'https://www.dexerto.com/pokemon/pokemon-go-special-evolution-method-guide-2906106/',
   spewpa:go+'news/vivillon-launch-postcard-feature',
   cosmoem:go+'news/astraleclipse',
-  cosmog:roots+'Cosmog_(GO)',
+  cosmog:go+'news/solstice-horizons',
+  cosmogEvolution:roots+'Cosmog_(GO)',
   family,
   applin:go+'news/harvest-festival-2025',
   swalot:roots+'Swalot_(GO)',
@@ -45,7 +46,7 @@ const addedPairs=[
  ['tandemaus','maushold_family_of_three','maushold'],['tandemaus','maushold_family_of_four','maushold'],
  ['toxel','toxtricity_amped','toxtricity'],['toxel','toxtricity_low_key','toxtricity'],
  ['scatterbug','spewpa','spewpa'],['spewpa','vivillon','spewpa'],
- ['cosmog','cosmoem','cosmog'],['cosmoem','solgaleo','cosmoem'],['cosmoem','lunala','cosmoem']
+ ['cosmog','cosmoem','cosmogEvolution'],['cosmoem','solgaleo','cosmoem'],['cosmoem','lunala','cosmoem']
 ];
 const omitted=new Map([
  [key('scyther','kleavor'),'kleavor'],[key('scyther_shadow','kleavor_shadow'),'kleavor'],
@@ -101,7 +102,7 @@ for(const [from,to,value,source] of [
 for(const [from,to,kind,source] of [
  ['eevee','espeon','buddy-and-day','family'],['eevee','umbreon','buddy-and-night','family'],
  ['eevee','leafeon','lure','family'],['eevee','glaceon','lure','family'],['eevee','sylveon','buddy','family'],
- ['sliggoo','goodra','rain-or-lure','sliggoo'],['scatterbug','spewpa','pattern-fixed','spewpa'],['spewpa','vivillon','pattern-fixed','spewpa'],
+ ['sliggoo','goodra','rain-or-lure','sliggoo'],
  ['inkay','malamar','device-orientation','family'],['gimmighoul','gholdengo','coins','family'],
  ['magneton','magnezone','lure','family'],['nosepass','probopass','lure','family'],
  ['charjabug','vikavolt','lure','family'],['crabrawler','crabominable','lure','family'],
@@ -211,6 +212,6 @@ export function projectEvolution(inputs){
    need(disposition,'Unreviewed source exception: '+k);
    return {...e,result:disposition[0],evidence:evidence[disposition[1]]};
  });
- return {schema:1,source:intake.source,ranking:intake.ranking,variants:variantRows,missingForms,
+ return {schema:1,source:intake.source,ranking:intake.ranking,identities:[...available].sort(asc),variants:variantRows,missingForms,
    edges:[...edges.values()].sort((a,b)=>asc(key(a.from,a.to),key(b.from,b.to))),audit};
 }
