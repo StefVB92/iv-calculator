@@ -29,6 +29,7 @@ const evidence={
   cosmogEvolution:roots+'Cosmog_(GO)',
   family,
   applin:go+'news/harvest-festival-2025',
+  poltchageist:go+'news/halloween-part-1-2025',
   swalot:roots+'Swalot_(GO)',
   mime:roots+'Mr._Mime_(GO)',
   basculin:roots+'Basculin_(GO)',
@@ -46,6 +47,7 @@ const addedPairs=[
  ['tandemaus','maushold_family_of_three','maushold'],['tandemaus','maushold_family_of_four','maushold'],
  ['toxel','toxtricity_amped','toxtricity'],['toxel','toxtricity_low_key','toxtricity'],
  ['scatterbug','spewpa','spewpa'],['spewpa','vivillon','spewpa'],
+ ['poltchageist','sinistcha','poltchageist'],
  ['cosmog','cosmoem','cosmogEvolution'],['cosmoem','solgaleo','cosmoem'],['cosmoem','lunala','cosmoem']
 ];
 const omitted=new Map([
@@ -56,7 +58,8 @@ const omitted=new Map([
  [key('tandemaus','maushold'),'maushold'],
  [key('rockruff','lycranroc_dusk'),'rockruff'],
  [key('rockruff','lycanroc_dusk'),'rockruff'],
- [key('toxel','toxtricity'),'toxtricity']
+ [key('toxel','toxtricity'),'toxtricity'],
+ [key('sinistcha','poltchageist'),'poltchageist']
 ]);
 // Alias IDs are I21 view identities; canonical legacy ID remains the exact
 // IV/stat key, not another database entry or independent PvPoke rank.

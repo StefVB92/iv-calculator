@@ -1817,9 +1817,171 @@ function rank(stats,cpms,cap=Infinity){
  return rows;
 }
 function matches(data,ivs){const id=ivs[0]*256+ivs[1]*16+ivs[2];return [500,1500,2500].map(cap=>({cap,ids:data.rank1[cap][id]||[]}))}
-root.IVPvP=Object.freeze({rank,matches});
+// I21 optional extension of the existing schema-1 IV payload.
+// Pure validation, no database, browser storage, network or publication I/O.
+const need=(ok,msg)=>{if(!ok)throw Error(msg)};
+const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const exact=(x,keys)=>object(x)&&Object.keys(x).sort().join(',')===keys.split(',').sort().join(',');
+const oid=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
+const idOK=x=>typeof x==='string'&&/^[a-z0-9_]+$/.test(x);
+const https=x=>typeof x==='string'&&/^https:\/\/[^\s]+$/.test(x);
+const caps=['500','1500','2500','10000'];
+const kinds=new Set(['highest-iv','gender','random-or-special','time','buddy-and-day','buddy-and-night','lure','buddy','rain-or-lure','pattern-fixed','device-orientation','coins','item','trade-optional']);
+const shadow=id=>id.endsWith('_shadow');
+const baseId=id=>shadow(id)?id.slice(0,-7):id;
+const edgeKey=(from,to)=>from+'>'+to;
+
+function validateEvolutionIntelligence(db,availability=null){
+ const ext=db?.data?.evolutionIntelligence;
+ if(ext===undefined)return null; // older cached IV database remains readable
+ need(exact(ext,'schema,source,identities,variants,reviewedReleases,ranking,edges')&&ext.schema===1,'Unsupported Evolution Intelligence data');
+ const s=ext.source;
+ need(exact(s,'repository,commit,gameMaster,license,rankings,timestamp')&&s.repository==='https://github.com/pvpoke/pvpoke'&&oid(s.commit)&&oid(s.gameMaster)&&oid(s.license)&&exact(s.rankings,caps.join(','))&&caps.every(c=>oid(s.rankings[c]))&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s.timestamp),'Invalid I21 source provenance');
+ const base=new Map(db.data.groups.flatMap(g=>g.forms.map(f=>[f.id,f])));
+ const announced=new Set((availability?.entries??[]).filter(r=>r.status==='announced').map(r=>r.id));
+ const canonical=id=>idOK(id)&&base.has(baseId(id))&&!announced.has('form:'+baseId(id))&&(!shadow(id)||base.get(baseId(id)).shadow===true);
+ need(Array.isArray(ext.identities)&&ext.identities.length>0&&new Set(ext.identities).size===ext.identities.length&&ext.identities.every(idOK),'Invalid I21 identity list');
+ const available=new Set(ext.identities),aliases=new Map();
+ need(Array.isArray(ext.variants),'Invalid I21 variants');
+ for(const v of ext.variants){
+  need(exact(v,'id,ivId,name,rankSource,evidence')&&idOK(v.id)&&!shadow(v.id)&&!base.has(v.id)&&!aliases.has(v.id)&&available.has(v.id)&&canonical(v.ivId)&&!shadow(v.ivId)&&available.has(v.ivId)&&typeof v.name==='string'&&v.name.trim()&&https(v.evidence)&&(v.rankSource===null||v.rankSource===v.ivId),'Invalid I21 variant');
+  aliases.set(v.id,v);
+ }
+ need(ext.identities.every(id=>canonical(id)||aliases.has(id)),'Unlinked I21 identity');
+ need(Array.isArray(ext.reviewedReleases),'Invalid I21 reviewed releases');
+ const reviewed=new Set();
+ for(const r of ext.reviewedReleases){
+   need(exact(r,'id,evidence')&&canonical(r.id)&&!shadow(r.id)&&available.has(r.id)&&!reviewed.has(r.id)&&Array.isArray(r.evidence)&&r.evidence.length>=2&&new Set(r.evidence).size===r.evidence.length&&r.evidence.every(https),'Invalid reviewed form release');
+   reviewed.add(r.id);
+ }
+ need(exact(ext.ranking,caps.join(',')),'Missing I21 format');
+ for(const cap of caps){
+   const rows=ext.ranking[cap],seen=new Set();
+   need(Array.isArray(rows)&&rows.length>0,'Missing I21 ranking '+cap);
+   rows.forEach((r,i)=>{
+     need(exact(r,'id,rank,score')&&canonical(r.id)&&available.has(r.id)&&!seen.has(r.id)&&r.rank===i+1&&Number.isFinite(r.score)&&r.score>=0&&r.score<=100&&(i===0||rows[i-1].score>=r.score),'Invalid I21 ranking '+cap);
+     seen.add(r.id);
+   });
+ }
+ need(Array.isArray(ext.edges),'Invalid evolution graph');
+ const edges=new Set(),next=new Map();
+ for(const e of ext.edges){
+  need(object(e)&&Object.keys(e).every(k=>['from','to','condition','evidence'].includes(k))&&available.has(e.from)&&available.has(e.to)&&e.from!==e.to&&shadow(e.from)===shadow(e.to)&&!edges.has(edgeKey(e.from,e.to))&&(!Object.hasOwn(e,'evidence')||https(e.evidence)),'Invalid evolution edge');
+  if(Object.hasOwn(e,'condition')){
+    const c=e.condition;
+    need(object(c)&&Object.keys(c).every(k=>['kind','value','additional','evidence'].includes(k))&&kinds.has(c.kind)&&https(c.evidence)&&(!Object.hasOwn(c,'value')||typeof c.value==='string')&&(!Object.hasOwn(c,'additional')||c.additional==='item'),'Invalid evolution condition');
+    if(c.kind==='highest-iv')need(['attack','defense','hp'].includes(c.value),'Invalid IV condition');
+    if(c.kind==='gender')need(['male','female'].includes(c.value),'Invalid gender condition');
+  }
+  edges.add(edgeKey(e.from,e.to));(next.get(e.from)??(next.set(e.from,[]),next.get(e.from))).push(e.to);
+ }
+ const done=new Set(),active=new Set();
+ function visit(id){if(done.has(id))return;need(!active.has(id),'Evolution cycle');active.add(id);for(const to of next.get(id)??[])visit(to);active.delete(id);done.add(id)}
+ for(const id of available)visit(id);
+ return ext;
+}
+
+// I21: read-only model over the validated IV revision. Reuse rank() for all IV results.
+const optimizeDefaults=Object.freeze({list:'soft',check:'soft',score:75,cp:95});
+function optimizeOptions(raw={}){
+ const mode=v=>['off','soft','hard'].includes(v)?v:'soft';
+ const threshold=(v,fallback)=>Number.isInteger(v)&&v>=0&&v<=100?v:fallback;
+ return {list:mode(raw?.list),check:mode(raw?.check),score:threshold(raw?.score,75),cp:threshold(raw?.cp,95)};
+}
+function optimizeResult(row,performance,cap,options){
+ const score=performance?.score??null,pvpRank=performance?.rank??null;
+ const cpUtilization=cap===Infinity?null:row.cp/cap*100;
+ const scoreEnough=score!==null&&score>=options.score,cpEnough=cpUtilization!==null&&cpUtilization>=options.cp;
+ return {score,pvpRank,cpUtilization,scoreWarning:score===null||!scoreEnough,rankWarning:pvpRank===null,
+  relevant:scoreEnough||cpEnough,excluded:score!==null&&!scoreEnough&&(cap===Infinity||!cpEnough)};
+}
+function validIVs(ivs){return Array.isArray(ivs)&&ivs.length===3&&ivs.every(x=>Number.isInteger(x)&&x>=0&&x<=15)}
+function evolutionModel(data,availability=new Map()){
+ const ext=data.evolutionIntelligence,base=new Map(data.groups.flatMap(g=>g.forms.map(f=>[f.id,{group:g,form:f}]))),identities=new Map(),stageDex=new Map();
+ const announced=id=>availability.get('form:'+id)==='announced';
+ const alias=new Map((ext?.variants??[]).map(v=>[v.id,v]));
+ for(const id of ext?.identities??base.keys()){
+  const variant=alias.get(id),shadow=!variant&&id.endsWith('_shadow')&&!base.has(id),ivId=variant?.ivId??(shadow?id.slice(0,-7):id),entry=base.get(ivId);
+  if(!entry||(shadow&&!entry.form.shadow))continue;
+  stageDex.set(id,entry.group.dex);if(announced(ivId))continue;
+  const form=variant?{...entry.form,id,name:variant.name}:shadow?{...entry.form,id,name:'Shadow '+entry.form.name,kind:'shadow'}:entry.form;
+  identities.set(id,{id,ivId,group:entry.group,form,rankSource:variant?variant.rankSource:id});
+ }
+ const next=new Map(),parents=new Map();
+ for(const edge of ext?.edges??[]){
+  const from=stageDex.get(edge.from),to=stageDex.get(edge.to);if(from===undefined||to===undefined)continue;
+  // Absolute stage remains species-wide even if availability filters a route.
+  // This never authorizes traversal through an unavailable or different form.
+  if(from!==to){if(!parents.has(to))parents.set(to,new Set());parents.get(to).add(from)}
+  if(!identities.has(edge.from)||!identities.has(edge.to))continue;
+  if(!next.has(edge.from))next.set(edge.from,[]);next.get(edge.from).push(edge);
+ }
+ const depths=new Map(),active=new Set();
+ function stage(dex){
+  if(depths.has(dex))return depths.get(dex);
+  if(active.has(dex))throw Error('Invalid evolution family cycle');active.add(dex);
+  // Reviewed C2 event-only routes remain excluded from traversal. Their released
+  // terminal species are still Stage 1 (Kleavor / Wyrdeer).
+  const value=Math.max(dex===899||dex===900?1:0,...Array.from(parents.get(dex)??[],p=>stage(p)+1));
+  active.delete(dex);depths.set(dex,value);return value;
+ }
+ const rankings=new Map(Object.entries(ext?.ranking??{}).map(([cap,rows])=>[cap,new Map(rows.map(r=>[r.id,r]))]));
+ function performance(id,cap){const f=identities.get(id);return f?.rankSource?rankings.get(cap===Infinity?'10000':String(cap))?.get(f.rankSource)??null:null}
+ function eligible(id,cap){
+  const f=identities.get(id);if(!f)return false;
+  if(cap!==500||!ext)return true;
+  // PvPoke Little Cup (C1): unevolved evolvable Pokémon, with named exclusions.
+  // A missing ranking alone is not a reason to exclude a verified eligible form.
+  if(performance(id,cap))return true;
+  return ![213,235,808].includes(f.group.dex)&&stage(f.group.dex)===0&&(next.get(id)?.length??0)>0;
+ }
+ function reachable(id,ivs=null){
+  if(ivs!==null&&!validIVs(ivs))throw Error('Invalid IV combination');
+  if(!identities.has(id))return [];
+  const found=new Map();
+  function walk(current,conditions,path){
+   if(path.has(current))throw Error('Invalid evolution cycle');
+   const entry=identities.get(current);if(!entry)return;
+   if(!found.has(current))found.set(current,{...entry,stage:ext?stage(entry.group.dex):null,paths:[]});
+   found.get(current).paths.push(conditions);
+   const npath=new Set(path).add(current);
+   for(const e of next.get(current)??[]){
+    const condition=e.condition;
+    if(ivs&&condition?.kind==='highest-iv'&&ivs[['attack','defense','hp'].indexOf(condition.value)]!==Math.max(...ivs))continue;
+    walk(e.to,condition?[...conditions,condition]:conditions,npath);
+   }
+  }
+  walk(id,[],new Set());return [...found.values()];
+ }
+ function compare(id,league,{tab='list',ivs=null,settings={},unoptimized=false}={}){
+  if(!['list','check'].includes(tab)||tab==='check'&&!validIVs(ivs))throw Error('Invalid evolution comparison');
+  const cap=league==='master'||league===Infinity?Infinity:Number(league);
+  if(![500,1500,2500,Infinity].includes(cap))throw Error('Unsupported league');
+  const options=optimizeOptions(settings),mode=options[tab],cache=new Map(),all=[];
+  const source=reachable(id,tab==='check'?ivs:null);
+  for(const entry of mode==='off'?source.slice(0,1):source){
+   if(!eligible(entry.id,cap))continue;
+   if(!cache.has(entry.ivId))cache.set(entry.ivId,rank(entry.form.stats,data.cpms,cap));
+   const rows=cache.get(entry.ivId),row=tab==='check'?rows.find(r=>r.id===ivs[0]*256+ivs[1]*16+ivs[2]):rows[0];
+   if(!row)continue;
+   all.push({...entry,row,rows,...optimizeResult(row,performance(entry.id,cap),cap,options)});
+  }
+  if(mode!=='off')all.sort((a,b)=>Number(b.relevant)-Number(a.relevant)||(b.score??-1)-(a.score??-1)||b.row.percent-a.row.percent||(b.cpUtilization??0)-(a.cpUtilization??0)||a.form.name.localeCompare(b.form.name,'en')||a.id.localeCompare(b.id,'en'));
+  const visible=mode==='hard'?all.filter(x=>!x.excluded):all;
+  const canShowUnoptimized=mode==='hard'&&visible.length===0&&all.length>0;
+  return {mode,stages:canShowUnoptimized&&unoptimized?all:visible,canShowUnoptimized,totalEligible:all.length};
+ }
+ return {identities,performance,eligible,reachable,compare,hasExtension:!!ext};
+}
+root.IVPvP=Object.freeze({rank,matches,validateEvolutionIntelligence,optimizeDefaults,optimizeOptions,optimizeResult,evolutionModel});
 })(globalThis);
-let pvpGroups=PVP_DATA.groups,pvpForms=new Map(pvpGroups.flatMap(g=>g.forms.map(f=>[f.id,{group:g,form:f}])));const pvpLeagues={500:'Little Cup',1500:'Great League',2500:'Ultra League',master:'Master League'};
+function pvpCatalog(data,availability){
+ const model=IVPvP.evolutionModel(data,availability),byIV=new Map();
+ for(const entry of model.identities.values()){if(!byIV.has(entry.ivId))byIV.set(entry.ivId,[]);byIV.get(entry.ivId).push(entry.form)}
+ const groups=data.groups.map(g=>({...g,forms:g.forms.flatMap(f=>{const forms=byIV.get(f.id)??[];return [...forms.filter(x=>x.id===f.id),...forms.filter(x=>x.id!==f.id)]})})).filter(g=>g.forms.length);
+ return {model,groups,forms:new Map(groups.flatMap(g=>g.forms.map(f=>[f.id,{group:g,form:f}])))};
+}
+let initialPvPCatalog=pvpCatalog(PVP_DATA,dbAvailability),pvpEvolution=initialPvPCatalog.model,pvpGroups=initialPvPCatalog.groups,pvpForms=initialPvPCatalog.forms;initialPvPCatalog=null;const pvpLeagues={500:'Little Cup',1500:'Great League',2500:'Ultra League',master:'Master League'};
 const pvpColors={normal:'#92928a',fire:'#e66b25',water:'#4285d4',electric:'#e6bf00',grass:'#65a843',ice:'#65c5ce',fighting:'#a63a30',poison:'#a34bb5',ground:'#c39857',flying:'#8e9ddd',psychic:'#e34b83',bug:'#98b52d',rock:'#a89850',ghost:'#7960aa',dragon:'#7450d8',dark:'#59515f',steel:'#8b9eaa',fairy:'#ed9dce'};
 const pvpPaths={normal:'<circle cx="12" cy="12" r="8"/>',fire:'<path d="M12 2c5 7 8 9 8 13a8 8 0 1 1-16 0c0-3 2-6 4-8 0 4 2 5 4 5 3-3 2-6 0-10Z"/>',water:'<path d="M12 2S5 11 5 16a7 7 0 0 0 14 0c0-5-7-14-7-14Z"/>',electric:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',grass:'<path d="M20 3C5 2 1 13 8 19 16 24 23 14 20 3ZM4 21l10-10"/>',ice:'<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/>',fighting:'<path d="M5 12V6h3v5-7h4v7-8h4v9-6h3v9l-5 6H9z"/>',poison:'<path d="M9 3h6m-5 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 16h10"/>',ground:'<path d="m2 20 7-14 5 8 3-5 5 11z"/>',flying:'<path d="M3 18c1-8 7-13 18-15-1 9-7 15-15 17m0-4 9-8"/>',psychic:'<path d="M12 20a8 8 0 1 1 8-8 5 5 0 1 1-5-5 2 2 0 1 1-2 2"/>',bug:'<ellipse cx="12" cy="13" rx="5" ry="8"/><path d="M7 10H3m14 0h4M7 15H3m14 0h4M9 5 6 2m9 3 3-3"/>',rock:'<path d="m2 17 4-11 9-3 7 10-5 8H6z"/>',ghost:'<path d="M4 21V10a8 8 0 0 1 16 0v11l-4-3-4 3-4-3z"/><path d="M9 10h.1m6 0h.1"/>',dragon:'<path d="m3 20 8-17 3 6 6-1-3 7-7 2-2 4z"/>',dark:'<path d="M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12Z"/>',steel:'<path d="m12 2 9 5v10l-9 5-9-5V7z"/><circle cx="12" cy="12" r="4"/>',fairy:'<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>'};
 let pvpGroup=null,pvpRows=[],pvpShown=10,pvpMatchSnapshot=null,pvpLastKey='';
@@ -1956,13 +2118,14 @@ function pvpCard(group,form,action,kind=null,chooseForms=false,context=''){
 }
 // N08: preserve group search and select a uniquely matching form. On partial matches, ordinary forms take precedence over their raid-only variants; explicit variant names still match directly.
 function pvpSearchText(value){return value.toLowerCase().replace(/[()]/g,' ').replace(/\s+/g,' ').trim()}
-function pvpFormSearchNames(form){const names=[pvpSearchText(form.name)];const suffix=form.name.match(/^(.*?)\s*\(([^()]+)\)$/);if(suffix)names.push(pvpSearchText(suffix[2]+' '+suffix[1]));return [...new Set(names)]}
+function pvpFormSearchNames(form){const names=[pvpSearchText(form.name)];const suffix=form.name.match(/^(.*?)\s*\(([^()]+)\)$/);if(suffix){names.push(pvpSearchText(suffix[2]+' '+suffix[1]));if(form.kind==='shadow'&&suffix[1].startsWith('Shadow '))names.push(pvpSearchText('Shadow '+suffix[2]+' '+suffix[1].slice(7)))}return [...new Set(names)]}
 function pvpSearchRank(group,q){const name=pvpSearchText(group.name),forms=group.forms.flatMap(pvpFormSearchNames);if(name===q)return 0;if(name.startsWith(q))return 1;if(forms.includes(q))return 2;if(forms.some(n=>n.startsWith(q)))return 3;if(name.includes(q)||forms.some(n=>n.includes(q)))return 4;return Infinity}
 function pvpFindGroups(groups,query){const q=pvpSearchText(query).replace(/^#\s*/,'');if(!q)return [];if(/^\d+$/.test(q))return groups.filter(g=>g.dex===Number(q)).sort((a,b)=>a.name.localeCompare(b.name));return groups.map(g=>({g,rank:pvpSearchRank(g,q)})).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank||a.g.name.localeCompare(b.g.name)).map(x=>x.g)}
 function pvpPreferredForm(group,query){const q=pvpSearchText(query).replace(/^#\s*/,''),name=pvpSearchText(group.name);if(!q||/^\d+$/.test(q)||name===q||name.startsWith(q))return null;const matches=group.forms.map(f=>({f,names:pvpFormSearchNames(f)}));const exact=matches.filter(x=>x.names.includes(q));if(exact.length)return exact.length===1?exact[0].f:null;const partial=matches.filter(x=>x.names.some(n=>n.includes(q)));const ordinary=partial.filter(x=>!x.f.kind||x.f.kind==='normal');const preferred=ordinary.length?ordinary:partial;return preferred.length===1?preferred[0].f:null}
 function pvpSearchCard(group,q,select,kind){const matched=pvpPreferredForm(group,q),form=matched||group.forms[0];return pvpCard(group,form,()=>select(group,form.id),kind,!matched&&group.forms.length>1)}
 function pvpSearchResults(){if(favoriteMode.pvp){renderFavorites('pvp');return}const q=$('pvpQuery').value.trim().toLowerCase().replace(/^#/,'');$('pvpSelection').hidden=true;pvpGroup=null;pvpLastKey='';const list=$('pvpList');list.replaceChildren();if(!q){list.append(pvpEl('p','pvpNote','Enter a name or Pokédex number.'));return}const results=pvpFindGroups(pvpGroups,q);for(const g of results.slice(0,60))list.append(pvpSearchCard(g,q,pvpSelect,'pvp'));if(!results.length)list.append(pvpEl('p','pvpEmpty','No Pokémon found.'));else if(results.length>60)list.append(pvpEl('p','pvpNote','Showing 60 results. Refine your search.'))}
-function pvpSelect(g,id){setFavoriteMode('pvp',false);$('pvpQuery').blur();pvpClearCheck(true);pvpSetMode('list');pvpGroup=g;$('pvpList').replaceChildren();$('pvpQuery').value=g.name;$('pvpSelection').hidden=false;const form=$('pvpForm');form.replaceChildren();for(const f of g.forms){const opt=pvpEl('option','',f.name===g.name?'Standard':f.name.replace(g.name+' (','').replace(/\)$/,''));opt.value=f.id;form.append(opt)}form.value=id||g.forms[0].id;$('pvpFormRow').hidden=g.forms.length===1;pvpUpdateForm()}
+function pvpFillForms(g,id){const form=$('pvpForm');form.replaceChildren();for(const f of g.forms){const labels=pvpCardLabels(g,f),opt=pvpEl('option','',labels.form|| (f.name===g.name?'Standard':f.name));opt.value=f.id;form.append(opt)}form.value=id||g.forms[0].id;$('pvpFormRow').hidden=g.forms.length===1}
+function pvpSelect(g,id){const found=pvpForms.get(id||g.forms[0].id);if(!found)return;g=found.group;setFavoriteMode('pvp',false);$('pvpQuery').blur();pvpClearCheck(true);pvpSetMode('list');pvpGroup=g;$('pvpList').replaceChildren();$('pvpQuery').value=g.name;$('pvpSelection').hidden=false;pvpFillForms(g,found.form.id);pvpUpdateForm()}
 function pvpUpdateForm(){const f=pvpForms.get($('pvpForm').value)?.form;if(!f)return;$('pvpSelected').replaceChildren(pvpCard(pvpGroup,f,null,'pvp',false,'current'));pvpRank()}
 function pvpRank(){syncLeagueDropdown();for(const b of $('pvpSelected').querySelectorAll('[data-favorite-kind]'))paintFavoriteStar(b);const f=pvpForms.get($('pvpForm').value)?.form;if(!f)return;const cap=$('pvpLeague').value,key=f.id+':'+cap;if(key!==pvpLastKey){pvpRows=IVPvP.rank(f.stats,PVP_DATA.cpms,cap==='master'?Infinity:Number(cap));pvpLastKey=key}pvpShown=10;pvpClearCheck();$('pvpCopyStatus').textContent='';pvpRenderRows()}
 function pvpRenderRows(){const box=$('pvpRanking');box.replaceChildren();const table=pvpEl('table','pvpTable');const head=pvpEl('thead');const hr=pvpEl('tr');for(const t of ['Rank','IVs','PvP %','Level','CP','IV %'])hr.append(pvpEl('th','',t));head.append(hr);table.append(head);const body=pvpEl('tbody');for(const row of pvpRows.slice(0,pvpShown)){const tr=pvpEl('tr',row.rank===1?'rankFirst':'');for(const t of ['#'+row.rank,row.ivs.join('/'),Math.min(100,row.percent).toFixed(2).replace(/\.00$/,'')+'%',row.level,row.cp,Math.round(row.ivs.reduce((a,b)=>a+b,0)/45*100)+'%'])tr.append(pvpEl('td','',t));body.append(tr)}table.append(body);box.append(table);$('pvpMore').hidden=pvpShown>=pvpRows.length}
@@ -1973,11 +2136,11 @@ function pvpSyncCheckButton(){$('pvpCheckNow').disabled=!pvpCheckReady()}
 function pvpClearCheck(clearIVs=false){if(clearIVs)for(let i=0;i<3;i++)$('pvpIV'+i).value='';$('pvpCheckResult').replaceChildren();$('pvpResultPanel').hidden=true;$('pvpCheckReset').hidden=true;$('pvpUseIVs').hidden=vals.includes(null);pvpSyncCheckButton()}
 $('pvpCheckReset').onclick=()=>pvpClearCheck(true);
 function pvpCheck(){pvpClearCheck();if(!pvpCheckReady())return;$('pvpResultPanel').hidden=false;const raw=[0,1,2].map(i=>$('pvpIV'+i).value);const box=$('pvpCheckResult');box.replaceChildren();if(raw.some(v=>v==='')){box.textContent='Select all three IV values.';return}const [a,d,h]=raw.map(Number);const row=pvpRows.find(x=>x.id===a*256+d*16+h);if(!row){box.textContent='No valid level within this CP limit.';return}$('pvpUseIVs').hidden=true;$('pvpCheckReset').hidden=false;box.append(pvpEl('h3','','Rank #'+row.rank+' / '+pvpRows.length),pvpEl('p','','Level '+row.level+' · '+row.cp+' CP'),pvpEl('p','',''+Math.min(100,row.percent).toFixed(2)+'% of best stat product'))}
-function refreshPvPMatches(){const link=$('pvpMatchLink');link.hidden=true;pvpMatchSnapshot=null;if(link.disabled||!settings.pvpDetect||!calculated||vals.includes(null))return;const groups=IVPvP.matches(PVP_DATA,vals);const count=new Set(groups.flatMap(g=>g.ids)).size;if(!count)return;pvpMatchSnapshot={ivs:[...vals],groups};$('rankBadgeCount').textContent=count+' Rank 1';$('rankBadgeWord').textContent=count===1?'match':'matches';link.setAttribute('aria-label',count+' Rank 1 PvP '+(count===1?'match':'matches')+' found. Open matches.');link.hidden=false}
+function refreshPvPMatches(){const link=$('pvpMatchLink');link.hidden=true;pvpMatchSnapshot=null;if(link.disabled||!settings.pvpDetect||!calculated||vals.includes(null))return;const groups=IVPvP.matches(PVP_DATA,vals).map(g=>({...g,ids:g.ids.filter(id=>pvpForms.has(id))}));const count=new Set(groups.flatMap(g=>g.ids)).size;if(!count)return;pvpMatchSnapshot={ivs:[...vals],groups};$('rankBadgeCount').textContent=count+' Rank 1';$('rankBadgeWord').textContent=count===1?'match':'matches';link.setAttribute('aria-label',count+' Rank 1 PvP '+(count===1?'match':'matches')+' found. Open matches.');link.hidden=false}
 $('pvpMatchLink').onclick=()=>{if(!pvpMatchSnapshot)return;const snapshot=pvpMatchSnapshot,box=$('pvpMatchesBody');$('rankFavoriteStatus').hidden=true;box.replaceChildren(pvpEl('h3','','Selected IVs: '+snapshot.ivs.join(' / ')));for(const group of snapshot.groups){if(!group.ids.length)continue;const details=pvpEl('details','pvpLeagueGroup');details.open=group.ids.length===1;const summary=pvpEl('summary','');summary.append(leagueMark(String(group.cap)),document.createTextNode(pvpLeagues[group.cap]+' · '+group.ids.length));details.append(summary);const forms=group.ids.map(id=>pvpForms.get(id)).filter(Boolean).sort((a,b)=>a.form.name.localeCompare(b.form.name));for(const {group:g,form:f} of forms){const card=pvpCard(g,f,()=>{pvpFromMatches=true;$('pvpMatchesDialog').close();$('pvpLeague').value=String(group.cap);$('pvpDialog').showModal();pvpSelect(g,f.id);snapshot.ivs.forEach((v,i)=>$('pvpIV'+i).value=String(v));pvpSetMode('check');pvpCheck()},'pvp',false,String(group.cap));details.append(card)}box.append(details)}box.append(pvpEl('p','pvpNote','Rank 1 is based on stat product. CP limits do not guarantee cup eligibility.'));$('pvpMatchesDialog').showModal()};
 let pvpFromMatches=false;
 $('pvpSearch').onclick=()=>{pvpClearCheck(true);pvpFromMatches=false;$('pvpDialog').showModal();setFavoriteMode('pvp',false);$('pvpQuery').value='';pvpSearchResults();$('pvpBody').scrollTop=0};$('pvpClose').onclick=()=>$('pvpDialog').close();$('pvpDialog').addEventListener('close',()=>{if(!$('pvpDialog').open)pvpClearCheck(true)});$('pvpMatchesClose').onclick=()=>$('pvpMatchesDialog').close();$('pvpQuery').oninput=pvpSearchResults;$('pvpForm').onchange=pvpUpdateForm;$('pvpLeague').onchange=pvpRank;$('pvpMore').onclick=()=>{pvpShown+=50;pvpRenderRows()};$('pvpUseIVs').onclick=()=>{vals.forEach((v,i)=>$('pvpIV'+i).value=v===null?'':String(v));pvpCheck()};$('pvpCheckNow').onclick=pvpCheck;for(let i=0;i<3;i++)$('pvpIV'+i).onchange=()=>pvpClearCheck();$('pvpDetect').onchange=()=>{settings.pvpDetect=$('pvpDetect').checked;settings.featureChoices.rank1Detection='chosen';saveSettings();refreshPvPMatches()};
-pages.pvp=['PvP Assistant','<h3>Rank 1 Detection</h3><p>Enable detection in Settings to find Rank 1 PvP matches for Little Cup, Great League and Ultra League after Calculate &amp; Copy. Tap the blue Rank 1 badge in the header to explore matches grouped by league. Master League is available in PvP IV Search but is not included in automatic detection.</p><h3>PvP IV Search</h3><p>Search by name or Pokédex number, select a form and league, then view the best IV combinations. You can also search for a specific form in either name order, such as Raichu (Alolan) or Alolan Raichu. Check my IVs compares your Pokémon with all 4,096 combinations. Equal stat products share a rank. The same IV ranking applies to Normal, Shadow and Purified Pokémon of the same form. Actual obtainable IVs and levels may differ.</p><p>Pokémon forms marked as Announced have been officially announced but may not yet be available in Pokémon GO.</p><h3>Limitations</h3><p>Calculations use levels 1–50, no Best Buddy boost, no IV floor, no eligibility or encounter restrictions. Mega forms are excluded. Stat product is not a battle-performance ranking.</p><h3>Data and attribution</h3><p>Pokémon data and CP multipliers: <a href="https://github.com/pvpoke/pvpoke" target="_blank" rel="noopener noreferrer">PvPoke</a>. The current IV database date and revision are shown in Settings. MIT License, copyright 2019 pvpoke. The full license is available below. No official Pokémon artwork is included.</p>'];
+pages.pvp=['PvP Assistant','<h3>Rank 1 Detection</h3><p>Enable detection in Settings to find Rank 1 PvP matches for Little Cup, Great League and Ultra League after Calculate &amp; Copy. Tap the blue Rank 1 badge in the header to explore matches grouped by league. Master League is available in PvP IV Search but is not included in automatic detection.</p><h3>PvP IV Search</h3><p>Search by name or Pokédex number, select a form and league, then view the best IV combinations. You can also search for a specific form in either name order, such as Raichu (Alolan) or Alolan Raichu. Check my IVs compares your Pokémon with all 4,096 combinations. Equal stat products share a rank. The same IV ranking applies to Normal, Shadow and Purified Pokémon of the same form. Actual obtainable IVs and levels may differ.</p><p>Only available Pokémon forms are shown when availability data is known.</p><h3>Limitations</h3><p>Calculations use levels 1–50, no Best Buddy boost, no IV floor, no eligibility or encounter restrictions. Mega forms are excluded. Stat product is not a battle-performance ranking.</p><h3>Data and attribution</h3><p>Pokémon data and CP multipliers: <a href="https://github.com/pvpoke/pvpoke" target="_blank" rel="noopener noreferrer">PvPoke</a>. The current IV database date and revision are shown in Settings. MIT License, copyright 2019 pvpoke. The full license is available below. No official Pokémon artwork is included.</p>'];
 pages.pvp[1]+='<h3>Favorites</h3><p>Tap the star next to a Pokémon to save its specific form for one or more leagues. Use the star beside the search field to open your PvP favorites. Filter your favorites by league to find them quickly. Raid favorites are kept separately.</p>';pages.pvp[1]+='<pre style="white-space:pre-wrap;font-size:11px">'+PVP_DATA.source.license.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>';
 refreshPvPMatches();
 
@@ -2035,7 +2198,7 @@ function raidCatchMappings(groups){
 function raidBuildGroups(groups,megaForms){const mappings=raidCatchMappings(groups);return groups.map(g=>{const forms=g.forms.map(f=>({...f,kind:'normal',...(mappings.has(f.id)?{catchId:mappings.get(f.id)}:{})}));for(const f of g.forms){if(f.shadow){const {catchId,...shadowForm}=f;forms.push({...shadowForm,id:f.id+'__raid_shadow',name:'Shadow '+f.name,kind:'shadow'})}}for(const m of megaForms.filter(m=>m.dex===g.dex)){const base=g.forms.find(f=>f.id===m.catchId);if(!base)throw Error('Missing raid catch form: '+m.id);forms.push({...m,stats:base.stats})}return {...g,forms}})}
 function raidCatchForm(group,form){if(!form.catchId)return form;const caught=group.forms.find(f=>f.id===form.catchId&&f.kind==='normal');if(!caught)throw Error('Missing raid catch form: '+form.id);return caught}
 function raidFormLabel(group,f){if(f.kind==='mega'||f.kind==='primal'||f.kind==='shadow')return f.name;return f.name===group.name?'Standard':f.name.replace(group.name+' (','').replace(/\)$/,'')}
-let raidGroups=raidBuildGroups(pvpGroups,RAID_MEGA_FORMS);
+let raidGroups=raidBuildGroups(PVP_DATA.groups,RAID_MEGA_FORMS);
 
 let raidGroup=null;
 function raidTypeChip(type){const el=pvpEl('span','pvpType',type[0].toUpperCase()+type.slice(1));el.style.background=pvpColors[type]||pvpColors.normal;return el}
@@ -2449,6 +2612,7 @@ function validateDatabase(db,baseline){
  raidCatchMappings(d.groups);
  for(const cap of [500,1500,2500]){const index=d.rank1?.[cap];if(!index||typeof index!=='object'||Array.isArray(index))throw Error('Missing PvP index');const covered=new Set();for(const [k,list] of Object.entries(index)){if(!/^\d+$/.test(k)||Number(k)>4095||!Array.isArray(list)||!list.length||new Set(list).size!==list.length||list.some(id=>!ids.has(id)))throw Error('Invalid PvP index');list.forEach(id=>covered.add(id))}if(covered.size!==ids.size)throw Error('Incomplete PvP index')}
  if(!Array.isArray(db.megaForms)||db.megaForms.length<baseline.megaForms.length*.95)throw Error('Incomplete Mega database');const extra=new Set();for(const f of db.megaForms){if(typeof f.id!=='string'||!f.id||ids.has(f.id)||extra.has(f.id)||typeof f.name!=='string'||!f.name.trim()||!['mega','primal'].includes(f.kind)||ids.get(f.catchId)!==f.dex||!types(f.types))throw Error('Invalid Mega form');extra.add(f.id)}
+ if(d.evolutionIntelligence!==undefined)IVPvP.validateEvolutionIntelligence(db);
  return db;
 }
 function sameDatabaseContent(a,b){
@@ -2461,6 +2625,7 @@ function chooseDatabase(current,candidate,baseline){
  validateDatabase(candidate,baseline);
  if(candidate.simulated!==false)throw Error('test databases are not accepted');
  if(candidate.version<current.version)throw Error('older revision offered (Rev. '+candidate.version+')');
+ if(current.data.evolutionIntelligence&&!candidate.data.evolutionIntelligence)throw Error('Missing Evolution Intelligence data');
  if(candidate.version===current.version){if(!sameDatabaseContent(current,candidate))throw Error('changed data must use a new revision');return current}
  return candidate;
 }
@@ -2484,21 +2649,36 @@ async function availabilityFor(db,raw){
  for(const r of m.entries){if(!ids.has(r.id)||out.has(r.id)||!['announced','available'].includes(r.status)||(r.status==='announced'?r.actualRelease!==null:!Number.isFinite(Date.parse(r.actualRelease?.observedAt))))throw Error('Invalid availability entry');out.set(r.id,r.status)}
  return out;
 }
+function pvpInstallCatalog(catalog){pvpEvolution=catalog.model;pvpGroups=catalog.groups;pvpForms=catalog.forms}
+function dbApplyAvailability(valid){
+ const before=[...dbAvailability].filter(([id,status])=>id.startsWith('form:')&&status==='announced').map(([id])=>id).sort();
+ const after=[...valid].filter(([id,status])=>id.startsWith('form:')&&status==='announced').map(([id])=>id).sort();
+ dbAvailability=valid;refreshAvailabilityLabels();
+ if(JSON.stringify(before)===JSON.stringify(after))return;
+ const selected=pvpGroup&&!$('pvpSelection').hidden?$('pvpForm').value:null,previousMatches=pvpMatchSnapshot;
+ pvpInstallCatalog(pvpCatalog(PVP_DATA,dbAvailability));refreshPvPMatches();
+ if($('pvpMatchesDialog').open&&previousMatches?.groups.some(g=>g.ids.some(id=>!pvpForms.has(id))))$('pvpMatchesDialog').close();
+ if(!$('pvpDialog').open)return;
+ const found=selected&&pvpForms.get(selected);
+ if(found){pvpGroup=found.group;pvpFillForms(found.group,selected);return}
+ if(selected)pvpClearCheck(true);
+ pvpSearchResults();
+}
 async function loadAvailability(download=false){
  const db=dbCurrent,generation=++availabilityGeneration;
  try{
   let raw=localStorage.getItem(AVAILABILITY_CACHE);
   if(download){
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
-   try{const response=await fetch(AVAILABILITY_URL,{cache:'no-store',credentials:'omit',signal:controller.signal});if(response.ok){const next=await response.text();if(next.length<=256000){const valid=await availabilityFor(db,next);if(generation===availabilityGeneration&&db===dbCurrent){dbAvailability=valid;refreshAvailabilityLabels();try{localStorage.setItem(AVAILABILITY_CACHE,next)}catch{}return}}}}catch{}finally{clearTimeout(timeout)}
+   try{const response=await fetch(AVAILABILITY_URL,{cache:'no-store',credentials:'omit',signal:controller.signal});if(response.ok){const next=await response.text();if(next.length<=256000){const valid=await availabilityFor(db,next);if(generation===availabilityGeneration&&db===dbCurrent){dbApplyAvailability(valid);try{localStorage.setItem(AVAILABILITY_CACHE,next)}catch{}return}}}}catch{}finally{clearTimeout(timeout)}
   }
-  if(raw!==null){const valid=await availabilityFor(db,raw);if(generation===availabilityGeneration&&db===dbCurrent){dbAvailability=valid;refreshAvailabilityLabels()}}
+  if(raw!==null){const valid=await availabilityFor(db,raw);if(generation===availabilityGeneration&&db===dbCurrent){dbApplyAvailability(valid)}}
  }catch{/* Old data or unavailable optional sidecar: no inferred status. */}
 }
 const DB_URL='https://raw.githubusercontent.com/StefVB92/iv-calculator/pokemon-data/pokemon-database-v1.json';
 let dbCurrent=DB_BASE,dbBusy=false,dbIdle=Promise.resolve(),dbLastCheck=0,dbPreferenceGeneration=0;
 function dbRender(){const date=dbCurrent.data.source.timestamp.slice(0,10);$('dbVersion').textContent='IV database · '+date+' · Rev. '+dbCurrent.version;for(const id of ['pvpDialogDbRevision','raidDialogDbRevision'])$(id).textContent='IV DB · Rev. '+dbCurrent.version;for(const el of document.querySelectorAll('.dbSource'))el.textContent='Data: PvPoke · '+date+' · MIT. No Pokémon artwork used.'}
-function dbActivate(db){const groups=db.data.groups,forms=new Map(groups.flatMap(g=>g.forms.map(f=>[f.id,{group:g,form:f}]))),raid=raidBuildGroups(groups,db.megaForms);PVP_DATA=db.data;RAID_MEGA_FORMS=db.megaForms;pvpGroups=groups;pvpForms=forms;raidGroups=raid;dbCurrent=db;dbAvailability=new Map();refreshAvailabilityLabels();void loadAvailability(dbNoticeReady.iv&&navigator.onLine);pvpLastKey='';pvpRows=[];pvpGroup=null;raidGroup=null;refreshPvPMatches();dbRender();observeDatabaseRevision('iv',db.version)}
+function dbActivate(db){const raid=raidBuildGroups(db.data.groups,db.megaForms),catalog=pvpCatalog(db.data,new Map());PVP_DATA=db.data;RAID_MEGA_FORMS=db.megaForms;pvpInstallCatalog(catalog);raidGroups=raid;dbCurrent=db;dbAvailability=new Map();refreshAvailabilityLabels();void loadAvailability(dbNoticeReady.iv&&navigator.onLine);pvpLastKey='';pvpRows=[];pvpGroup=null;raidGroup=null;refreshPvPMatches();dbRender();observeDatabaseRevision('iv',db.version)}
 function dbAssistantOpen(){return ['pvpDialog','pvpMatchesDialog','raidDialog'].some(id=>$(id).open)}
 const databaseStatusTimers=new Map();
 function setDatabaseStatus(id,message,temporary=false){

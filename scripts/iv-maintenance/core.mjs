@@ -2,7 +2,6 @@
 import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
 import {validateManifest,validatePayload} from '../rocket/contract.mjs';
 import {validateNormalized} from '../rocket/core.mjs';
-import {validateEvolutionIntelligence} from '../i21-data/contract.mjs';
 import {attachEvolution,evolutionContent,historicalIds} from '../i21-data/maintenance-projection.mjs';
 import {buildDatabase,validateDatabase,raidCatchMappings} from '../update-pokemon-data.mjs';
 export const LEGACY='pokemon-database-v1.json', STATE='control-state.enc.json', MANIFEST='manifest.json', STATUS='status.json';
@@ -17,7 +16,7 @@ const forms=d=>new Map(d.data.groups.flatMap(g=>g.forms.map(f=>[f.id,{...f,dex:g
 const megas=d=>new Map(d.megaForms.map(f=>[f.id,f]));
 const sorted=(a,key)=>[...a].sort((x,y)=>String(key(x)).localeCompare(String(key(y))));
 export function semantic(d){return canonical({...(d.data.evolutionIntelligence?{evolutionIntelligence:evolutionContent(d)}:{}),cpms:d.data.cpms,groups:sorted(d.data.groups,g=>g.dex).map(g=>({...g,forms:sorted(g.forms,f=>f.id).map(f=>({...f,types:[...f.types].sort()}))})),megaForms:sorted(d.megaForms,f=>f.id).map(f=>({...f,types:[...f.types].sort()})),rank1:Object.fromEntries(Object.entries(d.data.rank1).map(([cap,idx])=>[cap,Object.fromEntries(Object.entries(idx).map(([k,ids])=>[k,[...ids].sort()]))]))})}
-export function validateStrict(d,base=d){validateDatabase(d,base);validateEvolutionIntelligence(d);require(d.simulated===false,'Simulated database');for(const cap of [500,1500,2500])for(const k of Object.keys(d.data.rank1[cap]))require(String(Number(k))===k,'Noncanonical rank key');return d}
+export function validateStrict(d,base=d){validateDatabase(d,base);require(d.simulated===false,'Simulated database');for(const cap of [500,1500,2500])for(const k of Object.keys(d.data.rank1[cap]))require(String(Number(k))===k,'Noncanonical rank key');return d}
 // Independent rank-1 check: directly scan levels from the highest, not the generator's binary search or ranking sort.
 export function independentRank1(stats,cpms,cap){let best=-Infinity,rows=[];for(let a=0;a<16;a++)for(let d=0;d<16;d++)for(let h=0;h<16;h++){const A=stats[0]+a,D=stats[1]+d,S=stats[2]+h,scale=A*Math.sqrt(D*S)/10;let i=98;for(;i>=0;i--)if(Math.max(10,Math.floor(scale*cpms[i]*cpms[i]))<=cap)break;if(i<0)continue;const m=cpms[i],p=A*D*m*m*Math.max(10,Math.floor(S*m));if(p>best){best=p}rows.push([a*256+d*16+h,p]);}return rows.filter(r=>best-r[1]<=1e-7).map(r=>r[0]).sort((a,b)=>a-b)}
 function rankKeys(db,cap,id){return Object.entries(db.data.rank1[cap]).filter(([,ids])=>ids.includes(id)).map(([k])=>Number(k)).sort((a,b)=>a-b)}

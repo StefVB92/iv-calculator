@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import '../pvp-engine.js';
 async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const counts={syntax:0,revision:0,cache:0,network:0,help:0,raid:0,build:0};
  function check(ok,msg,key){if(!ok)throw Error(msg);counts[key]++}
@@ -23,6 +24,7 @@ async function runDatabaseTests(html,worker,publicFeed,previousHtml){
  const dbActivate=d=>{raidBuildGroups(d.data.groups,d.megaForms);dbCurrent=d;activated++};
  const localStorage={getItem:()=>raw,setItem:(k,v)=>{if(failWrite)throw Error('Storage unavailable');raw=v;stored++}};
  const dbAssistantOpen=()=>assistant;
+ const loadAvailability=async()=>{}; // Optional sidecar is exercised in the I21 integration harness.
  const fetch=async()=>{fetchCount++;return {ok:response!==null,json:async()=>{if(afterFetch)afterFetch();return response}}};
  const AbortController=class{signal={};abort(){}};
  const setTimeout=()=>1,clearTimeout=()=>{};
