@@ -24,7 +24,7 @@ export function reviewIntegratedIV({priorRaw,snapshot,registryBytes,trustedSha25
  // Source rights, exact blobs, authenticated same-commit Git provenance,
  // source freshness, rank inputs, anomaly/removal and CPM gates all shared
  // with B9. Allowlisted announced rows are only a *preview* at this point.
- const projected=previewPreparedIV(old,snapshot,{...policy,now},proposed);
+ const projected=previewPreparedIV(old,snapshot,{...policy,now},proposed,priorSidecarBytes&&snapshot.rankings?JSON.parse(priorSidecarBytes):null);
  let candidateRaw=projected.contentChanged?Buffer.from(JSON.stringify(projected.database)):priorRaw;
  let migrationReview=null;
  if(legacyRev5Raw!==null){

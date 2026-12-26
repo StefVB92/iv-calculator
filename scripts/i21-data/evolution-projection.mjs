@@ -159,6 +159,17 @@ const blocked=new Map([
  [key('rolycoly','coalossal'),['skips-stage','family']],
  [key('corsola','cursola'),['wrong-form','corsola']]
 ]);
+// The three independently reviewed historical releases are not announcements.
+export function reviewedHistoricalIds(){return extra.map(([id])=>'form:'+id);}
+export function historicalAdditions(db){
+ const ext=db.data.evolutionIntelligence;
+ if(!ext)return [];
+ const forms=new Map(db.data.groups.flatMap(g=>g.forms.map(f=>[f.id,{...f,dex:g.dex}])));
+ return extra.filter(([id,dex,stats,types,source,statEvidence])=>{
+   const f=forms.get(id),r=ext.reviewedReleases.find(x=>x.id===id);
+   return f&&f.dex===dex&&JSON.stringify(f.stats)===JSON.stringify(stats)&&JSON.stringify(f.types)===JSON.stringify(types)&&f.shadow===false&&JSON.stringify(r?.evidence)===JSON.stringify([evidence[source],statEvidence]);
+ }).map(([id])=>'form:'+id);
+}
 const normal=id=>id.replace(/_shadow$/,'');
 const asc=(a,b)=>a.localeCompare(b,'en');
 export function projectEvolution(inputs){
@@ -185,7 +196,8 @@ export function projectEvolution(inputs){
  const missingForms=extra.map(([id,dex,stats,types,source,statEvidence])=>{
    const p=byId.get(id);
    need(p&&p.dex===dex&&JSON.stringify(stats)===JSON.stringify([p.baseStats.atk,p.baseStats.def,p.baseStats.hp])&&JSON.stringify(types)===JSON.stringify(p.types.filter(t=>t!=='none')),'Missing form evidence changed '+id);
-   need(!baseForms.has(id),'Already present: reconcile missing form '+id);
+   const prior=baseForms.get(id);
+   need(!prior||(prior.dex===dex&&JSON.stringify(prior.stats)===JSON.stringify(stats)&&JSON.stringify(prior.types)===JSON.stringify(types)&&prior.shadow===false),'Reviewed historical form changed '+id);
    available.add(id);
    return {id,dex,name:p.speciesName,stats,types,shadow:false,rankSource:null,evidence:[evidence[source],statEvidence]};
  });

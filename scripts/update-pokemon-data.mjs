@@ -94,6 +94,6 @@ import {pathToFileURL} from 'node:url';
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const [dbPath,gmPath,cpmsPath]=process.argv.slice(2);if(!dbPath||!gmPath||!cpmsPath)throw Error('Usage: node update-pokemon-data.mjs DATABASE GAME_MASTER POKEMON_JS');
 const gmText=fs.readFileSync(gmPath),cpmsText=fs.readFileSync(cpmsPath);const blob=b=>crypto.createHash('sha1').update('blob '+b.length+String.fromCharCode(0)).update(b).digest('hex');
-const old=JSON.parse(fs.readFileSync(dbPath,'utf8'));const next=buildDatabase(old,JSON.parse(gmText.toString('utf8')),cpmsText.toString('utf8'),{gameMasterBlob:blob(gmText),cpmsBlob:blob(cpmsText)});if(next===old){console.log('No relevant database changes');}else{fs.writeFileSync(dbPath+'.tmp',JSON.stringify(next));fs.renameSync(dbPath+'.tmp',dbPath);console.log('Validated database revision '+next.version);}
+const old=JSON.parse(fs.readFileSync(dbPath,'utf8'));if(old.data.evolutionIntelligence)throw Error('Use I19 maintenance for I21 databases');const next=buildDatabase(old,JSON.parse(gmText.toString('utf8')),cpmsText.toString('utf8'),{gameMasterBlob:blob(gmText),cpmsBlob:blob(cpmsText)});if(next===old){console.log('No relevant database changes');}else{fs.writeFileSync(dbPath+'.tmp',JSON.stringify(next));fs.renameSync(dbPath+'.tmp',dbPath);console.log('Validated database revision '+next.version);}
 
 }

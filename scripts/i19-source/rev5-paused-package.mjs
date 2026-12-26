@@ -12,6 +12,8 @@ import {manualProposal,approveManual,verifyManualProof,retainLocks,applyLocks,ca
 
 export const AVAILABILITY='availability.json';
 export const MODE='isolated-rev5-paused';
+import {historicalAdditions} from '../i21-data/evolution-projection.mjs';
+import {evolutionContent} from '../i21-data/maintenance-projection.mjs';
 const aad=Buffer.from('iv-calculator/i19/isolated-rev5-paused/v2');
 const need=(v,m)=>{if(!v)throw Error(m)};
 const hex=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -53,7 +55,12 @@ function contentReport(old,next){
   const before=a.get(id)??null,after=b.get(id)??null;
   if(!equal(before,after))forms.push({id,before,after});
  }
- return {delta:diff(old,next),forms,cpms:equal(old.data.cpms,next.data.cpms)?null:{before:old.data.cpms,after:next.data.cpms}};
+ const prior=evolutionContent(old),after=evolutionContent(next);
+ const changedRows=(a,b,key)=>{const x=new Map(a.map(r=>[key(r),r])),y=new Map(b.map(r=>[key(r),r]));return [...new Set([...x.keys(),...y.keys()])].sort().flatMap(id=>equal(x.get(id)??null,y.get(id)??null)?[]:[{id,before:x.get(id)??null,after:y.get(id)??null}]);};
+ const counts=e=>e?{identities:e.identities.length,edges:e.edges.length,rankings:Object.fromEntries(Object.entries(e.ranking).map(([cap,rows])=>[cap,rows.length]))}:null;
+ const evolution=equal(prior,after)?{}:{evolution:{before:prior?sha256(obj(prior)):null,after:after?sha256(obj(after)):null,countsBefore:counts(prior),countsAfter:counts(after),
+ ...(prior&&after?{edges:changedRows(prior.edges,after.edges,e=>e.from+'>'+e.to),identities:changedRows(prior.identities,after.identities,id=>id),variants:changedRows(prior.variants,after.variants,v=>v.id),reviewedReleases:changedRows(prior.reviewedReleases,after.reviewedReleases,r=>r.id),rankings:Object.fromEntries(Object.keys(after.ranking).map(cap=>[cap,changedRows(prior.ranking[cap],after.ranking[cap],r=>r.id)]))}:{})}};
+ return {...evolution,delta:diff(old,next),forms,cpms:equal(old.data.cpms,next.data.cpms)?null:{before:old.data.cpms,after:next.data.cpms}};
 }
 function encrypted(s,key){keyOK(key);const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',key,iv);c.setAAD(aad);const data=Buffer.concat([c.update(obj(s)),c.final()]);return obj({schema:2,iv:iv.toString('base64'),tag:c.getAuthTag().toString('base64'),data:data.toString('base64')});}
 function decrypt(raw,key){keyOK(key);const e=parsed(raw);need(keys(e,'data,iv,schema,tag')&&e.schema===2&&[e.iv,e.tag,e.data].every(x=>typeof x==='string'),'Invalid isolated state envelope');const iv=Buffer.from(e.iv,'base64'),tag=Buffer.from(e.tag,'base64'),data=Buffer.from(e.data,'base64');need(iv.length===12&&tag.length===16&&data.length>0&&[iv,tag,data].every((x,i)=>x.toString('base64')===[e.iv,e.tag,e.data][i]),'Invalid state authentication bytes');const d=createDecipheriv('aes-256-gcm',key,iv);d.setAAD(aad);d.setAuthTag(tag);return parsed(Buffer.concat([d.update(data),d.final()]).toString('utf8'));}
@@ -149,7 +156,7 @@ export function verifyPausedPackage(files,key,{now=Date.now(),expectedReceipt=nu
     const previousContent=m.contentHistory[c.version-6];
     need(previousContent&&same(h.source,m.availabilityHistory[previousContent.availabilityRevision-1].source)&&h.reviewSha256===c.manualProof.approvalSha256&&h.evidenceSha256===sha256(canonicalManual(c.manualProof.approval.sourceProof)),'Manual review provenance mismatch');
    }else need(h.source.commit===src.commit&&h.source.gameMasterBlob===src.gameMasterBlob&&h.source.cpmsBlob===src.cpmsBlob,'Content provenance mismatch');
-   need(equal(h.changes.filter(x=>x.before===null).map(x=>x.id).sort(),c.report.delta.additions.slice().sort()),'New content identity without exact availability review');
+   need(equal(h.changes.filter(x=>x.before===null).map(x=>x.id).sort(),c.report.delta.additions.filter(id=>!historicalAdditions(dbs.get(h.databaseVersion).db).includes(id)).sort()),'New content identity without exact availability review');
   }
   if(h.kind==='recovery'){
    const target=m.contentHistory[c.recoveredFrom-5];
@@ -289,8 +296,10 @@ function manualIVReview({files,key,expectedReceipt,ids,intake,artifacts,reason,p
  need(isReviewedIntake(intake)&&intake.mode==='synthetic'&&artifacts instanceof Map,'Reviewed isolated manual IV intake required');
  need(Array.isArray(ids)&&ids.length>0&&ids.length<=100&&new Set(ids).size===ids.length,'Invalid manual IV identifiers');
  const old=JSON.parse(v.raw),db=structuredClone(old),oldRows=rows(old),support=[];
+
  for(const id of [...ids].sort()){
   const prior=oldRows.get(id);
+  need(!old.data.evolutionIntelligence?.identities.some(x=>x===id.slice(5)||x===id.slice(5)+'_shadow')||!id.startsWith('form:'),'Manual I21 numeric correction requires joint ranking/evolution review');
   need(prior&&!v.metadata.entries.some(r=>r.id===id),'Existing untracked IV identity required; tracked availability needs separate review');
   const decision=intake.decide('iv-primary',id,manualIVConditions(id),{officialOrganization:'pokemon-go',artifacts});
   need(decision.status==='verified','Manual IV source evidence refused: '+id);
