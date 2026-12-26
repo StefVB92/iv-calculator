@@ -1576,8 +1576,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.9';
-const BUILD=3;
-// Build revision: 1.9.9-3
+const BUILD=4;
+// Build revision: 1.9.9-4
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -2198,7 +2198,7 @@ function pvpSearchCard(group,q,select,kind){const matched=pvpPreferredForm(group
 function pvpSearchResults(){if(favoriteMode.pvp){renderFavorites('pvp');return}const q=$('pvpQuery').value.trim().toLowerCase().replace(/^#/,'');$('pvpSelection').hidden=true;pvpGroup=null;pvpComparisons={list:null,check:null};const list=$('pvpList');list.replaceChildren();if(!q){list.append(pvpEl('p','pvpNote','Enter a name or Pokédex number.'));return}const results=pvpFindGroups(pvpGroups,q);for(const g of results.slice(0,60))list.append(pvpSearchCard(g,q,pvpSelect,'pvp'));if(!results.length)list.append(pvpEl('p','pvpEmpty','No Pokémon found.'));else if(results.length>60)list.append(pvpEl('p','pvpNote','Showing 60 results. Refine your search.'))}
 function pvpFillForms(g,id){const form=$('pvpForm');form.replaceChildren();for(const f of g.forms){const labels=pvpCardLabels(g,f),opt=pvpEl('option','',labels.form|| (f.name===g.name?'Standard':f.name));opt.value=f.id;form.append(opt)}form.value=id||g.forms[0].id;$('pvpFormRow').hidden=g.forms.length===1}
 function pvpSelect(g,id){const found=pvpForms.get(id||g.forms[0].id);if(!found)return;g=found.group;setFavoriteMode('pvp',false);$('pvpQuery').blur();pvpClearCheck(true);pvpSetMode('list');pvpGroup=g;$('pvpList').replaceChildren();$('pvpQuery').value=g.name;$('pvpSelection').hidden=false;pvpFillForms(g,found.form.id);pvpUpdateForm()}
-function pvpUpdateForm(){const f=pvpForms.get($('pvpForm').value)?.form;if(!f)return;$('pvpSelected').replaceChildren(pvpCard(pvpGroup,f,null,'pvp',false,'current'));pvpRank()}
+function pvpUpdateForm(){const f=pvpForms.get($('pvpForm').value)?.form;if(!f)return;$('pvpSelected').replaceChildren(pvpCard(pvpGroup,f,$('pvpDialog').dataset.rankDetail==='true'?rank1OpenSearch:null,'pvp',false,'current'));pvpRank()}
 function pvpRank(){
  syncLeagueDropdown();for(const b of $('pvpSelected').querySelectorAll('[data-favorite-kind]'))paintFavoriteStar(b);
  if(!pvpForms.has($('pvpForm').value))return;
@@ -2398,12 +2398,27 @@ function rank1RenderDetail(){
   line.append(pvpEl('span','',label),pvpEl('strong',warning?'pvpPerformanceWarning':'',value));box.append(line);
  }
 }
+function rank1OpenSearch(){
+ const id=$('pvpForm').value,cap=$('pvpLeague').value,snapshot=pvpMatchSnapshot;
+ if(!snapshot?.groups.find(g=>g.cap===Number(cap))?.performance.has(id))return;
+ rank1SearchOrigin={id,cap};
+ pvpRankDetail(false);pvpSetMode('check');pvpUpdateForm();
+ snapshot.ivs.forEach((v,i)=>$('pvpIV'+i).value=String(v));pvpCheck();$('pvpBody').scrollTop=0;
+}
+function rank1ReturnDetail(){
+ const origin=rank1SearchOrigin;rank1SearchOrigin=null;
+ if(!origin)return false;
+ const {id,cap}=origin,entry=pvpForms.get(id);
+ if(!entry||!pvpMatchSnapshot?.groups.find(g=>g.cap===Number(cap))?.performance.has(id))return false;
+ $('pvpLeague').value=cap;pvpRankDetail(true);pvpSelect(entry.group,id);rank1RenderDetail();$('pvpBody').scrollTop=0;
+ return true;
+}
 function rank1CardPerformance(assessment){
  const line=pvpEl('small','rank1CardMeta');
  line.append(pvpEl('span',assessment.rankWarning?'pvpPerformanceWarning':'','PvPoke '+(assessment.pvpRank===null?'N/A':'#'+assessment.pvpRank)),pvpEl('span',assessment.scoreWarning?'pvpPerformanceWarning':'','Score '+(assessment.score===null?'N/A':assessment.score+'/100')));
  return line;
 }
-let pvpMatchReturnView=null;
+let pvpMatchReturnView=null,rank1SearchOrigin=null;
 function showRank1Matches(view=null){
  if(!pvpMatchSnapshot||!calculated||vals.includes(null))return;
  const snapshot=pvpMatchSnapshot,box=$('pvpMatchesBody'),dialog=$('pvpMatchesDialog');
@@ -2493,7 +2508,7 @@ function pvpRankDetail(on){
  if(on){const cap=$('pvpLeague').value;$('pvpTopLeague').replaceChildren(leagueMark(cap),pvpEl('span','',favoriteLeagueLabels[cap]))}
  pvpComparisons={list:null,check:null};
 }
-$('pvpDialog').addEventListener('close',()=>{if(!$('pvpDialog').open&&$('pvpDialog').dataset.rankDetail==='true'){pvpFromMatches=false;pvpRankDetail(false)}});
+$('pvpDialog').addEventListener('close',()=>{if(!$('pvpDialog').open){rank1SearchOrigin=null;if(pvpFromMatches||$('pvpDialog').dataset.rankDetail==='true'){pvpFromMatches=false;pvpRankDetail(false)}}});
 function topOpenDetail(entry,league){
  if(!pvpForms.has(entry.id))return;
  $('topQuery').blur();topPreviousLeague=$('pvpLeague').value;
@@ -2742,7 +2757,7 @@ $('pvpAssistantBack').onclick=()=>backFromMenuChild('pvpAssistantDialog');
 $('pvpAssistantClose').onclick=()=>$('pvpAssistantDialog').close();
 $('raidBack').onclick=()=>backFromMenuChild('raidDialog');
 $('levelBack').onclick=()=>backFromMenuChild('levelDialog');
-$('pvpBack').onclick=()=>{if(pvpFromTop){$('pvpDialog').close();return}if(pvpFromMatches){$('pvpDialog').close();pvpFromMatches=false;if(pvpMatchSnapshot)showRank1Matches(pvpMatchReturnView);pvpMatchReturnView=null}else{$('pvpDialog').close();returnToPvPAssistant()}};
+$('pvpBack').onclick=()=>{if(pvpFromTop){$('pvpDialog').close();return}if(pvpFromMatches){if(rank1ReturnDetail())return;$('pvpDialog').close();pvpFromMatches=false;if(pvpMatchSnapshot)showRank1Matches(pvpMatchReturnView);pvpMatchReturnView=null}else{$('pvpDialog').close();returnToPvPAssistant()}};
 $('backImport').onclick=()=>$('importDialog').close();
 $('menuOpen').onclick=returnToMenu;$('menuClose').onclick=()=>$('menuDialog').close();for(const id of ['pvpSearch','raidSearch','rocketOpen','typeOpen','levelOpen','settings','help'])$(id).addEventListener('click',()=>$('menuDialog').close(),true);
 
