@@ -7,7 +7,7 @@ const runtime=new Function(`
 const DEFAULT_HISTORY_CAPACITY=100,HISTORY_CAPACITIES=[20,50,100,150],historyCapacity=v=>HISTORY_CAPACITIES.includes(v)?v:100,storageWritable=true,sharedState={settings:null},cloneUser=structuredClone;
 const nodes=new Map(),buttons=['off','soft','hard'].map(mode=>({dataset:{optimizeMode:mode},setAttribute(k,v){this[k]=v}}));
 const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',dataset:{},open:false,querySelectorAll:()=>buttons,setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},addEventListener(){},showModal(){this.open=true},close(){this.open=false},blur(){this.onchange?.();this.onblur?.()},select(){this.selected=true}});return nodes.get(id)};
-const refreshSharedState=()=>{},cleanFeatureChoices=s=>s??{},circles=[],validateFavorites=x=>x,validateAchievements=x=>x,validateLogoPreference=x=>x;
+const refreshSharedState=()=>{},pvpRefreshEvolution=()=>{},cleanFeatureChoices=s=>s??{},circles=[],validateFavorites=x=>x,validateAchievements=x=>x,validateLogoPreference=x=>x;
 let saved=null;
 `+slice('const RETIRED_TEST_RELEASES=','let settingsBaseline=')+slice('function settingsDelta(','function replaceUserState(')+slice('function validateBackup(','function backupFilename(')+`
 const saveSettings=()=>{saved=cloneUser(settings);return Promise.resolve(true)};

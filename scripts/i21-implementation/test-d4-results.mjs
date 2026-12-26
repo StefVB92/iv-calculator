@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import '../../pvp-engine.js';
+const db=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),legacy=JSON.parse(fs.readFileSync(process.argv[3],'utf8')),html=fs.readFileSync('index.html','utf8');
+const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return html.slice(i,j)};
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g))if(!m[1].includes('ld+json'))new Function(m[2]);
+const runtime=new Function('db','legacy',`
+const {evolutionModel}=IVPvP;
+const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,value:'',classList:{toggle(){}},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a}});
+const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
+const pvpEl=node,pvpCard=(group,form,action,kind,choose,context)=>({...node('card','',form.name),kind,context});
+let pvpEvolution,pvpForms,pvpGroup={},pvpComparisons={list:null,check:null},tab='list',calls=0;
+const settings={list:'soft',check:'soft',score:75,cp:95};
+const pvpOptimizeSettings=()=>settings,pvpOptimizeModeKey=()=>tab==='list'?'pvpOptimizeList':'pvpOptimizeCheck',pvpCheckReady=()=>true;
+function install(data,availability){const model=evolutionModel(data,availability);const compare=model.compare;model.compare=(...args)=>{calls++;return compare(...args)};pvpEvolution=model;pvpForms=model.identities}
+install(db.data);$('pvpDialog').open=true;$('pvpForm').value='frigibax';$('pvpLeague').value='1500';[12,10,9].forEach((v,i)=>$('pvpIV'+i).value=String(v));
+`+slice('function pvpComparison(','function pvpOptimizeSettings(')+`
+return {$,settings,render:pvpRenderRows,check:pvpRenderCheck,refresh:pvpRefreshEvolution,state:()=>pvpComparisons,calls:()=>calls,select:(id,cap='1500')=>{$('pvpForm').value=id;$('pvpLeague').value=cap},setTab:t=>tab=t,install,legacy:()=>install(legacy.data),condition:pvpConditions};
+`)(db,legacy);
+const r=runtime,box=r.$('pvpRanking'),check=r.$('pvpCheckResult');let n=0;
+const eq=(a,b)=>{assert.deepEqual(a,b);n++},ok=x=>{assert.ok(x);n++};
+const sections=b=>b.children.filter(e=>e.tag==='section'),ids=b=>sections(b).map(e=>e.dataset.stageId);
+const text=e=>[e.text,...e.children.flatMap(c=>text(c))].join(' ');
+const rows=s=>s.children.find(e=>e.tag==='div'&&e.children[0]?.tag==='table').children[0].children[1].children.length;
+r.render();eq(ids(box),['arctibax','baxcalibur','frigibax']);eq(sections(box).map(rows),[3,3,3]);eq(sections(box).map(s=>s.children[0].text),['Stage 1','Stage 2','Basic']);
+ok(sections(box).every(s=>s.children.find(x=>x.tag==='card')?.kind==='pvp'));
+ok(text(box).includes('1410'));ok(text(box).includes('PvPoke rank'));
+const first=sections(box)[0],second=sections(box)[1],used=r.calls();
+first.children.find(e=>e.tag==='button').onclick();eq([rows(first),rows(second)],[53,3]);eq(r.calls(),used);r.render();eq(rows(sections(box)[0]),53);
+r.settings.list='hard';r.refresh();eq(ids(box),['arctibax','baxcalibur']);
+r.settings.list='off';r.refresh();eq(ids(box),['frigibax']);eq(rows(sections(box)[0]),10);ok(!sections(box)[0].children.some(x=>x.tag==='card'));ok(sections(box)[0].children[0].children.some(x=>x.cls==='pvpPerformanceWarning'));
+r.settings.list='hard';r.settings.score=100;r.settings.cp=100;r.select('baxcalibur','master');r.refresh();eq(ids(box),[]);const fallback=box.children.find(x=>x.tag==='button');eq(fallback.text,'Show unoptimized results');fallback.onclick();eq(ids(box),['baxcalibur']);eq(r.settings.list,'hard');ok(!text(box).includes('CP utilization'));box.children.find(x=>x.tag==='button').onclick();eq(ids(box),[]);
+r.select('ivysaur','500');r.render();eq(ids(box),[]);ok(!box.children.some(x=>x.tag==='button'));
+r.select('cosmog','500');r.render();eq(ids(box),['cosmog']);ok(text(box).includes('N/A'));
+r.settings.score=75;r.settings.cp=95;r.settings.check='soft';r.select('frigibax');r.setTab('check');r.refresh();eq(ids(check),['arctibax','baxcalibur','frigibax']);ok(sections(check).every(s=>text(s).includes('Rank #')&&text(s).includes('Level ')));
+eq(r.state().check.result.stages.map(s=>s.row.ivs),[[12,10,9],[12,10,9],[12,10,9]]);
+r.select('kirlia');r.check();ok(text(check).includes('Male only'));r.select('tyrogue');r.check();ok(!ids(check).includes('hitmonchan')&&!ids(check).includes('hitmontop'));
+r.setTab('list');r.settings.list='soft';r.select('frigibax');r.install(db.data,new Map([['form:arctibax','announced']]));r.refresh();eq(ids(box),['frigibax']);
+r.legacy();r.refresh();eq(ids(box),['frigibax']);eq(rows(sections(box)[0]),10);ok(text(box).includes('not available in this IV database'));
+console.log(`D4: ${n}/${n} focused result-view checks passed; HTML scripts compile.`);
