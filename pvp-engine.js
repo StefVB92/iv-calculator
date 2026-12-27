@@ -169,8 +169,10 @@ function evolutionModel(data,availability=new Map()){
   }
   if(mode!=='off')all.sort((a,b)=>Number(b.relevant)-Number(a.relevant)||(b.score??-1)-(a.score??-1)||b.row.percent-a.row.percent||(b.cpUtilization??0)-(a.cpUtilization??0)||a.form.name.localeCompare(b.form.name,'en')||a.id.localeCompare(b.id,'en'));
   const visible=mode==='extra-hard'?all.filter(x=>!x.extraExcluded):mode==='hard'?all.filter(x=>!x.excluded):all;
-  const canShowUnoptimized=mode==='hard'&&visible.length===0&&all.length>0;
-  return {mode,stages:canShowUnoptimized&&unoptimized?all:visible,canShowUnoptimized,totalEligible:all.length};
+  const hardFallback=mode==='extra-hard'&&!visible.length?all.filter(x=>!x.excluded):[];
+  const fallbackMode=visible.length||!all.length?null:mode==='extra-hard'&&hardFallback.length?'hard':mode==='extra-hard'||mode==='hard'?'soft':null;
+  const canShowUnoptimized=fallbackMode!==null;
+  return {mode,stages:canShowUnoptimized&&unoptimized?(fallbackMode==='hard'?hardFallback:all):visible,canShowUnoptimized,fallbackMode,totalEligible:all.length};
  }
  return {identities,performance,eligible,reachable,compare,hasExtension:!!ext};
 }
