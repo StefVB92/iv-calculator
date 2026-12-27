@@ -26,6 +26,19 @@
       "description": "Pokémon forms: 0 added, 0 removed, 0 changed. Mega form data updated.",
       "database": "iv",
       "revision": 5
+    },
+    {
+      "id": "db-iv-rev-6",
+      "category": "database",
+      "title": "IV database — revision 6",
+      "version": null,
+      "date": "2026-12-27T03:26:57Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/9a8d9f0b3d69624f5337d497398e435b5aa0c2e6",
+      "commit": "9a8d9f0b3d69624f5337d497398e435b5aa0c2e6",
+      "description": "Pokémon forms: 3 added, 0 removed, 0 changed. Rank 1 data updated. Evolution Intelligence data added.",
+      "database": "iv",
+      "revision": 6
     }
   ],
   "incompleteSources": []
