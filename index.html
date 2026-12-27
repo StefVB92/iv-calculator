@@ -765,7 +765,7 @@ html[data-theme=light] .calculatorOptions button[aria-pressed=true]{background:w
 #sharedKeysPanel{min-width:0;display:grid;gap:6px;flex:none}
 #sharedKeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 #sharedKeys button{min-height:38px;font-size:16px}
-#sharedKeys button:disabled{opacity:.4}
+#sharedKeys button:disabled,#sharedKeys button[aria-disabled=true],#stats .keys button[aria-disabled=true]{opacity:.4}
 #sharedKeys[data-keypad=big]{grid-template-columns:repeat(3,minmax(0,1fr))}
 #sharedKeys[data-keypad=big] button{min-height:46px;font-size:20px}
 #sharedKeys[data-keypad=big] button[data-shared-n="0"]{grid-column:1/-1}
@@ -1442,10 +1442,11 @@ function syncCalculatorInput(){
  const remaining=calculatorCooldownRemaining(),next=calculated?0:nextCompactStat();
  $('calc').textContent=settings.autoCalculate===true?'Copy':'Calculate & Copy';
  $('calc').disabled=vals.includes(null);
- const target=next<0?'IV':['Attack','Defence','Health'][next];
+ const target=next<0?'IV':['Attack','Defence','Health'][next],cooling=calculatorInputCooling(),blocked=compactInputBlocked();
  sharedKeys.setAttribute('aria-label',target+' keypad');
- for(const b of sharedKeys.querySelectorAll('button')){b.disabled=compactInputBlocked();b.setAttribute('aria-label',target+' '+b.dataset.sharedN)}
- for(const b of document.querySelectorAll('#stats .keys button'))b.disabled=calculatorInputCooling();
+ // Keep cooling keys able to receive a tap: that tap only restarts the delay.
+ for(const b of sharedKeys.querySelectorAll('button')){b.disabled=blocked&&!cooling;b.setAttribute('aria-disabled',String(blocked));b.setAttribute('aria-label',target+' '+b.dataset.sharedN)}
+ for(const b of document.querySelectorAll('#stats .keys button')){b.disabled=false;b.setAttribute('aria-disabled',String(cooling))}
  if(remaining>0)calculatorCooldownTimer=setTimeout(syncCalculatorInput,Math.ceil(remaining));
 }
 function startCalculatorCooldown(){calculatorCooldownUntil=performance.now()+CALCULATOR_COOLDOWN_MS;syncCalculatorInput()}
@@ -1456,14 +1457,17 @@ function correctCompactStat(i){
  clearCalculatorCooldown();compactTarget=i;vals[i]=null;render();
 }
 function selectCompactValue(n){
- if(settings.calculatorLayout!=='compact'||compactInputBlocked())return;
+ if(settings.calculatorLayout!=='compact')return;
+ if(calculatorInputCooling()){startCalculatorCooldown();return}
+ if(compactInputBlocked())return;
  if(calculated){vals.fill(null);compactTarget=null}
  const i=nextCompactStat();
  if(i<0)return;
  vals[i]=n;compactTarget=null;afterCalculatorInput();
 }
 function selectClassicValue(i,n){
- if(settings.calculatorLayout!=='classic'||calculatorInputCooling())return;
+ if(settings.calculatorLayout!=='classic')return;
+ if(calculatorInputCooling()){startCalculatorCooldown();return}
  if(calculated&&settings.autoReset)vals.fill(null);
  else if(settings.autoCalculate===true&&vals[i]===n)return;
  vals[i]=n;afterCalculatorInput();
