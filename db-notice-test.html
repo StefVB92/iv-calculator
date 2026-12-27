@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>IV Calculator – isolated database notice test</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111316;color:#eee;font:16px system-ui,sans-serif;min-height:100vh;padding:96px 20px 24px}main{max-width:440px;margin:auto;background:#181a1e;border:1px solid #444;border-radius:16px;padding:20px}h1{font-size:23px;margin:0 0 8px}p{line-height:1.45;color:#aaa}button#run{width:100%;background:#30343b;color:white;border:1px solid #51565e;border-radius:10px;padding:14px;font:600 16px system-ui}label{display:flex;align-items:center;gap:10px;padding:15px 0}#status{min-height:3em;font-size:14px}#databaseUpdateToast[hidden]{display:none!important}
+#achievementOpen[hidden],#achievementToast[hidden],#databaseUpdateToast[hidden],#achievementEffect[hidden]{display:none!important}
+#achievementToast,#databaseUpdateToast{position:fixed;z-index:2100;inset:auto;left:50%;top:max(12px,env(safe-area-inset-top));margin:0;transform:translateX(-50%);width:max-content;max-width:min(90vw,360px);padding:0;border:0;background:transparent;color:#fff;text-align:left;pointer-events:none;font-size:13px;overflow:visible}
+.achievementToastCard{box-sizing:border-box;width:max-content;max-width:100%;margin:0 auto;padding:10px 14px;border:1px solid #8888;border-radius:10px;background:#22252a;box-shadow:0 4px 14px #0003}
+html[data-theme=light] #achievementToast,html[data-theme=light] #databaseUpdateToast{color:#16181c}
+#databaseUpdateToast{pointer-events:auto;cursor:pointer}
+#databaseUpdateToast .achievementToastRow{margin-top:5px}
+html[data-theme=light] .achievementToastCard{background:#fff}
+.achievementToastCard>strong{display:block;text-align:center;margin-bottom:4px}
+.achievementToastRow{display:flex;align-items:center;gap:9px;min-height:36px}
+</style></head><body><main><h1>Database notification test</h1><p>Isolated test · v1.9.9 B16 notification code. No production data or app settings are changed.</p><label><input id="enabled" type="checkbox" checked> Database update notifications</label><button id="run">Simulate IV DB update · Rev. 6 → 7</button><p id="status" role="status">Ready. Tap to test the notification.</p></main><div id="databaseUpdateToast" role="button" tabindex="0" aria-label="Dismiss database update notification" hidden></div><script>
+const $=id=>document.getElementById(id);
+const memory=new Map(),testStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};
+const settings={databaseUpdateNotifications:true};
+const appReady=true,dbBusy=false,xpBusy=false,rocketBusy=false,combinedDbBusy=false;
+function closeAchievementOverlay(el){
+ if(typeof el.hidePopover==='function'){try{if(el.matches(':popover-open'))el.hidePopover()}catch{}}
+ el.hidden=true;document.body.append(el);
+}
+function openAchievementOverlay(el){
+ document.body.append(el);el.hidden=false;
+ if(typeof el.showPopover==='function'){try{el.setAttribute('popover','manual');if(!el.matches(':popover-open'))el.showPopover();return}catch{}}
+ // Older browsers: render inside the active native dialog when one is open.
+ el.removeAttribute('popover');const dialogs=[...document.querySelectorAll('dialog[open]')];
+ const active=dialogs.findLast(d=>d.contains(document.activeElement))||dialogs.at(-1);(active||document.body).append(el);
+}
+// Only successful, active database revisions are observed. Older revisions and
+// first-use cache restoration are not updates. Independent of auto-update preferences.
+const DB_NOTICE_FLOORS={iv:5,xp:3,rocket:1};
+function makeDatabaseNoticeTracker({storage,lock,enabled,onNotice}){
+ return async function record(db,revision,silent=false){
+  if(!Object.hasOwn(DB_NOTICE_FLOORS,db)||!Number.isSafeInteger(revision)||revision<0)return;
+  const key='iv-calculator-db-notice-'+db,wasEnabled=enabled();
+  try{await lock(key,()=>{
+   const value=storage.getItem(key),prior=value===null?null:Number(value);
+   if(prior!==null&&Number.isSafeInteger(prior)&&prior>=revision)return;
+   storage.setItem(key,String(revision));
+   if(!silent&&prior!==null&&Number.isSafeInteger(prior)&&prior>=0&&revision>DB_NOTICE_FLOORS[db]&&wasEnabled&&enabled())onNotice(db,revision);
+  })}catch{/* Optional notice must never affect database installation. */}
+ };
+}
+const dbNoticeReady={iv:false,xp:false,rocket:false};
+
+const dbNoticePending=new Map(),dbNoticeVisible=new Map();
+let dbNoticeTimer=null,dbNoticeFlushTimer=null;
+const trackDatabaseNotice=makeDatabaseNoticeTracker({
+ storage:{getItem:key=>testStorage.getItem(key),setItem:(key,value)=>testStorage.setItem(key,value)},lock:(key,fn)=>navigator.locks.request('i21-isolated-notice-test:'+key,fn),
+ enabled:()=>settings.databaseUpdateNotifications===true,
+ onNotice:(db,revision)=>{dbNoticePending.set(db,revision);scheduleDatabaseNotices()}
+});
+function observeDatabaseRevision(db,revision){if(dbNoticeReady[db])void trackDatabaseNotice(db,revision)}
+function seedDatabaseNotice(db,revision,silent=false){if(!dbNoticeReady[db]){dbNoticeReady[db]=true;void trackDatabaseNotice(db,revision,silent)}}
+function dismissDatabaseNotice(){clearTimeout(dbNoticeTimer);dbNoticeVisible.clear();closeAchievementOverlay($('databaseUpdateToast'))}
+function clearDatabaseNotices(){clearTimeout(dbNoticeFlushTimer);dbNoticePending.clear();dismissDatabaseNotice()}
+function scheduleDatabaseNotices(){
+ clearTimeout(dbNoticeFlushTimer);dbNoticeFlushTimer=setTimeout(flushDatabaseNotices,350);
+}
+function flushDatabaseNotices(){
+ if(!settings.databaseUpdateNotifications){clearDatabaseNotices();return}
+ if(document.hidden||!dbNoticePending.size)return;
+ if(!appReady||dbBusy||xpBusy||rocketBusy||combinedDbBusy){scheduleDatabaseNotices();return}
+ for(const [db,revision] of dbNoticePending)dbNoticeVisible.set(db,revision);dbNoticePending.clear();
+ const toast=$('databaseUpdateToast'),card=document.createElement('div'),label=document.createElement('strong');
+ card.className='achievementToastCard';label.textContent='Database updated';card.append(label);
+ for(const [db,revision] of dbNoticeVisible){const row=document.createElement('div');row.className='achievementToastRow';row.textContent=({iv:'IV',xp:'XP',rocket:'Rocket'})[db]+' database · Rev. '+revision;card.append(row)}
+ toast.replaceChildren(card);openAchievementOverlay(toast);clearTimeout(dbNoticeTimer);dbNoticeTimer=setTimeout(dismissDatabaseNotice,5000);
+}
+$('databaseUpdateToast').onclick=dismissDatabaseNotice;
+$('databaseUpdateToast').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dismissDatabaseNotice()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dbNoticePending.size)scheduleDatabaseNotices()});
+$('enabled').onchange=()=>{settings.databaseUpdateNotifications=$('enabled').checked;if(!settings.databaseUpdateNotifications)clearDatabaseNotices()};
+$('run').onclick=async()=>{if(!navigator.locks?.request){$('status').textContent='Web Locks unavailable in this browser; production notification cannot be tested here.';return} $('run').disabled=true;clearDatabaseNotices();memory.clear();dbNoticeReady.iv=true;await trackDatabaseNotice('iv',6,true);observeDatabaseRevision('iv',7);await navigator.locks.request('i21-isolated-notice-test:iv-calculator-db-notice-iv',()=>{});$('status').textContent=settings.databaseUpdateNotifications?'Test revision recorded. The Database updated banner should appear for five seconds.':'Notifications disabled: no banner expected.';$('run').disabled=false};
+</script></body></html>
