@@ -7,10 +7,10 @@ let n=0,rankCalls=0;
 const eq=(a,b)=>{assert.deepEqual(a,b);n++},ok=x=>{assert.ok(x);n++};
 const api={...IVPvP,rank:(...args)=>{rankCalls++;return IVPvP.rank(...args)}};
 const runtime=new Function('IVPvP','db','legacy',`
-const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,value:'',scrollTop:0,open:false,events:{},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c)},showModal(){this.open=true},close(){this.open=false;this.events.close?.()},addEventListener(e,fn){this.events[e]=fn},blur(){},after(){},remove(){}});
+const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,value:'',scrollTop:0,open:false,events:{},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c||x.tag===c)},showModal(){this.open=true},close(){this.open=false;this.events.close?.()},addEventListener(e,fn){this.events[e]=fn},blur(){},after(){},remove(){}});
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
 const pvpEl=node,leagueMark=cap=>node('span','leagueMark',cap),cloneModuleIcon=()=>node(),favoriteLeagueLabels={500:'Little',1500:'Great',2500:'Ultra',master:'Master'};
-const pvpCard=(group,form,action,kind,choose,cap)=>({...node('card','pvpCard',form.name),children:[node('span','pvpCardText')],id:form.id,action,kind,cap});
+const pvpCard=(group,form,action,kind,choose,cap)=>({...node('card','pvpCard',form.name),children:[{...node('span','pvpCardText'),children:[{...node('strong','',''),textContent:form.name}]}],id:form.id,action,kind,cap});
 const pvpColors=Object.fromEntries('normal fire water electric grass ice fighting poison ground flying psychic bug rock ghost dragon dark steel fairy'.split(' ').map(x=>[x,'']));
 let PVP_DATA=db.data,pvpEvolution,pvpForms,pvpGroup={},pvpComparisons={list:null,check:null},pvpFromMatches=false,refreshes=0;
 const settings={list:'hard',check:'hard',score:75,cp:95},pvpOptimizeSettings=()=>settings;
@@ -33,7 +33,7 @@ for(const league of ['500','1500','2500','master']){
  $('topLeague').value=league;const start=rankCalls;r.render(true);eq($('topList').children.length,10);
  ok(rankCalls-start<=10&&rankCalls-start>0);
  eq($('topList').children.map(c=>c.id),entries.slice(0,10).map(e=>e.id));
- ok($('topList').children.every(c=>c.kind==='pvp'&&c.cap===league&&c.children[0].children.some(x=>x.text.startsWith('Rank 1 IVs: '))));
+ ok($('topList').children.every(c=>c.kind==='pvp'&&c.cap===league&&c.children[0].children.some(x=>/^\d+(?:\.\d+)?\/100 · \d+\/\d+\/\d+$/.test(x.text))&&/^#\d+ /.test(c.children[0].children[0].textContent)));
 }
 $('topLeague').value='1500';$('pvpAssistantDialog').showModal();$('pvpTopPerformersOpen').onclick();ok($('topDialog').open&&!$('pvpAssistantDialog').open);
 const first=$('topList').children.map(c=>c.id),start=rankCalls;

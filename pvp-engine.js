@@ -85,7 +85,7 @@ function validateEvolutionIntelligence(db,availability=null){
 // I21: read-only model over the validated IV revision. Reuse rank() for all IV results.
 const optimizeDefaults=Object.freeze({list:'soft',check:'soft',score:75,cp:95});
 function optimizeOptions(raw={}){
- const mode=v=>['off','soft','hard'].includes(v)?v:'soft';
+ const mode=v=>['off','soft','hard','extra-hard'].includes(v)?v:'soft';
  const threshold=(v,fallback)=>Number.isInteger(v)&&v>=0&&v<=100?v:fallback;
  return {list:mode(raw?.list),check:mode(raw?.check),score:threshold(raw?.score,75),cp:threshold(raw?.cp,95)};
 }
@@ -94,7 +94,7 @@ function optimizeResult(row,performance,cap,options){
  const cpUtilization=cap===Infinity?null:row.cp/cap*100;
  const scoreEnough=score!==null&&score>=options.score,cpEnough=cpUtilization!==null&&cpUtilization>=options.cp;
  return {score,pvpRank,cpUtilization,scoreWarning:score===null||!scoreEnough,rankWarning:pvpRank===null,
-  relevant:scoreEnough||cpEnough,excluded:score!==null&&!scoreEnough&&(cap===Infinity||!cpEnough)};
+  relevant:scoreEnough||cpEnough,excluded:!(scoreEnough||(score===null&&cpEnough)),extraExcluded:!scoreEnough||pvpRank===null};
 }
 function validIVs(ivs){return Array.isArray(ivs)&&ivs.length===3&&ivs.every(x=>Number.isInteger(x)&&x>=0&&x<=15)}
 function evolutionModel(data,availability=new Map()){
@@ -168,7 +168,7 @@ function evolutionModel(data,availability=new Map()){
    all.push({...entry,row,rows,...optimizeResult(row,performance(entry.id,cap),cap,options)});
   }
   if(mode!=='off')all.sort((a,b)=>Number(b.relevant)-Number(a.relevant)||(b.score??-1)-(a.score??-1)||b.row.percent-a.row.percent||(b.cpUtilization??0)-(a.cpUtilization??0)||a.form.name.localeCompare(b.form.name,'en')||a.id.localeCompare(b.id,'en'));
-  const visible=mode==='hard'?all.filter(x=>!x.excluded):all;
+  const visible=mode==='extra-hard'?all.filter(x=>!x.extraExcluded):mode==='hard'?all.filter(x=>!x.excluded):all;
   const canShowUnoptimized=mode==='hard'&&visible.length===0&&all.length>0;
   return {mode,stages:canShowUnoptimized&&unoptimized?all:visible,canShowUnoptimized,totalEligible:all.length};
  }

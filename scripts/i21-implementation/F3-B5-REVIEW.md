@@ -1,0 +1,7 @@
+# I21 F3 — Build 5 (27 December 2026 CET)
+
+Owner-approved bundled refinements over Build 4 `50ffd920d081e6f5059bea9ef99d28a96085e452`. Performance Rank/Score labels; attribution retained. Soft/Soft defaults, independent modes and shared 75/95 thresholds remain. Soft keeps all eligible stages and existing relevance sorting; Hard requires a known passing score or uses CP only for unknown scores. Extra Hard requires known rank and passing score, independent of CP (including Master), and does not offer unoptimized fallback. Existing explicit Hard fallback remains. Rank 1 always applies Hard or Extra Hard when either IV Search tab has Extra Hard selected; mode switching, threshold changes and shared settings refresh detection. No new storage schema.
+
+Optimize colors gray/green/orange/red, no button label wrapping, four mode choices; thresholds remain editable because they are shared with the other tab and Rank 1. Search explanations concise and moved above source/footer; only standalone CP utilization line removed (Rank 1 detail retains CP utilization). Top Performers card rank prefixes name, score and rank 1 IVs share one line. Existing cards, types, favorites, navigation, engine ranking calculations, test DB and worker protocol unchanged. Build number 5.
+
+Focused local checks: D3 27/27, D4 38/38, E2 69/69, E3 222/222, source consistency 11/11 = 367/367. Chromium executable missing; physical layout and interactions pending. No production/DB publication; B15 remains 7/10. Archive and release review pending owner approval.
