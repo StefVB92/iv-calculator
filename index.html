@@ -1403,7 +1403,8 @@ $('settings').onclick=()=>openSettings();$('closeSettings').onclick=()=>$('setti
 ['Attack','Defence','Health'].forEach((name,i)=>{const section=document.createElement('section');section.className='stat';section.innerHTML=`<div class="line"><span class="stat-label stat-${name.toLowerCase()}">${["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 19 3-3m-2-5 7 7M9 14 19 4l3-1-1 3-10 10M3 21l3-3\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z\"/></svg>"][i]}<span>${name}</span></span><div class="bar">${[0,1,2].map(s=>`<div class="segment"><div class="fill" id="f${i}${s}"></div></div>`).join('')}</div><span class="value" id="v${i}">–/15</span></div><div class="keys">${Array.from({length:16},(_,n)=>`<button aria-label="${name} ${n}" aria-pressed="false" data-i="${i}" data-n="${n}">${n}</button>`).join('')}</div>`;$('stats').append(section)});
 const compactLandscape=matchMedia('(orientation: landscape)');
 const sharedKeys=$('sharedKeys'),compactBars=Array.from($('stats').querySelectorAll('.line'));
-let compactTarget=null;
+let compactTarget=null,calculatorCooldownUntil=0,calculatorCooldownTimer=null;
+const CALCULATOR_COOLDOWN_MS=500;
 for(let n=0;n<16;n++){const b=document.createElement('button');b.type='button';b.dataset.sharedN=String(n);b.textContent=String(n);sharedKeys.append(b)}
 function syncCalculatorLayout(){
  const compact=settings.calculatorLayout==='compact',big=compact&&!compactLandscape.matches&&settings.calculatorKeypad==='big';
@@ -1421,6 +1422,7 @@ function syncCalculatorLayout(){
   if(compact){bar.tabIndex=0;bar.setAttribute('role','button');bar.setAttribute('aria-label','Correct '+['Attack','Defence','Health'][i]);}
   else{bar.removeAttribute('tabindex');bar.removeAttribute('role');bar.removeAttribute('aria-label')}
  }
+ syncCalculatorInput();
 }
 for(const b of document.querySelectorAll('[data-calculator-layout]'))b.onclick=()=>{settings.calculatorLayout=b.dataset.calculatorLayout;compactTarget=null;syncCalculatorLayout();saveSettings()};
 for(const b of document.querySelectorAll('[data-calculator-keypad]'))b.onclick=()=>{settings.calculatorKeypad=b.dataset.calculatorKeypad;syncCalculatorLayout();$('compactKeypadDialog').close();saveSettings()};
@@ -1428,18 +1430,46 @@ $('compactKeypadToggle').onclick=()=>$('compactKeypadDialog').showModal();
 $('closeCompactKeypad').onclick=()=>$('compactKeypadDialog').close();
 const syncCompactOrientation=()=>{if(compactLandscape.matches&&$('compactKeypadDialog').open)$('compactKeypadDialog').close();syncCalculatorLayout()};
 if(compactLandscape.addEventListener)compactLandscape.addEventListener('change',syncCompactOrientation);else compactLandscape.addListener(syncCompactOrientation);
-for(const [i,bar] of compactBars.entries()){
- const correct=()=>{if(settings.calculatorLayout!=='compact')return;compactTarget=i;vals[i]=null;render()};
- bar.onclick=correct;bar.onkeydown=e=>{if(settings.calculatorLayout==='compact'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();correct()}};
+// Shared interaction state, independent of the chosen keypad geometry.
+function calculatorCooldownRemaining(){return settings.autoCalculate===true?Math.max(0,calculatorCooldownUntil-performance.now()):0}
+function nextCompactStat(){return compactTarget!==null&&vals[compactTarget]===null?compactTarget:vals.indexOf(null)}
+function compactInputBlocked(){return calculatorCooldownRemaining()>0||(!calculated&&vals.indexOf(null)<0)}
+function syncCalculatorInput(){
+ clearTimeout(calculatorCooldownTimer);calculatorCooldownTimer=null;
+ const remaining=calculatorCooldownRemaining(),next=calculated?0:nextCompactStat();
+ const target=next<0?'IV':['Attack','Defence','Health'][next];
+ sharedKeys.setAttribute('aria-label',target+' keypad');
+ for(const b of sharedKeys.querySelectorAll('button')){b.disabled=compactInputBlocked();b.setAttribute('aria-label',target+' '+b.dataset.sharedN)}
+ for(const b of document.querySelectorAll('#stats .keys button'))b.disabled=remaining>0;
+ if(remaining>0)calculatorCooldownTimer=setTimeout(syncCalculatorInput,Math.ceil(remaining));
 }
-sharedKeys.onclick=e=>{
- const b=e.target.closest('button[data-shared-n]');if(!b||settings.calculatorLayout!=='compact')return;
+function startCalculatorCooldown(){calculatorCooldownUntil=performance.now()+CALCULATOR_COOLDOWN_MS;syncCalculatorInput()}
+function clearCalculatorCooldown(){calculatorCooldownUntil=0;clearTimeout(calculatorCooldownTimer);calculatorCooldownTimer=null}
+function correctCompactStat(i){
+ if(settings.calculatorLayout!=='compact')return;
+ // An intentional correction is not an accidental extra numeric tap.
+ clearCalculatorCooldown();compactTarget=i;vals[i]=null;render();
+}
+function selectCompactValue(n){
+ if(settings.calculatorLayout!=='compact'||compactInputBlocked())return;
  if(calculated){vals.fill(null);compactTarget=null}
- const i=compactTarget!==null&&vals[compactTarget]===null?compactTarget:vals.indexOf(null);
- if(i<0)return;vals[i]=Number(b.dataset.sharedN);compactTarget=null;render();
-};
+ const i=nextCompactStat();
+ if(i<0)return;
+ vals[i]=n;compactTarget=null;render();
+}
+function selectClassicValue(i,n){
+ if(settings.calculatorLayout!=='classic'||calculatorCooldownRemaining()>0)return;
+ if(calculated&&settings.autoReset)vals.fill(null);
+ else if(settings.autoCalculate===true&&vals[i]===n)return;
+ vals[i]=n;render();
+}
+for(const [i,bar] of compactBars.entries()){
+ bar.onclick=()=>correctCompactStat(i);
+ bar.onkeydown=e=>{if(settings.calculatorLayout==='compact'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();correctCompactStat(i)}};
+}
+sharedKeys.onclick=e=>{const b=e.target.closest('button[data-shared-n]');if(b)selectCompactValue(Number(b.dataset.sharedN))};
 syncCalculatorLayout();
-function render(){calculated=false;revision++;$('pvpMatchLink').hidden=true;vals.forEach((v,i)=>{$('v'+i).textContent=(v??'–')+'/15';for(let s=0;s<3;s++){const f=$('f'+i+s);f.style.width=Math.max(0,Math.min(5,(v??0)-s*5))*20+'%';f.style.background=v===15?'#e65b78':'#efa34c'}document.querySelectorAll(`[data-i="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(v===Number(b.dataset.n))))});$('calc').disabled=vals.includes(null);$('out').textContent='—';setNotice('status','');setNotice('status','',false,'history')}document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(calculated&&settings.autoReset)vals.fill(null);vals[Number(b.dataset.i)]=Number(b.dataset.n);render()});async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}$('calc').onclick=async()=>{const r=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('');$('out').textContent=r;calculated=true;const current=++revision;setNotice('status','');setNotice('status','',false,'history');const saving=recordHistory(r);const copied=await copy(r);const saved=await saving;if(current===revision)refreshPvPMatches();if(current===revision){setNotice('status',copied?'Copied to clipboard!':'Could not copy. Please try Calculate & Copy again.',copied);setNotice('status',saved?'':'History could not be saved safely.',false,'history');if(saved)setNotice('status','',false,'storage')}};function resetCalculator(){compactTarget=null;vals.fill(null);render();setNotice('status','',false,'sharing');setNotice('status','',false,'storage')}$('reset').onclick=resetCalculator;let wasHidden=document.hidden;document.addEventListener('visibilitychange',()=>{if(document.hidden){wasHidden=true}else if(wasHidden){wasHidden=false;if(settings.resetReturn){resetCalculator();pvpClearCheck(true)}}});function shareNotice(message,success,ticket){setNotice('status',message,success,'sharing',ticket)}
+function render(){calculated=false;revision++;$('pvpMatchLink').hidden=true;vals.forEach((v,i)=>{$('v'+i).textContent=(v??'–')+'/15';for(let s=0;s<3;s++){const f=$('f'+i+s);f.style.width=Math.max(0,Math.min(5,(v??0)-s*5))*20+'%';f.style.background=v===15?'#e65b78':'#efa34c'}document.querySelectorAll(`[data-i="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(v===Number(b.dataset.n))))});$('calc').disabled=vals.includes(null);$('out').textContent='—';setNotice('status','');setNotice('status','',false,'history');syncCalculatorInput()}document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>selectClassicValue(Number(b.dataset.i),Number(b.dataset.n)));async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}$('calc').onclick=async()=>{const r=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('');$('out').textContent=r;calculated=true;syncCalculatorInput();const current=++revision;setNotice('status','');setNotice('status','',false,'history');const saving=recordHistory(r);const copied=await copy(r);const saved=await saving;if(current===revision)refreshPvPMatches();if(current===revision){setNotice('status',copied?'Copied to clipboard!':'Could not copy. Please try Calculate & Copy again.',copied);setNotice('status',saved?'':'History could not be saved safely.',false,'history');if(saved)setNotice('status','',false,'storage')}};function resetCalculator(){clearCalculatorCooldown();compactTarget=null;vals.fill(null);render();setNotice('status','',false,'sharing');setNotice('status','',false,'storage')}$('reset').onclick=resetCalculator;let wasHidden=document.hidden;document.addEventListener('visibilitychange',()=>{if(document.hidden){wasHidden=true}else if(wasHidden){wasHidden=false;if(settings.resetReturn){resetCalculator();pvpClearCheck(true)}}});function shareNotice(message,success,ticket){setNotice('status',message,success,'sharing',ticket)}
 $('friend').onclick=async()=>{const ticket=beginNotice('status','sharing');const ok=await copy('282311610773');shareNotice(ok?'Trainer code copied!':'Could not copy: 282311610773',ok,ticket)};
 $('shareApp').onclick=async()=>{const ticket=beginNotice('status','sharing');const url='https://stefvb92.github.io/iv-calculator/';const data={title:'IV Calculator by StefVB',text:'A free IV calculator for Pokémon GO. Calculate, copy and rename your Pokémon in seconds. No ads, no subscriptions.',url};if(typeof navigator.share==='function'){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}if(!noticeCurrent('status',ticket,'sharing'))return;const ok=await copy(url);shareNotice(ok?'App link copied!':'Could not copy: '+url,ok,ticket)};render();
 const TOUR_PROGRESS_KEY = 'iv-calculator-quick-tour-progress';
@@ -1698,7 +1728,7 @@ $('help').onclick=()=>{showHelp('menu');$('helpDialog').showModal()};$('back').o
 // Capture the existing update handoff before restoring and removing it.
 let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.getItem('iv-update-values');incomingUpdate=!!handoff;incomingVersion=JSON.parse(handoff||'null')?.fromVersion||null}catch(e){}
 // Restore selections and calculated output after an intentional update.
-try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
+try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('');syncCalculatorInput()}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.9';
 const BUILD=16;
