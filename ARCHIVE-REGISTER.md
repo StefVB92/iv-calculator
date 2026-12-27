@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I21 v1.9.9 Build 16 — IV Rev6 operational verification (27 December 2026 CET)
+
+Manual I19 workflow [run](https://github.com/StefVB92/iv-calculator/actions/runs/52050492894) completed successfully at 04:27 CET; published=true, timelinePending=false. Actual IV Revision 6 on pokemon-data commit `9a8d9f0b3d69624f5337d497398e435b5aa0c2e6` matches both approved database blob `279b8e758d38f87c83fc083044a096a546db0c80` and availability blob `c9a0d91da3c9e2ec9f9750181d00bc3184805c03` exactly; availability revision 2. Pages timeline-only deployment run `52050435689` succeeded; independent timeline synchronization run `52050552110` succeeded, feed has IV Rev6 event (3 added forms, Rank 1 updated, Evolution Intelligence added). Private owner notification not yet confirmed. Production practical acceptance pending, B15 remains 7/10; no further archive required.
+
 ## I21 v1.9.9 Build 16 — production deployment confirmed (27 December 2026 CET)
 
 Approved production candidate exact commit `b84b4d3f6a6e1566eb4f8286c59561c8a9e2c43b`, tree `c3f100a485d192f703c3d694e2c8895062d7fa65`, deployed successfully in GitHub Pages run [107](https://github.com/StefVB92/iv-calculator/actions/runs/52050263421) at 04:25:12 CET. The already saved and named-delivered production archive `IV-Calculator-v1.9.9-Build-16.zip` (`libfile_36cea0e412448191b4c0c14a27879e5f`, SHA-256 `d91556934093d23c4f37b1261fcc58fb0a6a446482786e9ca6eaff82b9848165`) is the exact deployed release commit; no duplicate ZIP. Subsequent independent Timeline-only commit `10f01636a008fd895ca7c88ccf4e02630eedc7b9` adds actual release milestone; not a new app build. IV Rev6 operational publication/readback and production practical acceptance pending; B15 remains 7/10 until closure.
