@@ -2737,6 +2737,63 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/51660074921",
       "commit": "4d9819d47958c378af3ad8e323115c301738a498",
       "description": "Refined release notes and Help documentation, including the updated What's New, identical Update Log and Development Timeline descriptions, announced Pokémon forms and optional database update notifications. Same-version hotfix; no additional What's New announcement for users who already acknowledged v1.9.8. Databases and app features unchanged. Public Pages deployment verified successful."
+    },
+    {
+      "id": "feature-i21-data",
+      "category": "feature",
+      "title": "Evolution Intelligence data foundation",
+      "version": "1.9.9",
+      "date": "2026-12-26T12:13:26Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/91747d2db3e9acf966cf7b402e229f0fbde274c5",
+      "commit": "91747d2db3e9acf966cf7b402e229f0fbde274c5",
+      "description": "Validated PvPoke performance and evolution data in the existing IV database schema, with offline compatibility and automatic maintenance integration. Isolated validation only; no live database revision."
+    },
+    {
+      "id": "feature-i21-evolution",
+      "category": "feature",
+      "title": "Evolution Intelligence and Optimize",
+      "version": "1.9.9",
+      "date": "2026-12-26T17:14:16Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c8d3b7ea0cf4a775ec8eee0cb29282581012b332",
+      "commit": "c8d3b7ea0cf4a775ec8eee0cb29282581012b332",
+      "description": "Implemented evolution-stage comparisons in PvP IV Search, with IV rankings, performance information, optimization settings and Check my IVs. Existing IV calculation engine reused."
+    },
+    {
+      "id": "feature-i21-pvp-assistant",
+      "category": "feature",
+      "title": "PvP Assistant integration",
+      "version": "1.9.9",
+      "date": "2026-12-26T18:45:20Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/8d48a110cdd144ea17da009b8079872814e00772",
+      "commit": "8d48a110cdd144ea17da009b8079872814e00772",
+      "description": "Accepted the new PvP Assistant menu, Top Performers and updated Rank 1 Detection integration on the test branch."
+    },
+    {
+      "id": "test-1.9.9-1",
+      "category": "test-build",
+      "title": "Evolution Intelligence – Build 1",
+      "version": "1.9.9",
+      "build": 1,
+      "date": "2026-12-26T18:55:39Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/c347c953ec4c624f32412a220108375b6ec524e3",
+      "commit": "c347c953ec4c624f32412a220108375b6ec524e3",
+      "description": "Integrated the new PvP experience and embedded IV Revision 6 in an isolated test build. Production database and app unchanged."
+    },
+    {
+      "id": "test-1.9.9-13",
+      "category": "test-build",
+      "title": "Evolution Intelligence – Build 13 accepted",
+      "version": "1.9.9",
+      "build": 13,
+      "date": "2026-12-27T02:10:04Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/d07fd9e92dcff8b5f9364ff6343f00c5649e7605",
+      "commit": "d07fd9e92dcff8b5f9364ff6343f00c5649e7605",
+      "description": "Approved test candidate with finalized ranked cards, report navigation and Check my IVs reset placement. Targeted technical validation: 644/644; practical build accepted. No public release or database publication."
     }
   ]
 }
