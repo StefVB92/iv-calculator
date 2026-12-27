@@ -363,14 +363,17 @@ html[data-theme="light"] .pvpPerformanceWarning{color:#b42336}
 #pvpMatchesBody .rankedCardList>.pvpCard{margin-top:0}
 #topMore{width:100%;margin-top:6px}
 .rankedCardMeta,.rankedCardList .pvpDexLine>small{font-variant-numeric:tabular-nums}
-#topList .pvpIcon{position:relative;isolation:isolate}
+#topList .pvpIcon{position:relative;isolation:isolate;z-index:0}
 #topList .pvpIcon svg{position:relative;z-index:1}
-.pvpRankWatermark{position:absolute;inset:50% auto auto calc(50% - 1px);transform:translate(-50%,-50%) scaleY(var(--rankStretch,1.95));width:28px;text-align:center;line-height:1;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.05em;opacity:.49;z-index:0;pointer-events:none;color:currentColor;white-space:nowrap}
-.pvpRankWatermark[data-digits="2"]{font-size:22px;--rankStretch:3}
-.pvpRankWatermark[data-digits="3"]{font-size:15px;--rankStretch:4}
-.pvpRankWatermark[data-digits="4"]{font-size:11px;--rankStretch:4.2}
-.pvpRankWatermark[data-digits="5"]{font-size:9px;--rankStretch:4.6}
-html[data-theme="light"] .pvpRankWatermark{opacity:.52}
+#topList .pvpCardText,#topList .pvpTypes{position:relative;z-index:1}
+.pvpRankWatermark{position:absolute;inset:50% auto auto -4px;transform:translateY(-50%);width:max-content;text-align:left;line-height:1;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em;opacity:.40;z-index:0;pointer-events:none;color:currentColor;white-space:nowrap}
+.pvpRankWatermark[data-digits="2"]{font-size:66px;opacity:.32}
+.pvpRankWatermark[data-digits="3"]{font-size:60px;opacity:.28}
+.pvpRankWatermark[data-digits="4"]{font-size:50px;opacity:.28}
+.pvpRankWatermark[data-digits="5"]{font-size:42px;opacity:.28}
+html[data-theme="light"] .pvpRankWatermark{opacity:.34}
+html[data-theme="light"] .pvpRankWatermark[data-digits="2"]{opacity:.27}
+html[data-theme="light"] .pvpRankWatermark:is([data-digits="3"],[data-digits="4"],[data-digits="5"]){opacity:.24}
 #pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) .pvpOptimizeRow,#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) .favoriteSearchRow,#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) #pvpFormRow,#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) label[for="pvpLeague"],#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) #pvpLeagueMenu{display:none}
 #pvpTopLeague{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:13px}
 #pvpTopReport{margin-top:8px}
@@ -1597,8 +1600,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.9';
-const BUILD=11;
-// Build revision: 1.9.9-11
+const BUILD=12;
+// Build revision: 1.9.9-12
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
