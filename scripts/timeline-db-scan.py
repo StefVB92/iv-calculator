@@ -49,6 +49,16 @@ def load(kind, commit, reader=read):
         data = doc["data"]
         require(isinstance(data["groups"], list) and isinstance(data["rank1"], dict), "IV: invalid data")
         content = {"groups":data["groups"], "cpms":data["cpms"], "rank1":data["rank1"], "megaForms":doc.get("megaForms", [])}
+        # Match I19/I21 semantic revisions: source pins alone are provenance,
+        # not a database change. Legacy snapshots retain their exact old shape.
+        if "evolutionIntelligence" in data:
+            ext = data["evolutionIntelligence"]
+            required = {"schema", "source", "identities", "variants", "reviewedReleases", "ranking", "edges"}
+            require(isinstance(ext, dict) and set(ext) == required and ext["schema"] == 1, "IV: invalid Evolution Intelligence schema")
+            require(isinstance(ext["source"], dict) and all(isinstance(ext[k], list) for k in ("identities","variants","reviewedReleases","edges"))
+                    and isinstance(ext["ranking"], dict) and set(ext["ranking"]) == {"500","1500","2500","10000"}
+                    and all(isinstance(rows, list) and rows for rows in ext["ranking"].values()), "IV: invalid Evolution Intelligence content")
+            content["evolutionIntelligence"] = {k:v for k,v in ext.items() if k != "source"}
     else:
         require(not doc.get("simulated") and not doc.get("fictional"), "XP: test data")
         require(isinstance(doc["actions"], dict) and isinstance(doc["levels"], list) and isinstance(doc["tasks"], dict), "XP: invalid data")
@@ -81,6 +91,15 @@ def summarize(kind, old, new):
         for key,label in (("cpms","CP multipliers"),("rank1","Rank 1 data"),("megaForms","Mega form data")):
             if old[key]!=new[key]: parts.append(label+" updated.")
         if old["groups"]!=new["groups"] and not (a or b or c): parts.append("Pokémon group data updated.")
+        before, after = old.get("evolutionIntelligence"), new.get("evolutionIntelligence")
+        if before is None and after is not None:
+            parts.append("Evolution Intelligence data added.")
+        elif before is not None and after is None:
+            parts.append("Evolution Intelligence data removed.")
+        elif before is not None and after is not None:
+            if before["ranking"] != after["ranking"]: parts.append("PvP rankings updated.")
+            if any(before[k] != after[k] for k in ("identities","variants","reviewedReleases","edges")):
+                parts.append("Evolution and form data updated.")
     elif kind=="xp":
         a,b,c=changes(old["actions"],new["actions"])
         parts=[f"XP actions: {a} added, {b} removed, {c} changed."]

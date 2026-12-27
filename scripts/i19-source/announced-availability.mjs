@@ -3,6 +3,8 @@
 import {diff,gitBlob,sha256,validateStrict} from '../iv-maintenance/core.mjs';
 import {PIN} from './rev5-reconciliation.mjs';
 
+import {historicalAdditions} from '../i21-data/evolution-projection.mjs';
+import {validateEvolutionIntelligence} from '../i21-data/contract.mjs';
 const need=(v,m)=>{if(!v)throw Error(m)};
 const oid=s=>typeof s==='string'&&/^[a-f0-9]{40}$/.test(s);
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
@@ -38,6 +40,7 @@ export function validateAvailabilityMetadata(raw,dbRaw,now){
  need(keys(m,'databaseBlob,entries,region,schema,version')&&m.schema===1&&m.databaseBlob===gitBlob(dbRaw)&&m.version===db.version&&m.region==='BE'&&Array.isArray(m.entries),'Availability metadata mismatch');
  const checked=new Map(),dbRows=rows(db);for(const r of m.entries)checkRecord(r,checked,dbRows,now);
  need([...checked.keys()].join(',')===[...checked.keys()].sort().join(','),'Noncanonical availability identity order');
+ validateEvolutionIntelligence(db,m);
  return m;
 }
 export function formFingerprint(raw,id){const r=rows(validateStrict(parse(raw,4000000))).get(id);need(r,'Unknown database identity');return fingerprint(r);}
@@ -71,11 +74,13 @@ export function previewAvailability({priorRaw,candidateRaw,registryBytes,trusted
  need(Array.isArray(registry.records),'Invalid review list');
  const records=new Map();
  for(const r of registry.records)checkRecord(r,records,newRows,now);
- const required=new Set([...d.additions,...previous.keys()]);
+ const historical=new Set(historicalAdditions(next));
+ const required=new Set([...d.additions.filter(id=>!historical.has(id)),...previous.keys()]);
  need(records.size===required.size&&[...required].every(id=>records.has(id)),'Missing or unexpected inherited/addition review');
  for(const [id,p] of previous){const r=records.get(id);need(p.status!=='available'||r.status==='available','Available cannot silently regress');need(stamp(r.reviewedAt)>=stamp(p.reviewedAt),'Review timestamp regressed');}
  const entries=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id));
  const sidecar={schema:1,databaseBlob:candidateBlob,version:next.version,region:registry.region,entries};
+ validateEvolutionIntelligence(next,sidecar);
  const metadataBytes=Buffer.from(JSON.stringify(sidecar));
  return {status:'review-only',productionWrite:false,sourceAdmitted:false,migrationAuthorized:false,
   metadata:sidecar,metadataSha256:sha256(metadataBytes),

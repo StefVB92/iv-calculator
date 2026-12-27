@@ -2,6 +2,13 @@
   "schema": 1,
   "notes": [
     {
+      "version": "1.8.7",
+      "title": "A little heads-up",
+      "summary": "Important service announcements can now reach you even if automatic update checks are off. Find current and past announcements in Help.",
+      "text": "Added independent service announcements, including important platform- and version-specific update recommendations. Multiple reasons are grouped into a single recommendation. Read the Service Announcement Log in Help. Ignored update recommendations may return after 30 days if still relevant. Reset app clears announcement decisions. Build 5 uses the singular or plural announcement title as appropriate.",
+      "date": "30 Nov 2026 · 23:03 CET"
+    },
+    {
       "version": "1.8.6",
       "title": "Take a quick tour",
       "text": "Take a skippable tour on first launch, after a reset or from Help. Explore IV calculation, PvP, raids, XP, history and settings. Choose whether to enable Rank 1 Detection and see home screen tips for your device. The tour remembers your place if interrupted. This update offers the tour to returning users, including those who discover it in a later version. Reset confirmation now uses green for Cancel and red for Reset app. Touch focus rings have been removed and keyboard focus has a neutral indicator. In What’s New, Start tour is now green and Skip tour has a neutral outline.",
