@@ -1,5 +1,11 @@
 # Roadmap
 
+## Actuele roadmap — na v1.9.9 Build 16 (27 december 2026 CET)
+
+- **I21 – Evolution Intelligence:** afgerond, publiek v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10. Meldingmechanisme fysiek aanvaard via geïsoleerde simulatie; volgende echte IV-revisie met ingeschakelde optie observeren.
+- **Toekomstige database-updatemeldingen (I19-verfijning):** Toekomstige verfijning van database-updatemeldingen (IV, XP en Rocket): voeg datum en tijd toe aan bestaande korte toast, behoud stijl, dismiss en opt-in (standaard uit). Precieze datum/tijdbron (publicatie of lokale ontvangst), notatie en gedrag bij meerdere databases nog afstemmen vóór implementatie. Geen wijziging in v1.9.9 B16; geen extra release of nieuw I-nummer vereist.
+- **I19 opvolging:** privébeheerdersmelding en inloop eerste drie werkelijke revisies afzonderlijk opvolgen.
+
 ## Actuele roadmap — na v1.9.8 Build 3 (25 december 2026 CET)
 
 - **I19** – apprelease en releasecontent geaccepteerd; IV-activering geslaagd (migratie, enable, handmatige broncontrole, privémonitor); eerstvolgende geplande controle en inloop eerste drie werkelijke revisies nog open; geen nieuwe functionaliteit, XP en Rocket onafhankelijk. Eerste daadwerkelijke wekelijkse XP read-only controle/ontvangst nog bevestigen. Live B3, IV5/XP3/Rocket1, B15 7/10.
