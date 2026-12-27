@@ -1,5 +1,11 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
+## I21 — Functionele release en acceptatie (27 december 2026 CET)
+
+Eigenaar bevestigt de afzonderlijke fysieke meldingstest op iPhone (test `test-i21-db-notice`, commit `d477fc90b6e7512d3328942d36f17646eff01c54`). In productie stond de optionele melding uit, waardoor Rev6 geen banner gaf. Zeven overige productiepraktijkpunten aanvaard; achtste criterium (melding) geaccepteerd via geïsoleerde simulatie van 6→7 met dezelfde B16-tracker, toast en browser-lock, niet via daadwerkelijke tweede productie-DB-update. Gerichte technische test: syntax, exact readback, slechts één melding voor ingeschakelde hogere revisie; herhaling/downgrade/uitgeschakelde melding worden onderdrukt. Werkelijke productie-overgangsberichtgeving met ingeschakelde optie blijft bij eerstvolgende echte revisie te observeren. Test uitsluitend op afzonderlijke branch; main en productie-DB niet gewijzigd, IV6 opnieuw bevestigd. I21 functionele release afgerond; B15 8/10. Privé I19-beheerdersmelding (issues/rapport) afzonderlijk nog niet bevestigd.
+
+Toekomstige verfijning van database-updatemeldingen (IV, XP en Rocket): voeg datum en tijd toe aan bestaande korte toast, behoud stijl, dismiss en opt-in (standaard uit). Precieze datum/tijdbron (publicatie of lokale ontvangst), notatie en gedrag bij meerdere databases nog afstemmen vóór implementatie. Geen wijziging in v1.9.9 B16; geen extra release of nieuw I-nummer vereist.
+
 ## I21 — Fase C definitief goedgekeurd (26 december 2026 CET)
 
 Eigenaar geeft definitief akkoord op C1–C5 en opdracht fase D te starten. Gevalideerde kandidaat `test-i21-c5-validation` / `91747d2db3e9acf966cf7b402e229f0fbde274c5`; bewijs: `scripts/i21-data/C5-REVIEW.md` op die commit. C1 26/26, C2 56/56, C3 58/58, C4 50/50, C5 55/55 = **245/245**. PvPoke-bronmapping 1.560 identiteiten, 756 evolutierelaties, 157 met voorwaarden; bestaande IV-schema- en onderhoudscompatibiliteit, geïsoleerde Git-publicatie/readback, oude lezer/offline en Timeline-semantiek (ranking/evolutie) gevalideerd. Geen productie-DB-revisie, echte melding, live Timeline of fysieke device-test uitgevoerd in C. A7/A8 en B1–B6 blijven bindend.
