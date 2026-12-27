@@ -19,7 +19,7 @@ const pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id},pvpRefreshEvo
 `+slice('function pvpCatalog(','let initialPvPCatalog=')+
 slice('function pvpSearchText(','function pvpSearchRank(')+
 slice('function pvpComparison(','function pvpRenderComparison(')+
-slice('let topLimit=10,','$(\'pvpIVSearchOpen\').onclick=')+slice("$('pvpBack').onclick=","$('backImport').onclick=")+`
+slice('function pvpRankedCardInfo(','let pvpMatchReturnView=')+slice('let topLimit=10,','$(\'pvpIVSearchOpen\').onclick=')+slice("$('pvpBack').onclick=","$('backImport').onclick=")+`
 function install(data,availability=new Map()){PVP_DATA=data;const catalog=pvpCatalog(data,availability);pvpEvolution=catalog.model;pvpForms=catalog.forms}
 install(db.data);$('topLeague').value='1500';$('topType').value='all';$('pvpLeague').value='2500';
 return {$,entries:(cap,q='',type='all')=>topRankedEntries(pvpEvolution,pvpForms,cap,q,type),install,refresh:topRefreshCatalog,render:topRender,compare:pvpComparison,stageResults:pvpStageResults,model:()=>pvpEvolution,settings,refreshes:()=>refreshes,legacy:()=>install(legacy.data),cache:()=>topRankCache.size};
