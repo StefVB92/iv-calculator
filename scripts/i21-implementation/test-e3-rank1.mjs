@@ -61,13 +61,16 @@ const settings={pvpDetect:true,list:'off',check:'soft',score:75,cp:95},favoriteL
 let pvpGroup=null,checkCalls=0;
 const setModuleHeadingIcon=()=>{},cloneModuleIcon=()=>node(),pvpOptimizeSettings=()=>settings,pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id;pvpUpdateForm()},pvpSetMode=mode=>{$('pvpMode').value=mode},pvpRank=()=>{},pvpCheck=()=>{checkCalls++;$('pvpCheckResult').data=pvpComparison('check',[0,1,2].map(i=>Number($('pvpIV'+i).value))).result};
 
-`+slice('function pvpUpdateForm(','function pvpRank(')+slice('function rank1MatchCP(','let pvpFromMatches=false;')+slice('function pvpRankDetail(','function topOpenDetail(')+slice(" $('pvpBack').onclick=".trim(),"$('backImport').onclick=")+slice('function pvpComparison(','function pvpStageTitle(')+slice('function pvpStageTitle(','function pvpConditionText(')+`
-return {$,settings,order:rank1MatchOrder,refresh:refreshPvPMatches,snapshot:()=>pvpMatchSnapshot,compare:pvpComparison,checks:()=>checkCalls,calc:v=>calculated=v};
+`+slice('function pvpUpdateForm(','function pvpRank(')+slice('function performanceInfoButton(','function pvpPerformance(')+slice('function rank1MatchCP(','let pvpFromMatches=false;')+slice('function pvpRankDetail(','function topOpenDetail(')+slice(" $('pvpBack').onclick=".trim(),"$('backImport').onclick=")+slice('function pvpComparison(','function pvpStageTitle(')+slice('function pvpStageTitle(','function pvpConditionText(')+`
+return {$,settings,order:rank1MatchOrder,refresh:refreshPvPMatches,snapshot:()=>pvpMatchSnapshot,compare:pvpComparison,checks:()=>checkCalls,calc:v=>calculated=v,renderGroups:groups=>{pvpMatchSnapshot={ivs:[15,15,15],groups};showRank1Matches()}};
 `)(IVPvP,data,model);
 const r=runtime,{$}=r;
 const leagueCards=details=>details.children.find(e=>e.cls==='pvpList rankedCardList').children;
 r.refresh();eq($('rankBadgeCount').textContent,new Set(r.snapshot().groups.flatMap(g=>g.ids)).size+' Rank 1');ok(!$('pvpMatchLink').hidden);
 $('pvpMatchLink').onclick();ok($('pvpMatchesDialog').open);
+const leagueDetails=()=>$('pvpMatchesBody').children.filter(e=>e.tag==='details');ok(leagueDetails().every(e=>!e.open));
+const originalGroups=r.snapshot().groups;r.renderGroups([originalGroups[0]]);eq(leagueDetails().map(e=>e.open),[true]);r.renderGroups([originalGroups[1]]);eq(leagueDetails().map(e=>e.open),[false]);r.renderGroups(originalGroups);ok(leagueDetails().every(e=>!e.open));
+const matchInfo=$('pvpMatchesBody').children.find(e=>e.cls==='pvpPerformanceInfoRow').children.at(-1);matchInfo.onclick();ok($('pvpPerformanceInfoDialog').open);$('pvpPerformanceInfoDialog').close();ok($('pvpMatchesDialog').open);
 // Visible cards, not the underlying index, must be sorted within each league.
 for(const group of r.snapshot().groups.filter(g=>g.ids.length)){
  const cards=leagueCards($('pvpMatchesBody').children.find(e=>e.dataset.cap===String(group.cap)));
@@ -85,6 +88,7 @@ card.action();ok(!$('pvpMatchesDialog').open&&$('pvpDialog').open);eq($('pvpForm
 const detail=$('rank1DetailSummary').children,assessment=get(r.snapshot().groups,500,'cosmog');
 eq(detail[0].text,'Rank #1');eq(detail[1].children.map(c=>c.children.map(x=>x.text)),[['IVs','15/15/15'],['Level',String(assessment.level)],['CP',String(assessment.cp)]]);
 eq(detail.slice(2).map(c=>c.children.map(x=>x.text)),[['Performance Rank','N/A'],['Performance Score','N/A'],['CP utilization',assessment.cpUtilization.toFixed(1)+'%']]);
+detail[2].children[0].children[0].onclick();ok($('pvpPerformanceInfoDialog').open);$('pvpPerformanceInfoDialog').close();ok($('pvpDialog').open);
 eq(detail[3].children[1].cls,'pvpPerformanceWarning');eq(r.settings.check,'soft');
 eq(r.checks(),0);
 const selected=$('pvpSelected').children[0];eq(selected.id,'cosmog');ok(typeof selected.action==='function');selected.action();

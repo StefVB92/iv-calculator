@@ -7,7 +7,7 @@ let n=0,rankCalls=0;
 const eq=(a,b)=>{assert.deepEqual(a,b);n++},ok=x=>{assert.ok(x);n++};
 const api={...IVPvP,rank:(...args)=>{rankCalls++;return IVPvP.rank(...args)}};
 const runtime=new Function('IVPvP','db','legacy',`
-const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,value:'',scrollTop:0,open:false,events:{},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c||x.tag===c)},showModal(){this.open=true},close(){this.open=false;this.events.close?.()},addEventListener(e,fn){this.events[e]=fn},blur(){},after(){},remove(){}});
+const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,value:'',scrollTop:0,open:false,events:{},setAttribute(k,v){this[k]=v},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c||x.tag===c)},showModal(){this.open=true},close(){this.open=false;this.events.close?.()},addEventListener(e,fn){this.events[e]=fn},blur(){},after(){},remove(){}});
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
 const pvpEl=node,leagueMark=cap=>node('span','leagueMark',cap),cloneModuleIcon=()=>node(),favoriteLeagueLabels={500:'Little',1500:'Great',2500:'Ultra',master:'Master'};
 const pvpCard=(group,form,action,kind,choose,cap)=>({...node('card','pvpCard',form.name),children:[{...node('span','pvpCardText'),children:[{...node('strong','',''),textContent:form.name},{...node('span','pvpDexLine'),children:[node('small','','#'+String(group.dex).padStart(4,'0'))]}]},node('span','pvpIcon')],id:form.id,action,kind,cap});
@@ -26,6 +26,7 @@ return {$,rankCard:(rank)=>{const c=pvpCard({dex:1},{name:"Test"},null,"pvp",fal
 `)(api,db,legacy);
 const r=runtime,{$}=r;
 eq($('topType').children.length,18);
+$('topPerformanceInfo').children[0].onclick();ok($('pvpPerformanceInfoDialog').open);$('pvpPerformanceInfoDialog').close();
 for(const league of ['500','1500','2500','master']){
  const entries=r.entries(league),cap=league==='master'?Infinity:Number(league);
  ok(entries.length>10);ok(entries.every((e,i)=>!i||entries[i-1].perf.rank<=e.perf.rank));
