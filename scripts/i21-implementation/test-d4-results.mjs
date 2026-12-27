@@ -6,7 +6,7 @@ const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+a.length);assert(
 for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g))if(!m[1].includes('ld+json'))new Function(m[2]);
 const runtime=new Function('db','legacy',`
 const {evolutionModel}=IVPvP;
-const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,value:'',classList:{toggle(){}},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a}});
+const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,value:'',classList:{toggle(k,v){this[k]=v}},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a}});
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
 const pvpEl=node,pvpCard=(group,form,action,kind,choose,context,stageLabel)=>({...node('card','',form.name),kind,context,stageLabel});
 let pvpEvolution,pvpForms,pvpGroup={},pvpComparisons={list:null,check:null},tab='list',calls=0;
@@ -37,7 +37,9 @@ r.settings.list='hard';r.settings.score=100;r.settings.cp=100;r.select('baxcalib
 r.select('ivysaur','500');r.render();eq(ids(box),[]);ok(!box.children.some(x=>x.tag==='button'));
 r.select('cosmog','500');r.render();eq(ids(box),[]);box.children.find(x=>x.tag==='button').onclick();eq(ids(box),['cosmog']);ok(text(box).includes('N/A'));
 r.settings.score=75;r.settings.cp=95;r.settings.check='soft';r.select('frigibax');r.setTab('check');r.refresh();eq(ids(check),['arctibax','baxcalibur','frigibax']);ok(sections(check).every(s=>text(s).includes('Rank #')&&text(s).includes('Level ')));
-eq(r.state().check.result.stages.map(s=>s.row.ivs),[[12,10,9],[12,10,9],[12,10,9]]);
+eq(r.state().check.result.stages.map(s=>s.row.ivs),[[12,10,9],[12,10,9],[12,10,9]]);eq(r.$('pvpResultPanel').classList.evolutionResults,true);
+r.select('abomasnow');r.check();eq(ids(check),['abomasnow']);eq(r.$('pvpResultPanel').classList.evolutionResults,false);
+r.settings.check='off';r.select('frigibax');r.check();eq(r.$('pvpResultPanel').classList.evolutionResults,false);r.settings.check='soft';
 r.select('kirlia');r.check();ok(text(check).includes('Male only'));r.select('tyrogue');r.check();ok(!ids(check).includes('hitmonchan')&&!ids(check).includes('hitmontop'));
 r.setTab('list');r.settings.list='soft';r.select('frigibax');r.install(db.data,new Map([['form:arctibax','announced']]));r.refresh();eq(ids(box),['frigibax']);
 ok(!sections(box)[0].children.some(e=>e.tag==='card'));r.legacy();r.refresh();eq(ids(box),['frigibax']);eq(rows(sections(box)[0]),10);ok(text(box).includes('not available in this IV database'));

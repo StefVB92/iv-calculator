@@ -15,10 +15,10 @@ const pvpColors=Object.fromEntries('normal fire water electric grass ice fightin
 let PVP_DATA=db.data,pvpEvolution,pvpForms,pvpGroup={},pvpComparisons={list:null,check:null},pvpFromMatches=false,refreshes=0;
 const settings={list:'hard',check:'hard',score:75,cp:95},pvpOptimizeSettings=()=>settings;
 const syncLeagueDropdown=()=>{},returnToPvPAssistant=()=>$('pvpAssistantDialog').showModal();
-const pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id},pvpRefreshEvolution=()=>refreshes++,pvpUpdateForm=()=>{};
+const pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id;pvpUpdateForm()},pvpRefreshEvolution=()=>refreshes++,pvpRank=()=>{},rank1OpenSearch=()=>{};
 `+slice('function pvpCatalog(','let initialPvPCatalog=')+
 slice('function pvpSearchText(','function pvpSearchRank(')+
-slice('function pvpComparison(','function pvpRenderComparison(')+
+slice('function pvpUpdateForm(','function pvpRank(')+slice('function pvpComparison(','function pvpRenderComparison(')+
 slice('function pvpRankedCardInfo(','let pvpMatchReturnView=')+slice('let topLimit=10,','$(\'pvpIVSearchOpen\').onclick=')+slice("$('pvpBack').onclick=","$('backImport').onclick=")+`
 function install(data,availability=new Map()){PVP_DATA=data;const catalog=pvpCatalog(data,availability);pvpEvolution=catalog.model;pvpForms=catalog.forms}
 install(db.data);$('topLeague').value='1500';$('topType').value='all';$('pvpLeague').value='2500';
@@ -55,9 +55,10 @@ const state=r.compare('list');eq(state.result.mode,'off');eq(state.result.stages
 const section=r.stageResults(state.result.stages[0],'list',true);
 const rows=section.children.find(c=>c.children[0]?.tag==='table');eq(rows.children[0].children[1].children.length,3);
 const check=r.compare('check',[10,12,14]);eq(check.result.stages.map(s=>s.id),[card.id]);eq(check.result.stages[0].row.ivs,[10,12,14]);
-$('pvpTopReport').onclick();eq($('pvpDialog').dataset.topDetail,'false');eq(r.refreshes(),1);eq(r.compare('list').result.mode,'hard');eq($('pvpForm').value,card.id);
+const selected=$('pvpSelected').children[0];eq(selected.id,card.id);eq(typeof selected.action,'function');selected.action();eq($('pvpDialog').dataset.topDetail,'false');eq($('pvpTitle').textContent,'PvP IV Search');eq($('pvpSelected').children[0].action,null);eq($('pvpLeague').value,'1500');eq(r.refreshes(),1);eq(r.compare('list').result.mode,'hard');eq($('pvpForm').value,card.id);
 $('pvpBack').onclick();ok(!$('pvpDialog').open&&$('topDialog').open);eq($('pvpLeague').value,'2500');eq($('topBody').scrollTop,77);
 eq($('topQuery').value,'');eq($('topType').value,'all');
+card.action();$('pvpTopReport').onclick();eq($('pvpDialog').dataset.topDetail,'false');$('pvpBack').onclick();
 const unavailable=r.model().identities.get(card.id).ivId;
 card.action();r.install(db.data,new Map([['form:'+unavailable,'announced']]));r.refresh();
 ok(!$('pvpDialog').open&&$('topDialog').open);ok(!$('topList').children.some(c=>c.id===card.id));
