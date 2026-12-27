@@ -2806,6 +2806,24 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/e8e234cf29fec9c40af9807fcf636ab7c4b86cc4",
       "commit": "e8e234cf29fec9c40af9807fcf636ab7c4b86cc4",
       "description": "Final refinements to temporary Optimize fallback, league expansion and Performance Rank and Score information. Owner accepted the practical build. Targeted technical validation: 670/670. Production application and data unchanged."
+    },
+    {
+      "id": "release-1.9.9",
+      "category": "release",
+      "title": "Evolution Intelligence",
+      "version": "1.9.9",
+      "build": 16,
+      "date": "2026-12-27T03:25:12Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52050263421",
+      "description": "Introduced Evolution Intelligence to compare PvP potential across evolution stages. Redesigned the PvP Assistant with PvP IV Search and Top Performers. Added PvPoke performance rankings and scores across all four leagues. Added four optimization modes: Off, Soft, Hard and Extra Hard. Added customizable performance score and CP utilization thresholds. Extended IV Rankings and Check my IVs with evolution comparisons. Improved Rank 1 Detection with relevance filtering, performance-based sorting and detailed PvP reports. Improved Pokémon card consistency and PvP navigation. Extended the IV database with evolution and performance data. Extended automatic IV database maintenance to support evolution and performance data.",
+      "commit": "b84b4d3f6a6e1566eb4f8286c59561c8a9e2c43b",
+      "whatsNew": {
+        "title": "PvP Stage 2",
+        "intro": "Your Pokémon might have more potential than you think! Explore their evolutions, discover the top PvP performers and fine-tune your IV results. Even Magikarp deserves a second look!",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/b84b4d3f6a6e1566eb4f8286c59561c8a9e2c43b/index.html"
+      }
     }
   ]
 }
