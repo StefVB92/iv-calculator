@@ -55,13 +55,13 @@ const runtime=new Function('IVPvP','data','model',`
 const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,open:false,scrollTop:0,value:'',append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c)},querySelectorAll(c){return c==='details[open]'?this.children.filter(x=>x.tag==='details'&&x.open):[]},setAttribute(k,v){this[k]=v},showModal(){this.open=true},close(){this.open=false;this.onclose?.()},addEventListener(e,fn){if(e==='close')this.onclose=fn},after(){},remove(){}});
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
 const pvpEl=node,leagueMark=cap=>node('span','leagueMark',cap),document={createTextNode:t=>node('text','',t)},pvpLeagues={500:'Little',1500:'Great',2500:'Ultra'};
-const pvpCard=(group,form,action,kind,choose,cap)=>({...node('card','pvpCard',form.name),children:[node('span','pvpCardText')],id:form.id,action,kind,cap});
+const pvpCard=(group,form,action,kind,choose,cap,stageLabel)=>({...node('card','pvpCard',form.name),children:[node('span','pvpCardText')],id:form.id,action,kind,cap,stageLabel});
 let pvpEvolution=model,PVP_DATA=data,pvpForms=new Map([...model.identities].map(([id,e])=>[id,{group:e.group,form:e.form}])),vals=[15,15,15],calculated=true,pvpMatchSnapshot=null,pvpFromMatches=false,pvpFromTop=false,pvpComparisons={list:null,check:null};
 const settings={pvpDetect:true,list:'off',check:'soft',score:75,cp:95},favoriteLeagueLabels={500:'Little',1500:'Great',2500:'Ultra'};
 let pvpGroup=null,checkCalls=0;
 const setModuleHeadingIcon=()=>{},cloneModuleIcon=()=>node(),pvpOptimizeSettings=()=>settings,pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id;pvpUpdateForm()},pvpSetMode=mode=>{$('pvpMode').value=mode},pvpRank=()=>{},pvpCheck=()=>{checkCalls++;$('pvpCheckResult').data=pvpComparison('check',[0,1,2].map(i=>Number($('pvpIV'+i).value))).result};
 
-`+slice('function pvpUpdateForm(','function pvpRank(')+slice('function rank1MatchCP(','let pvpFromMatches=false;')+slice('function pvpRankDetail(','function topOpenDetail(')+slice(" $('pvpBack').onclick=".trim(),"$('backImport').onclick=")+slice('function pvpComparison(','function pvpStageTitle(')+`
+`+slice('function pvpUpdateForm(','function pvpRank(')+slice('function rank1MatchCP(','let pvpFromMatches=false;')+slice('function pvpRankDetail(','function topOpenDetail(')+slice(" $('pvpBack').onclick=".trim(),"$('backImport').onclick=")+slice('function pvpComparison(','function pvpStageTitle(')+slice('function pvpStageTitle(','function pvpConditionText(')+`
 return {$,settings,refresh:refreshPvPMatches,snapshot:()=>pvpMatchSnapshot,compare:pvpComparison,checks:()=>checkCalls,calc:v=>calculated=v};
 `)(IVPvP,data,model);
 const r=runtime,{$}=r;
@@ -78,7 +78,7 @@ eq(r.checks(),0);
 const selected=$('pvpSelected').children[0];eq(selected.id,'cosmog');ok(typeof selected.action==='function');selected.action();
 eq($('pvpTitle').textContent,'PvP IV Search');eq($('pvpDialog').dataset.rankDetail,'false');ok($('rank1DetailSummary').hidden);
 eq($('pvpForm').value,'cosmog');eq($('pvpLeague').value,'500');eq($('pvpMode').value,'check');eq([0,1,2].map(i=>$('pvpIV'+i).value),['15','15','15']);eq(r.checks(),1);
-ok($('pvpCheckResult').data.stages.some(s=>s.id==='cosmog'&&s.row.rank===1));eq($('pvpSelected').children[0].action,null);
+ok($('pvpCheckResult').data.stages.some(s=>s.id==='cosmog'&&s.row.rank===1));eq($('pvpSelected').children[0].action,null);eq($('pvpSelected').children[0].stageLabel,'Basic');
 // Search changes must not change the original match returned to.
 $('pvpForm').value='mewtwo';$('pvpLeague').value='2500';
 $('pvpBack').onclick();ok($('pvpDialog').open&&!$('pvpMatchesDialog').open);eq($('pvpForm').value,'cosmog');eq($('pvpLeague').value,'500');eq($('pvpDialog').dataset.rankDetail,'true');eq($('rank1DetailSummary').children[0].text,'Rank #1');eq(r.checks(),1);

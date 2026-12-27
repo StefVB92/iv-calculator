@@ -15,7 +15,7 @@ const pvpColors=Object.fromEntries('normal fire water electric grass ice fightin
 let PVP_DATA=db.data,pvpEvolution,pvpForms,pvpGroup={},pvpComparisons={list:null,check:null},pvpFromMatches=false,refreshes=0;
 const settings={list:'hard',check:'hard',score:75,cp:95},pvpOptimizeSettings=()=>settings;
 const syncLeagueDropdown=()=>{},returnToPvPAssistant=()=>$('pvpAssistantDialog').showModal();
-const pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id},pvpRefreshEvolution=()=>refreshes++;
+const pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id},pvpRefreshEvolution=()=>refreshes++,pvpUpdateForm=()=>{};
 `+slice('function pvpCatalog(','let initialPvPCatalog=')+
 slice('function pvpSearchText(','function pvpSearchRank(')+
 slice('function pvpComparison(','function pvpRenderComparison(')+
@@ -35,11 +35,13 @@ for(const league of ['500','1500','2500','master']){
  eq($('topList').children.map(c=>c.id),entries.slice(0,10).map(e=>e.id));
  ok($('topList').children.every(c=>c.kind==='pvp'&&c.cap===league&&c.children[0].children.some(x=>/^\d+(?:\.\d+)?\/100 · \d+\/\d+\/\d+$/.test(x.text))&&/^#\d+ /.test(c.children[0].children[0].textContent)));
 }
+const alphabetical=r.entries('1500','a');ok(alphabetical.length>10);ok(alphabetical.every((e,i)=>!i||alphabetical[i-1].group.name.localeCompare(e.group.name,'en')<=0));ok(alphabetical.some((e,i)=>i&&alphabetical[i-1].perf.rank>e.perf.rank));
 $('topLeague').value='1500';$('pvpAssistantDialog').showModal();$('pvpTopPerformersOpen').onclick();ok($('topDialog').open&&!$('pvpAssistantDialog').open);
 const first=$('topList').children.map(c=>c.id),start=rankCalls;
 $('topBody').scrollTop=123;$('topMore').onclick();eq($('topList').children.length,20);eq($('topList').children.slice(0,10).map(c=>c.id),first);
 ok(rankCalls-start<=10);eq($('topBody').scrollTop,123);
 const beyond=r.entries('1500')[40];$('topQuery').value=String(beyond.group.dex);$('topQuery').oninput();ok($('topList').children.some(c=>c.id===beyond.id));eq($('topBody').scrollTop,0);
+$('topQuery').value='a';$('topQuery').oninput();eq($('topList').children.map(c=>c.id),alphabetical.slice(0,10).map(e=>e.id));$('topQuery').value='';$('topQuery').oninput();eq($('topList').children.map(c=>c.id),first);
 $('topQuery').value='Alolan Raichu';$('topQuery').oninput();ok($('topList').children.some(c=>c.id==='raichu_alolan'));
 $('topType').value='electric';$('topType').onchange();ok($('topList').children.some(c=>c.id==='raichu_alolan'));
 $('topType').value='fire';$('topType').onchange();eq($('topList').children[0].text,'No matching Pokémon.');

@@ -188,10 +188,10 @@ html[data-theme="dark"]{color-scheme:dark}html[data-theme="light"]{color-scheme:
 .pvpField{display:block;margin:10px 0 5px;font-size:13px;font-weight:600}
 .pvpOptimizeRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 .pvpOptimizeRow .pvpField{margin:0}
-#pvpOptimizeOpen{padding:5px 10px;min-height:34px;font-size:13px;border:1px solid #8888;border-radius:8px;background:#666;color:white;white-space:nowrap;flex-shrink:0}
-#pvpOptimizeOpen[data-mode="soft"]{background:#27833e;color:white;border-color:#27833e}
-#pvpOptimizeOpen[data-mode="hard"]{background:#b85c00;color:white;border-color:#b85c00}
-#pvpOptimizeOpen[data-mode="extra-hard"]{background:#b91c1c;color:white;border-color:#b91c1c}
+#pvpOptimizeOpen{--optimizeInk:#666;padding:5px 10px;min-height:34px;font-size:13px;border:1px solid var(--optimizeInk);border-radius:8px;background:color-mix(in srgb,var(--optimizeInk) 10%,transparent);color:var(--optimizeInk);white-space:nowrap;flex-shrink:0}
+#pvpOptimizeOpen[data-mode="soft"]{--optimizeInk:#27833e}
+#pvpOptimizeOpen[data-mode="hard"]{--optimizeInk:#b85c00}
+#pvpOptimizeOpen[data-mode="extra-hard"]{--optimizeInk:#b91c1c}
 #pvpOptimizeDialog{max-height:85dvh}
 #pvpOptimizeBody{padding:12px 16px 16px;min-height:0;overflow:auto;overscroll-behavior:contain}
 #pvpOptimizeView{margin:0 0 8px}
@@ -347,7 +347,7 @@ dialog[open]{--dialog-safe-top:max(12px,env(safe-area-inset-top));--dialog-safe-
 #pvpBody,#pvpMatchesBody,#menuBody,#pvpAssistantBody{overflow:auto;min-height:0;}
 #pvpCheckResult p+p{margin-top:3px}
 .pvpEvolutionStage{margin:12px 0;min-width:0}
-.pvpStageLabel{display:block;font-size:12px;font-weight:600;opacity:.75;margin:0 0 4px}
+.pvpCardStage .pvpDexLine{gap:2px}.pvpCardStage .pvpDexLine>small{white-space:nowrap}.pvpCardStage .pvpLeagueMarks{gap:1px}
 .pvpPerformance{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:6px 0;font-variant-numeric:tabular-nums}
 .pvpPerformanceWarning{color:#ff8497;font-weight:600}
 html[data-theme="light"] .pvpPerformanceWarning{color:#b42336}
@@ -1584,8 +1584,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.9';
-const BUILD=5;
-// Build revision: 1.9.9-5
+const BUILD=6;
+// Build revision: 1.9.9-6
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -2181,15 +2181,15 @@ function pvpCardLabels(group,form,chooseForms=false){
  if(full!==group.name&&!suffix)return {name:form.name,form:''};
  return {name:group.name,form:[shadow?'Shadow':'',suffix].filter(Boolean).join(' · ')};
 }
-function pvpCard(group,form,action,kind=null,chooseForms=false,context=''){
- const el=pvpEl(action&&!kind?'button':'div','pvpCard'+(kind?' favoriteCard':''));
+function pvpCard(group,form,action,kind=null,chooseForms=false,context='',stageLabel=''){
+ const el=pvpEl(action&&!kind?'button':'div','pvpCard'+(kind?' favoriteCard':'')+(stageLabel?' pvpCardStage':''));
  if(action&&!kind){el.type='button';el.onclick=action}
  const t=form.types[0]||'normal',color=pvpColors[t]||pvpColors.normal;el.style.setProperty('--typeBg',color+'26');el.style.setProperty('--typeInk',color);
  const icon=pvpEl('span','pvpIcon');icon.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(pvpPaths[t]||pvpPaths.normal)+'</svg>';
  const labels=pvpCardLabels(group,form,chooseForms),txt=pvpEl('span','pvpCardText');txt.append(pvpEl('strong','',labels.name));
  if(labels.form)txt.append(pvpEl('em','pvpFormName',labels.form));
  if(kind&&!chooseForms){const badge=pvpEl('small','dbAvailability');badge.dataset.availabilityId=(form.kind==='mega'||form.kind==='primal'?'mega:':'form:')+form.id;renderAvailability(badge);txt.append(badge)}
- const dex='#'+String(group.dex).padStart(4,'0'),dexLine=pvpEl('span','pvpDexLine');dexLine.append(pvpEl('small','',dex+(chooseForms?' · '+group.forms.length+' forms':'')));if(kind==='pvp'){const marks=pvpEl('span','pvpLeagueMarks');marks.dataset.leagueIds=JSON.stringify(chooseForms?group.forms.map(f=>f.id):[form.id]);updateLeagueMarks(marks);dexLine.append(marks)}txt.append(dexLine);
+ const dex='#'+String(group.dex).padStart(4,'0'),dexLine=pvpEl('span','pvpDexLine');dexLine.append(pvpEl('small','',dex+(chooseForms?' · '+group.forms.length+' forms':stageLabel?' · '+stageLabel:'')));if(kind==='pvp'){const marks=pvpEl('span','pvpLeagueMarks');marks.dataset.leagueIds=JSON.stringify(chooseForms?group.forms.map(f=>f.id):[form.id]);updateLeagueMarks(marks);dexLine.append(marks)}txt.append(dexLine);
  const types=pvpEl('span','pvpTypes');for(const type of form.types)types.append(raidTypeChip(type));
  el.append(icon,txt,types);
  if(kind)el.append(favoriteStar(kind,form,chooseForms?group:null,context));
@@ -2206,7 +2206,7 @@ function pvpSearchCard(group,q,select,kind){const matched=pvpPreferredForm(group
 function pvpSearchResults(){if(favoriteMode.pvp){renderFavorites('pvp');return}const q=$('pvpQuery').value.trim().toLowerCase().replace(/^#/,'');$('pvpSelection').hidden=true;pvpGroup=null;pvpComparisons={list:null,check:null};const list=$('pvpList');list.replaceChildren();if(!q){list.append(pvpEl('p','pvpNote','Enter a name or Pokédex number.'));return}const results=pvpFindGroups(pvpGroups,q);for(const g of results.slice(0,60))list.append(pvpSearchCard(g,q,pvpSelect,'pvp'));if(!results.length)list.append(pvpEl('p','pvpEmpty','No Pokémon found.'));else if(results.length>60)list.append(pvpEl('p','pvpNote','Showing 60 results. Refine your search.'))}
 function pvpFillForms(g,id){const form=$('pvpForm');form.replaceChildren();for(const f of g.forms){const labels=pvpCardLabels(g,f),opt=pvpEl('option','',labels.form|| (f.name===g.name?'Standard':f.name));opt.value=f.id;form.append(opt)}form.value=id||g.forms[0].id;$('pvpFormRow').hidden=g.forms.length===1}
 function pvpSelect(g,id){const found=pvpForms.get(id||g.forms[0].id);if(!found)return;g=found.group;setFavoriteMode('pvp',false);$('pvpQuery').blur();pvpClearCheck(true);pvpSetMode('list');pvpGroup=g;$('pvpList').replaceChildren();$('pvpQuery').value=g.name;$('pvpSelection').hidden=false;pvpFillForms(g,found.form.id);pvpUpdateForm()}
-function pvpUpdateForm(){const f=pvpForms.get($('pvpForm').value)?.form;if(!f)return;$('pvpSelected').replaceChildren(pvpCard(pvpGroup,f,$('pvpDialog').dataset.rankDetail==='true'?rank1OpenSearch:null,'pvp',false,'current'));pvpRank()}
+function pvpUpdateForm(refresh=true){const f=pvpForms.get($('pvpForm').value)?.form;if(!f)return;const detail=$('pvpDialog').dataset,stageLabel=detail.rankDetail==='true'||detail.topDetail==='true'?'':pvpStageTitle(pvpEvolution.reachable(f.id)[0]?.stage);$('pvpSelected').replaceChildren(pvpCard(pvpGroup,f,detail.rankDetail==='true'?rank1OpenSearch:null,'pvp',false,'current',stageLabel));if(refresh)pvpRank()}
 function pvpRank(){
  syncLeagueDropdown();for(const b of $('pvpSelected').querySelectorAll('[data-favorite-kind]'))paintFavoriteStar(b);
  if(!pvpForms.has($('pvpForm').value))return;
@@ -2246,11 +2246,10 @@ function pvpRankTable(rows,count){
  for(const row of rows.slice(0,count)){const tr=pvpEl('tr',row.rank===1?'rankFirst':'');for(const t of ['#'+row.rank,row.ivs.join('/'),Math.min(100,row.percent).toFixed(2).replace(/\.00$/,'')+'%',row.level,row.cp,Math.round(row.ivs.reduce((a,b)=>a+b,0)/45*100)+'%'])tr.append(pvpEl('td','',t));body.append(tr)}
  table.append(body);return table;
 }
-function pvpStageResults(stage,tab,individual){
+function pvpStageResults(stage,tab,individual,showCard=!individual){
  const section=pvpEl('section','pvpEvolutionStage');section.dataset.stageId=stage.id;
  if(!individual){
-  const title=pvpStageTitle(stage.stage);if(title)section.append(pvpEl('span','pvpStageLabel',title));
-  const exact=pvpForms.get(stage.id);if(exact)section.append(pvpCard(exact.group,exact.form,null,'pvp',false,'current'));
+  const exact=pvpForms.get(stage.id);if(showCard&&exact)section.append(pvpCard(exact.group,exact.form,null,'pvp',false,'current',pvpStageTitle(stage.stage)));
   const conditions=pvpConditions(stage,tab);if(conditions)section.append(pvpEl('p','pvpNote',conditions));
  }
  section.append(pvpPerformance(stage));
@@ -2259,7 +2258,7 @@ function pvpStageResults(stage,tab,individual){
   let count=individual&&$('pvpDialog').dataset.topDetail!=='true'?10:3;
   const rows=pvpEl('div',''),more=pvpEl('button','pvpSecondary','Show more');more.type='button';
   const render=()=>{rows.replaceChildren(pvpRankTable(stage.rows,count));more.hidden=count>=stage.rows.length};
-  more.onclick=()=>{count+=50;render()};render();section.append(rows,more);
+  more.onclick=()=>{count=$('pvpDialog').dataset.topDetail==='true'?count+50:Math.floor(count/10)*10+10;render()};render();section.append(rows,more);
  }else{
   const row=stage.row;
   section.append(pvpEl('h3','','Rank #'+row.rank+' / '+stage.rows.length),pvpEl('p','','Level '+row.level+' · '+row.cp+' CP'),pvpEl('p','',Math.min(100,row.percent).toFixed(2)+'% of best stat product'));
@@ -2277,7 +2276,8 @@ function pvpRenderComparison(box,state,tab){
   if(!state.showFallback)return;
  }
  if(!result.stages.length){box.append(pvpEl('p','pvpNote','No valid results for this league.'));return}
- for(const stage of result.stages)box.append(pvpStageResults(stage,tab,individual));
+ let previous=$('pvpForm').value;
+ for(const stage of result.stages){box.append(pvpStageResults(stage,tab,individual,!individual&&stage.id!==previous));previous=stage.id;}
 }
 function pvpRenderRows(){
  const box=$('pvpRanking');if(!pvpGroup||$('pvpSelection').hidden)return;
@@ -2465,7 +2465,7 @@ function topRankedEntries(model,forms,league,query,type){
   if(q&&!( /^\d+$/.test(q)?group.dex===Number(q):[pvpSearchText(group.name),...pvpFormSearchNames(form)].some(name=>name.includes(q))))continue;
   entries.push({id,group,form,perf});
  }
- return entries.sort((a,b)=>a.perf.rank-b.perf.rank||a.id.localeCompare(b.id,'en'));
+ return entries.sort((a,b)=>(q?a.group.name.localeCompare(b.group.name,'en')||a.form.name.localeCompare(b.form.name,'en'):a.perf.rank-b.perf.rank)||a.id.localeCompare(b.id,'en'));
 }
 function topRankOne(entry,league){
  if(topModel!==pvpEvolution){topModel=pvpEvolution;topRankCache.clear()}
@@ -2542,7 +2542,7 @@ $('topDialog').addEventListener('close',()=>{if(!$('topDialog').open){topRankCac
 $('topQuery').oninput=()=>topRender(true);
 $('topLeague').onchange=$('topType').onchange=()=>topRender(true);
 $('topMore').onclick=()=>{topLimit+=10;topRender()};
-$('pvpTopReport').onclick=()=>{pvpTopDetail(false);pvpRefreshEvolution();$('pvpBody').scrollTop=0};
+$('pvpTopReport').onclick=()=>{pvpTopDetail(false);pvpUpdateForm(false);pvpRefreshEvolution();$('pvpBody').scrollTop=0};
 $('pvpDialog').addEventListener('close',()=>{
  if($('pvpDialog').open||!pvpFromTop)return;
  pvpFromTop=false;pvpTopDetail(false);
