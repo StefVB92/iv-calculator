@@ -1,5 +1,11 @@
 # Current project status
 
+## I21 — Afgerond; productiepraktijktest en meldingstest aanvaard (27 december 2026 CET)
+
+Eigenaar bevestigt de afzonderlijke fysieke meldingstest op iPhone (test `test-i21-db-notice`, commit `d477fc90b6e7512d3328942d36f17646eff01c54`). In productie stond de optionele melding uit, waardoor Rev6 geen banner gaf. Zeven overige productiepraktijkpunten aanvaard; achtste criterium (melding) geaccepteerd via geïsoleerde simulatie van 6→7 met dezelfde B16-tracker, toast en browser-lock, niet via daadwerkelijke tweede productie-DB-update. Gerichte technische test: syntax, exact readback, slechts één melding voor ingeschakelde hogere revisie; herhaling/downgrade/uitgeschakelde melding worden onderdrukt. Werkelijke productie-overgangsberichtgeving met ingeschakelde optie blijft bij eerstvolgende echte revisie te observeren. Test uitsluitend op afzonderlijke branch; main en productie-DB niet gewijzigd, IV6 opnieuw bevestigd. I21 functionele release afgerond; B15 8/10. Privé I19-beheerdersmelding (issues/rapport) afzonderlijk nog niet bevestigd.
+
+Toekomstige verfijning van database-updatemeldingen (IV, XP en Rocket): voeg datum en tijd toe aan bestaande korte toast, behoud stijl, dismiss en opt-in (standaard uit). Precieze datum/tijdbron (publicatie of lokale ontvangst), notatie en gedrag bij meerdere databases nog afstemmen vóór implementatie. Geen wijziging in v1.9.9 B16; geen extra release of nieuw I-nummer vereist.
+
 ## I21 — Build 16 and independent IV Rev6 live (27 December 2026 CET)
 
 Manual I19 workflow [run](https://github.com/StefVB92/iv-calculator/actions/runs/52050492894) completed successfully at 04:27 CET; published=true, timelinePending=false. Actual IV Revision 6 on pokemon-data commit `9a8d9f0b3d69624f5337d497398e435b5aa0c2e6` matches both approved database blob `279b8e758d38f87c83fc083044a096a546db0c80` and availability blob `c9a0d91da3c9e2ec9f9750181d00bc3184805c03` exactly; availability revision 2. Pages timeline-only deployment run `52050435689` succeeded; independent timeline synchronization run `52050552110` succeeded, feed has IV Rev6 event (3 added forms, Rank 1 updated, Evolution Intelligence added). Private owner notification not yet confirmed. Production practical acceptance pending, B15 remains 7/10; no further archive required.
