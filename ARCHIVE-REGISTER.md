@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I21 v1.9.9 — Build 13 approved test archive (27 December 2026 CET)
+
+Owner confirmed final functional/practical Build 13 acceptance and technical result 644/644; branch `test-i21-f3-build13`, exact commit `d07fd9e92dcff8b5f9364ff6343f00c5649e7605`, tree `9e6ff91b4ddb6a007ab9c6fc38febf27b016923c`. E14 archive `IV-Calculator-v1.9.9-Build-13-Test.zip`, 904196 bytes, SHA-256 `a5537e9ed9d681769fd6b117e390976af5ba4591395abfdfeb5311c43b3eac57`, Library `libfile_42c36e7cb7a48191b8f51cbb7f4e7850` in /iv calculator. Reconstructed from the previously verified v1.9.8 B3 production ZIP (SHA-256 and CRC rechecked for this reconstruction) and 61 exact Git blobs. All 140/140 paths, modes, sizes and Git blob IDs, complete recursive tree, ZIP CRC, exact commit comment and matching HTML/SW v1.9.9 B13 checked. Library receipt and local identity/size/hash verified; prepared for named delivery in the R2 response; separate durable device receipt not confirmed. Prior production ZIP retained, no duplicate. B1–B12 are superseded intermediate test builds; available review notes document targeted design/feature feedback, not separate definitive whole-build acceptance; no additional final test archive inferred without explicit evidence. Existing phase C technical checkpoint retained, no E14 app archive needed for A–E pre-build checkpoints. Final clean B14 production candidate and its separate ZIP still pending. No main/data/workflow change or publication; B15 7/10.
+
 ## I21 v1.9.9 — fase C definitief goedgekeurd (26 December 2026 CET)
 
 C5 `91747d2db3e9acf966cf7b402e229f0fbde274c5`, tree `3b5b7118d050fd0db62ed019d760e12bcaea68d5`, C1–C5 245/245. Geïsoleerde data-/backendkandidaat zonder appbuild of publieke release; geen nieuwe E14-ZIP vereist en geen bestaand archief gewijzigd. E14 blijft verplicht voor daadwerkelijk goedgekeurde testbuilds en publieke release. B15 7/10.
