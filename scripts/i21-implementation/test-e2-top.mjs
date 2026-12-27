@@ -33,7 +33,7 @@ for(const league of ['500','1500','2500','master']){
  $('topLeague').value=league;const start=rankCalls;r.render(true);eq($('topList').children.length,10);
  ok(rankCalls-start<=10&&rankCalls-start>0);
  eq($('topList').children.map(c=>c.id),entries.slice(0,10).map(e=>e.id));
- ok($('topList').children.every(c=>c.kind==='pvp'&&c.cap===league&&c.children[0].children.some(x=>/^\d+(?:\.\d+)?\/100 · \d+\/\d+\/\d+$/.test(x.text))&&/^#\d+ /.test(c.children[0].children[0].textContent)));
+ ok($('topList').children.every(c=>c.kind==='pvp'&&c.cap===league&&c.children[0].children.some(x=>/^Score \d+(?:\.\d+)?\/100 · IVs \d+\/\d+\/\d+$/.test(x.text))&&/^#\d+ /.test(c.children[0].children[0].textContent)));
 }
 const alphabetical=r.entries('1500','a');ok(alphabetical.length>10);ok(alphabetical.every((e,i)=>!i||alphabetical[i-1].group.name.localeCompare(e.group.name,'en')<=0));ok(alphabetical.some((e,i)=>i&&alphabetical[i-1].perf.rank>e.perf.rank));
 $('topLeague').value='1500';$('pvpAssistantDialog').showModal();$('pvpTopPerformersOpen').onclick();ok($('topDialog').open&&!$('pvpAssistantDialog').open);

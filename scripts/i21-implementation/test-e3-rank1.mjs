@@ -62,11 +62,21 @@ let pvpGroup=null,checkCalls=0;
 const setModuleHeadingIcon=()=>{},cloneModuleIcon=()=>node(),pvpOptimizeSettings=()=>settings,pvpSelect=(group,id)=>{pvpGroup=group;$('pvpForm').value=id;pvpUpdateForm()},pvpSetMode=mode=>{$('pvpMode').value=mode},pvpRank=()=>{},pvpCheck=()=>{checkCalls++;$('pvpCheckResult').data=pvpComparison('check',[0,1,2].map(i=>Number($('pvpIV'+i).value))).result};
 
 `+slice('function pvpUpdateForm(','function pvpRank(')+slice('function rank1MatchCP(','let pvpFromMatches=false;')+slice('function pvpRankDetail(','function topOpenDetail(')+slice(" $('pvpBack').onclick=".trim(),"$('backImport').onclick=")+slice('function pvpComparison(','function pvpStageTitle(')+slice('function pvpStageTitle(','function pvpConditionText(')+`
-return {$,settings,refresh:refreshPvPMatches,snapshot:()=>pvpMatchSnapshot,compare:pvpComparison,checks:()=>checkCalls,calc:v=>calculated=v};
+return {$,settings,order:rank1MatchOrder,refresh:refreshPvPMatches,snapshot:()=>pvpMatchSnapshot,compare:pvpComparison,checks:()=>checkCalls,calc:v=>calculated=v};
 `)(IVPvP,data,model);
 const r=runtime,{$}=r;
 r.refresh();eq($('rankBadgeCount').textContent,new Set(r.snapshot().groups.flatMap(g=>g.ids)).size+' Rank 1');ok(!$('pvpMatchLink').hidden);
 $('pvpMatchLink').onclick();ok($('pvpMatchesDialog').open);
+// Visible cards, not the underlying index, must be sorted within each league.
+for(const group of r.snapshot().groups.filter(g=>g.ids.length)){
+ const cards=$('pvpMatchesBody').children.find(e=>e.dataset.cap===String(group.cap)).children.filter(e=>e.id);
+ eq(cards.length,group.ids.length);
+ const ranks=cards.map(c=>group.performance.get(c.id).pvpRank??Infinity);
+ ok(ranks.every((v,i)=>!i||ranks[i-1]<=v));
+}
+const sample=[['z','Zulu',null],['b','Beta',9],['a','Alpha',9],['c','Charlie',1],['d','Delta',null]].map(([id,name,rank])=>({form:{id,name},rank}));
+const perf=new Map(sample.map(e=>[e.form.id,{pvpRank:e.rank}]));
+eq(sample.sort((a,b)=>r.order(a,b,perf)).map(e=>e.form.id),['c','a','b','d','z']);
 const little=$('pvpMatchesBody').children.find(e=>e.dataset.cap==='500');little.open=true;$('pvpMatchesBody').scrollTop=123;
 const card=little.children.find(e=>e.id==='cosmog');eq(card.kind,'pvp');eq(card.cap,'500');ok(card.children[0].children[0].children.some(e=>e.cls==='pvpPerformanceWarning'));
 card.action();ok(!$('pvpMatchesDialog').open&&$('pvpDialog').open);eq($('pvpForm').value,'cosmog');eq($('pvpLeague').value,'500');eq($('pvpTitle').textContent,'Rank 1 PvP match');eq($('pvpDialog').dataset.rankDetail,'true');ok(!$('rank1DetailSummary').hidden);

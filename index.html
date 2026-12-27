@@ -1584,8 +1584,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.9';
-const BUILD=6;
-// Build revision: 1.9.9-6
+const BUILD=7;
+// Build revision: 1.9.9-7
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -2422,6 +2422,10 @@ function rank1ReturnDetail(){
  $('pvpLeague').value=cap;pvpRankDetail(true);pvpSelect(entry.group,id);rank1RenderDetail();$('pvpBody').scrollTop=0;
  return true;
 }
+function rank1MatchOrder(a,b,performance){
+ const aRank=performance.get(a.form.id)?.pvpRank??Infinity,bRank=performance.get(b.form.id)?.pvpRank??Infinity;
+ return aRank-bRank||a.form.name.localeCompare(b.form.name,'en')||a.form.id.localeCompare(b.form.id,'en');
+}
 function rank1CardPerformance(assessment){
  const line=pvpEl('small','rank1CardMeta');
  line.append(pvpEl('span',assessment.rankWarning?'pvpPerformanceWarning':'','Performance Rank '+(assessment.pvpRank===null?'N/A':'#'+assessment.pvpRank)),pvpEl('span',assessment.scoreWarning?'pvpPerformanceWarning':'','Score '+(assessment.score===null?'N/A':assessment.score+'/100')));
@@ -2437,7 +2441,7 @@ function showRank1Matches(view=null){
   const details=pvpEl('details','pvpLeagueGroup');details.dataset.cap=String(group.cap);
   details.open=view?view.caps.includes(String(group.cap)):group.ids.length===1;
   const summary=pvpEl('summary','');summary.append(leagueMark(String(group.cap)),document.createTextNode(pvpLeagues[group.cap]+' · '+group.ids.length));details.append(summary);
-  const forms=group.ids.map(id=>pvpForms.get(id)).filter(Boolean).sort((a,b)=>a.form.name.localeCompare(b.form.name));
+  const forms=group.ids.map(id=>pvpForms.get(id)).filter(Boolean).sort((a,b)=>rank1MatchOrder(a,b,group.performance));
   for(const {group:g,form:f} of forms){
    const card=pvpCard(g,f,()=>{
     pvpMatchReturnView=rank1ViewState();pvpFromMatches=true;dialog.close();$('pvpLeague').value=String(group.cap);
@@ -2491,7 +2495,7 @@ function topRender(reset=false){
   const {group,form,perf}=entry,card=pvpCard(group,form,()=>topOpenDetail(entry,league),'pvp',false,league);
   const txt=card.querySelector('.pvpCardText');
   const name=txt.querySelector('strong');name.textContent='#'+perf.rank+' '+name.textContent;
-  txt.append(pvpEl('small','topCardMeta',perf.score+'/100 · '+ivs.join('/')));
+  txt.append(pvpEl('small','topCardMeta','Score '+perf.score+'/100 · IVs '+ivs.join('/')));
   list.append(card);count++;
  }
  if(!count)list.append(pvpEl('p','pvpEmpty','No matching Pokémon.'));
