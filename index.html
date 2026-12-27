@@ -365,12 +365,12 @@ html[data-theme="light"] .pvpPerformanceWarning{color:#b42336}
 .rankedCardMeta,.rankedCardList .pvpDexLine>small{font-variant-numeric:tabular-nums}
 #topList .pvpIcon{position:relative;isolation:isolate}
 #topList .pvpIcon svg{position:relative;z-index:1}
-.pvpRankWatermark{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:32px;text-align:center;line-height:1;font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.06em;opacity:.38;z-index:0;pointer-events:none;color:currentColor;white-space:nowrap}
-.pvpRankWatermark[data-digits="2"]{font-size:26px}
-.pvpRankWatermark[data-digits="3"]{font-size:18px}
-.pvpRankWatermark[data-digits="4"]{font-size:13px}
-.pvpRankWatermark[data-digits="5"]{font-size:10px}
-html[data-theme="light"] .pvpRankWatermark{opacity:.42}
+.pvpRankWatermark{position:absolute;inset:50% auto auto calc(50% - 1px);transform:translate(-50%,-50%);width:28px;text-align:center;line-height:1;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.05em;opacity:.49;z-index:0;pointer-events:none;color:currentColor;white-space:nowrap}
+.pvpRankWatermark[data-digits="2"]{font-size:22px}
+.pvpRankWatermark[data-digits="3"]{font-size:15px}
+.pvpRankWatermark[data-digits="4"]{font-size:11px}
+.pvpRankWatermark[data-digits="5"]{font-size:9px}
+html[data-theme="light"] .pvpRankWatermark{opacity:.52}
 #pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) .pvpOptimizeRow,#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) .favoriteSearchRow,#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) #pvpFormRow,#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) label[for="pvpLeague"],#pvpDialog:is([data-top-detail="true"],[data-rank-detail="true"]) #pvpLeagueMenu{display:none}
 #pvpTopLeague{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:13px}
 #pvpTopReport{margin-top:8px}
@@ -1597,8 +1597,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if(saved?.calculated===true&&!vals.includes(null)){calculated=true;$('out').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/45*100)+vals.map(v=>circles[v]).join('')}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.9.9';
-const BUILD=9;
-// Build revision: 1.9.9-9
+const BUILD=10;
+// Build revision: 1.9.9-10
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
