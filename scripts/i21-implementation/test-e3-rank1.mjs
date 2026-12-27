@@ -55,7 +55,7 @@ const runtime=new Function('IVPvP','data','model',`
 const node=(tag='',cls='',text='')=>({tag,cls,text,children:[],dataset:{},hidden:false,open:false,scrollTop:0,value:'',append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},querySelector(c){return this.children.find(x=>'.'+x.cls===c||x.tag===c)},querySelectorAll(c){return c==='details[open]'?this.children.filter(x=>x.tag==='details'&&x.open):[]},setAttribute(k,v){this[k]=v},showModal(){this.open=true},close(){this.open=false;this.onclose?.()},addEventListener(e,fn){if(e==='close')this.onclose=fn},after(){},remove(){}});
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
 const pvpEl=node,leagueMark=cap=>node('span','leagueMark',cap),document={createTextNode:t=>node('text','',t)},pvpLeagues={500:'Little',1500:'Great',2500:'Ultra'};
-const pvpCard=(group,form,action,kind,choose,cap,stageLabel)=>({...node('card','pvpCard',form.name),children:[{...node('span','pvpCardText'),children:[{...node('strong','',''),textContent:form.name}]}],id:form.id,action,kind,cap,stageLabel});
+const pvpCard=(group,form,action,kind,choose,cap,stageLabel)=>({...node('card','pvpCard',form.name),children:[{...node('span','pvpCardText'),children:[{...node('strong','',''),textContent:form.name},{...node('span','pvpDexLine'),children:[node('small','','#'+String(group.dex).padStart(4,'0'))]}]},node('span','pvpIcon')],id:form.id,action,kind,cap,stageLabel});
 let pvpEvolution=model,PVP_DATA=data,pvpForms=new Map([...model.identities].map(([id,e])=>[id,{group:e.group,form:e.form}])),vals=[15,15,15],calculated=true,pvpMatchSnapshot=null,pvpFromMatches=false,pvpFromTop=false,pvpComparisons={list:null,check:null};
 const settings={pvpDetect:true,list:'off',check:'soft',score:75,cp:95},favoriteLeagueLabels={500:'Little',1500:'Great',2500:'Ultra'};
 let pvpGroup=null,checkCalls=0;
@@ -74,13 +74,13 @@ for(const group of r.snapshot().groups.filter(g=>g.ids.length)){
  eq(cards.length,group.ids.length);
  const ranks=cards.map(c=>group.performance.get(c.id).pvpRank??Infinity);
  ok(ranks.every((v,i)=>!i||ranks[i-1]<=v));
- for(const c of cards){const perf=group.performance.get(c.id);if(perf.pvpRank!==null)ok(c.children[0].children[0].textContent.startsWith('#'+perf.pvpRank+' '));ok(c.children[0].children.at(-1).text.startsWith('Score '));ok(!c.children[0].children.at(-1).text.includes('IVs'));}
+ for(const c of cards){const perf=group.performance.get(c.id);eq(c.children[0].children[0].textContent,c.text);eq(c.children[0].children.at(-1).text,'Performance Rank '+(perf.pvpRank===null?'N/A':'#'+perf.pvpRank));eq(c.children[0].querySelector('.pvpDexLine').querySelector('small').children[0].text,' · Score '+(perf.score===null?'N/A':perf.score+'/100'));}
 }
 const sample=[['z','Zulu',null],['b','Beta',9],['a','Alpha',9],['c','Charlie',1],['d','Delta',null]].map(([id,name,rank])=>({form:{id,name},rank}));
 const perf=new Map(sample.map(e=>[e.form.id,{pvpRank:e.rank}]));
 eq(sample.sort((a,b)=>r.order(a,b,perf)).map(e=>e.form.id),['c','a','b','d','z']);
 const little=$('pvpMatchesBody').children.find(e=>e.dataset.cap==='500');little.open=true;$('pvpMatchesBody').scrollTop=123;
-const card=leagueCards(little).find(e=>e.id==='cosmog');eq(card.kind,'pvp');eq(card.cap,'500');ok(card.children[0].children[0].children.some(e=>e.cls==='pvpPerformanceWarning'));eq(card.children[0].children[1].text,'Score N/A');ok(card.children[0].children[1].cls.includes('pvpPerformanceWarning'));
+const card=leagueCards(little).find(e=>e.id==='cosmog');eq(card.kind,'pvp');eq(card.cap,'500');ok(card.children[0].children.at(-1).cls.includes('pvpPerformanceWarning'));eq(card.children[0].children.at(-1).text,'Performance Rank N/A');const scoreMark=card.children[0].querySelector('.pvpDexLine').querySelector('small').children[0];eq(scoreMark.text,' · Score N/A');ok(scoreMark.cls.includes('pvpPerformanceWarning'));
 card.action();ok(!$('pvpMatchesDialog').open&&$('pvpDialog').open);eq($('pvpForm').value,'cosmog');eq($('pvpLeague').value,'500');eq($('pvpTitle').textContent,'Rank 1 PvP match');eq($('pvpDialog').dataset.rankDetail,'true');ok(!$('rank1DetailSummary').hidden);
 const detail=$('rank1DetailSummary').children,assessment=get(r.snapshot().groups,500,'cosmog');
 eq(detail[0].text,'Rank #1');eq(detail[1].children.map(c=>c.children.map(x=>x.text)),[['IVs','15/15/15'],['Level',String(assessment.level)],['CP',String(assessment.cp)]]);
