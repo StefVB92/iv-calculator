@@ -1,5 +1,10 @@
 # Roadmap
 
+## Actuele roadmap — I28 Scope & Design goedgekeurd (27 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** v1.9.10 scope A0–A6 definitief goedgekeurd; Classic/Compact, Big Button Mode, Auto Calculate/Auto Copy, Copy-teller/History/achievements, Poop Explosion en 32-bit-look beide explosies, I19-datum/tijd-meldingsverfijning. Definitieve widgets en positie Compact-melding pas na eerste praktische testbuild bespreken. Zie bindende A0–A6 in Revisie 2. B–E volgen, nog geen appimplementatie/publicatie; publiek v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10.
+- **I30 – Advanced Settings:** afzonderlijk toekomstig idee; instelbare timers/cooldowns, reset- en Backup & Restore-functies onderbrengen in geavanceerde instellingen. Buiten I28; geen implementatie of versieplanning.
+
 ## Actuele roadmap — na v1.9.9 Build 16 (27 december 2026 CET)
 
 - **I21 – Evolution Intelligence:** afgerond, publiek v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10. Meldingmechanisme fysiek aanvaard via geïsoleerde simulatie; volgende echte IV-revisie met ingeschakelde optie observeren.
