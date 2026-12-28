@@ -1,5 +1,10 @@
 # Roadmap
 
+## Actuele roadmap — I28 versie v1.10.0 (28 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** versienummer v1.10.0 vanaf Build 10; bestaande scope inclusief Compact, Auto Calculate/Copy, achievements en Quick Tour-layout, D/E volgen. Big Button/widgets blijven uit scope. Eerdere v1.9.10 testbuilds blijven historisch ongewijzigd.
+- **UX-richtlijn toekomst:** veelgebruikte bediening onderaan binnen duimbereik, stabiele bediening bij dynamische inhoud; toepassen bij nieuwe ontwikkelingen. Mogelijke volledige App Overhaul (eventueel v2.0.0) is een toekomstidee, geen goedgekeurde implementatiescope of versieplanning.
+
 ## Actuele roadmap — I28 Build 6 goedgekeurd (28 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** Classic/Compact-layout Build 6 definitief goedgekeurd. Fase C (Settings & Integration, History, Rank 1, achievements), D (DB-datum/tijd) en E (Validation & Release) volgen. Big Button Mode en widgets uit scope v1.9.10 op uitdrukkelijk verzoek eigenaar. Geen layoutwijzigingen meer binnen deze update; bestaande positie DB-melding blijft behouden.

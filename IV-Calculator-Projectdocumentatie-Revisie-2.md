@@ -1,5 +1,9 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
+## I28 — Versieaanpassing en UX-richtlijn (28 december 2026 CET)
+
+Eigenaar kiest in overleg voor **v1.10.0 – Calculator Overhaul** vanaf Build 10 in plaats van v1.9.10; buildnummering loopt door, eerdere builds en archieven niet hernoemen. Algemene UX-richtlijn voor toekomstige ontwikkeling: veelgebruikte bediening zoveel mogelijk onderaan binnen duimbereik; voorkom onnodige verticale verplaatsing van bedieningselementen bij dynamische inhoud. Houd instellingen en primaire acties zichtbaar indien praktisch; op zeer kleine schermen toegankelijkheid en leesbaarheid behouden. Geen opdracht tot volledige redesign van bestaande modules. Een eventuele v2.0.0 blijft een mogelijke afzonderlijke volledige App Overhaul, zonder vastgelegde planning of scope. I28 Quick Tour krijgt vaste maximale vensterhoogte, onafhankelijke scrollbare tekst, instellingen boven vast navigatiegebied. Inhoudelijke releaseafstemming blijft in E.
+
 ## I28 — A4 scopebijstelling na fase B (28 december 2026 CET)
 
 Eigenaar bevestigt dat de Build 6 calculatorlayout perfect is. Big Button Mode en widgets worden uitdrukkelijk uitgesteld tot een eventuele toekomstige update; geen deel van v1.9.10. Dit vervangt de betreffende A1/A4/A6 implementatieverplichtingen voor I28, niet de historische ontwerpbeslissingen. Classic en Compact behouden de goedgekeurde layout; in A5/D blijft de DB-melding op de bestaande positie omdat er geen widgetgedeelte komt. Overige goedgekeurde scope C–E ongewijzigd. Geen nieuwe versieplanning voor Big Button/widgets.
