@@ -1,5 +1,9 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
+## I28 — A4 scopebijstelling na fase B (28 december 2026 CET)
+
+Eigenaar bevestigt dat de Build 6 calculatorlayout perfect is. Big Button Mode en widgets worden uitdrukkelijk uitgesteld tot een eventuele toekomstige update; geen deel van v1.9.10. Dit vervangt de betreffende A1/A4/A6 implementatieverplichtingen voor I28, niet de historische ontwerpbeslissingen. Classic en Compact behouden de goedgekeurde layout; in A5/D blijft de DB-melding op de bestaande positie omdat er geen widgetgedeelte komt. Overige goedgekeurde scope C–E ongewijzigd. Geen nieuwe versieplanning voor Big Button/widgets.
+
 ## I28 — A0–A6 Scope & Design definitief goedgekeurd (27 december 2026 CET)
 
 Eigenaar geeft definitief akkoord op A0–A6 voor v1.9.10 – Calculator Overhaul. Uitgangssituatie: publiek v1.9.9 B16, releasecommit `b84b4d3f6a6e1566eb4f8286c59561c8a9e2c43b`, main `10f01636a008fd895ca7c88ccf4e02630eedc7b9` (uitsluitend Timeline-update na release); IV6/XP3/Rocket1, B15 8/10. Vier projectdocumenten en relevante productiecode gecontroleerd in A0. I21 afgesloten; DB-melding aanvaard via geïsoleerde simulatie, volgende echte overgang afzonderlijk observeren. Bestaande B16-archieven behouden. Geen appcode, testbuild, DB, workflow of productie gewijzigd in A. Alle 98 projectafspraken, B16/B17 en §10 blijven bindend.

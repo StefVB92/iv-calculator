@@ -1,5 +1,10 @@
 # Roadmap
 
+## Actuele roadmap — I28 Build 6 goedgekeurd (28 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** Classic/Compact-layout Build 6 definitief goedgekeurd. Fase C (Settings & Integration, History, Rank 1, achievements), D (DB-datum/tijd) en E (Validation & Release) volgen. Big Button Mode en widgets uit scope v1.9.10 op uitdrukkelijk verzoek eigenaar. Geen layoutwijzigingen meer binnen deze update; bestaande positie DB-melding blijft behouden.
+- **Toekomstig idee – Big Button Mode en widgets:** oorspronkelijke I28 A4-concepten behouden voor eventuele latere bespreking, zonder versieplanning of implementatieopdracht.
+
 ## Actuele roadmap — I28 Scope & Design goedgekeurd (27 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** v1.9.10 scope A0–A6 definitief goedgekeurd; Classic/Compact, Big Button Mode, Auto Calculate/Auto Copy, Copy-teller/History/achievements, Poop Explosion en 32-bit-look beide explosies, I19-datum/tijd-meldingsverfijning. Definitieve widgets en positie Compact-melding pas na eerste praktische testbuild bespreken. Zie bindende A0–A6 in Revisie 2. B–E volgen, nog geen appimplementatie/publicatie; publiek v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10.

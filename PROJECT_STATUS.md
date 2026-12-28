@@ -1,5 +1,9 @@
 # Current project status
 
+## I28 — Scopebijstelling na Build 6 (28 december 2026 CET)
+
+Eigenaar bevestigt dat de Classic/Compact-layout van Build 6 perfect is en kiest expliciet Big Button Mode en widgets uit te stellen tot een eventuele toekomstige update. Beide vallen buiten v1.9.10; geen wijzigingen aan de geaccepteerde calculatorlayout, geen placeholders en geen nieuwe layoutfase. In D blijft de DB-melding op de bestaande positie (geen widgetruimte). Fase C, D en E verder volgens de goedgekeurde scope; Build 6 en E14-archief ongewijzigd. B15 8/10; geen productiepublicatie.
+
 ## I28 — Fase B functioneel aanvaard; overdracht C (28 december 2026 CET)
 
 Eigenaar geeft definitief praktijkakkoord op v1.9.10 Build 6 ("Oke we zijn er") en bevestigt doorgaan naar C. Exacte kandidaat `test-i28-b4-build6`, commit `a3838cf30ad4caac341430ebab67c5072458686e`, tree `5bae5de5e274409f173f4550788b9fe960ee48e3`. 121/121 gerichte controles (bestaand bewijs, niet herhaald); geen afzonderlijke numerieke fysieke score of nieuwe toesteltest gerapporteerd. Classic/Compact, landscape, resetzichtbaarheid, vaste 400 ms na Auto Calculate en directe bewuste balkcorrectie in alle modi aanvaard; tijdelijke cooldowninstelling reeds verwijderd. E14 exact testarchief gecontroleerd en opgeslagen, zie ARCHIVE-REGISTER.md; tussenbuilds B1–B5 opgevolgd. Geen code-, main-, DB- of workflowwijziging en geen productiepublicatie. B15 8/10. A4 Big Button/widgets zijn niet aanwezig in de aanvaarde Build 6; geen definitieve widgets goedgekeurd, geen ongevraagde implementatie in C; de oorspronkelijke A4 Big Button-optie en eventuele widgets vóór release expliciet afstemmen (geen stilzwijgende schrapping).
