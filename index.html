@@ -767,8 +767,14 @@ html[data-theme=light] .achievementDate{color:#16803d}
 .achievementToastCard{box-sizing:border-box;width:max-content;max-width:100%;margin:0 auto;padding:10px 14px;border:1px solid #8888;border-radius:10px;background:#22252a;box-shadow:0 4px 14px #0003}
 html[data-theme=light] #achievementToast,html[data-theme=light] #databaseUpdateToast{color:#16181c}
 #databaseUpdateToast{pointer-events:auto;cursor:pointer}
-#databaseUpdateToast .achievementToastRow{margin-top:5px}
-#databaseUpdateToast .dbNoticeDate{display:block;font-size:11px;opacity:.8;margin-top:1px}
+#databaseUpdateToast .achievementToastCard{display:flex;align-items:center;gap:12px}
+#databaseUpdateToast .dbNoticeIcon{display:block;width:32px;height:32px;flex:0 0 32px;color:#7bd49b}
+#databaseUpdateToast .dbNoticeIcon svg{display:block;width:100%;height:100%}
+html[data-theme=light] #databaseUpdateToast .dbNoticeIcon{color:#16803d}
+#databaseUpdateToast .dbNoticeBody{min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+#databaseUpdateToast .dbNoticeBody>strong{display:block;margin-bottom:4px}
+#databaseUpdateToast .achievementToastRow{display:block;min-height:0;margin-top:4px}
+#databaseUpdateToast .dbNoticeDate{display:block;font-size:11px;opacity:.8;margin-top:2px}
 html[data-theme=light] .achievementToastCard{background:#fff}
 .achievementToastNote{margin:5px auto 0;padding:3px 6px;max-width:100%;width:260px;box-sizing:border-box;border-radius:4px;background:#22252a;font-size:11px;line-height:1.35;text-align:center}
 html[data-theme=light] .achievementToastNote{background:#fff}
@@ -1838,9 +1844,9 @@ function flushDatabaseNotices(){
  if(document.hidden||!dbNoticePending.size)return;
  if(!appReady||dbBusy||xpBusy||rocketBusy||combinedDbBusy){scheduleDatabaseNotices();return}
  for(const [db,entry] of dbNoticePending)dbNoticeVisible.set(db,entry);dbNoticePending.clear();
- const toast=$('databaseUpdateToast'),card=document.createElement('div'),label=document.createElement('strong');
- card.className='achievementToastCard';label.textContent='Database updated';card.append(label);
- for(const [db,entry] of dbNoticeVisible){const row=document.createElement('div'),date=document.createElement('small');row.className='achievementToastRow';row.textContent=({iv:'IV',xp:'XP',rocket:'Rocket'})[db]+' database · Rev. '+entry.revision;date.className='dbNoticeDate';date.textContent=entry.date;date.hidden=!entry.date;entry.dateNode=date;row.append(date);card.append(row)}
+ const toast=$('databaseUpdateToast'),card=document.createElement('div'),label=document.createElement('strong'),icon=document.createElement('span'),body=document.createElement('div');
+ card.className='achievementToastCard';icon.className='dbNoticeIcon';icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>';body.className='dbNoticeBody';label.textContent='Database updated';body.append(label);card.append(icon,body);
+ for(const [db,entry] of dbNoticeVisible){const row=document.createElement('div'),date=document.createElement('small');row.className='achievementToastRow';row.textContent=({iv:'IV',xp:'XP',rocket:'Rocket'})[db]+' database · Rev. '+entry.revision;date.className='dbNoticeDate';date.textContent=entry.date;date.hidden=!entry.date;entry.dateNode=date;row.append(date);body.append(row)}
  toast.replaceChildren(card);openAchievementOverlay(toast);clearTimeout(dbNoticeTimer);dbNoticeTimer=setTimeout(dismissDatabaseNotice,5000);
 }
 $('databaseUpdateToast').onclick=dismissDatabaseNotice;
@@ -1959,7 +1965,7 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if((saved?.calculated===true||settings.autoCalculate===true)&&!vals.includes(null)){calculated=true;paintCalculatorResult();syncCalculatorInput()}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.10.0';
-const BUILD=15;
+const BUILD=16;
 // Build revision: 1.10.0-15
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
