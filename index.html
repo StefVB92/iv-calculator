@@ -351,8 +351,8 @@ dialog[open]{--dialog-safe-top:max(12px,env(safe-area-inset-top));--dialog-safe-
 #tourBody{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
 #tourExplanation{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px}
 #tourStep,#tourText{flex:none}
-#tourArtwork{display:flex;justify-content:center;align-items:center;gap:20px;flex:1 0 96px;min-height:96px;pointer-events:none}
-#tourArtwork>.tourArtworkIcon{display:block;flex:0 0 96px;width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;color:#78b7ff}
+#tourArtwork{display:flex;justify-content:center;align-items:center;gap:20px;flex:1 0 60px;min-height:60px;pointer-events:none}
+#tourArtwork>.tourArtworkIcon{display:block;flex:0 0 60px;width:60px;height:60px;min-width:60px;min-height:60px;max-width:60px;max-height:60px;color:#78b7ff}
 html[data-theme="light"] #tourArtwork>.tourArtworkIcon{color:#2563eb}
 #tourArtwork>.tourArtworkIcon[data-tour-source="history"],html[data-theme="light"] #tourArtwork>.tourArtworkIcon[data-tour-source="history"]{color:inherit}
 #tourStep{margin:0 0 8px;color:#888;font-size:13px;font-variant-numeric:tabular-nums}
@@ -1932,8 +1932,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if((saved?.calculated===true||settings.autoCalculate===true)&&!vals.includes(null)){calculated=true;paintCalculatorResult();syncCalculatorInput()}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.10.0';
-const BUILD=12;
-// Build revision: 1.10.0-12
+const BUILD=13;
+// Build revision: 1.10.0-13
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
