@@ -345,6 +345,28 @@ html[data-theme="light"] .pvpModeSwitch button[aria-pressed="true"]{background:w
 dialog[open]{--dialog-safe-top:max(12px,env(safe-area-inset-top));--dialog-safe-bottom:max(12px,env(safe-area-inset-bottom));--dialog-available:calc(100dvh - var(--dialog-safe-top) - var(--dialog-safe-bottom));--dialog-max:min(85dvh,var(--dialog-available));position:fixed;inset:auto;top:calc(var(--dialog-safe-top) + (var(--dialog-available) - var(--dialog-max))/2);left:50%;transform:translateX(-50%);margin:0;max-height:var(--dialog-max);}
 @media (orientation:portrait){dialog[open]{--dialog-safe-top:max(16px,env(safe-area-inset-top));--dialog-safe-bottom:max(16px,env(safe-area-inset-bottom));--dialog-max:min(76dvh,var(--dialog-available));}}
 #pvpBody,#pvpMatchesBody,#menuBody,#pvpAssistantBody{overflow:auto;min-height:0;}
+/* I28 B10: use the established maximum dialog frame. Only the explanation scrolls;
+   the settings and navigation remain anchored at the bottom. */
+#tourDialog[open]{height:var(--dialog-max);max-height:var(--dialog-max)}
+#tourBody{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
+#tourExplanation{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px}
+#tourStep{margin:0 0 8px;color:#888;font-size:13px;font-variant-numeric:tabular-nums}
+#tourText{margin:0 0 12px;overflow-wrap:anywhere}
+#tourSettings{flex:none;max-height:65%;overflow:auto;overscroll-behavior:contain;padding:0 16px 8px;border-top:1px solid #8885}
+#tourSettings .historyCapacityOffer{border-top:0;padding-top:8px}
+#tourSettings .settingRow{margin:0;padding:10px 0}
+#tourNav{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:44px 40px;gap:8px;padding:8px 16px 12px;border-top:1px solid #8885}
+#tourNav button{width:100%;margin:0;padding:4px 8px;font-weight:600;min-width:0}
+#tourNext{grid-area:1/1/2/3;background:#16803d;color:white}
+#tourBack{grid-area:2/1/3/2}
+#tourSkip{grid-area:2/2/3/3}
+@media (orientation:landscape) and (max-height:500px){
+ #tourNav{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:44px;gap:6px;padding:6px 12px}
+ #tourBack{grid-area:1/1/2/2}#tourNext{grid-area:1/2/2/3}#tourSkip{grid-area:1/3/2/4}
+ #tourExplanation{padding:8px 12px}
+ #tourSettings{max-height:70%;padding:0 12px 4px}
+ #tourSettings .historyCapacityOffer{gap:3px;padding:4px 0}
+}
 #pvpCheckResult p+p{margin-top:3px}
 .pvpEvolutionStage{margin:12px 0;min-width:0}
 .pvpCardStage .pvpDexLine{gap:2px}.pvpCardStage .pvpDexLine>small{white-space:nowrap}.pvpCardStage .pvpLeagueMarks{gap:1px}
@@ -1001,10 +1023,13 @@ function setPreference(value){
  if(update)startupDone();else if(doc.hidden){pendingCold=true;startupDone()}else void show();
 })(window,document);</script><main id="calculatorMain"><header><span class="brand-logo" id="brandLogo" role="img" aria-label="IV" data-logo-state="loading"></span><div class="brand-title"><h1 aria-label="IV Calculator">Calculator</h1><div class="brand-meta"><small>by StefVB</small><small class="brand-version" id="brandVersion"></small></div></div><button id="pvpMatchLink" type="button" aria-label="Open Rank 1 PvP matches" hidden><span class="rankBadgeFace"><span class="rankBadgeWatermark" aria-hidden="true">PvP</span><svg class="rankBadgeCup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v5M8 21h8M9 19h6v2"/></svg><span class="rankBadgeText"><strong id="rankBadgeCount"></strong><span id="rankBadgeWord">matches</span></span></span></button></header><div id="stats"></div><div id="sharedKeysPanel" hidden><div id="sharedKeys" role="group" aria-label="IV keypad"></div></div><div class="output"><small id="outputFeedback" aria-hidden="true">Output</small><div id="out" aria-label="Output">—</div><div id="status" role="status" aria-atomic="true"></div><div id="outputErrors" aria-hidden="true" hidden></div><button id="reset" type="button" aria-label="Reset calculator" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5"/></svg></button></div><div class="mainActions"><button id="calc" disabled>Calculate &amp; Copy</button><button id="history" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg>History</button><button id="menuOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button></div><footer><div class="footer-links"><button id="friend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/></svg><span>Add me in Pokémon GO</span></button><span class="footer-divider" aria-hidden="true">|</span><button id="shareApp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8"/></svg><span>Share app</span></button></div></footer><div id="updateRow" hidden><button id="update" type="button">Update available — Tap to update</button><button id="skipUpdate" type="button" aria-label="Skip this app update">Skip</button></div></main><dialog id="tourDialog" aria-labelledby="tourTitle">
 <div class="helphead"><h2 id="tourTitle" tabindex="-1"></h2></div>
-<div class="backupConfirmBody">
-<p id="tourStep"></p><p id="tourText"></p>
+<div id="tourBody">
+<div id="tourExplanation"><p id="tourStep"></p><p id="tourText"></p></div>
+<div id="tourSettings" hidden>
 <div id="tourRankChoice" hidden><label class="settingRow"><span><strong>Enable Rank 1 Detection?</strong><span class="settingDescription">Show matching Pokémon on the calculator after you tap Calculate &amp; Copy.</span></span><input id="tourRankToggle" type="checkbox" role="switch" class="switch"></label></div>
 <div id="tourHistoryChoice" hidden></div>
+</div></div>
+<div id="tourNav">
 <button id="tourNext" class="importConfirm"></button>
 <button id="tourBack">Back</button><button id="tourSkip">Skip tour</button>
 </div></dialog><dialog id="featureDialog" aria-labelledby="featureTitle"><div class="helphead"><h2 id="featureTitle">Discover your new features</h2><button id="featureClose" aria-label="Close">×</button></div><div id="featureBody"><p class="featureIntro">You've unlocked some new features since your last update.</p><div id="missedTourOffer" hidden><p>Would you like a quick tour?</p><button class="backupAction" id="missedTourStart">Start tour</button></div><div id="featureRows"></div><button id="featureSave" type="button">Save &amp; Continue</button><button id="featureLater" type="button">Maybe later</button></div></dialog><dialog id="menuDialog" aria-labelledby="menuTitle"><div class="helphead"><h2 tabindex="-1" autofocus id="menuTitle">Menu</h2><button id="menuClose" aria-label="Close">×</button></div><div id="menuBody"><button type="button" id="pvpSearch" class="menuItem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><!-- Lucide Swords v0.456.0
@@ -1901,9 +1926,9 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 // Restore selections and calculated output after an intentional update.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if((saved?.calculated===true||settings.autoCalculate===true)&&!vals.includes(null)){calculated=true;paintCalculatorResult();syncCalculatorInput()}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
-const VERSION='1.9.10';
-const BUILD=9;
-// Build revision: 1.9.10-9
+const VERSION='1.10.0';
+const BUILD=10;
+// Build revision: 1.10.0-10
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -2202,7 +2227,7 @@ function showWhatsNew(replay=false){if(!replay&&!showRelease)return;if(whatsNew.
  const offerTour = VERSION === tourVersion && settings.featureChoices.quickTour !== 'chosen';
  $('releaseTourOffer').hidden = !offerTour;
  if (offerTour) $('dismissWhatsNew').textContent = 'Skip tour';
-const notes=previousKnown?releaseNotes.filter(n=>versionGreater(n.version,previousKnown)):releaseNotes.slice(0,1);$('whatsNewIntro').textContent="You've updated to v"+VERSION+(previousKnown&&versionGreater(releaseNotes[releaseNotes.length-1].version,previousKnown)?'. Older release notes are available in Update Log via Read more.':'');$('whatsNewEntries').replaceChildren(...notes.map(whatsNewElement));
+const notes=previousKnown?releaseNotes.filter(n=>versionGreater(n.version,previousKnown)):releaseNotes.slice(0,1);if(!notes.length&&!offerTour){rememberRelease();return}$('whatsNewIntro').textContent="You've updated to v"+VERSION+(previousKnown&&versionGreater(releaseNotes[releaseNotes.length-1].version,previousKnown)?'. Older release notes are available in Update Log via Read more.':'');$('whatsNewEntries').replaceChildren(...notes.map(whatsNewElement));
  if(historyCapacityReleaseRoute(settings.featureChoices,VERSION,previousKnown,incomingUpdate,readTourProgress())){
   const entry=$('whatsNewEntries').querySelector('.releaseEntry');
   if(entry){historyReleaseOffered=true;historyReleaseFinalized=false;entry.append(renderHistoryCapacityOffer('release'));syncHistoryCapacity()}
@@ -3221,10 +3246,12 @@ function renderTour() {
   $('tourNext').textContent = intro ? 'Start tour' : tourIndex === tourSteps.length - 1 ? 'Finish' : 'Next';
   $('tourRankChoice').hidden = title !== 'PvP Assistant';
   renderTourHistoryCapacity(title);
+  $('tourSettings').hidden=$('tourRankChoice').hidden&&$('tourHistoryChoice').hidden;
+  $('tourExplanation').scrollTop=0;$('tourSettings').scrollTop=0;
   $('tourRankToggle').checked = tourReplay?tourReplayRank:settings.pvpDetect;
   $('tourSkip').hidden = tourIndex === tourSteps.length - 1;
   $('tourBack').hidden = tourIndex < 1;
-  $('tourTitle').focus();
+  $('tourTitle').focus({preventScroll:true});
 }
 function openTour(index, origin = 'setup') {
   setModuleHeadingIcon('tourTitle',origin==='help'?'help':null);
