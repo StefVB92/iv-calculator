@@ -549,8 +549,8 @@ html[data-theme="light"] #rocketFilters button[aria-pressed=true]{border-color:#
 .rocketCoverageCount{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rocketCoverageTrack,.rocketCoverageTiles{width:100%;max-width:190px;justify-self:center;min-width:0;box-sizing:border-box}
 .rocketCoverageTrack{display:flex;align-items:stretch;height:10px;border-radius:4px;overflow:hidden;background:#8885}
-.rocketCoverageTiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(28px,1fr);gap:2px;max-width:250px;overflow-x:auto;scrollbar-width:thin}
-.rocketCoverageTile{height:24px;min-width:0;border-radius:3px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rocketCoverageTiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;max-width:none;overflow:hidden}
+.rocketCoverageTile{height:24px;min-width:0;border-radius:3px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;container-type:inline-size;overflow:hidden}
 .rocketCoverageTile.rocketCoverageSingle{color:#163d20}.rocketCoverageTile.rocketCoverageDouble{color:#fff}
 .rocketCoverageSingle{background:#75c894}.rocketCoverageDouble{background:#237548}.rocketCoverageNone{background:#8885}
 html[data-theme="light"] .rocketCoverageSingle{background:#78c995}html[data-theme="light"] .rocketCoverageDouble{background:#206b40}
@@ -913,6 +913,16 @@ main>.output:has(>#reset[hidden])>#out{font-size:clamp(16px,calc((100cqi - 84px)
 @media(orientation:landscape) and (min-width:540px){
  main>.output:has(>#reset[hidden]){grid-template-columns:70px minmax(0,1fr)}
  main>.output:has(>#reset[hidden])>#out{font-size:clamp(15px,calc((100cqi - 74px)/5.2),24px)}
+}
+
+/* Build 23: aligned expanded coverage and compact landscape output. */
+.rocketCoverageMultiplier{display:none}
+@container (min-width:28px){.rocketCoverageMultiplier{display:inline}}
+@media (orientation:landscape){
+ main#calculatorMain[data-calc-layout=compact]>.output{height:auto;grid-template-rows:minmax(0,1fr)}
+ main#calculatorMain[data-calc-layout=compact]>.output:has(>#outputErrors:not([hidden])){grid-template-rows:minmax(0,1fr) auto}
+ main#calculatorMain[data-calc-layout=compact]>.output>#out{font-size:clamp(16px,calc((100cqi - 126px)/5.2),42px)}
+ main#calculatorMain[data-calc-layout=compact]>.output:has(>#reset[hidden])>#out{font-size:clamp(16px,calc((100cqi - 84px)/5.2),42px)}
 }
 </style></head><body><div id="ivSplash" aria-hidden="true" data-appearance="system" data-logo="loading"><div id="ivSplashGroup"><div id="ivSplashLogo"><svg id="ivSplashAssembly" viewBox="0 0 512 512" aria-hidden="true"><rect id="ivSplashPlate" width="512" height="512" rx="122" fill="#16242e"/><g fill="none" stroke="#394650" stroke-width="20"><path id="ivSplashRingTop" d="M71 256A185 185 0 0 1 441 256"/><path id="ivSplashRingBottom" d="M441 256A185 185 0 0 1 71 256"/></g><g id="ivSplashBall" fill="#52606a" opacity=".8"><path d="M71 243H211V269H71ZM301 243H441V269H301Z"/><circle cx="256" cy="256" r="45" fill="none" stroke="#52606a" stroke-width="19"/></g><path id="ivSplashI" d="M132 115H176V288H132Z" fill="#fff"/><path id="ivSplashV" d="M199 115H244L289 243L336 115H380L316 288H264Z" fill="#fff"/><rect id="ivSplashBar1" x="96" y="358" width="96" height="39" rx="14" fill="#f8a53a"/><rect id="ivSplashBar2" x="211" y="358" width="96" height="39" rx="14" fill="#f8a53a"/><rect id="ivSplashBar3" x="327" y="358" width="95" height="39" rx="14" fill="#ed5274"/></svg><img id="ivSplashExact" alt=""><img id="ivSplashOriginal" alt=""></div><div id="ivSplashBrand"><div id="ivSplashTitle">IV Calculator</div><div id="ivSplashBy">by StefVB</div></div></div><div id="ivSplashVersion">v1.9.5</div></div><script>(function ivSplashLifecycle(win,doc){
  'use strict';
@@ -1993,8 +2003,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if((saved?.calculated===true||settings.autoCalculate===true)&&!vals.includes(null)){calculated=true;paintCalculatorResult();syncCalculatorInput()}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.10.0';
-const BUILD=22;
-// Build revision: 1.10.0-22
+const BUILD=23;
+// Build revision: 1.10.0-23
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -4318,7 +4328,7 @@ function rocketRenderCoverage(m){
    const row=pvpEl('div','rocketCoverageRow'),bar=pvpEl('div',rocketCoverageExpanded?'rocketCoverageTiles':'rocketCoverageTrack');
    bar.setAttribute('role','group');bar.setAttribute('aria-label',rocketCap(r.type)+': '+r.count+' of '+total+' super effective, '+r.doubles+' double weaknesses');
    if(rocketCoverageExpanded){
-    for(let i=0;i<total;i++){const n=r.factors[i],tile=pvpEl('span','rocketCoverageTile '+rocketCoverageClass(n),n>0?'×'+RAID_MULTIPLIERS[n]:'');const desc=data.opponents[i].found.form.name+' · ×'+RAID_MULTIPLIERS[n];tile.title=desc;tile.setAttribute('role','img');tile.setAttribute('aria-label',desc);bar.append(tile)}
+    for(let i=0;i<total;i++){const n=r.factors[i],tile=pvpEl('span','rocketCoverageTile '+rocketCoverageClass(n),'');if(n>0)tile.append(pvpEl('span','rocketCoverageMultiplier','×'+RAID_MULTIPLIERS[n]));const desc=data.opponents[i].found.form.name+' · ×'+RAID_MULTIPLIERS[n];tile.title=desc;tile.setAttribute('role','img');tile.setAttribute('aria-label',desc);bar.append(tile)}
    }else{
     for(const [n,count] of [[2,r.doubles],[1,r.singles],[0,total-r.count]])if(count){const segment=pvpEl('span',rocketCoverageClass(n));segment.style.flex='0 0 '+(100*count/total)+'%';segment.setAttribute('aria-hidden','true');bar.append(segment)}
    }
