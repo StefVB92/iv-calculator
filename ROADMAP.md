@@ -1,5 +1,9 @@
 # Roadmap
 
+## Actuele roadmap — I28 E3 Build 26 (29 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** kandidaat v1.10.0 Build 26 `5acab50876e71a3f187fae53c4bbf1849f19c687`, opvolger B25; hergebruik visuele Calculator Layout-keuze vanuit Settings met terugpijl/Confirm, 342/342 gerichte controles, praktijkacceptatie en E14 B26 nog open. Overige scope en releasevoorwaarden ongewijzigd. Geen nieuw I-nummer of productiepublicatie. Main v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10.
+
 ## Actuele roadmap — I28 E3 Build 25 (29 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** kandidaat v1.10.0 Build 25 `741d2029e9cc3bd2f0a470aff27beb98a1c29a31`, opvolger B24; uitsluitend visuele layoutfallback en expliciete bevestiging, 313/313 gerichte controles, praktijkacceptatie en E14 B25 nog open. Overige B24-scope en releasevoorwaarden ongewijzigd. Geen nieuw I-nummer, geen productiepublicatie. Main v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10.
