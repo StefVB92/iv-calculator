@@ -924,6 +924,7 @@ main>.output:has(>#reset[hidden])>#out{font-size:clamp(16px,calc((100cqi - 84px)
  main#calculatorMain[data-calc-layout=compact]>.output>#out{font-size:clamp(16px,calc((100cqi - 126px)/5.2),30px)}
  main#calculatorMain[data-calc-layout=compact]>.output:has(>#reset[hidden])>#out{font-size:clamp(16px,calc((100cqi - 84px)/5.2),30px)}
  main#calculatorMain[data-calc-layout=compact]>.output>#out:has(>.outputStars){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+ main#calculatorMain[data-calc-layout=compact]>.output>#out:not(:has(>.outputStars)){grid-column:1/-1;pointer-events:none}
  main#calculatorMain[data-calc-layout=compact] .outputStars{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 6px;border-radius:6px;color:#ffb52e}
  main#calculatorMain[data-calc-layout=compact] .outputStars[data-perfect]{background:#e00025}
  main#calculatorMain[data-calc-layout=compact] .outputStars svg{width:clamp(14px,4.8dvh,20px);height:clamp(14px,4.8dvh,20px);flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
