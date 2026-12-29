@@ -1,5 +1,9 @@
 # Roadmap
 
+## Actuele roadmap — I28 E4 releasevoorbereiding (30 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** B28 functionele kandidaat, E14-archief en eerste eindcontroles geslaagd. §10 definitieve releasecontent, resterende praktijkcontrole en geïsoleerde productiekandidaat volgen; geen productiepublicatie. Big Button/widgets blijven uit scope. Main v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10. Geen nieuw I-nummer.
+
 ## Actuele roadmap — I28 E3 Build 28 (30 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** kandidaat v1.10.0 Build 28 `a135e3c10bb2550ac1835a7004a5e0c06af61c6c`, opvolger B27; uitsluitend koraalroze perfect-IV-achtergrond, 15/15 gerichte controles, praktijkacceptatie en E14 B28 nog open. Overige scope en releasevoorwaarden ongewijzigd. Geen nieuw I-nummer of productiepublicatie. Main v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10.
