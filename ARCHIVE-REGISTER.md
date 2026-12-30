@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## v1.10.0 Build 37 — publiek releasearchief (30 december 2026 CET)
+
+Na §10-goedkeuring exact eerder geverifieerde kandidaat `e78f5edaf119b6f08be37e0aaacfefc7cce9a862` / tree `71384727a064227179b5ba458c3ad6dee0824d87` publiek uitgerold, [Pages run 52835388566](https://github.com/StefVB92/iv-calculator/actions/runs/52835388566) success, deploy-job voltooid 21:39:15 CET. Hergebruik exact `IV-Calculator-v1.10.0-Build-37.zip`, 954361 bytes, SHA-256 `a29dfd5a51ade6c090143883f6ecce0ae71a7852be9b38ad20cfac07d675522a`, Library `libfile_cb91e19642648191afa0013965b77705`; 141/141 paden, modes, blob IDs, CRC, commitcommentaar eerder gecontroleerd. Testarchief `libfile_2b6a3a2d74c88191935f69c43d88dbce` en B32 `libfile_239f65c3bd48819186e8996f798dd468` behouden. Geen duplicaat of nieuwe bytecontrole; eerder gevalideerde archieven hergebruikt. Afzonderlijke Timeline-only commit `f6aa4949cf21ac2965c2950d8f84705f832927c4`, Pages 52835691389 success, geen appbuildwijziging. Lokale opslag op eigenaarstoestel en productiepraktijkacceptatie nog niet afzonderlijk bevestigd.
+
 ## v1.10.0 Build 37 — goedgekeurde test en geïsoleerde productiekandidaat (30 december 2026 CET)
 
 | Bestand | Exacte commit | Git tree | Bytes | SHA-256 | Library ID |
