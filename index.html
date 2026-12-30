@@ -958,6 +958,17 @@ html[data-theme="light"] #openCalculatorLayout svg,html[data-theme="light"] .int
 .layoutIntroOptions button[aria-pressed=true]{border-color:#38b76b}
 .layoutIntroOptions button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
 .layoutPreview{display:block;width:100%;height:auto;max-height:206px}
+/* Match the live calculator palette without duplicating animated SVG layouts. */
+html[data-theme="light"] .layoutPreview rect[fill="#17191c"]{fill:#e2e5e9;stroke:#aab1b9}
+html[data-theme="light"] .layoutPreview rect[fill="#585c63"]{fill:#fff;stroke:#c6cbd1}
+html[data-theme="light"] .layoutPreview rect[fill="#25282d"]{fill:#eee}
+html[data-theme="light"] .layoutPreview rect[fill="#393d44"]{fill:#e3e3e3}
+html[data-theme="light"] .layoutPreview .outputPreviewResult rect[stroke="#777b80"]{fill:#fff;stroke:#c6cbd1}
+html[data-theme="light"] .layoutPreview rect[fill="#c7c9cd"]{fill:#62666b}
+html[data-theme="light"] .layoutPreview svg[stroke="#60a5fa"]{stroke:#2563eb}
+html[data-theme="light"] .layoutPreview svg[stroke="#4ade80"]{stroke:#16a34a}
+html[data-theme="light"] .layoutPreview svg[stroke="#f87171"]{stroke:#dc2626}
+html[data-theme="light"] .layoutPreview rect[fill="#22a45b"]{fill:#16803d}
 .layoutIntroLabel{display:flex;align-items:center;justify-content:center;gap:6px;min-height:22px}
 .layoutIntroCheck{display:inline-flex;align-items:center;justify-content:center;background:#9ca3af;width:14px;height:14px;border-radius:50%;flex:none}
 .layoutIntroOptions button[aria-pressed=true] .layoutIntroCheck{background:#22c55e;color:#092b15}
@@ -2108,8 +2119,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if((saved?.calculated===true||settings.autoCalculate===true)&&!vals.includes(null)){calculated=true;paintCalculatorResult();syncCalculatorInput()}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.10.0';
-const BUILD=37;
-// Build revision: 1.10.0-37
+const BUILD=38;
+// Build revision: 1.10.0-38
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -2265,10 +2276,11 @@ const build30Note="Build 30 \u00b7 30 Dec 2026 \u00b7 10:29 CET\nFixed the What'
 const build31Note="Build 31 \u00b7 30 Dec 2026 \u00b7 10:40 CET\nFixed calculator settings selected in What's New so confirmed layout changes also take effect and are saved when the window is reopened.";
 const build32Note="Build 32 \u00b7 30 Dec 2026 \u00b7 11:07 CET\nReplaced the Achievements trophy icon with a rosette in the menu and title bars. Rank 1 Detection retains its trophy.";
 const build37Note="Build 37 · 30 Dec 2026 · 21:24 CET\nAdded shared Output Position and Calculate & Copy Position controls for Classic and Compact portrait. Both positions support Top and Bottom independently, with animated previews and saved preferences. Compact places the Top output directly below the IV bars. Refined portrait spacing, removed the final Classic divider, and increased Compact keypad spacing. Updated Help and Quick Tour.";
+const build38Note="Build 38 · 30 Dec 2026 · 21:46 CET\nUpdated the Classic and Compact layout previews to match Light Mode, while preserving their existing Dark Mode appearance and animations.";
 const LAST_RELEASE_KEY='iv-calculator-last-opened-release';
 const whatsNew=$('whatsNewDialog'), updateLog=$('updateLogDialog');
 let logOrigin=null;
-function releaseElement(note){const entry=document.createElement('article');entry.className='releaseEntry';const heading=document.createElement('div');heading.className='releaseHeading';const version=document.createElement('h3');version.textContent='v'+note.version;const date=document.createElement('small');date.className='releaseDate'+(note.version===VERSION?' latest':'');date.textContent=note.date||'';heading.append(version,date);const title=document.createElement('h4');title.textContent=note.title;const text=document.createElement('p');text.textContent=note.text;entry.append(heading,title,text);if(note===releaseNotes[0]){const fix=document.createElement('p');fix.textContent=build30Note;const latestFix=document.createElement('p');latestFix.textContent=build31Note;const iconFix=document.createElement('p');iconFix.textContent=build32Note;const positionFix=document.createElement('p');positionFix.textContent=build37Note;entry.append(fix,latestFix,iconFix,positionFix)}return entry}
+function releaseElement(note){const entry=document.createElement('article');entry.className='releaseEntry';const heading=document.createElement('div');heading.className='releaseHeading';const version=document.createElement('h3');version.textContent='v'+note.version;const date=document.createElement('small');date.className='releaseDate'+(note.version===VERSION?' latest':'');date.textContent=note.date||'';heading.append(version,date);const title=document.createElement('h4');title.textContent=note.title;const text=document.createElement('p');text.textContent=note.text;entry.append(heading,title,text);if(note===releaseNotes[0]){const fix=document.createElement('p');fix.textContent=build30Note;const latestFix=document.createElement('p');latestFix.textContent=build31Note;const iconFix=document.createElement('p');iconFix.textContent=build32Note;const positionFix=document.createElement('p');positionFix.textContent=build37Note;const previewFix=document.createElement('p');previewFix.textContent=build38Note;entry.append(fix,latestFix,iconFix,positionFix,previewFix)}return entry}
 function whatsNewElement(note){const rock=note.whatsNew;if(!rock){const entry=releaseElement({...note,title:note.whatsNewTitle||note.title,text:note.summary||note.text});if(note.version==='1.9.7')entry.classList.add('rocketRelease');if(note.version==='1.9.7'||note.version==='1.9.8'||note.version==='1.10.0'){const paragraphs=(note.summary||note.text).split('\n\n');entry.querySelector('p').textContent=paragraphs[0];for(const paragraph of paragraphs.slice(1)){const p=document.createElement('p');p.textContent=paragraph;entry.append(p)}}return entry}const entry=releaseElement({...note,title:rock.title,text:rock.intro});entry.className+=' rockRelease';const list=document.createElement('ul');for(const line of rock.bullets){const item=document.createElement('li');item.textContent=line;list.append(item)}const closing=document.createElement('p');const strong=document.createElement('strong');strong.textContent=rock.outro;closing.append(strong);entry.append(list,closing);return entry}
 // I13: the separately maintained timeline remains inside the current app window.
 const timelineDialog=$('timelineDialog'),timelineFrame=$('timelineFrame');
