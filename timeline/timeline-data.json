@@ -2872,6 +2872,24 @@
       "source": "https://github.com/StefVB92/iv-calculator/commit/a135e3c10bb2550ac1835a7004a5e0c06af61c6c",
       "commit": "a135e3c10bb2550ac1835a7004a5e0c06af61c6c",
       "description": "Final functional candidate: Compact landscape appraisal stars, revised onboarding and visual layout selection, settings consistency and Battle Coverage presentation improved."
+    },
+    {
+      "id": "release-1.10.0",
+      "category": "release",
+      "title": "Calculator Overhaul",
+      "version": "1.10.0",
+      "build": 29,
+      "date": "2026-12-30T09:17:38Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52719473753",
+      "description": "Introduced the optional Compact calculator layout alongside the existing Classic layout, with a shared keypad, automatic IV entry order and direct IV bar correction. Added Auto Calculate and Auto Copy, with a short input cooldown and copy-based History registration.\n\nImproved portrait and landscape controls, including an optional action button position above the Compact portrait keypad and four appraisal stars in Compact landscape. Added visual layout previews with confirmation and remembered layout preferences.\n\nRefined the Quick Tour with fixed navigation, module icons and consistent settings controls. What's New now combines changes from skipped releases and offers relevant new settings; the separate automatic What Have You Missed prompt has been retired. Blue discovery markers are reserved for new functions.\n\nImproved database update notifications with the publication date and time when available, and refined their presentation. Improved the expanded Battle Coverage display in Rocket Intelligence with individual opponent tiles and damage multipliers. Updated Help & Information and standardized Backup & Restore controls.",
+      "commit": "343474f04aa74bb8e20b3d73c8c93a294c63fb44",
+      "whatsNew": {
+        "title": "You've officially been overhauled!",
+        "intro": "Your calculator, your rules! Choose between Classic and Compact, let Auto Calculate do the maths and Auto Copy handle the rest.\n\nSame IVs, fewer taps.",
+        "kind": "original",
+        "source": "https://github.com/StefVB92/iv-calculator/blob/343474f04aa74bb8e20b3d73c8c93a294c63fb44/index.html"
+      }
     }
   ]
 }
