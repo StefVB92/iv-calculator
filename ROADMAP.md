@@ -1,5 +1,9 @@
 # Roadmap
 
+## Toekomstig idee — I31 Companion Mode / Linked Devices (30 december 2026 CET)
+
+- **I31 – Companion Mode / Linked Devices:** IV-invoer op toestel A, Pokémon GO blijft op de voorgrond van toestel B; daar het resultaat handmatig plakken. Eenmalige koppeling (bijv. QR), Calculate & Copy/resultaatsync; voorkeurspiste eigenaar is IV-waarden/trigger naar de calculator op B sturen en de bestaande Auto Calculate (400 ms) + Auto Copy op de achtergrond laten uitvoeren. Eerst een **kleine, geïsoleerde proof of concept**: ontvangst, achtergrondberekening, werkelijk klembordschrijven en daadwerkelijk plakken afzonderlijk verifiëren op iOS/Android (ook gemengd waar mogelijk), inclusief achtergrondduur en herverbinding. PWA-suspensie en clipboard-beperkingen kunnen dit verhinderen; externe trigger is geen gegarandeerde oplossing. Universal Clipboard/Handoff als iPhone-referentieproef; eventuele native companion of eigen toetsenbord met laatst ontvangen resultaat als latere alternatieven, uitsluitend na haalbaarheidsbespreking. Zie [I31 in het ideeënregister](IV-Calculator-Projectdocumentatie-Revisie-2.md#i31--companion-mode--linked-devices-30-december-2026). Geen versieplanning, prioriteit, PoC-uitvoering of implementatie goedgekeurd; buiten v1.11.0 Pokémon Insights.
+
 ## Actuele roadmap — Start Pokémon Insights (30 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** v1.10.0 Build 32 definitief functioneel en praktisch aanvaard door eigenaar, administratief afgesloten; main `a2e443fddd35f813d02cb9d06d5a34d21e4fd997`; IV6/XP3/Rocket1, B15 **9/10**. E14-bewijs behouden, geen nieuwe build of publicatie. Big Button/widgets blijven toekomstidee.
