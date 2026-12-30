@@ -1,5 +1,9 @@
 # Roadmap
 
+## Actuele roadmap — I28 Build 31 hotfix publiek (30 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** v1.10.0 B31 publiek 10:42:40 CET, releasecommit `3b6b0016ba441ff1145cdd40b8325a8aea4cf5aa`, actuele main `3a7180440b527b99bfaabb7253e121d523f6f9ad` na Timeline-only registratie. What's New layoutkeuze en zichtbare settings werkelijk toegepast/opgeslagen, ook bij replay. 321/321 gerichte controles, live achievement-route Compact werkelijk actief na Done en behouden na reload, Settings bevestigt knoppositie. B31 op uitdrukkelijk verzoek direct gepubliceerd, E14 ZIP geverifieerd. Fysieke productiepraktijkacceptatie en administratieve I28-afsluiting open; IV6/XP3/Rocket1, B15 8/10. Geen nieuwe scope.
+
 ## Actuele roadmap — I28 Build 30 hotfix publiek (30 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** v1.10.0 B30 gepubliceerd 10:32:43 CET, commit `1e9215d5167c7dafe91b4ddddfca0d7e57afa7cd`; main `32b2fe56db24905e784395a007d4b1b0a95f9136` na Timeline-only registratie. What's New pagina 2 hergebruikt Settings-layoutkiezer met previews, Back/Confirm terug naar pagina 2. 307/307 gerichte controles, live replay-route en build/DB-versies in browser bevestigd, E14 ZIP geverifieerd. Eigenaar verzocht directe live-uitrol. Productiepraktijkacceptatie en administratieve I28-afsluiting open; IV6/XP3/Rocket1, B15 8/10. Geen nieuwe scope.

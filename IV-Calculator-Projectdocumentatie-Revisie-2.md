@@ -1,5 +1,9 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
+## I28 — Build 31: What's New als werkelijke instellingen (30 december 2026 CET)
+
+Eigenaar meldt dat layout niet werkelijk wijzigt via What's New, ook niet via het achievement. De layoutkiezer moet op beide routes werkelijk de gekozen layout toepassen en lokaal bewaren; Back keert zonder bevestiging van nieuwe layout terug naar pagina 2, Confirm bevestigt en keert naar pagina 2 terug. What's New-settings zijn werkelijke instellingen, ook bij opnieuw openen, inclusief de zichtbare Auto Calculate/Auto Copy-keuzes; Quick Tour-preview blijft ongewijzigd. Dit vervangt uitsluitend de preview-only werking van What's New-replay in B30. Eigenaar heeft directe live-publicatie expliciet goedgekeurd.
+
 ## I28 — E3 Build 28: kleurverfijning (30 december 2026 CET)
 
 Eigenaar keurt op basis van praktijkfeedback de koraalroze achtergrond `#E85A78` voor de volledige viersterrenrij bij perfecte IV (45/45) goed. Dit vervangt uitsluitend de felrode achtergrondkleur uit het B24-besluit. Goudgele sterren, afmetingen, outputkleur, begrenzing tot Compact Landscape en alle overige B24–B27-afspraken blijven ongewijzigd.

@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I28 — v1.10.0 Build 31 publiek hotfixarchief (30 december 2026 CET)
+
+`IV-Calculator-v1.10.0-Build-31.zip`, exacte releasecommit `3b6b0016ba441ff1145cdd40b8325a8aea4cf5aa`, tree `a66ee5337f297e5ba39733c2d46b0df608ce75c4`. 952892 bytes, SHA-256 `8cd411482d1e7f32ab22a21d093735225174f29279d57a62b3ddacfccf163f3a`; volledige Git-tree gelijk aan GitHub, 141/141 paden, modes, blob IDs, ZIP CRC, exact commitcommentaar gecontroleerd. Library `libfile_7eb56e58b8288191aeb3946e3509b129` in /iv calculator, opslagreceipt en lokale identiteit geverifieerd, bezorging in huidige antwoord, afzonderlijke gebruikerstoestel-opslag onbevestigd. Eigenaar vroeg directe publicatie zonder aparte testbuild; Pages run 52723427294 success op 10:42:40 CET. Afzonderlijke Timeline-only commit `3a7180440b527b99bfaabb7253e121d523f6f9ad`, Pages run 52723654406 success, geen appbuildwijziging. B30/B29 en eerdere archieven behouden.
+
 ## I28 — v1.10.0 Build 30 publiek hotfixarchief (30 december 2026 CET)
 
 `IV-Calculator-v1.10.0-Build-30.zip`, exacte releasecommit `1e9215d5167c7dafe91b4ddddfca0d7e57afa7cd`, tree `069f80a1132bff8601a34d51914407673c7a93e5`. 952796 bytes, SHA-256 `d9c194fedabdec8c45278df817a2b97fea63801ffea5ebff3f5382102e377e93`; volledige Git-tree gelijk aan GitHub, 141/141 paden, modes, blob IDs, ZIP CRC, exact commitcommentaar gecontroleerd. Library `libfile_49a96a4c97f48191a556257026519940` in /iv calculator, opslagreceipt en lokale identiteit geverifieerd, bezorging in huidige antwoord, afzonderlijke gebruikerstoestel-opslag onbevestigd. Eigenaar vroeg directe publicatie zonder aparte testbuild; Pages run 52721820810 success op 10:32:43 CET. Afzonderlijke Timeline-only commit `32b2fe56db24905e784395a007d4b1b0a95f9136`, Pages run 52722080333 success; geen appbuildwijziging. B29 releasearchief en eerdere archieven behouden.
