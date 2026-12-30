@@ -2926,6 +2926,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52727959175",
       "commit": "c3c60b030db7f7ac912907f4a9b1f042f0079a35",
       "description": "Replaced the Achievements trophy icon with a rosette in the menu and title bars. Rank 1 Detection retains its trophy."
+    },
+    {
+      "id": "fix-1.10.0-37",
+      "category": "fix",
+      "title": "Calculator layout position controls",
+      "version": "1.10.0",
+      "build": 37,
+      "date": "2026-12-30T20:39:15Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52835388566",
+      "commit": "e78f5edaf119b6f08be37e0aaacfefc7cce9a862",
+      "description": "Added shared Output Position and Calculate & Copy Position controls for Classic and Compact portrait. Both positions support Top and Bottom independently, with animated previews and saved preferences. Compact places the Top output directly below the IV bars. Refined portrait spacing, removed the final Classic divider, and increased Compact keypad spacing. Updated Help and Quick Tour."
     }
   ]
 }
