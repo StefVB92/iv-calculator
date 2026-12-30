@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## v1.10.0 Build 38 — publiek releasearchief (30 december 2026 CET)
+
+Na §10- en ontwerpgoedkeuring exact eerder geverifieerde kandidaat `c7ede86b1b3f00bd20d3472faea39e0d6290bf15` / tree `8536738086c3fc2e612778d7b4cab8ce3a72bb59` publiek uitgerold, [Pages run 52838255718](https://github.com/StefVB92/iv-calculator/actions/runs/52838255718) success, deploy-job voltooid 21:56:40 CET. Exact `IV-Calculator-v1.10.0-Build-38.zip`, 954812 bytes SHA-256 `2f04f5577340b47c3aa56576e318cdb958fe477c7e556efadb4f0df3c3588219`, Library `libfile_e3591fa880c481918f117334317d083f` eerder geverifieerd/opgeslagen en geleverd; 141/141 paden/modes/blobs, CRC en commitcommentaar gecontroleerd. B37-archieven behouden. Geen duplicaat of nieuwe bytecontrole; eerder gevalideerd bewijs gebruikt. Afzonderlijke Timeline-only commit `1429017a344709191362ca4f9ba13ccf0bd6c7c3`, Pages 52838445249 success, geen appbuildwijziging. Lokale opslag eigenaarstoestel en afzonderlijke fysieke productieacceptatie niet bevestigd.
+
 ## v1.10.0 Build 38 — geïsoleerde productiekandidaat (30 december 2026 CET)
 
 `IV-Calculator-v1.10.0-Build-38.zip`, exacte kandidaat `c7ede86b1b3f00bd20d3472faea39e0d6290bf15`, tree `8536738086c3fc2e612778d7b4cab8ce3a72bb59`, 954812 bytes SHA-256 `2f04f5577340b47c3aa56576e318cdb958fe477c7e556efadb4f0df3c3588219`. Lokaal gereconstrueerde volledige tree exact gelijk GitHub, 141/141 paden, modes, blob IDs, CRC, exact commitcommentaar, grootte en SHA-256 geverifieerd. Library `libfile_e3591fa880c481918f117334317d083f` in /iv calculator, lokale identiteit gecontroleerd. Bezorging in releaseoverzicht, afzonderlijke opslag eigenaarstoestel onbevestigd. B17 visuele hotfix zonder afzonderlijke testbuild; B37 releasearchief en eerdere testarchieven behouden. Bij publicatie exact deze kandidaat hergebruiken. Geen main-publicatie.
