@@ -2902,6 +2902,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52721820810",
       "commit": "1e9215d5167c7dafe91b4ddddfca0d7e57afa7cd",
       "description": "Fixed the What's New calculator layout selection to use the same visual preview picker as Settings. Back and Confirm return to the What's New settings page."
+    },
+    {
+      "id": "fix-1.10.0-31",
+      "category": "fix",
+      "title": "What's New calculator preferences",
+      "version": "1.10.0",
+      "build": 31,
+      "date": "2026-12-30T09:42:40Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52723427294",
+      "commit": "3b6b0016ba441ff1145cdd40b8325a8aea4cf5aa",
+      "description": "Fixed calculator settings selected in What's New so confirmed layout changes also take effect and are saved when the window is reopened."
     }
   ]
 }
