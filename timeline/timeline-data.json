@@ -2914,6 +2914,18 @@
       "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52723427294",
       "commit": "3b6b0016ba441ff1145cdd40b8325a8aea4cf5aa",
       "description": "Fixed calculator settings selected in What's New so confirmed layout changes also take effect and are saved when the window is reopened."
+    },
+    {
+      "id": "fix-1.10.0-32",
+      "category": "fix",
+      "title": "Achievements rosette icon",
+      "version": "1.10.0",
+      "build": 32,
+      "date": "2026-12-30T10:10:42Z",
+      "dateType": "documented-pages-deployment",
+      "source": "https://github.com/StefVB92/iv-calculator/actions/runs/52727959175",
+      "commit": "c3c60b030db7f7ac912907f4a9b1f042f0079a35",
+      "description": "Replaced the Achievements trophy icon with a rosette in the menu and title bars. Rank 1 Detection retains its trophy."
     }
   ]
 }
