@@ -1,5 +1,9 @@
 # Roadmap
 
+## Actuele roadmap — I28 E4 productiekandidaat gereed (30 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** v1.10.0 B29 productiekandidaat `343474f04aa74bb8e20b3d73c8c93a294c63fb44`, één commit op huidige main, exact dezelfde tree als B29 testcommit. 286/286 gerichte controles, 4096/4096 IV-combinaties op ongewijzigde B28-functionaliteit, browsercontrole, geverifieerd kandidaatarchief. Definitieve releaseoverzicht/praktijkgoedkeuring en expliciete publicatie nog open; geen wijzigingen aan Big Button/widgets of overige roadmap. Main v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10.
+
 ## Actuele roadmap — I28 E4 releasevoorbereiding (30 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** B28 functionele kandidaat, E14-archief en eerste eindcontroles geslaagd. §10 definitieve releasecontent, resterende praktijkcontrole en geïsoleerde productiekandidaat volgen; geen productiepublicatie. Big Button/widgets blijven uit scope. Main v1.9.9 B16, IV6/XP3/Rocket1, B15 8/10. Geen nieuw I-nummer.
