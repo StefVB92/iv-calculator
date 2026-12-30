@@ -1,5 +1,14 @@
 # IV Calculator – Archive register (E12–E14)
 
+## v1.10.0 Build 37 — goedgekeurde test en geïsoleerde productiekandidaat (30 december 2026 CET)
+
+| Bestand | Exacte commit | Git tree | Bytes | SHA-256 | Library ID |
+|---|---|---|---:|---|---|
+| IV-Calculator-v1.10.0-Build-37-Test.zip | `765e87e0612044f25a76074a72b912b9aba24894` | `87fabe536f1aaf2c51e7b89e107c9fdf608d4474` | 954526 | `ad352d994dccbf79a0a8c8769c3e196e14c0e1faeeccfd8656d06f77a3525339` | `libfile_2b6a3a2d74c88191935f69c43d88dbce` |
+| IV-Calculator-v1.10.0-Build-37.zip | `e78f5edaf119b6f08be37e0aaacfefc7cce9a862` | `71384727a064227179b5ba458c3ad6dee0824d87` | 954361 | `a29dfd5a51ade6c090143883f6ecce0ae71a7852be9b38ad20cfac07d675522a` | `libfile_cb91e19642648191afa0013965b77705` |
+
+Exacte ZIP's gereconstrueerd uit Git-blobs nadat directe fetch van kandidaat faalde (TLS-certificaat). Root trees lokaal gelijk aan GitHub; 141/141 paden, modes, alle blob-ID's, CRC, commitcommentaar, grootte, SHA-256 geverifieerd; Library-opslag in /iv calculator en lokale versie-identiteit bevestigd. Gewone ZIP-archiefmetadata is lokaal ingesteld; inhoud exact. Bestanden aangeboden bij releaseoverzicht; afzonderlijke lokale opslag op eigenaarstoestel onbevestigd. B32 exact archief reeds opgeslagen en geregistreerd, geen duplicaat. B33–36 opgevolgd vóór afzonderlijke acceptatie. B37 test aanvaard; productie nog niet gepubliceerd, zelfde kandidaatarchief na exacte fast-forward hergebruiken. B15 9/10.
+
 ## I28 — Administratieve archiefafsluiting (30 december 2026 CET)
 
 Eigenaar bevestigt definitieve functionele en praktische productieacceptatie van v1.10.0 Build 32. Bestaande commitgebonden E14-records voor definitief aanvaarde testbuilds en publieke releases, inclusief Build 32 `libfile_239f65c3bd48819186e8996f798dd468`, blijven ongewijzigd. B32 exacte releasecommit c3c60b030db7f7ac912907f4a9b1f042f0079a35; main a2e443fddd35f813d02cb9d06d5a34d21e4fd997 uitsluitend opvolgende Timeline-registratie. Geen duplicaat, opnieuw downloaden of onbevestigde lokale ontvangst claimen; eerder bewijs gebruikt, geen nieuwe bytecontrole. B15 9/10; I28 administratief afgesloten.
