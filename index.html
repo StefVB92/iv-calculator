@@ -936,9 +936,9 @@ main>.output:has(>#reset[hidden])>#out{font-size:clamp(16px,calc((100cqi - 84px)
  main#calculatorMain[data-calc-layout=compact]:has(>#updateRow:not([hidden])){grid-template-rows:auto minmax(90px,1fr) 64px 44px auto auto}
 }
 #featureLater[data-replay-close],html[data-theme="light"] #featureLater[data-replay-close]{background:#16803d;color:white;font-weight:600}
-#openCalculatorLayout{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #8885;text-align:left;font-size:14px}
-#openCalculatorLayout svg{width:18px;height:18px;flex:none;color:#a8a8a8}
-html[data-theme="light"] #openCalculatorLayout svg{color:#62666b}
+#openCalculatorLayout,.introLayoutPicker{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #8885;text-align:left;font-size:14px}
+#openCalculatorLayout svg,.introLayoutPicker svg{width:18px;height:18px;flex:none;color:#a8a8a8}
+html[data-theme="light"] #openCalculatorLayout svg,html[data-theme="light"] .introLayoutPicker svg{color:#62666b}
 #layoutIntroBack[hidden]{display:none}
 #layoutIntroDialog[open]{display:flex;flex-direction:column;padding:0;overflow:hidden}
 #layoutIntroBody{padding:12px 16px;overflow:auto;min-height:0;overscroll-behavior:contain}
@@ -1606,8 +1606,7 @@ function syncCompactCopyPosition(compact,portrait){
  if(top&&calc.parentElement!==panel.parentElement)panel.parentElement.insertBefore(calc,panel);
  else if(!top&&calc.parentElement!==actions)actions.prepend(calc);
 }
-function syncCompactCopyPreview(){
- const top=settings.compactCopyTop===true;
+function syncCompactCopyPreview(top=settings.compactCopyTop===true){
  $('compactCopyTop').checked=top;
  $('layoutIntroDialog').querySelector('[data-intro-layout="compact"]').dataset.copyTop=String(top);
 }
@@ -1752,6 +1751,7 @@ function applyCalculatorModeChange(){
 $('compactCopyTop').onchange=()=>{
  const toggle=$('compactCopyTop');
  if(toggle.disabled||!$('layoutIntroDialog').open){syncCompactCopyPreview();return}
+ if(layoutIntroReturn?.preview){layoutIntroPreviewTop=toggle.checked;syncCompactCopyPreview(layoutIntroPreviewTop);return}
  settings.compactCopyTop=toggle.checked;
  settings.featureChoices.compactCopyTop='chosen';
  syncCalculatorLayout();void saveSettings();
@@ -2071,8 +2071,8 @@ let incomingUpdate=false, incomingVersion=null;try{const handoff=sessionStorage.
 try{const saved=JSON.parse(sessionStorage.getItem('iv-update-values')||'null');sessionStorage.removeItem('iv-update-values');const values=Array.isArray(saved)?saved:saved?.values;if(Array.isArray(values)&&values.length===3&&values.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=15))){values.forEach((v,i)=>vals[i]=v);render();if((saved?.calculated===true||settings.autoCalculate===true)&&!vals.includes(null)){calculated=true;paintCalculatorResult();syncCalculatorInput()}}}catch(e){}
 // First-use preference (also asked once on upgrade from an older release).
 const VERSION='1.10.0';
-const BUILD=29;
-// Build revision: 1.10.0-29
+const BUILD=30;
+// Build revision: 1.10.0-30
 // I05: display the running app version, not a separately maintained label.
 $('ivSplashVersion').textContent='v'+VERSION;
 $('buildInfo').textContent='v'+VERSION+' · Build '+BUILD;
@@ -2224,10 +2224,11 @@ reportDialog.addEventListener('close',()=>{resetReport();if(reportReturnParent){
 
 // Release notes: keep exactly the ten newest entries here, newest first. Move overflow to release-notes-archive.json; retain all archived entries. Date is the build time from the release archive.
 const releaseNotes=[{"version":"1.10.0","title":"Calculator Overhaul","summary":"Your calculator, your rules! Choose between Classic and Compact, let Auto Calculate do the maths and Auto Copy handle the rest.\n\nSame IVs, fewer taps.","text":"Introduced the optional Compact calculator layout alongside the existing Classic layout, with a shared keypad, automatic IV entry order and direct IV bar correction. Added Auto Calculate and Auto Copy, with a short input cooldown and copy-based History registration.\n\nImproved portrait and landscape controls, including an optional action button position above the Compact portrait keypad and four appraisal stars in Compact landscape. Added visual layout previews with confirmation and remembered layout preferences.\n\nRefined the Quick Tour with fixed navigation, module icons and consistent settings controls. What's New now combines changes from skipped releases and offers relevant new settings; the separate automatic What Have You Missed prompt has been retired. Blue discovery markers are reserved for new functions.\n\nImproved database update notifications with the publication date and time when available, and refined their presentation. Improved the expanded Battle Coverage display in Rocket Intelligence with individual opponent tiles and damage multipliers. Updated Help & Information and standardized Backup & Restore controls.","date":"30 Dec 2026 · 00:42 CET","whatsNewTitle":"You've officially been overhauled!"},{"version":"1.9.9","title":"Evolution Intelligence","summary":"Your Pokémon might have more potential than you think! Explore their evolutions, discover the top PvP performers and fine-tune your IV results. Even Magikarp deserves a second look!","text":"Introduced Evolution Intelligence to compare PvP potential across evolution stages. Redesigned the PvP Assistant with PvP IV Search and Top Performers. Added PvPoke performance rankings and scores across all four leagues. Added four optimization modes: Off, Soft, Hard and Extra Hard. Added customizable performance score and CP utilization thresholds. Extended IV Rankings and Check my IVs with evolution comparisons. Improved Rank 1 Detection with relevance filtering, performance-based sorting and detailed PvP reports. Improved Pokémon card consistency and PvP navigation. Extended the IV database with evolution and performance data. Extended automatic IV database maintenance to support evolution and performance data.","date":"27 Dec 2026 · 04:11 CET","whatsNewTitle":"PvP Stage 2"},{"version":"1.9.8","title":"Database Maintenance","summary":"Get ready for upcoming Pokémon with improved database maintenance and support for officially announced forms. Database updates now have their own place in the Development Timeline.\n\nEven Professor Willow likes to stay up to date!","text":"Added support for improved automatic IV database maintenance. Added support for officially announced Pokémon forms, distinguished from available forms. Added database revision history to the Development Timeline. Added optional database update notifications, disabled by default. Introduced weekly XP data checks. Level Up remains in Beta while XP updates require manual review. Rocket Intelligence continues to receive independent database updates.","date":"24 Dec 2026 · 13:39 CET","whatsNewTitle":"Always one step ahead!"},{"version":"1.9.7","title":"Rocket Intelligence","summary":"And make it double! Team GO Rocket has arrived in IV Calculator! Explore possible line-ups, discover their weaknesses with Battle Coverage and check your Shadow encounters.\n\nWith independent app and database updates, you're always in control of how you stay up to date.","text":"Introduced the Rocket Intelligence, featuring Team GO Rocket Grunts, Leaders and Giovanni, catchphrases, possible battle line-ups, Battle Coverage and Shadow encounter CP ranges. Added an independently maintained Rocket database with automatic updates, manual refresh and offline support. Restructured the update system to allow separate automatic update preferences for the app and each individual database. Improved type label consistency across the app and updated Help and the Quick Tour. Build 40 improves the expanded Battle Coverage layout. Build 41 aligns Sierra’s selected tab border with its purple accent. Build 43 refreshes the main menu icons for PvP, Raid, Type Effectiveness and Level Up. Build 46 adds matching module header and Help menu icons, improves Help menu consistency and shortens the Rocket Intelligence Help description.","date":"14 Dec 2026 · 23:57 CET","whatsNewTitle":"Prepare for trouble!"},{"version":"1.9.6","title":"Beyond the Calculator: Refinements","summary":"A cleaner Update Log, a more streamlined Development Timeline and a few refinements behind the scenes. The little things make a difference. And there's still more to discover…","text":"Improved the Development Timeline with a cleaner layout and a single GitHub link. The Update Log now keeps the ten most recent entries available offline, with older updates accessible online through Read more. Includes additional visual refinements and minor bug fixes. Builds 8, 9 and 10 include minor visual refinements. Build 11 fixes an update check issue.","date":"09 Dec 2026 · 00:06 CET","whatsNewTitle":"Beyond the Calculator: Refinements"},{"version":"1.9.5","title":"Beyond the Calculator","summary":"There's more to IV Calculator than meets the eye! Enjoy a brand-new animated welcome screen, explore the story behind the app with the Development Timeline and revisit your History preferences in the improved Quick Tour. And remember, there’s more to the IV Calculator than meets the eye…","text":"Introduced a new animated splash screen with improved logo recovery and reduced-motion support. Added an interactive Development Timeline, accessible from the Update Log, featuring historical milestones, release notes, filters and development statistics. Improved the Quick Tour to display your current History capacity whenever the tour is opened.","date":"08 Dec 2026 · 22:15 CET","whatsNewTitle":"Beyond the Calculator"},{"version":"1.9.4","title":"Effective Changes","summary":"Discover your strengths and weaknesses with the new Type Effectiveness Tester, whether you're battling in PvP or taking on raids. Stay in the loop with clearer service announcements and unread indicators.","text":"Added the Type Effectiveness Tester for PvP and raids. Select one or two Pokémon types to explore combined defensive weaknesses and resistances or individual attacking type effectiveness. Added color-coded damage multipliers, collapsible neutral results and offline support. Improved the Service Announcement Log with Active and Ended status labels and blue unread indicators. Read status is saved locally, independently of announcement preferences. Updated announcements are marked as unread again. Updated Help and privacy information to reflect the new features. Updated the Quick Tour to introduce the Type Effectiveness Tester and explain PvP and Raid favorites.","date":"07 Dec 2026 · 13:16 CET","whatsNewTitle":"Make every hit count!"},{"version":"1.9.3","title":"Android Update Fix","summary":"Keep your calculator in view after an app update or refresh on Android, without having to restart the app or rotate your phone.","text":"Fixed an Android layout issue that could move the Add and Share buttons outside the visible screen after an app update or refresh. The calculator now reconciles its screen height without an extra page reload. Existing settings, history, update preferences and iOS behavior are preserved.","date":"06 Dec 2026","whatsNewTitle":"Back in view!"},{"version":"1.9.2","title":"Pokémon List Alteration","summary":"Save your favorite Pokémon in the PvP and Raid Assistants, including favorites for individual PvP leagues. Enjoy cleaner Pokémon cards, improved navigation and a smoother search experience.","text":"Added independent Pokémon favorites to the PvP and Raid Assistants. Added league-specific PvP favorites and league filters. Integrated favorites into Rank 1 Detection. Redesigned Pokémon cards with consistent layouts and improved form names. Improved Pokémon search windows and form selection. Added scroll-to-top navigation. Improved mobile keyboard behavior. Improved Light Mode visibility and league colors. Added favorites to backup and restore, including compatibility with older backups. Various interface and usability improvements.","date":"06 Dec 2026 · 18:32 CET","whatsNewTitle":"Your favorites, your leagues!"},{"version":"1.9.1","title":"Altering History","summary":"Your calculations are now one tap away, with room for up to 150 entries. Rank 1 matches and copy confirmations have found a better home.","text":"History is now directly accessible from the calculator, even when saving is disabled. Choose 20, 50, 100 or 150 entries in Settings; the default remains 100. Reducing the capacity asks for confirmation before deleting older entries, and consecutive identical calculations count as one entry. Backups preserve the selected capacity, older backups remain supported, and app reset restores the default. Rank 1 matches appear in a compact blue header badge without moving the calculator. The Output panel now uses one horizontal layout in portrait and landscape, with centered copy confirmations replacing the Output label for five seconds. Errors remain visible until resolved. Accidental text selection is disabled while editing and searching remain supported. Existing saved data is migrated safely; reopen older tabs after updating. History settings, Help and the quick tour have been updated to reflect these changes. Choose your history capacity directly in the quick tour or What's New, with feature discovery available if you missed the setting.","date":"05 Dec 2026 · 19:24 CET"}];
+const build30Note="Build 30 \u00b7 30 Dec 2026 \u00b7 10:29 CET\nFixed the What's New calculator layout selection to use the same visual preview picker as Settings. Back and Confirm return to the What's New settings page.";
 const LAST_RELEASE_KEY='iv-calculator-last-opened-release';
 const whatsNew=$('whatsNewDialog'), updateLog=$('updateLogDialog');
 let logOrigin=null;
-function releaseElement(note){const entry=document.createElement('article');entry.className='releaseEntry';const heading=document.createElement('div');heading.className='releaseHeading';const version=document.createElement('h3');version.textContent='v'+note.version;const date=document.createElement('small');date.className='releaseDate'+(note.version===VERSION?' latest':'');date.textContent=note.date||'';heading.append(version,date);const title=document.createElement('h4');title.textContent=note.title;const text=document.createElement('p');text.textContent=note.text;entry.append(heading,title,text);return entry}
+function releaseElement(note){const entry=document.createElement('article');entry.className='releaseEntry';const heading=document.createElement('div');heading.className='releaseHeading';const version=document.createElement('h3');version.textContent='v'+note.version;const date=document.createElement('small');date.className='releaseDate'+(note.version===VERSION?' latest':'');date.textContent=note.date||'';heading.append(version,date);const title=document.createElement('h4');title.textContent=note.title;const text=document.createElement('p');text.textContent=note.text;entry.append(heading,title,text);if(note===releaseNotes[0]){const fix=document.createElement('p');fix.textContent=build30Note;entry.append(fix)}return entry}
 function whatsNewElement(note){const rock=note.whatsNew;if(!rock){const entry=releaseElement({...note,title:note.whatsNewTitle||note.title,text:note.summary||note.text});if(note.version==='1.9.7')entry.classList.add('rocketRelease');if(note.version==='1.9.7'||note.version==='1.9.8'||note.version==='1.10.0'){const paragraphs=(note.summary||note.text).split('\n\n');entry.querySelector('p').textContent=paragraphs[0];for(const paragraph of paragraphs.slice(1)){const p=document.createElement('p');p.textContent=paragraph;entry.append(p)}}return entry}const entry=releaseElement({...note,title:rock.title,text:rock.intro});entry.className+=' rockRelease';const list=document.createElement('ul');for(const line of rock.bullets){const item=document.createElement('li');item.textContent=line;list.append(item)}const closing=document.createElement('p');const strong=document.createElement('strong');strong.textContent=rock.outro;closing.append(strong);entry.append(list,closing);return entry}
 // I13: the separately maintained timeline remains inside the current app window.
 const timelineDialog=$('timelineDialog'),timelineFrame=$('timelineFrame');
@@ -2403,7 +2404,7 @@ function showWhatsNew(replay=false){
  if(calculatorSet){
   const title=document.createElement('h3');title.textContent='Make it your own';
   const host=document.createElement('div');$('whatsNewSettingsPage').append(title,host);
-  renderCalculatorIntro(host,whatsNewReplay,whatsNewReplay||layoutOfferPending());
+  renderCalculatorIntro(host,whatsNewReplay,whatsNewReplay||layoutOfferPending(),true);
  }
  if(!whatsNewReplay&&sets.size===1&&sets.has(HISTORY_CAPACITY_INTRO)&&historyCapacityReleaseRoute(settings.featureChoices,VERSION,previousKnown,incomingUpdate,readTourProgress())){
   const entry=$('whatsNewEntries').querySelector('.releaseEntry');
@@ -3412,20 +3413,22 @@ function layoutOfferPending(){
 function rememberLayoutOffer(){
  if(layoutOfferPending()){settings.featureChoices.calculatorLayout='later:1.10.0';void saveSettings()}
 }
-let layoutIntroDraft='classic',layoutIntroFromSettings=false;
+let layoutIntroDraft='classic',layoutIntroFromSettings=false,layoutIntroReturn=null,layoutIntroPreviewTop=false;
 function syncLayoutIntroDraft(){
  for(const b of $('layoutIntroDialog').querySelectorAll('[data-intro-layout]'))b.setAttribute('aria-pressed',String(b.dataset.introLayout===layoutIntroDraft));
  const disabled=layoutIntroDraft!=='compact';
  $('compactCopyTop').disabled=disabled;
  $('compactCopyTopRow').setAttribute('aria-disabled',String(disabled));
- syncCompactCopyPreview();
+ syncCompactCopyPreview(layoutIntroReturn?.preview?layoutIntroPreviewTop:settings.compactCopyTop===true);
 }
-function openLayoutPicker(fromSettings=false){
+function openLayoutPicker(fromSettings=false,returnTo=null){
  const dialog=$('layoutIntroDialog');
- if(dialog.open||(fromSettings&&!$('settingsDialog').open))return false;
- layoutIntroFromSettings=fromSettings;
- $('layoutIntroBack').hidden=!fromSettings;
- layoutIntroDraft=settings.calculatorLayout;syncLayoutIntroDraft();
+ if(dialog.open||(fromSettings&&!$('settingsDialog').open)||(returnTo&&!whatsNew.open))return false;
+ layoutIntroFromSettings=fromSettings;layoutIntroReturn=returnTo;
+ $('layoutIntroBack').hidden=!(fromSettings||returnTo);
+ $('layoutIntroBack').setAttribute('aria-label',returnTo?"Back to What's new":'Back to settings');
+ layoutIntroPreviewTop=returnTo?.copyTop??settings.compactCopyTop;
+ layoutIntroDraft=returnTo?.layout??settings.calculatorLayout;syncLayoutIntroDraft();
  $('layoutIntroBody').scrollTop=0;dialog.showModal();
  return true;
 }
@@ -3441,25 +3444,28 @@ for(const b of $('layoutIntroDialog').querySelectorAll('[data-intro-layout]'))b.
  layoutIntroDraft=b.dataset.introLayout;syncLayoutIntroDraft();
 };
 $('layoutIntroBack').onclick=()=>{
- if(layoutIntroFromSettings&&$('layoutIntroDialog').open)$('layoutIntroDialog').close();
+ if((layoutIntroFromSettings||layoutIntroReturn)&&$('layoutIntroDialog').open)$('layoutIntroDialog').close();
 };
 $('layoutIntroDialog').addEventListener('cancel',e=>{
  e.preventDefault();
- if(layoutIntroFromSettings)$('layoutIntroDialog').close();
+ if(layoutIntroFromSettings||layoutIntroReturn)$('layoutIntroDialog').close();
 });
 $('layoutIntroDialog').addEventListener('close',()=>{
  if($('layoutIntroDialog').open)return;
  if(layoutIntroFromSettings&&$('settingsDialog').open)$('openCalculatorLayout').focus({preventScroll:true});
- layoutIntroFromSettings=false;
+ if(layoutIntroReturn&&whatsNew.open)layoutIntroReturn.button.focus({preventScroll:true});
+ layoutIntroReturn=null;layoutIntroFromSettings=false;
+ syncCompactCopyPreview();
  $('layoutIntroBack').hidden=true;
 });
 $('layoutIntroConfirm').onclick=()=>{
  if(!$('layoutIntroDialog').open)return;
+ if(layoutIntroReturn?.preview){layoutIntroReturn.confirm(layoutIntroDraft,layoutIntroPreviewTop);$('layoutIntroDialog').close();return}
  const changed=settings.calculatorLayout!==layoutIntroDraft;
  settings.calculatorLayout=layoutIntroDraft;settings.featureChoices.calculatorLayout='chosen';
  delete settings.featureChoices.layoutIntroPending;
  if(changed)applyCalculatorLayoutChange();
- void saveSettings();$('layoutIntroDialog').close();
+ void saveSettings();layoutIntroReturn?.confirm(layoutIntroDraft,settings.compactCopyTop);$('layoutIntroDialog').close();
 };
 function openFeatures(force=false,historyOnly=false){
  const dialog=$('featureDialog');if(dialog.open)return;
@@ -3501,7 +3507,7 @@ $('featureSave').onclick=()=>finishFeatures(true);
 $('featureLater').onclick=$('featureClose').onclick=()=>finishFeatures(false);
 $('featureDialog').addEventListener('cancel',e=>{e.preventDefault();finishFeatures(false)});
 $('featureDialog').addEventListener('close',()=>{featureReplay=false;featureActive=[]});
-function renderCalculatorIntro(host,preview=false,includeLayout=true){
+function renderCalculatorIntro(host,preview=false,includeLayout=true,useLayoutPicker=false){
  host.replaceChildren();let draft={calculatorLayout:settings.calculatorLayout,autoCalculate:settings.autoCalculate,autoCopy:settings.autoCopy};
  const panel=document.createElement('div');panel.className='calculatorIntroChoices';
  const layout=document.createElement('div');layout.className='historyCapacitySetting';
@@ -3518,7 +3524,12 @@ function renderCalculatorIntro(host,preview=false,includeLayout=true){
   }
   sync();
  }
- const buttons=['classic','compact'].map(value=>{const b=document.createElement('button');b.type='button';b.textContent=value==='classic'?'Classic':'Compact';b.onclick=()=>choose('calculatorLayout',value);group.append(b);return [value,b]});
+ let picker=null,previewCopyTop=settings.compactCopyTop;
+ const buttons=useLayoutPicker?[]:['classic','compact'].map(value=>{const b=document.createElement('button');b.type='button';b.textContent=value==='classic'?'Classic':'Compact';b.onclick=()=>choose('calculatorLayout',value);group.append(b);return [value,b]});
+ if(useLayoutPicker){
+  picker=$('openCalculatorLayout').cloneNode(true);picker.removeAttribute('id');picker.removeAttribute('aria-labelledby');picker.querySelector('span').removeAttribute('id');picker.classList.add('introLayoutPicker');group.replaceWith(picker);
+  picker.onclick=()=>openLayoutPicker(false,{button:picker,preview,layout:draft.calculatorLayout,copyTop:preview?previewCopyTop:settings.compactCopyTop,confirm:(value,top)=>{draft.calculatorLayout=value;previewCopyTop=top;sync()}});
+ }
  function toggle(key,title,description){
   const label=document.createElement('label');label.className='settingRow settingRowInternal';
   const span=document.createElement('span'),strong=document.createElement('strong'),desc=document.createElement('span');
@@ -3527,7 +3538,7 @@ function renderCalculatorIntro(host,preview=false,includeLayout=true){
  }
  const calc=toggle('autoCalculate','Auto Calculate','Calculate the result as soon as all three IVs are entered.');
  const copy=toggle('autoCopy','Auto Copy','Automatically copy each newly calculated result to the clipboard.');
- function sync(){for(const [value,b] of buttons)b.setAttribute('aria-pressed',String(draft.calculatorLayout===value));calc.checked=draft.autoCalculate;copy.checked=draft.autoCopy;copy.disabled=!draft.autoCalculate}
+ function sync(){if(picker){const label=draft.calculatorLayout==='compact'?'Compact':'Classic';picker.querySelector('span').textContent=label;picker.setAttribute('aria-label','Calculator Layout '+label)}for(const [value,b] of buttons)b.setAttribute('aria-pressed',String(draft.calculatorLayout===value));calc.checked=draft.autoCalculate;copy.checked=draft.autoCopy;copy.disabled=!draft.autoCalculate}
  sync();host.append(panel);
 }
 const tourSteps = [
