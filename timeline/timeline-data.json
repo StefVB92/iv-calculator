@@ -2824,6 +2824,54 @@
         "kind": "original",
         "source": "https://github.com/StefVB92/iv-calculator/blob/b84b4d3f6a6e1566eb4f8286c59561c8a9e2c43b/index.html"
       }
+    },
+    {
+      "id": "test-1.9.10-6",
+      "category": "test-build",
+      "title": "Calculator Overhaul – Build 6 accepted",
+      "version": "1.9.10",
+      "build": 6,
+      "date": "2026-12-27T23:41:36Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a3838cf30ad4caac341430ebab67c5072458686e",
+      "commit": "a3838cf30ad4caac341430ebab67c5072458686e",
+      "description": "Classic and Compact calculator layouts and automatic calculation controls accepted after practical feedback. Directly tapping an IV bar clears that value in either layout."
+    },
+    {
+      "id": "test-1.10.0-14",
+      "category": "test-build",
+      "title": "Calculator Overhaul – Build 14 accepted",
+      "version": "1.10.0",
+      "build": 14,
+      "date": "2026-12-28T22:51:08Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/3137065bb03e4ae861ab7396629e7406e926b2a0",
+      "commit": "3137065bb03e4ae861ab7396629e7406e926b2a0",
+      "description": "Settings integration and Quick Tour refinements accepted, including fixed navigation, module icons and consistent spacing."
+    },
+    {
+      "id": "test-1.10.0-16",
+      "category": "test-build",
+      "title": "Database notification refinement – Build 16 accepted",
+      "version": "1.10.0",
+      "build": 16,
+      "date": "2026-12-28T23:24:07Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/ae5360ca19bdf87eabd575dd3286452f02063c09",
+      "commit": "ae5360ca19bdf87eabd575dd3286452f02063c09",
+      "description": "Database update notices present the verified publication timestamp when available, with refined layout and the database icon."
+    },
+    {
+      "id": "test-1.10.0-28",
+      "category": "test-build",
+      "title": "Calculator Overhaul – Build 28 accepted",
+      "version": "1.10.0",
+      "build": 28,
+      "date": "2026-12-29T23:25:49Z",
+      "dateType": "git-commit",
+      "source": "https://github.com/StefVB92/iv-calculator/commit/a135e3c10bb2550ac1835a7004a5e0c06af61c6c",
+      "commit": "a135e3c10bb2550ac1835a7004a5e0c06af61c6c",
+      "description": "Final functional candidate: Compact landscape appraisal stars, revised onboarding and visual layout selection, settings consistency and Battle Coverage presentation improved."
     }
   ]
 }

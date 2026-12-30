@@ -2,6 +2,24 @@
   "schema": 1,
   "notes": [
     {
+      "version": "1.9.0",
+      "title": "A safer IV Calculator",
+      "whatsNew": {
+        "title": "We did a biggie.",
+        "intro": "We've been under the hood, tightening bolts, tuning the engine and kicking a few gremlins out of the garage.",
+        "bullets": [
+          "Rock-solid History and Settings.",
+          "Smarter Raid and PvP Assistants.",
+          "A tuned-up Level Up Calculator.",
+          "Smoother updates and safer offline recovery.",
+          "A whole lot of little improvements."
+        ],
+        "outro": "Same ride. Bigger engine. Still no ads."
+      },
+      "text": "History and settings are protected across tabs, with safer backups, database updates and app recovery. Old tabs should be reopened after updating. Raid Assistant now handles special catch forms correctly; both assistants have improved form search and consistent type labels in Light and Dark Mode. Level Up accepts whole-number XP, starts with an empty input, formats thousands with dots, separates Primal and Eternamax rewards, and flags uncertain XP values. Check IV now matches Calculate & Copy. Layout, zoom behaviour, keyboard access, status messages, backup icons and service announcement handling are improved. Older confirmed app caches are cleaned up conservatively; unknown caches and user data are retained. The app is still free, ad-free and familiar.",
+      "date": "04 Dec 2026 · 23:23 CET"
+    },
+    {
       "version": "1.8.7",
       "title": "A little heads-up",
       "summary": "Important service announcements can now reach you even if automatic update checks are off. Find current and past announcements in Help.",
