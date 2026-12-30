@@ -1,5 +1,9 @@
 # IV Calculator – Projectdocumentatie – Revisie 2
 
+## I28 — Definitieve functionele acceptatie en afsluiting (30 december 2026 CET)
+
+Eigenaar bevestigt in de startopdracht voor v1.11.0 dat I28 Calculator Overhaul in productie v1.10.0 Build 32 definitief functioneel en praktisch is goedgekeurd. Main `a2e443fddd35f813d02cb9d06d5a34d21e4fd997`, Pages 52728178866 completed/success, IV6/XP3/Rocket1 gecontroleerd. B15 éénmalig 8/10 → 9/10 voor de volledige functionele I28-update, niet per hotfix. Reeds geverifieerde E14-archieven blijven behouden; geen nieuwe ZIP of tests zonder aanleiding. Niet afzonderlijk gerapporteerde fysieke toestel-/scenarioresultaten en lokale ZIP-opslag niet als bevestigd tellen. Big Button/widgets blijven buiten scope. Volgende opdracht: v1.11.0 Pokémon Insights (I11 + I24 + I29), fase A Scope & Design, nog geen implementatie, testbuild of publieke uitrol. Alle genummerde afspraken blijven van kracht.
+
 ## I28 — Build 31: What's New als werkelijke instellingen (30 december 2026 CET)
 
 Eigenaar meldt dat layout niet werkelijk wijzigt via What's New, ook niet via het achievement. De layoutkiezer moet op beide routes werkelijk de gekozen layout toepassen en lokaal bewaren; Back keert zonder bevestiging van nieuwe layout terug naar pagina 2, Confirm bevestigt en keert naar pagina 2 terug. What's New-settings zijn werkelijke instellingen, ook bij opnieuw openen, inclusief de zichtbare Auto Calculate/Auto Copy-keuzes; Quick Tour-preview blijft ongewijzigd. Dit vervangt uitsluitend de preview-only werking van What's New-replay in B30. Eigenaar heeft directe live-publicatie expliciet goedgekeurd.

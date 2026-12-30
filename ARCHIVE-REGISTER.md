@@ -1,5 +1,9 @@
 # IV Calculator – Archive register (E12–E14)
 
+## I28 — Administratieve archiefafsluiting (30 december 2026 CET)
+
+Eigenaar bevestigt definitieve functionele en praktische productieacceptatie van v1.10.0 Build 32. Bestaande commitgebonden E14-records voor definitief aanvaarde testbuilds en publieke releases, inclusief Build 32 `libfile_239f65c3bd48819186e8996f798dd468`, blijven ongewijzigd. B32 exacte releasecommit c3c60b030db7f7ac912907f4a9b1f042f0079a35; main a2e443fddd35f813d02cb9d06d5a34d21e4fd997 uitsluitend opvolgende Timeline-registratie. Geen duplicaat, opnieuw downloaden of onbevestigde lokale ontvangst claimen; eerder bewijs gebruikt, geen nieuwe bytecontrole. B15 9/10; I28 administratief afgesloten.
+
 ## I28 — v1.10.0 Build 32 publiek hotfixarchief (30 december 2026 CET)
 
 `IV-Calculator-v1.10.0-Build-32.zip`, 965033 bytes, SHA-256 `83b740c09f9e104e75a02fa63c7bd42097430f9b3d5c1e0c5379ec56367b3589`, Library `libfile_239f65c3bd48819186e8996f798dd468` in /iv calculator. 141/141 paden, modes, blob IDs, CRC, commitcommentaar en tree geverifieerd; Library-opslag en lokale identiteit bevestigd, levering via antwoord; gebruikerstoestel-opslag onbevestigd. Exacte releasecommit `c3c60b030db7f7ac912907f4a9b1f042f0079a35`, tree `50f928f5c77736ff32b5d50a3e12a9f1f94b4c47`. Pages run 52727959175 success 11:10:42 CET; live bronbytecontrole geslaagd. Geen testbuild op uitdrukkelijk verzoek. Afzonderlijke Timeline-only commit `a2e443fddd35f813d02cb9d06d5a34d21e4fd997`, geen appbuildwijziging. Eerdere archieven behouden.

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Actuele roadmap — Start Pokémon Insights (30 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** v1.10.0 Build 32 definitief functioneel en praktisch aanvaard door eigenaar, administratief afgesloten; main `a2e443fddd35f813d02cb9d06d5a34d21e4fd997`; IV6/XP3/Rocket1, B15 **9/10**. E14-bewijs behouden, geen nieuwe build of publicatie. Big Button/widgets blijven toekomstidee.
+- **I11 + I24 + I29 – Pokémon Insights:** eigenaar selecteert v1.11.0 als één functionele update met drie traceerbare ideeënnummers. Fase A Scope & Design gestart: overview, evoluties/voorwaarden, PvE/PvP movesets, CP/encounterinformatie, Catch Bonuses & Farming, hergebruik, bron-/offlinehaalbaarheid en contextuele integratie bespreken. Scopebeslissingen nog niet definitief; geen implementatie, databankwijzigingen, testbuild of productiepublicatie. I02/I25/I26/I27/I30, Big Button/widgets en App Overhaul buiten scope.
+
 ## Actuele roadmap — I28 Build 32 hotfix publiek (30 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** v1.10.0 B32 publiek 11:10:42 CET, releasecommit `c3c60b030db7f7ac912907f4a9b1f042f0079a35`, main `a2e443fddd35f813d02cb9d06d5a34d21e4fd997` na Timeline-only registratie. Achievements-rozet in menu/titelbalken; Rank 1-beker en afzonderlijke achievement-artwork behouden. 284/284 gerichte technische controles, byte-identieke publieke HTML/SW, E14 ZIP geverifieerd. Rechtstreeks gepubliceerd op verzoek eigenaar. Fysieke productiepraktijkacceptatie en administratieve I28-afsluiting open; IV6/XP3/Rocket1, B15 8/10. Geen nieuwe scope.
