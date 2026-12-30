@@ -1,5 +1,9 @@
 # Roadmap
 
+## Actuele roadmap — I28 Build 32 hotfix publiek (30 december 2026 CET)
+
+- **I28 – Calculator Overhaul:** v1.10.0 B32 publiek 11:10:42 CET, releasecommit `c3c60b030db7f7ac912907f4a9b1f042f0079a35`, main `a2e443fddd35f813d02cb9d06d5a34d21e4fd997` na Timeline-only registratie. Achievements-rozet in menu/titelbalken; Rank 1-beker en afzonderlijke achievement-artwork behouden. 284/284 gerichte technische controles, byte-identieke publieke HTML/SW, E14 ZIP geverifieerd. Rechtstreeks gepubliceerd op verzoek eigenaar. Fysieke productiepraktijkacceptatie en administratieve I28-afsluiting open; IV6/XP3/Rocket1, B15 8/10. Geen nieuwe scope.
+
 ## Actuele roadmap — I28 Build 31 hotfix publiek (30 december 2026 CET)
 
 - **I28 – Calculator Overhaul:** v1.10.0 B31 publiek 10:42:40 CET, releasecommit `3b6b0016ba441ff1145cdd40b8325a8aea4cf5aa`, actuele main `3a7180440b527b99bfaabb7253e121d523f6f9ad` na Timeline-only registratie. What's New layoutkeuze en zichtbare settings werkelijk toegepast/opgeslagen, ook bij replay. 321/321 gerichte controles, live achievement-route Compact werkelijk actief na Done en behouden na reload, Settings bevestigt knoppositie. B31 op uitdrukkelijk verzoek direct gepubliceerd, E14 ZIP geverifieerd. Fysieke productiepraktijkacceptatie en administratieve I28-afsluiting open; IV6/XP3/Rocket1, B15 8/10. Geen nieuwe scope.
